@@ -1,0 +1,10 @@
+## Gooo
+
+- [입문과 개념](https://github.com/kimjooyoon/meta-ontology-go/wiki)
+- [현재 상태와 다음 작업](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
+- [지표와 증거 읽는 법](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)
+- [소스 저장소](https://github.com/kimjooyoon/meta-ontology-go)
+- [GitHub Actions](https://github.com/kimjooyoon/meta-ontology-go/actions)
+- [공개 배포물](https://github.com/kimjooyoon/meta-ontology-go/releases)
+
+상태 기록 갱신: 2026-09-07. 각 수치의 측정 커밋과 범위는 지표 페이지를 참고합니다.
