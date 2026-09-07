@@ -4,6 +4,25 @@
 
 [입문](https://github.com/kimjooyoon/meta-ontology-go/wiki) · [지표와 증거](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)
 
+## 후속 갱신: 병합과 보안 경고 해소
+
+2026-09-07의 후속 관측입니다. **현재 확인한 `dev`는 `01472612a0fd42a61479af0bc19416f4250e68e9`**이며, 아래의 08:22 KST 표와 대기 목록은 최초 스냅샷으로 보존합니다. 이후 상태는 이 절이 우선합니다.
+
+| 작업 | 후속 결과와 근거 |
+| --- | --- |
+| [#746](https://github.com/kimjooyoon/meta-ontology-go/pull/746) | `dev`에 병합, 커밋 `2f48e5961fda841b176dbdfeca5400b070e1c33f`. [최종 proof](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34066349073/artifacts/9999841253): 핵심 6/6, 정확한 head/base, 범위 검증 성공. [격리 증거](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34066349040/artifacts/9999111865): 실제 Gooo 실행과 권한 접근 반례 2/2, 격리 조건 8개, `AssembleReleasePayload` 연결 |
+| [#747](https://github.com/kimjooyoon/meta-ontology-go/pull/747) | `dev`에 병합, 커밋 `01472612a0fd42a61479af0bc19416f4250e68e9`. [최종 proof](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34066350867/artifacts/10000025920): 핵심 6/6, 정확한 PR head, 범위 검증 성공. 선행 증거 대기는 성공이 아니라 원인을 가진 제한적 재관측 대상 |
+| [보안 경고 #1](https://github.com/kimjooyoon/meta-ontology-go/security/code-scanning/1) | GitHub 상태 `fixed`, 해소 시각 `2026-09-07T00:17:33Z`. #746 병합 커밋의 Actions·Go·JavaScript/TypeScript·govulncheck 분석에서 오류 없이 결과 0건. 특정 경고 해소이며 저장소 전체의 무결점 보장은 아님 |
+| [#742](https://github.com/kimjooyoon/meta-ontology-go/issues/742) | 원래 등록 기능 요구사항 6/6을 병합 코드·실행 영수증·반례 단언·실제 CI 실행과 대조해 완료. 임의의 새 문법 의미 수용이나 자동 적용 권한은 포함하지 않음 |
+| [#748](https://github.com/kimjooyoon/meta-ontology-go/pull/748) | 초안 해제, 최신 `dev` 통합. head `d62860715b57e7db56e65334dcbdc0460bf83a24`의 [새 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34069817919)는 조회 당시 대기 중. 과거 head의 성공으로 대체하지 않음 |
+| [#749](https://github.com/kimjooyoon/meta-ontology-go/issues/749) | 현재 후보 관측에 과거 일회성 dispatch 영수증이 적용되는 실패 지점을 기록. 적용 범위를 분리할 후속 과제이며, 과거 승인 재사용이나 보호 조건 완화를 허용하지 않음 |
+
+두 병합 모두 별도의 Guardian 실패를 성공으로 바꾸지 않았습니다. 각각의 `feature_dev` proof와 일반 SHA 결합 병합을 사용했습니다. #747의 CI가 검사한 base는 `176659ea...`이며, #746 병합 후의 결합 상태를 그 과거 실행이 검사했다고 주장하지 않습니다. `main` 승격과 릴리스는 수행하지 않았습니다.
+
+다음 구현 순서는 #748의 새 head 검증과 통합, 이어서 원래 콜백 반례와 현재 후보 관측의 적용 범위 문제를 독립적으로 다루는 것입니다. #738의 미해결 반례나 외부 효용 `UNKNOWN`은 이 병합으로 사라지지 않습니다.
+
+## 최초 스냅샷: 08:22 KST
+
 ## 한눈에 보는 결론
 
 Gooo는 선언과 생성만 설명하는 단계에서, **명시된 메타 작업을 실행하고 그 결과와 재실행 증거를 남기는 제한된 자기개선 경로**로 진전했습니다. 다만 후보 생성과 실행 성공을 언어 의미의 자동 증명, 무제한 코드 적용, 제품 효용으로 확대하지 않습니다.

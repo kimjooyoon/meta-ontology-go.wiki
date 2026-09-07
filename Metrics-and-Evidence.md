@@ -4,6 +4,8 @@
 
 [입문](https://github.com/kimjooyoon/meta-ontology-go/wiki) · [현재 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
 
+**후속 완료 범위:** [문법 등록 이슈 #742](https://github.com/kimjooyoon/meta-ontology-go/issues/742)는 원래 요구사항 6/6의 근거 대조 후 완료 처리했습니다. 아래의 등록 실행 인디케이터 4/4와 이슈 요구사항 6/6은 서로 다른 분모입니다. #746·#747 병합 이후에도 이 페이지의 파일·줄 수와 실행 시간은 `0bbc1c4c...`에서 측정한 값으로 유지합니다.
+
 ## 원칙: 숫자에서 메타 작업까지 거슬러 올라갈 수 있어야 함
 
 ```text
@@ -90,9 +92,9 @@ metric_id와 관측 대상
 | `next_operation` | 다음에 할 명시적 작업은 무엇인가? |
 | `blocked_by` | 어떤 입력이나 선행 증거가 필요한가? |
 
-[#747](https://github.com/kimjooyoon/meta-ontology-go/pull/747)은 선행 CI가 아직 끝나지 않은 경우를 `DEPENDENCY_BLOCKED`로 보존하고, 실행 ID와 시도 번호에 묶인 제한적 재관측을 추가하는 **미병합 작업**입니다. 대기 중인 실행을 성공 증거로 선택하지 않습니다.
+[#747](https://github.com/kimjooyoon/meta-ontology-go/pull/747)은 선행 CI가 아직 끝나지 않은 경우를 `DEPENDENCY_BLOCKED`로 보존하고, 실행 ID와 시도 번호에 묶인 제한적 재관측을 추가합니다. 후속 갱신 시점에는 `dev`의 `01472612...`로 **병합됐습니다**. 대기 중인 실행을 성공 증거로 선택하지 않습니다.
 
-[#748](https://github.com/kimjooyoon/meta-ontology-go/pull/748)은 불완전한 이벤트 입력에서도 이미 읽은 실패 반례를 보존하는 **초안 작업**입니다. 알려진 모순을 증거 부족이라는 이유로 숨기지 않습니다. 낮은 해상도로 보고하더라도 이미 관측된 반례는 남아야 합니다.
+[#748](https://github.com/kimjooyoon/meta-ontology-go/pull/748)은 불완전한 이벤트 입력에서도 이미 읽은 실패 반례를 보존하는 **검증 진행 작업**입니다. 초안을 해제하고 최신 `dev`를 통합한 `d6286071...`의 CI를 기다리고 있으며 아직 병합 완료가 아닙니다. 알려진 모순을 증거 부족이라는 이유로 숨기지 않습니다. 낮은 해상도로 보고하더라도 이미 관측된 반례는 남아야 합니다.
 
 이 여섯 필드를 모든 기존 평가기가 동일하게 구현했다고 주장하지 않습니다. 적용 여부는 해당 계약과 사례의 증거로 확인해야 합니다. 증거가 쌓이면 주장의 판정이 바뀔 수 있지만, 원래 주장·입력·반례·판정 이력을 지워서는 안 됩니다.
 
