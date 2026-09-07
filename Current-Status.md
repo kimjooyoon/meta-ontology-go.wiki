@@ -111,3 +111,9 @@ CodeQL 경고 #1의 규칙은 `actions/cache-poisoning/poisonable-step`입니다
 4. 새 지표는 실제 `.gooo` 메타 작업, 정확한 입력, 실행 산출물과 연결합니다. 외부 효용과 같은 조건의 before/after가 없으면 `UNKNOWN`을 유지합니다.
 
 개발 중 빌드·테스트·생성 검증은 GitHub Actions에서 수행합니다. 비싼 검사를 재실행하거나 기존 결과를 활용할 때도 입력·계약·도구·커밋의 일치 범위를 보존해야 합니다. 캐시 적중과 재실행 일치는 의미 증명의 대체물이 아닙니다.
+
+## Follow-up: compiler integration and public website
+
+PR [#748](https://github.com/kimjooyoon/meta-ontology-go/pull/748) has now merged into `dev` as `dc55a7fb24fb91a2f0c88b84553010498b32e95b`, superseding the earlier pending status above. The known callback counterexample is retained even when event coverage is incomplete. This does not close arbitrary callback semantics or authorize applying an incomplete candidate.
+
+The [official website](https://kimjooyoon.github.io/gooo-site/) is deployed from the independent public [gooo-site repository](https://github.com/kimjooyoon/gooo-site). Compiler cost instrumentation is proposed in [#751](https://github.com/kimjooyoon/meta-ontology-go/pull/751); its CI is pending at this update. See [Self-improvement cost](Self-Improvement-Cost) for the measured baseline and limits of the proposed observation.

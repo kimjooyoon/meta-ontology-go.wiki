@@ -8,3 +8,6 @@
 - [공개 배포물](https://github.com/kimjooyoon/meta-ontology-go/releases)
 
 상태 기록 갱신: 2026-09-07. 각 수치의 측정 커밋과 범위는 지표 페이지를 참고합니다.
+
+- [Self-improvement cost](Self-Improvement-Cost)
+- [Official website](https://kimjooyoon.github.io/gooo-site/)
