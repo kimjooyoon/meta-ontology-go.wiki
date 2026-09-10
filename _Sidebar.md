@@ -15,3 +15,4 @@
 - [Official website](https://kimjooyoon.github.io/gooo-site/)
 
 - [Language metric atlas: source and evidence boundaries](Language-Metric-Atlas-2026-09-11)
+- [실제 CI 증거와 지표의 범위](CI-Evidence-Boundaries-2026-09-11)

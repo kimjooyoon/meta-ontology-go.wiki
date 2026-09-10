@@ -49,3 +49,7 @@ Search covers Korean explanations, identifiers and source paths. The embedded ca
 Current language conformance is **UNASSESSED in this atlas**. Full metric/formula translation, complete semantic bindings and current CI-result ingestion are not closed by this publication. Website CI covers static structure and local links; it is not browser-interaction or accessibility validation.
 
 This first publication makes the existing evidence landscape inspectable. It does not assert whole-language completeness or autonomous self-improvement completion.
+
+## 실제 실행 증거를 함께 읽기
+
+[실제 CI 증거로 읽는 언어 지표](CI-Evidence-Boundaries-2026-09-11)는 문법의 고정 사례 60/60과 그래프 관찰 UNKNOWN을 서로 다른 코드 기준점으로 설명합니다. 소스 목록, 실행 증거, 전체 완성 여부를 합산하지 않습니다. 이 링크는 공개 지도에 최신 CI를 자동 연동했다는 뜻이 아닙니다.
