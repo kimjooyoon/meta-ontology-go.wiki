@@ -1,5 +1,7 @@
 ## Gooo
 
+- [최신 상태: 2026-09-11](https://github.com/kimjooyoon/meta-ontology-go/wiki/Status-2026-09-11)
+
 - [입문과 개념](https://github.com/kimjooyoon/meta-ontology-go/wiki)
 - [현재 상태와 다음 작업](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
 - [지표와 증거 읽는 법](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)

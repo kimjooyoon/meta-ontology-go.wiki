@@ -1,5 +1,9 @@
 # 현재 상태: 제한된 자기개선 경로를 실제 실행으로 연결
 
+## 우선 읽을 최신 스냅샷
+
+[2026-09-11 00:01 KST 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Status-2026-09-11)를 먼저 읽어 주세요. `dev`는 `ab91e6ec8ae7d587acbfc3d041f6edacefc02f05`이며 #760은 병합, #738과 #762는 미병합입니다. **이 절 아래는 과거 시점별 기록**입니다. 과거의 대기 목록이나 보안·릴리스 상태를 최신 상태로 해석하지 않습니다.
+
 **2026-09-07 갱신. 브랜치·릴리스 스냅샷: 08:22 KST.** 움직이는 대시보드가 아니라, 확인한 커밋과 증거에 고정된 기록입니다.
 
 [입문](https://github.com/kimjooyoon/meta-ontology-go/wiki) · [지표와 증거](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)
