@@ -53,3 +53,7 @@ This first publication makes the existing evidence landscape inspectable. It doe
 ## 실제 실행 증거를 함께 읽기
 
 [실제 CI 증거로 읽는 언어 지표](CI-Evidence-Boundaries-2026-09-11)는 문법의 고정 사례 60/60과 그래프 관찰 UNKNOWN을 서로 다른 코드 기준점으로 설명합니다. 소스 목록, 실행 증거, 전체 완성 여부를 합산하지 않습니다. 이 링크는 공개 지도에 최신 CI를 자동 연동했다는 뜻이 아닙니다.
+
+## 수치와 증거를 읽는 법
+
+[언어 개발 지표와 증거를 읽는 법](Language-Evidence-Reading-Guide)은 지표 정의·판정 원장·검증 사례의 단위를 구분하고, #772의 실제 병합 증거와 아직 후보인 변경을 연결한다. 서로 다른 소스 시점과 분모를 합쳐 언어 완성률로 표현하지 않는다.
