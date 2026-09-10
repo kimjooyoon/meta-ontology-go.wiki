@@ -667,3 +667,7 @@ Go와 Gooo 물리 줄 수
 ```
 
 더 빨라졌다거나 메모리가 줄었다는 말은 동일한 입력, 시나리오, 계약, 도구 버전에서 얻은 정확한 before/after 쌍이 있을 때만 사용합니다. 그렇지 않으면 결과는 실패가 아니라 `UNKNOWN`으로 남기고, 어느 단계에서 무엇이 부족한지와 다음 작업을 함께 기록합니다.
+
+## Language metric atlas
+
+[Browse the published map](https://kimjooyoon.github.io/gooo-site/metric-map.html) and read its [source, translation and evidence boundaries](Language-Metric-Atlas-2026-09-11).

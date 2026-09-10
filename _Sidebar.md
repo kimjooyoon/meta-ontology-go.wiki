@@ -13,3 +13,5 @@
 
 - [Self-improvement cost](Self-Improvement-Cost)
 - [Official website](https://kimjooyoon.github.io/gooo-site/)
+
+- [Language metric atlas: source and evidence boundaries](Language-Metric-Atlas-2026-09-11)
