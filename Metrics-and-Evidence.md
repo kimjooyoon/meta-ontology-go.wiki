@@ -1,5 +1,7 @@
 # 지표와 증거 읽는 법
 
+**실행 비용·작업량 상세 지도:** [2026-09-12 추가 관측](https://github.com/kimjooyoon/meta-ontology-go/wiki/Execution-Cost-and-Work-Evidence-2026-09-12). #811·#812의 dev 병합, #813의 독립성 실패, #814의 CI 진행 상태를 구분하고 기존 필드의 한국어 의미와 계수 한계를 설명합니다. 과거 수치는 보존합니다.
+
 ## 2026-09-12 native revision and cost evidence
 
 **조회 시점: 2026-09-12 10:24 KST.** 아래는 자기개선 경로의 추가 관측 지도입니다. 모든 언어 지표를 수집한 목록이나 언어 전체의 완성률이 아닙니다. 과거 값은 아래에 그대로 보존합니다. 더 넓은 항목 탐색은 [기존 지표 지도](https://kimjooyoon.github.io/gooo-site/metric-map.html)를 사용하고, 개별 숫자의 유효성은 해당 소스와 CI 증거로 판단합니다.

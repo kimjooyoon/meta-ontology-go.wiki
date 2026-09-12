@@ -1,5 +1,7 @@
 # Gooo 위키
 
+**실행 비용·작업량 상세 지도:** [2026-09-12 추가 관측](https://github.com/kimjooyoon/meta-ontology-go/wiki/Execution-Cost-and-Work-Evidence-2026-09-12). #811·#812의 dev 병합, #813의 독립성 실패, #814의 CI 진행 상태를 구분하고 기존 필드의 한국어 의미와 계수 한계를 설명합니다. 과거 수치는 보존합니다.
+
 **자기개선 실행·증거 추가 관측: [2026-09-12 10:24 KST](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence#2026-09-12-native-revision-and-cost-evidence).** 병합된 등록 기능, PR에서 관측된 정책 변경 실행, 사람이 볼 수 있는 CI 비용 구간을 구분했습니다. #811·#812는 이 시점에 아직 병합 전이며, 언어 전체 완성률·외부 효용·성능 개선은 이 관측으로 입증하지 않습니다.
 
 아래 9월 11일·9월 7일 설명은 각각 당시의 기록입니다. 새 관측은 과거 파일·줄 수와 실행 시간을 덮어쓰지 않으며, 공개 릴리스의 최신 상태를 다시 확인한 보고도 아닙니다.
