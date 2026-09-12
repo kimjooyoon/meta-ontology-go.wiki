@@ -168,3 +168,59 @@ observed_rows = cached_marker_rows
 | 언어의 사용자 효용이 늘어남 | 해당 사용자 경로의 실제 결과 | PR 수·코드 줄 수·CI 성공 수로 대체 |
 
 현재는 관측을 더 명확하게 만드는 절편입니다. 실험 언어의 진전을 위해 모든 것을 먼저 완벽하게 만들 필요는 없지만, 작은 성공의 범위를 크게 부풀려서도 안 됩니다.
+
+
+## 2026-09-12 12:36 KST 후속 관측: 성공, 시간 초과, 권한은 별개
+
+이 절은 실시간 상태가 아니라 아래 정확한 커밋과 CI 실행에 대한 관측 기록입니다. 앞선 원시 기록은 수정하거나 삭제하지 않습니다.
+
+### 실제 실행 비용과 완료 여부
+
+| 관측 대상 | 정확한 관측 | 해석 경계 |
+| --- | --- | --- |
+| #814 커밋 | `b3c688bde7fe5e0b3215c0328315923eb440cae1` | 다른 커밋의 성공을 상속하지 않음 |
+| 기본 CI의 선언된 계획 실행 | 1,647초, SUCCESS | 02:33:54~03:01:21 UTC |
+| 기본 CI의 같은 계획 replay | 1,645초, SUCCESS | 03:01:21~03:28:46 UTC |
+| 별도 focused 검증 첫 시도 | 30분 job 제한으로 CANCELLED | 전체 focused 검증 성공 아님 |
+| 별도 focused 검증 재시도 | 같은 30분 job 제한으로 CANCELLED | 허용한 재시도 1회 중 1회 사용 |
+| 두 번째 시도의 첫 effect 실행 | `wall_ms=40614`, `peak_rss_kib=515124` | 완료된 replay 및 독립 검증 결과는 없음 |
+| 실제 verifier 작업 관측 | process 반환 기록 4개, 각 package-summary 383행 | 테스트 케이스 383개라는 뜻이 아님 |
+| 각 기록의 화면용 보존 행 | 16행 | 383행을 16행으로 축소해 작업량을 계산하지 않음 |
+| 성능 개선 | UNKNOWN | 조건이 통제된 before/after 쌍이 아님 |
+
+근거: [기본 CI policy job](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34667266730/job/103483591588), [focused 실행과 재시도](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34667266733), [정확한 관측과 후속 결정](https://github.com/kimjooyoon/meta-ontology-go/pull/814#issuecomment-5643210660).
+
+여기서 구분해야 할 세 가지는 **개별 process 반환**, **해당 job 전체 완료**, **PR의 병합 가능 여부**입니다. 앞 단계가 성공했다고 뒤 단계까지 성공으로 추정하지 않습니다. 또한 바깥 activity 시간과 그 안의 verifier 시간을 더하면 중복 계산이 됩니다.
+
+### #815의 회복 경로: 검증 축소가 아닌 단계 분리
+
+[PR #815](https://github.com/kimjooyoon/meta-ontology-go/pull/815)의 커밋은 `75c44fb124bdd1413724233f1e88ef23924a069c`입니다. 기존 검증 명령과 판정식을 유지하면서 같은 job 안에서 입력 수집과 effect/replay/독립 검증을 별도 단계로 노출합니다.
+
+| 항목 | 변경 전 | PR #815 후보 |
+| --- | --- | --- |
+| 바깥 job 시간 예산 | 30분 | 45분 |
+| 입력 수집 단계의 별도 제한 | 없음 | 30분 |
+| effect/replay/검증 단계의 별도 제한 | 없음 | 10분 |
+| 새 job / artifact 전달 / 권한 추가 | 해당 없음 | 0 / 0 / 0 |
+| 로컬 테스트·빌드·포매터 실행 | 0 | 0 |
+
+45분은 설정된 자원 예산이지 관측된 실행 시간이나 성능 개선량이 아닙니다. 새 입력 단계는 03:27:21 UTC에 시작됐고, 이 기록 시점에는 후속 검증 완료가 관측되지 않았습니다. #814의 실패한 실행을 다시 성공으로 표시하지 않으며, #815가 실제로 수용·병합된 뒤 새 기준 커밋을 #814에 반영하고 그 새 커밋을 CI에서 검증합니다.
+
+### UNKNOWN의 출처를 보존하는 권한 관측
+
+#815의 현재 커밋에서 생성된 FOUNDATION protocol artifact `10290648124`는 고정된 12개 셀 중 **CLOSED 9 / UNKNOWN 3 / REFUTED 0**을 기록합니다. 이것은 품질 점수나 병합 권한 75%가 아닙니다.
+
+| UNKNOWN 셀 | 원인 | 다음에 필요한 증거 |
+| --- | --- | --- |
+| `REPOSITORY_ACTOR_AUTHORITY` | `OWNER_SELECTION_MISSING` | 저장소 소유자 선택 |
+| `ONE_USE_NONCE` | `NONCE_NOT_ISSUED` | 일회성 nonce 발급 |
+| `EXPIRY_STALENESS` | `INCOMPLETE_EXPIRY_BINDING` | 발급·만료 시각 결합 |
+
+별도 root axiom은 `NO_SERVER_SIDE_OWNER_AUTHORIZATION_OPERATION`으로 UNKNOWN입니다. 권한 프로토콜을 관측하는 job의 SUCCESS는 권한 자체의 CLOSED가 아닙니다.
+
+Guardian shadow는 과거의 정확한 후보를 요구하는 dispatch 검사에서 현재 PR과의 불일치를 보고했습니다. 해당 실패를 삭제하거나 옛 인가 기록을 현재 PR에 맞춰 다시 쓰지 않습니다. 수용된 기본 코드의 `feature_dev` 경로와 일반 required-context 선언은 구분하고, 최종 수용에는 현재 커밋의 native proof/route 및 서버가 실제 요구하는 검사를 사용합니다. 강제 병합·보호 규칙 변경·CI 우회·main 또는 release 승격은 하지 않습니다.
+
+근거: [권한·검증 경계 결정 기록](https://github.com/kimjooyoon/meta-ontology-go/pull/815#issuecomment-5643210792), [guardian 원본 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34670345901).
+
+**지표와 메타 코드의 연결:** Gooo 활동에서 나온 계획과 실행 기록을 exact source/semantic digest에 결합하고, 관측된 process 작업량·단계 시간·실패 원인을 각각 독립 축으로 보여줍니다. 시간 초과를 의미론적 실패로 바꾸거나, CI 성공을 효용·권한·개선으로 바꾸지 않는 것이 이 지도의 목적입니다.
+
