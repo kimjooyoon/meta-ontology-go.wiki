@@ -241,3 +241,49 @@ delta_kib = before.peak_rss_kib - after.peak_rss_kib
 쌍이 없으면 개선은 `UNKNOWN`입니다. 값이 감소했어도 어느 범위에서 줄었는지만 말하고, 기능·반례·권한 경계가 유지되는지도 별도로 판정합니다. 이 페이지는 속도 향상, 메모리 절감, 추론 감소, 외부 사용자 효용의 개선을 주장하지 않습니다.
 
 PR 병합 수는 전달량, CI 성공 수는 검사 결과, 사례 `n/N`은 정해진 범위의 실행 현황입니다. 어느 것도 그 자체로 새로운 프로그래밍 언어 전체의 완성률은 아닙니다.
+
+## 2026-09-12: independent receipt checks and rollback semantics
+
+This is an evidence snapshot, not a new language-completeness score. The accepted development revision is `e0c8e6a1830b2de5ffc073427cde93fb5a50e6e7`.
+
+### What is accepted, and what is not
+
+| Work | Exact evidence | Meaning | Does not mean |
+| --- | --- | --- | --- |
+| [Independent policy-revision receipt consumer, PR 813](https://github.com/kimjooyoon/meta-ontology-go/pull/813) | Head `18a3f6ce6be12b026c02ca0e999f0d657802c030`; 70 successful checks, 11 skipped, zero failed/pending before ordinary exact-head squash merge. | A separate consumer can reconstruct and check the bounded revision receipt against raw Gooo input. | Independent permissions, policy adoption, external utility or complete self-improvement. The frontend/schema boundary remains shared. |
+| [Rollback-result separation, PR 821](https://github.com/kimjooyoon/meta-ontology-go/pull/821) | Head `97e0c2f42ee552ed35162ce902483bb46599b191`; full Go test job succeeded and retained the `internal/bidir` package result. | Five bounded requirements in issue 820 have package-level regression evidence. | Final repository acceptance. The sixth requirement still depends on the remaining native CI. |
+| [Returned-value proof and tokenizer repair, PR 819](https://github.com/kimjooyoon/meta-ontology-go/pull/819) | Head `fbe7ba4508bb8223b6abc4ac7e8256714e4a0770` failed materialization: `bootstrap/line-density-rewriter(11>10)`. | The added regression file violates the existing direct-entry cap. Repair is held; the candidate is not accepted. | Proof that the EOF-tokenizer repair either passed end-to-end or reproduced its predecessor's unary-string error. |
+
+See the [813 merge evidence and scope](https://github.com/kimjooyoon/meta-ontology-go/pull/813#issuecomment-5644674991), [821 native evidence](https://github.com/kimjooyoon/meta-ontology-go/pull/821#issuecomment-5645189558), and [819 failure classification](https://github.com/kimjooyoon/meta-ontology-go/pull/819#issuecomment-5644860061).
+
+### Why the rollback change matters
+
+A fact can pass processing early in a transaction and still be rolled back after a later conflict. That intermediate work must not look like a change accepted in the returned model.
+
+- `Accepted`: handled facts from a successful reconciliation; not permission to write or adopt policy.
+- `ValidatedBeforeRollback`: detached, non-authoritative processing history from a rejected transaction.
+- `Model` and effective `Delta`: the returned state and its actual change, kept separate from attempted work.
+- Raw observations: retained evidence of caller inputs, not overwritten to make a failed transaction appear successful.
+
+The [six existing acceptance requirements](https://github.com/kimjooyoon/meta-ontology-go/issues/820) cover addition rollback, removal rollback, preflight rejection, successful reconciliation, alias isolation, and whole-repository compatibility. The first five are mapped to checked-in assertions plus successful package execution. The non-verbose job does not retain individual named-case records; this is not a separately observed per-test pass total.
+
+### Keep numbers attached to their actual scope
+
+The [Go test job](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34686645801/job/103534676779) executed `go test ./...` and recorded `ok github.com/kimjooyoon/meta-ontology-go/internal/bidir 0.064s`. The duration is an observation, not a before/after improvement claim.
+
+The same run's language-package artifact reports five conformance cases, but its bundled receipt explicitly says `DECLARATION_RESOLUTION_ONLY`. Those cases do not measure rollback behavior, external effects or policy adoption. Do not add them to the rollback acceptance count.
+
+For PR 813, the focused run separately observed 1627 seconds of input preparation and 88 seconds of effect/replay/verification. These are different phases, not an old/new implementation pair and not total CI duration. [Focused run 34683175973](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34683175973)
+
+### The remaining self-improvement connection
+
+[Issue 804](https://github.com/kimjooyoon/meta-ontology-go/issues/804) still owns the end-to-end requirements:
+
+Failure observation -> Gooo-bound revision request -> actual candidate execution -> independent comparison -> adoption or rejection -> next execution consuming that decision.
+
+The existing observer from PR 811 and accepted consumer from PR 813 are reusable components. Their common operation-selection/admission connection and next-run adoption evidence are not completed by the merge.
+
+Source inspection also constrains that connection: the legacy native registry has exact admission rules; successful operation evidence requires executor, evaluator and verifier observations; existing indicator observations are boolean guards rather than arbitrary runtime counters. The scenario-envelope builder uses fixture identities and must not be presented as an arbitrary real revision runtime. Do not fabricate a second operation or relax the legacy selection policy to route a single explicit request.
+
+No new denominator, metric registry, CI gate or local Go test/build/generation/format/fix execution was introduced for this update.
+
