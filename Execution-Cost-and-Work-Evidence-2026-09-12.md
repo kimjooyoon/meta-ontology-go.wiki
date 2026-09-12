@@ -224,3 +224,38 @@ Guardian shadow는 과거의 정확한 후보를 요구하는 dispatch 검사에
 
 **지표와 메타 코드의 연결:** Gooo 활동에서 나온 계획과 실행 기록을 exact source/semantic digest에 결합하고, 관측된 process 작업량·단계 시간·실패 원인을 각각 독립 축으로 보여줍니다. 시간 초과를 의미론적 실패로 바꾸거나, CI 성공을 효용·권한·개선으로 바꾸지 않는 것이 이 지도의 목적입니다.
 
+
+
+## #815 후속 관측: 두 단계 완료와 서로 다른 판정의 해상도
+
+정확한 후보 `75c44fb124bdd1413724233f1e88ef23924a069c`의 [focused CI 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34670346283)은 SUCCESS로 완료됐습니다. [판정 기록](https://github.com/kimjooyoon/meta-ontology-go/pull/815#issuecomment-5643307242)에 실행 ID, artifact ID, 원시 archive digest와 해석 경계를 함께 남겼습니다.
+
+| 지표가 답하는 질문 | 원본 코드·증거와의 연결 | 관측값 | 이 숫자가 증명하지 않는 것 |
+| --- | --- | --- | --- |
+| 선택한 메타 작업이 실행기에 연결됐는가? | `SplitGoDeclarations`, `CollapseAssignReturn`의 source-bound operation receipts | 선택 2, 연결 2, 미연결 0 | 정책 수정 작업의 자동 채택 |
+| 변환 결과가 기존 명시 규칙을 만족하는가? | `first/ledger.json`의 기존 11개 indicator | PASS 11/11 | 언어 전체의 완전성 |
+| 잘못된 실행기 연결을 거부하는가? | `counterexamples.json`의 missing / duplicate / stale 사례 | 예상한 REFUTED 3/3 | 모든 가능한 오류의 발견 |
+| 같은 결과를 재현했는가? | first/replay 결과와 독립 `verification.json` | `replay_equal=true`, `PASS / EXACT` | 외부 사용자 효용, 권한 부여 |
+| 입력 수집과 후속 검증에 얼마가 걸렸는가? | GitHub Actions의 독립된 두 step 시작·완료 시각 | 1,365초 / 79초 | 속도 개선이나 45분 제한의 인과적 효과 |
+| 원본을 변경했는가? | source tree before/after digest, write boundary | 원본 변경 0, `SANDBOX_ONLY` | 원본 저장소에 변환을 자동 적용할 권한 |
+
+관측된 source/semantic 결합은 다음과 같습니다. 이 식별자는 지표를 실제 메타 작업의 입력 계약과 연결하며, 사람이 만든 점수나 작업 제목으로 대체하지 않습니다.
+
+- source digest: `b886df4511dab6fcc9f37a9a661594f0fd8bb24f43f92337bb30146354177a0a`
+- semantic digest: `b9a780ed3ba67f58bd91a86e83280ef8b98fd3b38893dc11ddd69169c85e012e`
+
+실제 대상도 구분합니다. 파일 분할은 일회용 복사본의 `bootstrap/function-extractor/apply.go`를 대상으로 했고, 대입·반환 축약은 명시된 `collapsefixture`를 대상으로 했습니다. 두 사례를 모두 실제 정책 변경이나 외부 제품 효용으로 세지 않습니다.
+
+### 시간과 메모리의 정확한 관측
+
+| 범위 | `wall_ms` | `peak_rss_kib` |
+| --- | ---: | ---: |
+| 첫 effect 생성 | 34513 | 489776 |
+| effect replay | 34215 | 517388 |
+
+입력 수집 step은 03:27:21~03:50:06 UTC, 후속 step은 03:50:06~03:51:25 UTC였습니다. 위 effect runtime은 뒤쪽 step 안의 하위 관측이므로 step 시간에 다시 더하지 않습니다.
+
+이번 성공 실행은 기존 30분 제한 안에도 들어옵니다. 따라서 **시간 예산 증가가 성공을 만들었다고 입증된 것은 아니며**, `improvement=UNKNOWN`입니다. 통제된 before/after 없이 더 빠르거나 더 적은 메모리를 쓴다고 주장하지 않습니다. 보고서의 command 2 / test 2는 operation receipt에 기록된 범위이며, reused evidence record 2도 새 테스트 실행 수나 cache hit 수로 바꾸지 않습니다.
+
+현재 확인된 성공은 이 focused 실행에 한정됩니다. 별도 canonical `CI policy`와 최종 proof/route의 수용은 아직 남아 있습니다. 앞 절의 guardian shadow 실패와 FOUNDATION의 CLOSED 9 / UNKNOWN 3도 그대로 보존하며, `promotion_authorized=false`입니다.
+
