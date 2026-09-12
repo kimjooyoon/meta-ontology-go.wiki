@@ -1,5 +1,134 @@
 # 지표와 증거 읽는 법
 
+## 2026-09-12 native revision and cost evidence
+
+**조회 시점: 2026-09-12 10:24 KST.** 아래는 자기개선 경로의 추가 관측 지도입니다. 모든 언어 지표를 수집한 목록이나 언어 전체의 완성률이 아닙니다. 과거 값은 아래에 그대로 보존합니다. 더 넓은 항목 탐색은 [기존 지표 지도](https://kimjooyoon.github.io/gooo-site/metric-map.html)를 사용하고, 개별 숫자의 유효성은 해당 소스와 CI 증거로 판단합니다.
+
+### 먼저 구분할 네 가지 상태
+
+| 대상 | 이 시점의 상태 | 확인한 범위 | 아직 확인하지 않은 것 |
+| --- | --- | --- | --- |
+| [#810 메타 소스 등록 승격](https://github.com/kimjooyoon/meta-ontology-go/pull/810) | dev 병합 | 승인된 head 336452fc, 병합 4c1715cf. 전용 CI의 세 등록 경로와 경로별 생성 역할 9개 | 임의의 새 문법 의미, 모든 실제 소스의 자동 편입 |
+| [#811 정책 변경 실행](https://github.com/kimjooyoon/meta-ontology-go/pull/811) | PR 검증 중 | cc98273b의 실제 명령 실행, 세 입력 쌍, 원본·후보 판정 및 재실행 결과 | 독립 실행 증거의 수용, 정책 자동 채택, 외부 사용자 효용 |
+| [#812 동작별 비용 공개](https://github.com/kimjooyoon/meta-ontology-go/pull/812) | PR 검증 중 | 1994dbdf의 실제 GitHub 작업 요약에 이벤트 14개와 측정 구간 7개 게시 | 시간 단축, 언어 품질 향상, 전체 CI 비용의 인과 설명 |
+| [후속 보고서 재구성](https://github.com/kimjooyoon/meta-ontology-go/issues/804#issuecomment-5642448643) | 로컬 구현 준비, CI 미검증 | 별도 소비자가 원본·요청·보고서를 대조하도록 코드와 반례 작성 | 작성한 검사 6종과 반례 12개의 통과, 실제 실행 진위 |
+
+병합 수, 검사 수, 소스 파일 수는 서로 다른 단위입니다. 이 네 행을 합쳐 `몇 % 완성`이라고 계산하지 않습니다. PR 기능이 공개 릴리스에 포함됐다고도 가정하지 않습니다.
+
+### 지도: 숫자에서 무엇을 찾아가면 되는가
+
+| 읽으려는 질문 | 실제 필드 또는 자료 | Gooo·메타 코드와 연결되는 곳 | 읽는 한계 |
+| --- | --- | --- | --- |
+| 어떤 의도가 판정 기준인가? | `rules`, `decision_reduction`, `semantic_digest` | 원본 Gooo 정책을 파싱·정규화한 규칙과 메타 작업 바인딩 | 해시 일치만으로 외부 세계의 사실을 증명하지 않음 |
+| 무엇을 바꾸려 했는가? | `condition`, `from_decision`, `to_decision`, `expected_source_digest` | 지정된 `transition.to` 및 `case.resolution.decision` | 다른 좌표의 변경이나 입력 digest 재작성은 별도 문제 |
+| 실제로 몇 쌍을 실행했는가? | `requested_case_pairs`, `observed_case_pairs` | [정책 변경 실행 코드](https://github.com/kimjooyoon/meta-ontology-go/blob/cc98273bda0033bbca6ca5c3429c36da272af499/internal/meta/policycompilation/revision_observation.go)와 실제 CLI 영수증 | 요청 수와 관측 수를 혼동하지 않음 |
+| 원본 해석·생성 결과·재실행이 일치했는가? | `source_comparisons`, `replay_comparisons`, 각 `mismatch` | 원본·후보별 `source_results`, `first_results`, `replay_results` | 생성기 자신의 해석은 독립 검증과 다름 |
+| 실제 작업의 어느 구간이 오래 걸렸는가? | `boundary`, `command_kind`, `pass`, `cost.elapsed_ns` | [Gooo 작업 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/1994dbdf95a167bc4b5763959178f51ecfc61e74/internal/meta/generation/operation-input-contract.gooo)의 `CollapseAssignReturn`과 원본 실행 trace | 부모 동작과 자식 명령의 시간은 겹침 |
+| 어디에서 무엇이 부족한가? | `stage`, `step`, `reason`, `unknown_class`, `next_operation`, `blocked_by` | 해당 주장의 원인과 명시적인 재개 동작 | UNKNOWN을 0점·실패·자동 성공으로 바꾸지 않음 |
+| 입력은 얼마나 크고 자원은 얼마나 쓰였는가? | `inventory` 및 `build/test/conformance`의 원래 정수 필드 | 같은 head의 전용 CI `runtime-metrics.json` | 파일 규모와 기능 수, 테스트 메모리와 사용자 프로그램 메모리는 다름 |
+
+이는 기존 필드의 해설과 검색 경로입니다. 새로운 품질 점수나 근거 없는 전역 분모를 만든 것이 아닙니다.
+
+### 정책 변경: 세 입력 쌍의 실제 결과
+
+근거는 [현재 head의 native CLI 증거 기록](https://github.com/kimjooyoon/meta-ontology-go/pull/811#issuecomment-5642180281), [전용 CI 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34661378214), [원본 artifact](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34661378214/artifacts/10286839511)입니다. 대상 head는 `cc98273bda0033bbca6ca5c3429c36da272af499`입니다.
+
+| 관측 | 정수 값 | 정확한 의미 |
+| --- | ---: | --- |
+| 요청한 입력 쌍 | 3 | 호출자가 제공한 baseline/candidate 쌍 |
+| 결과를 관측한 입력 쌍 | 3 | 두 쪽의 첫 결과가 실제로 확보된 쌍 |
+| 두 쪽의 입력이 동일한 쌍 | 2 | 입력 스냅샷 자체가 같은 쌍 |
+| 요청한 조건·판정 전환이 관측된 쌍 | 1 | 그 조건과 from/to 판정이 모두 대응한 쌍 |
+| 소스 해석과 실행 결과 비교 | 12 | 두 정책의 첫 실행·재실행 결과 비교 |
+| 소스 비교 불일치 | 0 | 위 12회 범위 |
+| 첫 결과와 재실행 비교 | 6 | 두 정책의 세 사례씩 |
+| 재실행 불일치 | 0 | 위 6회 범위 |
+| 실패한 실행 배치 | 0 | 이 전용 실행 보고서의 값 |
+
+| 입력 쌍 | 관측 결과 | 해석 |
+| --- | --- | --- |
+| fresh-pair | PASS에서 FAIL_CLOSED | 양쪽의 입력 digest도 달라졌으므로, 동일 입력을 고정한 인과 실험이 아님 |
+| unchanged-predecessor | 후보에서 SOURCE_DIGEST_MISMATCH | 오래된 입력을 후보 정책에 맞게 몰래 다시 바인딩하지 않음 |
+| missing | UNKNOWN에서 UNKNOWN | 증거가 없는 상태를 실행 성공으로 바꾸지 않음 |
+
+실제 명령 프로세스의 종료 코드는 0이지만, `admission`은 여전히 다음과 같습니다. 실행된 조건부 판정과 독립적으로 수용된 사실은 다릅니다.
+
+~~~json
+{
+  "state": "UNKNOWN",
+  "stage": "INDEPENDENT_VALIDATION",
+  "step": "OBSERVE_REVISION_CANDIDATE",
+  "reason": "INDEPENDENT_REVISION_EVIDENCE_MISSING",
+  "unknown_class": "DIRECT_MISSING",
+  "next_operation": "RUN_INDEPENDENT_REVISION_OBSERVER",
+  "blocked_by": []
+}
+~~~
+
+### 비용: 움직이는 장식 대신 실제 동작의 구간
+
+[GitHub에 게시된 실제 요약](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34663073667#summary-103469483490)과 [원본 trace를 대조한 기록](https://github.com/kimjooyoon/meta-ontology-go/pull/812#issuecomment-5642400650)을 확인할 수 있습니다. 같은 작업의 Go 테스트는 2026-09-12 01:02:25 UTC에 성공으로 종료됐습니다.
+
+`CollapseAssignReturn` 동작은 Gooo 입력 계약, 선택 계획, 실행 명세, head에 결합되어 있습니다. 원본 trace에는 14개 이벤트가 있고, 그중 종료된 구간의 시간 관측은 7개이며 미관측 종료 구간은 0개입니다.
+
+| 구간 | 첫 실행 elapsed_ns | 재실행 elapsed_ns |
+| --- | ---: | ---: |
+| evaluator: 적용 가능성 판정 | 6,818,485,682 | 2,758,709,791 |
+| executor: 실제 변환 실행 | 289,926,639 | 102,168,371 |
+| verifier: 변환 결과 검증 | 167,601,319,123 | 130,498,606,769 |
+
+이들을 포함하는 **상위 동작 전체**는 `313784788918 ns`입니다. 상위 동작과 내부 구간을 합산해 총시간을 만들지 않습니다. 이 관측에서는 검증 두 구간이 실제 변환 실행 구간보다 길었다고 말할 수 있습니다. 그러나 서로 다른 구간을 before/after로 취급해 속도 개선률을 만들지는 않습니다.
+
+| 원본 식별자 | 값 |
+| --- | --- |
+| head | 1994dbdf95a167bc4b5763959178f51ecfc61e74 |
+| Gooo 입력 계약 source digest | b886df4511dab6fcc9f37a9a661594f0fd8bb24f43f92337bb30146354177a0a |
+| Gooo 입력 계약 semantic digest | b9a780ed3ba67f58bd91a86e83280ef8b98fd3b38893dc11ddd69169c85e012e |
+| plan digest | 6a9bf9e53b60578ef24ad7303ef5a238948a8daa8b3e3d172dafb6e8b89735ee |
+| 표시된 원본 trace SHA-256 | 06079e5cdfc4e35781dcc76ec368a87d9419309646b082228a404c3e6123d2b4 |
+| 원본 trace 바이트 수 | 20,249 |
+
+요약 자체가 `diagnostic`으로 표시되며 source authenticity는 `UNVERIFIED`, semantic admission은 `UNASSESSED`, improvement는 `UNKNOWN`입니다. 작업 요약이 게시됐다는 사실은 직접 확인했지만, 그 사실로 다른 의미의 주장을 닫지는 않습니다.
+
+### 파일·줄 수, 메모리, 이미 실행된 검사
+
+아래는 #811의 같은 전용 artifact에 포함된 `gooo/meta-policy-compilation-runtime/v1` 원본 값입니다. 범위는 해당 head의 전용 CI 작업이며, 모든 Gooo 사용자 프로그램의 자원 사용량이 아닙니다.
+
+| 구간 | wall_ms | peak_rss_kb |
+| --- | ---: | ---: |
+| build | 8,897 | 206,072 |
+| test | 15,389 | 276,760 |
+| conformance | 1,691 | 162,708 |
+
+단위는 원래 보고서의 필드명을 보존했습니다. 특히 `peak_rss_kb`를 확인 없이 다른 단위나 사용자 프로그램의 최대 메모리로 바꾸지 않습니다.
+
+| 전용 보고서의 inventory | 값 |
+| --- | ---: |
+| repository_files | 6,606 |
+| repository_directories | 569 |
+| physical_lines | 458,033 |
+| go_files / go_lines | 5,961 / 343,919 |
+| gooo_files / gooo_lines | 72 / 1,986 |
+
+이 inventory와 아래 9월 7일의 정규·투영 관점을 같은 분모라고 가정해 합치거나 개선량을 계산하지 않습니다.
+
+검사 집계는 원본 필드상 `total=346`, `executed=346`, `reused=0`, `skipped=0`, `not_observed=0`입니다. 이를 독립적인 언어 기능 346개나 외부 사용자 사례 346개로 읽지 않습니다. `reused=0`은 해당 검사 결과 집계이며 컴파일러·의존성 캐시가 전혀 사용되지 않았다는 뜻이 아닙니다.
+
+저장소 스냅샷은 시작·끝 각각 6,606개 파일, 보고된 `writes=0`, `net_change_observed=false`입니다. 시작과 끝이 같다는 사실만으로 중간에 일시적인 쓰기가 전혀 없었다고 증명하지 않습니다.
+
+### 남은 연결과 해석 규칙
+
+- 등록 후보를 생성했다는 것과 실제 등록 소스·관련 생성물 9개를 함께 편입했다는 것은 다릅니다.
+- 작성된 독립 관찰자 코드와 CI에서 실행된 독립 관찰자는 다릅니다. 후속 코드의 작성 개수를 통과 개수로 바꾸지 않습니다.
+- 보고서 내부의 일관성과 실제 프로세스 실행의 진위는 다릅니다.
+- 동일한 입력·계약·도구·범위의 통제된 관측 쌍이 없으면 성능·메모리·추론 비용 개선은 UNKNOWN입니다.
+- 알려진 모순은 REFUTED로 보존합니다. 해상도를 낮춘다고 반례를 없애지 않습니다.
+- 정책 CI가 실제로 진행 중이면 그 실행을 기다립니다. 단순한 관측 시간 초과는 작업 중단이나 재시작 사유가 아닙니다.
+
+---
+
+## 2026-09-07 historical observations
+
 **2026-09-07 갱신.** 이 페이지의 수치는 아래에 적은 과거 CI 커밋의 관측값입니다. 현재 `dev`의 파일 수를 다시 측정한 값이나 실시간 대시보드가 아닙니다.
 
 [입문](https://github.com/kimjooyoon/meta-ontology-go/wiki) · [현재 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
