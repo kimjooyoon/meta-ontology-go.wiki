@@ -2,6 +2,35 @@
 
 **2026-09-12 추가 관측.** 이 페이지는 언어 전체의 지표 목록이나 실시간 대시보드가 아니라, 자기개선 실행 경로의 비용·작업량 지표를 읽는 상세 지도입니다. 이미 공개한 [전체 지표 탐색](https://kimjooyoon.github.io/gooo-site/metric-map.html)과 [과거 관측값](Metrics-and-Evidence)을 대체하지 않습니다. 수치는 해당 head와 실행에 고정됩니다.
 
+## 02:48 UTC 후속 관측: 실제 작업량 기록 확보
+
+[#814 첫 번째 전용 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34667266733/attempts/1)은 **30분 제한으로 취소**됐습니다. GitHub의 실패 주석이 이 원인을 명시했습니다. 다만 [업로드된 artifact 10290225924](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34667266733/artifacts/10290225924)에 완료된 검증 프로세스 네 개의 실제 작업량 기록이 남았습니다. 아래 값은 취소된 실행의 관측값이지, 전체 작업이 통과했다는 증거가 아닙니다.
+
+| 실제 작업·회차 | verifier elapsed_ns | 파싱한 행 | 시간·ok 표기 행 | 테스트 파일 없음 표기 행 | 화면에 남은 행 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SplitGoDeclarations 첫 실행 | 424324508745 | 383 | 209 | 174 | 16 |
+| SplitGoDeclarations 재실행 | 410046762683 | 383 | 209 | 174 | 16 |
+| CollapseAssignReturn 첫 실행 | 404086356745 | 383 | 209 | 174 | 16 |
+| CollapseAssignReturn 재실행 | 402359027676 | 383 | 209 | 174 | 16 |
+
+trace 이벤트는 24개이고, 종료된 verifier 프로세스 4개 모두 `verifier_work`를 가집니다. 네 프로세스의 종료 코드는 각각 0입니다. 각 기록은 `input_coverage=COMPLETE`, `process_binding=MATCHED`이며, 별도 표시용 요약과 invocation·action·pass를 대응하면 각각 정확히 한 기록이 연결되고 원본 stdout digest·바이트 수가 모두 일치합니다.
+
+각 실행의 `fail_rows=0`, `cached_marker_rows=0`, `unrecognized_lines=0`입니다. 383은 패키지 요약 **행 수**이고 테스트 사례 수가 아닙니다. 174개의 `[no test files]` 행은 시간이 없는 관측이며 실패나 0초 실행으로 바꾸지 않습니다. 캐시 표기 0개도 컴파일 캐시 미사용이나 모든 테스트 재실행의 증거가 아닙니다.
+
+표시용 파일은 `TRUNCATED_OUTPUT_FILE`로 16행을 남겼지만, 파서 한도 안에서 확보한 원래 383행 계수는 소실되지 않았습니다. 이것이 이번에 실제로 확인한 기능 범위입니다. 파서의 COMPLETE가 언어 전체의 완전성을 뜻하지 않으며, `execution_claims=NOT_INFERRED`, `reuse_authority=OUTPUT_MARKER_ONLY`, `improvement=UNKNOWN`은 유지됩니다.
+
+| 증거 결합 | 값 |
+| --- | --- |
+| head | b3c688bde7fe5e0b3215c0328315923eb440cae1 |
+| plan digest | da6921cba067c7b6bef31b3118db4bde57e6aa0b7d2ccbe7b785e142ebdc9238 |
+| manifest digest | f71730eff62c8167f63829d23e984f37cdb15e2c9d66c1aa6d9d83d98fb4d695 |
+| Gooo 입력 계약 source digest | b886df4511dab6fcc9f37a9a661594f0fd8bb24f43f92337bb30146354177a0a |
+| Gooo 입력 계약 semantic digest | b9a780ed3ba67f58bd91a86e83280ef8b98fd3b38893dc11ddd69169c85e012e |
+| 다운로드한 artifact SHA-256, GitHub 메타데이터와 일치 | 7e447b17aef993a0da5cc19afe5e88954d543dc81c5563d37a3f897db203def8 |
+
+02:52 UTC에 같은 head의 **두 번째 실행**이 시작됐습니다. 종료된 작업만 1회 재실행했으며 검사 범위, 30분 제한, 소스·CI 설정은 변경하지 않았습니다. 최종 정책 CI도 별도로 계속 실행 중입니다. 첫 실행의 산출물과 두 번째 실행의 최종 통과 여부를 섞지 않으며, 같은 시간 초과가 반복되면 무한 재시도 대신 실제 구간 비용과 검증 구조를 바탕으로 별도 개선을 설계합니다.
+
+
 ## 1. 먼저 묻는 질문
 
 검증이 오래 걸릴 때 필요한 것은 단순히 “느리다”는 점수가 아닙니다.
@@ -115,7 +144,7 @@ observed_rows = cached_marker_rows
 
 현재 #814 head `b3c688bde7fe5e0b3215c0328315923eb440cae1`의 [기본 CI 테스트](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34667266730/job/103481648690)는 02:26:07 UTC에 성공했습니다. 작업 전체는 450초이고, 로그의 meta-execution 패키지 행은 `314.557s`입니다. 두 값은 다른 범위입니다. 이전 표와 조건을 고정한 before/after 쌍이 아니므로 개선률은 계산하지 않습니다.
 
-현재 관측에서 공개 요약 화면에 #814의 새 `verifier_work` 원본 레코드는 아직 확인하지 못했습니다. 따라서 새 계수의 실제 값은 **미관측**으로 두고, 전용 실행 artifact에서 확인하는 것을 다음 작업으로 남깁니다. 테스트 작업의 통과를 새 계수의 실제 관측으로 대신하지 않습니다.
+기본 테스트 종료 직후의 공개 요약 화면에서는 #814의 새 `verifier_work` 원본 레코드를 확인하지 못했으므로 당시에는 **미관측**으로 남겼습니다. 이후 확보한 실제 artifact 관측은 이 페이지 상단의 02:48 UTC 후속 기록에 분리했습니다. 테스트 작업의 통과 자체를 새 계수의 실제 관측으로 대신하지 않았습니다.
 
 ## 7. 구현·CI·병합을 분리한 상태
 
@@ -124,7 +153,7 @@ observed_rows = cached_marker_rows
 | [#811 정책 변경 실행](https://github.com/kimjooyoon/meta-ontology-go/pull/811) | dev 병합, merge 79fc7b58 | 독립 수용, 공통 실행기로의 정책 자동 채택 |
 | [#812 실제 비용 요약](https://github.com/kimjooyoon/meta-ontology-go/pull/812) | dev 병합, merge ada5aa05 | 성능 개선, 전체 CI 비용 원인 |
 | [#813 독립 보고서 대조](https://github.com/kimjooyoon/meta-ontology-go/pull/813) | CI가 생산자 패키지 의존을 거부함. 병합 안 함 | 소비자 독립성, 최종 CI 수용 |
-| [#814 검증 출력 작업량](https://github.com/kimjooyoon/meta-ontology-go/pull/814) | 기본 테스트·형식·정적·의미론 검사 통과. 전체 CI 진행 중 | 실제 계수 증거, 최종 정책 CI, 병합 |
+| [#814 검증 출력 작업량](https://github.com/kimjooyoon/meta-ontology-go/pull/814) | 기본·병렬 접근·형식·정적·의미론 검사 통과. 실제 작업량 4기록 확보. 전용 실행 1회 시간 초과 후 재실행 중 | 최종 정책·재실행 CI, 병합 |
 
 #814의 Go 1.27 CI formatter 피드백은 [기록된 패치](https://github.com/kimjooyoon/meta-ontology-go/pull/814#issuecomment-5642814786)를 그대로 반영했습니다. 후속 formatter 영수증의 변경 경로 0개·패치 0바이트·재실행 일치로 형식 피드백만 닫았습니다. 이것을 의미론적 FIXED_POINT 수용이나 자기개선 전체 완료로 확대하지 않습니다.
 
@@ -139,4 +168,3 @@ observed_rows = cached_marker_rows
 | 언어의 사용자 효용이 늘어남 | 해당 사용자 경로의 실제 결과 | PR 수·코드 줄 수·CI 성공 수로 대체 |
 
 현재는 관측을 더 명확하게 만드는 절편입니다. 실험 언어의 진전을 위해 모든 것을 먼저 완벽하게 만들 필요는 없지만, 작은 성공의 범위를 크게 부풀려서도 안 됩니다.
-
