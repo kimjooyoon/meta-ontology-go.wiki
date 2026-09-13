@@ -73,6 +73,64 @@ For example, `CALLEE_EFFECTS_UNPROVEN` means the extractor could not establish t
 
 An alternative strategy may avoid moving that call. If so, retain the first strategy's failure alongside the successful alternative. Do not rewrite the historical failure into a success.
 
+## A failed strategy is not a failed program
+
+A compiler diagnostic should tell you **what the compiler tried to do**. A restriction on one transformation is not automatically a restriction on the input language.
+
+Consider this illustrative Go projection:
+
+```go
+command := factory()
+value, err := command.Run(argument())
+if err != nil {
+    panic(err)
+}
+```
+
+A strategy that moves execution into a helper may reject the panic because its control-flow proof does not cover that move. That is a valid rejection of that strategy. It does not establish that the original program is wrong.
+
+A different, caller-local candidate might combine only the first two statements:
+
+```go
+value, err := factory().Run(argument())
+if err != nil {
+    panic(err)
+}
+```
+
+The factory, argument evaluation, method invocation and panic still belong to the original function. This is not a general license to inline variables: the experimental rule requires an adjacent, single-use, type-bound pointer receiver and rejects intervening effects, overlapping comments and effectful assignment targets. Its original/generated runtime comparison must still run.
+
+The important distinction is the **scope of the missing or negative evidence**:
+
+| What stopped? | What may happen next? |
+| --- | --- |
+| A particular strategy cannot preserve its required control-flow boundary | Reject that strategy; a different candidate must satisfy its own obligations under the same goal |
+| The operation contract or required type evidence is missing | Restore that evidence; changing strategies does not supply it |
+| The reason is unknown or merely resembles a familiar error message | Keep it unresolved; do not infer permission from wording |
+| The candidate violates a shared acceptance criterion | Reject the candidate; do not lower the criterion to make it pass |
+
+These boundaries are being implemented in [PR #844](https://github.com/kimjooyoon/meta-ontology-go/pull/844); they are not an accepted-release claim. The motivating CI failure occurred before the runtime comparison, so the proposed six runtime scenarios must not be described as six observed successes.
+
+## Keep the unsuccessful attempt in the explanation
+
+The successful explanation, when one exists, must not erase the earlier attempt:
+
+```text
+same input + operation contract + acceptance criteria
+    -> attempt A: execution relocation
+       rejected at control-flow admission
+    -> attempt B: caller-local preparation
+       independently checked, accepted or rejected
+    -> actual generated output and later consumer execution
+```
+
+If attempt A stopped at control-flow admission, its record must not claim that callee-effect analysis ran and failed. Keep the actual stage, obligation, reason and original diagnostic. Record attempt B separately. An alternative candidate does not turn attempt A's rejection into a pass.
+
+This is why Gooo connects operations to provenance rather than treating the final generated text as the whole result. A reader needs to recover both the artifact and the reasoning boundary that selected it, without reconstructing that boundary from a conversation.
+
+See [Frozen Goal Selection](Frozen-Goal-Selection) for keeping the objective fixed, and [Reading Syntax Failures](Reading-Syntax-Failures) for reading a source-bound counterexample.
+
+
 ## UNKNOWN should tell you where to resume
 
 An unresolved result needs all six fields:
