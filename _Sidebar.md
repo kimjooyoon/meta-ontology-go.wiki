@@ -28,6 +28,7 @@
 
 ## 검증 결과 읽기
 
+- [문법 오류와 UNKNOWN 읽기](Reading-Syntax-Failures)
 - [테스트와 증거 재사용](https://github.com/kimjooyoon/meta-ontology-go/wiki/Testing-and-Reuse)
 
 * [Source transformations and effects](Source-Transformations)
