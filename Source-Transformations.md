@@ -112,13 +112,17 @@ See [Testing and Reuse](Testing-and-Reuse) for the distinction between declared 
 
 ## Current implementation boundary
 
-**As of 2026-09-14, the map-construction strategy is a proposed implementation in [PR #842](https://github.com/kimjooyoon/meta-ontology-go/pull/842), not a released capability. Native CI results determine its acceptance.**
+**As of 2026-09-14, [PR #842](https://github.com/kimjooyoon/meta-ontology-go/pull/842) is accepted in `dev` at `c85b7fa5a0e8b4f30510369e6c89eff64cc05546`. This is development-branch integration, not a release or a claim that every motivating workload is solved.**
 
-The proposed scope is deliberately narrow: direct short declarations of `map[string]any`, distinct literal string keys, and no overlapping comments or package-level shadowing of the emitted built-in type names. The candidate must still make measured capacity progress and pass projected conformance.
+The accepted head passed all seven documented contexts and its source-bound CI proof was `PASS`, with `BOUND` provenance. The [native run](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34782499568) and [proof artifact](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34782499568/artifacts/10326059235) record that decision. The then-current repository projection used the new strategy on zero subjects; generated-fixture tests are not evidence that the original consumer has already adopted it successfully.
+
+The implemented scope is deliberately narrow: direct short declarations of `map[string]any`, distinct literal string keys, and no overlapping comments or package-level shadowing of the emitted built-in type names. The candidate must still make measured capacity progress and pass projected conformance.
 
 It does not promise arbitrary map extraction, a chosen order for otherwise unspecified operand reads, identical allocation timing, lower memory use, or lower runtime. Performance improvement remains unknown without a comparable before/after pair.
 
 The motivating consumer is [PR #841](https://github.com/kimjooyoon/meta-ontology-go/pull/841). Its source-bound failure recorded a rendered unit of 84 lines against a limit of 75. Its admission path had separate native evidence; its extraction failure did not disappear because that other path passed.
+
+The accepted compiler was then consumed by that unchanged workload at `5fc111601fc5e75d462f10c9860c85ef542afc9c`. The [native projection result](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34785950586/artifacts/10326906038) records an intermediate function of 63 lines and a rendered helper of 76 lines, still above the unchanged 75-line limit. One unhandled input remains, with `UNKNOWN / CALLEE_EFFECTS_UNPROVEN`. The final extraction was not applied. This is evidence of a remaining boundary after real consumption, not a completed adoption or a performance improvement.
 
 ## Development is provenance too
 
@@ -135,4 +139,3 @@ observed consumer failure
 Candidate generation, CI acceptance, development-branch integration, release, and later use are distinct events. Each should keep its own source identity and outcome.
 
 The loop is not closed merely because a new strategy has a name, a PR exists, or a report says that it is promising. The original workload must actually consume the accepted result on its next execution.
-
