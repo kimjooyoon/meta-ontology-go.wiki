@@ -1,3 +1,5 @@
+> **과거 관측을 읽는 사례입니다.** 아래 수치와 PR 상태는 본문에 고정된 과거 소스·실행에 해당합니다. 지금의 지원 상태가 아닙니다. [지표 읽기 안내](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence) · [현재 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
+
 # 언어 개발 지표와 증거를 읽는 법
 
 이 문서는 지표를 새로 만드는 대신, 서로 다른 기존 수치를 어떤 근거로 읽어야 하는지 설명한다. 각 수치는 아래에 고정한 소스와 실행에만 해당한다. 현재 언어 전체의 완성률이나 사용자 효용 점수가 아니다.

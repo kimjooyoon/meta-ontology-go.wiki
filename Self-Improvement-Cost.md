@@ -1,3 +1,5 @@
+> **Historical evidence, not current status.** The PR states and costs below belong to the recorded observation period. [현재 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status) · [지표와 비용을 읽는 법](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)
+
 # Self-improvement: execution cost and evidence
 
 ## What the system currently establishes
