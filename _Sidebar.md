@@ -25,3 +25,7 @@
 - [GitHub Actions](https://github.com/kimjooyoon/meta-ontology-go/actions)
 - [소스 저장소](https://github.com/kimjooyoon/meta-ontology-go)
 - [공개 배포물](https://github.com/kimjooyoon/meta-ontology-go/releases)
+
+## 검증 결과 읽기
+
+- [테스트와 증거 재사용](https://github.com/kimjooyoon/meta-ontology-go/wiki/Testing-and-Reuse)
