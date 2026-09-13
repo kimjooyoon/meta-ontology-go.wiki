@@ -1,0 +1,138 @@
+# Source transformations: change structure without inventing permission
+
+Gooo aims to connect declared intent, a semantic model, generated code, and evidence about what that code does. One practical consequence is that **a proposed source transformation must explain what it preserves, not merely produce shorter code**.
+
+This page explains that boundary. It is not a claim that Gooo can safely refactor every Go program.
+
+## Start with a small example
+
+Suppose a function collects observations and then publishes them:
+
+```go
+values := map[string]any{
+    "first": observe("first"),
+    "second": observe("second"),
+}
+publish(values)
+```
+
+There are two different jobs here: obtaining the observations and assembling a map.
+
+Moving the whole block into another function can change the caller seen by `observe`. Publishing may also perform output or other effects. A compiler must not assume these calls are pure just because extracting the block would make a size indicator pass.
+
+A narrower candidate keeps those calls in the original function:
+
+```go
+values := collect(observe("first"), observe("second"))
+publish(values)
+```
+
+The helper only constructs the data:
+
+```go
+func collect(first, second any) map[string]any {
+    return map[string]any{
+        "first": first,
+        "second": second,
+    }
+}
+```
+
+These are illustrative Go projections, not new Gooo syntax or a public refactoring command. The argument expressions still execute in the original caller before the helper is entered. The helper does not obtain observations or publish anything.
+
+## What makes this a Gooo operation?
+
+The repository's `ExtractFunction` operation is bound to the embedded Gooo operation-input contract. Its implementation consumes the contract's source digest, semantic digest, input/output entities, and provenance relations.
+
+The same six obligations accompany the transformation:
+
+| Obligation | The question it answers |
+| --- | --- |
+| Return shape | Are the relevant result types and returns preserved? |
+| Control flow | Did a return, branch, deferred action, or concurrent action move? |
+| Free bindings | Does each value still refer to the correct variable in the correct scope? |
+| Callee effects | Which calls move, and what justifies moving them? |
+| Rendered capacity | Do the actual generated units fit the existing limit? |
+| Projected conformance | Does the resulting package type-check against its dependencies? |
+
+The implementation bridge is [operation-input contract evidence](https://github.com/kimjooyoon/meta-ontology-go/blob/dev/internal/meta/generation/operation_input_contract.go). A nonempty digest is an identity binding, not a signature or a proof that the transformation is useful.
+
+For the narrow map candidate, the callee-effects argument is **no original call moves into the constructor**. It is not a whitelist that declares unknown functions safe.
+
+## Why can an extraction stop?
+
+Three situations deserve different explanations:
+
+| Situation | What the user should learn |
+| --- | --- |
+| An eligible candidate has evidence | Which candidate was generated, which obligations were checked, and where to inspect its output |
+| A candidate violates a known boundary | What concrete constraint it violates; this does not mean the original program is invalid |
+| Evidence is missing | Where the proof stopped, what information is missing, and the next operation that could resolve it |
+
+For example, `CALLEE_EFFECTS_UNPROVEN` means the extractor could not establish the effects of a call it proposed to move. It does not mean the call is malicious, incorrect, or necessarily impossible to extract.
+
+An alternative strategy may avoid moving that call. If so, retain the first strategy's failure alongside the successful alternative. Do not rewrite the historical failure into a success.
+
+## UNKNOWN should tell you where to resume
+
+An unresolved result needs all six fields:
+
+| Field | Meaning |
+| --- | --- |
+| `stage` | The broad phase that could not complete |
+| `step` | The particular operation within that phase |
+| `reason` | A stable, searchable explanation code |
+| `unknown_class` | Whether evidence is missing, blocked, stale, ambiguous, or unbounded |
+| `next_operation` | The explicit next action, not an inferred suggestion |
+| `blocked_by` | The known dependency frontier; an empty array is meaningful |
+
+Do not substitute a green process exit, a hash match, or a smaller line count for the missing semantic evidence.
+
+## A size limit is not the purpose
+
+A function's source body may fit while its standalone generated unit does not. Imports, documentation, and the rendered helper belong to the actual measurement.
+
+The extractor measures the existing 75-line rendered limit. During preparation, total overage must strictly decrease. Final generated units must close the remaining overage. An intermediate decrease is not a completed transformation.
+
+The useful outcome is an independently checkable generated program. The size observation helps select and bound a candidate; it is not a language-quality score.
+
+## What must be compared at runtime?
+
+Type checking alone does not prove runtime behavior. A bounded comparison can inspect exact observations such as:
+
+- The order and number of value-producing calls.
+- The caller identity observed by those calls.
+- Whether output happens before or after those calls.
+- Whether nil and typed nil remain distinguishable.
+- Whether panic occurs at the same point and prevents later output.
+
+Original and generated programs should be compared against an explicit expected result, not only against one another. Two equally wrong outputs are not an acceptance argument.
+
+See [Testing and Reuse](Testing-and-Reuse) for the distinction between declared tests, actual executions, and reusable evidence.
+
+## Current implementation boundary
+
+**As of 2026-09-14, the map-construction strategy is a proposed implementation in [PR #842](https://github.com/kimjooyoon/meta-ontology-go/pull/842), not a released capability. Native CI results determine its acceptance.**
+
+The proposed scope is deliberately narrow: direct short declarations of `map[string]any`, distinct literal string keys, and no overlapping comments or package-level shadowing of the emitted built-in type names. The candidate must still make measured capacity progress and pass projected conformance.
+
+It does not promise arbitrary map extraction, a chosen order for otherwise unspecified operand reads, identical allocation timing, lower memory use, or lower runtime. Performance improvement remains unknown without a comparable before/after pair.
+
+The motivating consumer is [PR #841](https://github.com/kimjooyoon/meta-ontology-go/pull/841). Its source-bound failure recorded a rendered unit of 84 lines against a limit of 75. Its admission path had separate native evidence; its extraction failure did not disappear because that other path passed.
+
+## Development is provenance too
+
+The development record should make this path inspectable:
+
+```text
+observed consumer failure
+    -> bounded transformation candidate
+    -> original/generated comparison in CI
+    -> accept or reject under unchanged criteria
+    -> accepted compiler consumed by the original workload
+```
+
+Candidate generation, CI acceptance, development-branch integration, release, and later use are distinct events. Each should keep its own source identity and outcome.
+
+The loop is not closed merely because a new strategy has a name, a PR exists, or a report says that it is promising. The original workload must actually consume the accepted result on its next execution.
+
