@@ -188,7 +188,29 @@ The motivating consumer is [PR #841](https://github.com/kimjooyoon/meta-ontology
 
 The predecessor compiler, [PR #842](https://github.com/kimjooyoon/meta-ontology-go/pull/842), was then consumed by that unchanged workload at `5fc111601fc5e75d462f10c9860c85ef542afc9c`. The [native projection result](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34785950586/artifacts/10326906038) records an intermediate function of 63 lines and a rendered helper of 76 lines, still above the unchanged limit. One unhandled input remained, with `UNKNOWN / CALLEE_EFFECTS_UNPROVEN`, and final extraction was not applied. This predecessor result is retained, not rewritten into success.
 
-The original workload now includes the accepted #844 compiler at `fd9f8dd8e49fdc80ec3178723e339e679ff5a07a`. Its input function was not hand-edited to make the limit pass. The [next-use CI run](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793742609) must establish the actual generated result and whether final application succeeds. That result is not yet established in this record.
+The original workload consumed the accepted #844 compiler at `fd9f8dd8e49fdc80ec3178723e339e679ff5a07a`. Its input function was not hand-edited to make the limit pass. The [native repository projection](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793742621/artifacts/10328907997) now records final extraction of that original subject, not merely a promising candidate.
+
+| Observation within that native run | Before preparation | Final candidate |
+| --- | ---: | ---: |
+| Rendered outer helper physical lines | 84 | 75 |
+| Overage against the unchanged 75-line limit | 9 | 0 |
+| Function physical lines | 71 | 62 |
+
+The separate map-constructor helper has 19 physical lines. Final capacity reports zero overage across five generated units. All six existing extraction obligations report `PASS`. The subject is `COMMITTED_APPLIED`, and its replacement receipt records a successful write with matching temporary and final digests. Here, "committed" describes the extractor applying its prepared change **inside the CI workspace**; it does not mean the consumer PR was merged.
+
+This is a small, concrete compiler-development loop: an actual workload exposed a limitation, a bounded compiler change was accepted, and the unchanged workload used that accepted compiler on its next run. It is not a claim that the compiler autonomously invented its own implementation.
+
+### Read the evidence at the right level
+
+The extraction report binds this result to `func:verifyUpstream`, source digest `sha256:0711778497718434f4330586b92e7e4bb406cf0bc2668e7a6584b3cbacaa5426`, and the Gooo operation-input source and semantic digests. Its six proof stages retain the source, candidate and linked evidence identities. The 84-to-75 comparison is from this one run; the earlier unsuccessful 76-line result remains a separate historical observation.
+
+To inspect it, open `repository-projection/extraction-report.json` in the linked artifact and locate `scripts/self-improvement-public-partial-reuse/upstream.go`. Read its `strategy_evidence`, `proof_stages`, `final_rendered_capacity` and replacement receipt together. The artifact archive SHA-256 is `622acf688a7ceb82f25a2df375d81034d7bad07b5c526fe249674a677b0b9790`.
+
+Keep three boundaries visible:
+
+- Projected conformance reports package type-checking and expressly does not assert runtime conformance. The extraction receipt alone is not a proof of every generated program behavior.
+- Applying this extraction is not the same as a whole-repository transition. The separate `repository-projection/cutover-evidence.json` still reports `applied=false`.
+- Passing a compiler obligation does not grant permission to change CI policy, merge a protected change, or publish a release.
 
 This consumer also changes protected CI wiring. Its [current permission receipt](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793741897/artifacts/10328951731) is `FAIL_CLOSED` because the authorized candidate binding is not exact. This is a separate permission boundary: it does not decide whether the compiler can transform the input, and a successful transformation would not authorize the CI change.
 
