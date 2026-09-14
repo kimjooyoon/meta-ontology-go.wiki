@@ -98,7 +98,7 @@ if err != nil {
 }
 ```
 
-The factory, argument evaluation, method invocation and panic still belong to the original function. This is not a general license to inline variables: the experimental rule requires an adjacent, single-use, type-bound pointer receiver and rejects intervening effects, overlapping comments and effectful assignment targets. Its original/generated runtime comparison must still run.
+The factory, argument evaluation, method invocation and panic still belong to the original function. This is not a general license to inline variables: the bounded compiler rule requires an adjacent, single-use, type-bound pointer receiver and rejects intervening effects, overlapping comments and effectful assignment targets. Its original/generated runtime comparison must still run.
 
 The important distinction is the **scope of the missing or negative evidence**:
 
@@ -109,7 +109,7 @@ The important distinction is the **scope of the missing or negative evidence**:
 | The reason is unknown or merely resembles a familiar error message | Keep it unresolved; do not infer permission from wording |
 | The candidate violates a shared acceptance criterion | Reject the candidate; do not lower the criterion to make it pass |
 
-These boundaries are being implemented in [PR #844](https://github.com/kimjooyoon/meta-ontology-go/pull/844); they are not an accepted-release claim. The motivating CI failure occurred before the runtime comparison, so the proposed six runtime scenarios must not be described as six observed successes.
+These boundaries were merged into `dev` in [PR #844](https://github.com/kimjooyoon/meta-ontology-go/pull/844). Native unit, race, semantic and policy checks passed at the accepted head. This is development-branch acceptance, not a published release or support for every caller-sensitive program. The [acceptance record](https://github.com/kimjooyoon/meta-ontology-go/pull/844#issuecomment-5657508269) links the exact source, CI run and proof artifact; it does not replace the separate next-use result.
 
 ## Keep the unsuccessful attempt in the explanation
 
@@ -170,17 +170,27 @@ See [Testing and Reuse](Testing-and-Reuse) for the distinction between declared 
 
 ## Current implementation boundary
 
-**As of 2026-09-14, [PR #842](https://github.com/kimjooyoon/meta-ontology-go/pull/842) is accepted in `dev` at `c85b7fa5a0e8b4f30510369e6c89eff64cc05546`. This is development-branch integration, not a release or a claim that every motivating workload is solved.**
+**As of 2026-09-14, the caller-preserving transformation is available in `dev` at `0040869f1bb1c09930647a7c9ef5fea006a81dbe`, through [PR #844](https://github.com/kimjooyoon/meta-ontology-go/pull/844). This is development-branch integration, not a release or a claim that every motivating workload is solved.**
 
-The accepted head passed all seven documented contexts and its source-bound CI proof was `PASS`, with `BOUND` provenance. The [native run](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34782499568) and [proof artifact](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34782499568/artifacts/10326059235) record that decision. The then-current repository projection used the new strategy on zero subjects; generated-fixture tests are not evidence that the original consumer has already adopted it successfully.
+The compiler can keep map-value calls in the original function while extracting map construction. When the bounded rule applies, it can also fuse an adjacent, single-use pointer receiver binding without relocating the factory, arguments or method call into the helper. A rejected strategy remains in the explanation even when another strategy is selected.
 
-The implemented scope is deliberately narrow: direct short declarations of `map[string]any`, distinct literal string keys, and no overlapping comments or package-level shadowing of the emitted built-in type names. The candidate must still make measured capacity progress and pass projected conformance.
+The accepted head passed its native checks and produced a source-bound CI proof with `PASS` and `BOUND` provenance. The [native run](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34790692976) and [proof artifact](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34790692976/artifacts/10328941283) record this acceptance. The six extraction obligations and final 75-line rendered limit were not lowered.
 
-It does not promise arbitrary map extraction, a chosen order for otherwise unspecified operand reads, identical allocation timing, lower memory use, or lower runtime. Performance improvement remains unknown without a comparable before/after pair.
+### Supported shape, not a general inlining promise
 
-The motivating consumer is [PR #841](https://github.com/kimjooyoon/meta-ontology-go/pull/841). Its source-bound failure recorded a rendered unit of 84 lines against a limit of 75. Its admission path had separate native evidence; its extraction failure did not disappear because that other path passed.
+Map candidates remain limited to direct short declarations of `map[string]any`, distinct literal string keys, and no overlapping comments or package-level shadowing of emitted built-in type names. Receiver fusion additionally needs the adjacency, single-use and type evidence described above. Every candidate must make measured capacity progress and pass projected conformance.
 
-The accepted compiler was then consumed by that unchanged workload at `5fc111601fc5e75d462f10c9860c85ef542afc9c`. The [native projection result](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34785950586/artifacts/10326906038) records an intermediate function of 63 lines and a rendered helper of 76 lines, still above the unchanged 75-line limit. One unhandled input remains, with `UNKNOWN / CALLEE_EFFECTS_UNPROVEN`. The final extraction was not applied. This is evidence of a remaining boundary after real consumption, not a completed adoption or a performance improvement.
+This does not promise arbitrary map extraction, a chosen order for otherwise unspecified operand reads, identical allocation timing, lower memory use, or lower runtime. Performance improvement remains unknown without a comparable before/after pair.
+
+### Follow the original workload, not just the new feature
+
+The motivating consumer is [PR #841](https://github.com/kimjooyoon/meta-ontology-go/pull/841). Its original source-bound failure recorded a rendered unit of 84 lines against the 75-line limit. Its admission path had separate native evidence; that other path passing did not resolve the extraction failure.
+
+The predecessor compiler, [PR #842](https://github.com/kimjooyoon/meta-ontology-go/pull/842), was then consumed by that unchanged workload at `5fc111601fc5e75d462f10c9860c85ef542afc9c`. The [native projection result](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34785950586/artifacts/10326906038) records an intermediate function of 63 lines and a rendered helper of 76 lines, still above the unchanged limit. One unhandled input remained, with `UNKNOWN / CALLEE_EFFECTS_UNPROVEN`, and final extraction was not applied. This predecessor result is retained, not rewritten into success.
+
+The original workload now includes the accepted #844 compiler at `fd9f8dd8e49fdc80ec3178723e339e679ff5a07a`. Its input function was not hand-edited to make the limit pass. The [next-use CI run](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793742609) must establish the actual generated result and whether final application succeeds. That result is not yet established in this record.
+
+This consumer also changes protected CI wiring. Its [current permission receipt](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793741897/artifacts/10328951731) is `FAIL_CLOSED` because the authorized candidate binding is not exact. This is a separate permission boundary: it does not decide whether the compiler can transform the input, and a successful transformation would not authorize the CI change.
 
 ## Development is provenance too
 
