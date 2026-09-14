@@ -146,7 +146,7 @@ v1은 자유 함수이며 제네릭이 아니고, 결과가 `int` 하나인 형�
 
 임의의 인터페이스, closure, 복잡한 제어 흐름을 알아서 해석하는 범용 수정기는 아닙니다. 지원하지 않는 모양은 후보를 억지로 만들어 통과시키지 않습니다.
 
-반환만 하는 오류 처리와 로컬 writer 인터페이스를 다루는 후속 범위는 [컴파일러 PR #854](https://github.com/kimjooyoon/meta-ontology-go/pull/854), 실제 공개 CLI에 생성 코드를 적용하는 경로는 [PR #853](https://github.com/kimjooyoon/meta-ontology-go/pull/853)에서 추적합니다. 이 문서의 v1 지원 범위와 그 후속 PR의 수용 여부를 혼동하지 마세요.
+반환만 하는 오류 처리와 로컬 writer 인터페이스를 다루는 v2는 [컴파일러 PR #854](https://github.com/kimjooyoon/meta-ontology-go/pull/854)의 개발 브랜치 병합본 `1c0d251...`에 포함됩니다. [Gooo 수정 프로그램 작성하기](Writing-a-Repair-Program)에서 그 병합 버전에 맞는 선언과 입력, 지원 경계, 실제 다섯 사례의 실행 근거를 읽을 수 있습니다. 실제 공개 CLI에 생성 코드를 적용하는 경로는 [PR #853](https://github.com/kimjooyoon/meta-ontology-go/pull/853)에서 별도로 추적합니다. 이 문서의 v1 입력과 v2의 원본·프로그램 식별값은 서로 바꾸어 사용하지 마세요.
 
 ## 8. 이것이 자기개선과 어떻게 연결되나요?
 
