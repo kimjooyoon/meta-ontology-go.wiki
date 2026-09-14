@@ -35,3 +35,7 @@
 - [테스트·실행 비용·증거 재사용](https://github.com/kimjooyoon/meta-ontology-go/wiki/Testing-and-Reuse)
 
 - [코드 변환과 효과](Source-Transformations)
+
+### 생성 결과의 적용
+
+- [생성한 수정안을 실제 동작으로 연결하기](Adopting-a-Generated-Repair)
