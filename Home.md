@@ -48,6 +48,7 @@ Gooo는 이 연결을 다시 사람의 기억이나 에이전트의 추측으로
 | Entity, Activity, ID는 어떤 의미인가? | [언어 둘러보기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Language-Tour) |
 | 생성·실행·수정 작업은 어떻게 이어지나? | [사용 흐름](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo) |
 | 어떤 코드가 실제로 바뀌며 어디까지 안전한가? | [코드 변환과 효과](https://github.com/kimjooyoon/meta-ontology-go/wiki/Source-Transformations) |
+| Gooo가 오류 처리 코드를 실제로 생성할 수 있나? | [실습: Gooo로 오류 처리 코드 생성](https://github.com/kimjooyoon/meta-ontology-go/wiki/Compiler-Generated-Repairs) |
 | 오류가 나거나 검증이 오래 걸리면 어디를 읽나? | [문법 오류와 UNKNOWN](https://github.com/kimjooyoon/meta-ontology-go/wiki/Reading-Syntax-Failures) · [테스트·실행 비용·재사용](https://github.com/kimjooyoon/meta-ontology-go/wiki/Testing-and-Reuse) |
 | 무엇을 믿고, 무엇은 아직 믿지 않는가? | [원리와 경계](https://github.com/kimjooyoon/meta-ontology-go/wiki/Principles-and-Boundaries) |
 | 결과와 개발 결정을 어떻게 추적하나? | [Provenance와 결정](https://github.com/kimjooyoon/meta-ontology-go/wiki/Provenance-and-Decisions) |

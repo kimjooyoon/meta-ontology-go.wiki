@@ -4,6 +4,8 @@ Gooo aims to connect declared intent, a semantic model, generated code, and evid
 
 This page explains that boundary. It is not a claim that Gooo can safely refactor every Go program.
 
+Structural refactoring and bug repair have different goals. A structural candidate preserves the selected observations; a repair intentionally changes a specified incorrect observation while retaining its other obligations. [Generate an error-handling repair with Gooo](Compiler-Generated-Repairs) walks through the latter with an actual source fixture, an executable Gooo input, generated Go, and separately attributed CI evidence.
+
 ## Start with a small example
 
 Suppose a function collects observations and then publishes them:
@@ -212,7 +214,7 @@ Keep three boundaries visible:
 - Applying this extraction is not the same as a whole-repository transition. The separate `repository-projection/cutover-evidence.json` still reports `applied=false`.
 - Passing a compiler obligation does not grant permission to change CI policy, merge a protected change, or publish a release.
 
-This consumer also changes protected CI wiring. Its [current permission receipt](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793741897/artifacts/10328951731) is `FAIL_CLOSED` because the authorized candidate binding is not exact. This is a separate permission boundary: it does not decide whether the compiler can transform the input, and a successful transformation would not authorize the CI change.
+This consumer also changes protected CI wiring. Its [last observed permission receipt](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34793741897/artifacts/10328951731) is `FAIL_CLOSED` because the authorized candidate binding is not exact. As checked on 2026-09-14, PR #841 is closed and unmerged at `fd9f8dd8e49fdc80ec3178723e339e679ff5a07a`; it is a deferred admission case, not an active or accepted implementation PR. The successful extraction evidence remains useful, but closing the PR did not close that permission obligation. This boundary does not decide whether the compiler can transform the input, and a successful transformation would not authorize the CI change.
 
 ## Development is provenance too
 

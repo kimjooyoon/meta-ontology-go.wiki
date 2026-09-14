@@ -8,6 +8,7 @@
 - [2. 언어 둘러보기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Language-Tour)
 - [3. 사용 흐름](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo)
 - [실험: 고정 목표로 정책 선택](https://github.com/kimjooyoon/meta-ontology-go/wiki/Frozen-Goal-Selection)
+- [실습: Gooo로 오류 처리 코드 생성](https://github.com/kimjooyoon/meta-ontology-go/wiki/Compiler-Generated-Repairs)
 - [4. 원리와 경계](https://github.com/kimjooyoon/meta-ontology-go/wiki/Principles-and-Boundaries)
 
 ### 이해하고 기여하기
