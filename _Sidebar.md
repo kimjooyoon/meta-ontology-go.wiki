@@ -10,6 +10,7 @@
 - [실험: 고정 목표로 정책 선택](https://github.com/kimjooyoon/meta-ontology-go/wiki/Frozen-Goal-Selection)
 - [실습: Gooo로 오류 처리 코드 생성](https://github.com/kimjooyoon/meta-ontology-go/wiki/Compiler-Generated-Repairs)
 - [Gooo 수정 프로그램 작성하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Writing-a-Repair-Program)
+- [수정 활동 연결하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Composing-Repair-Activities)
 - [4. 원리와 경계](https://github.com/kimjooyoon/meta-ontology-go/wiki/Principles-and-Boundaries)
 
 ### 이해하고 기여하기
