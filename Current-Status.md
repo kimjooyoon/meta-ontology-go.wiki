@@ -7,7 +7,7 @@
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 컴파일러 개발 소스 | [`75b2b7d`](https://github.com/kimjooyoon/meta-ontology-go/commit/75b2b7d91d601d694f858e347c36eac6e34cde6f), [#1158](https://github.com/kimjooyoon/meta-ontology-go/pull/1158) 병합 | SDK v0.2.15, V3/V4 입력과 계산 규칙 지원 |
-| 기본 브랜치 반영 | [#1159](https://github.com/kimjooyoon/meta-ontology-go/pull/1159) 진행 중 | dev와 같은 트리를 별도의 필수 CI와 승격 증거로 확인 중 |
+| 기본 브랜치 반영 | [#1159](https://github.com/kimjooyoon/meta-ontology-go/pull/1159) 병합, [`fc0e99c4`](https://github.com/kimjooyoon/meta-ontology-go/commit/fc0e99c4efb12dc525d574d2c4b9b0e1101c376b) | 여섯 필수 CI와 승격 증거 확인 완료. 해당 main으로 로컬 실행 파일도 갱신 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.15-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.15-experimental) | 고정 배열 추론, V3/V4 로더, 실제 실패를 이용한 탐색 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
@@ -25,6 +25,9 @@
 | 완전성 비교 | 이전·이후 관측, 미해결 항목과 회귀 비교 | `completeness-delta`와 각 결과의 명시된 범위 |
 
 [시작하기](Getting-Started) · [모델과 코드 조립](Models-and-Metaprogramming) · [고정 소스의 상세 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/docs/language/body-codegen.md)
+
+다음 개발은 [최근 연구와 작은 기능](Recent-Research-and-Next-Steps)을 따릅니다.
+학습 없이 다음 관측 입력을 고르는 Go SDK API를 추가했으며, 연산 순서와 조립법 재사용을 이어갑니다.
 
 ## 최근 확인한 진전
 

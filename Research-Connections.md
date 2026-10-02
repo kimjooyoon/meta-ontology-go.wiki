@@ -2,6 +2,10 @@
 
 Gooo는 프로그램 합성, 학습을 이용한 탐색, 출처 기록과 저비용 추론 연구를 참고하며 발전하고 있습니다. 각 연구에서 얻는 아이디어와 Gooo에서 구현·측정하는 부분을 연결해 소개합니다.
 
+[2026-10-03 최근 자료와 다음 작은 기능](Recent-Research-and-Next-Steps)에서는
+Laya·LAVOIR·OpenAI·Meta와 커뮤니티의 최근 자료를 바탕으로, 학습량을 늘리기 전에
+기존 후보를 잘 구분하는 관측 입력을 고르는 구현을 소개합니다.
+
 ## 부분 프로그램을 채우기: SKETCH
 
 Solar-Lezama 외의 **Combinatorial Sketching for Finite Programs**(2006)는 부분 프로그램과 명세를 함께 두고 빈 부분을 합성하는 접근을 제시합니다. Gooo에서는 선언된 조립 공간과 입출력 예시를 함께 두는 방식, 그리고 그 공간을 언어가 어떻게 표현할지 생각하는 출발점입니다. [논문](https://people.csail.mit.edu/asolar/papers/asplos06-final.pdf).

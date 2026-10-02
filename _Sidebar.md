@@ -11,6 +11,7 @@
 - [작은 모델과 메타프로그래밍](Models-and-Metaprogramming)
 - [지표와 증거](Metrics-and-Evidence)
 - [참고하고 감사하는 연구](Research-Connections)
+- [최근 연구와 다음 작은 기능](Recent-Research-and-Next-Steps)
 
 ### 직접 다뤄 보기
 
