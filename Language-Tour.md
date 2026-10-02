@@ -1,66 +1,71 @@
-# 2. 언어 둘러보기
+# 언어 둘러보기
 
-Gooo의 첫 질문은 “어떤 반복문을 쓸까?”보다 **“무엇이 있고, 어떤 작업으로 연결되는가?”**에 가깝습니다.
+업데이트: 2026-10-03.
 
-## Entity: 작업에서 다루는 것
+Gooo는 대상과 작업의 의미를 선언하고, 그 선언에서 구조와 계산 바디를 생성하는 경로를 제공합니다. 선언은 조립 설계도이고 안정적 ID는 부품의 이름표 역할을 합니다.
+
+## Entity와 안정적 ID
 
 ```gooo
 entity Order id "billing://entity/order"
 ```
 
-`Order`는 읽기 쉬운 이름이고, `billing://entity/order`는 안정적으로 참조할 정체성입니다. 이름이 비슷하다고 같은 대상은 아니며, 이름을 바꾼다는 이유로 ID가 바뀌어서는 안 됩니다.
+`Order`는 읽기 쉬운 이름입니다. `billing://entity/order`는 참조와 변경 추적에 쓰는 안정적 정체성입니다. 표시 이름이 바뀌어도 같은 대상을 추적할 수 있어야 합니다. 실제 주문 한 건의 생성은 실행 관측에서 기록합니다.
 
-Entity가 있다는 선언과 그 Entity에 해당하는 실제 데이터가 있다는 관측도 다릅니다. 주문의 존재를 표현하는 타입 선언이 주문 한 건의 생성 기록은 아닙니다.
-
-## Activity: 입력과 출력을 연결하는 작업
+## Activity와 입출력
 
 ```gooo
 activity PayOrder(Order, PaymentMethod) -> Payment
 ```
 
-입력과 출력이 함께 드러납니다. 이 선언을 통해 “이 결과는 무엇을 사용한 어떤 작업의 결과인가?”를 추적할 구조가 생깁니다.
+이 선언은 결제 작업이 주문과 결제 수단을 사용해 결제 결과를 만든다는 관계를 표현합니다. 컴파일러는 이를 의미 구조로 옮기고 Go 구조에 연결합니다. 외부 결제 호출은 구현 슬롯과 실행 계약에서 다룹니다.
 
-괄호 안 입력의 위치와 출력 관계를 무조건 정렬해 없애서는 안 됩니다. 결정론적으로 표현한다는 말이 의미 있는 순서를 무시한다는 뜻은 아닙니다. [전체 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/cf967409f8462934dee56e159ae7e530da1347a9/examples/billing/main.gooo)
+입력 위치, 출력 관계와 연산 순서는 의미를 구성합니다. 정규화할 때도 이 구분을 보존합니다. [전체 결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/examples/billing/main.gooo).
 
-## Agent: 행동의 주체
+## 함수 바디: 조건, 변수와 대입
 
-Agent는 작업에 관여하는 사람이나 서비스 같은 주체를 표현하는 개념입니다. Activity와 Agent의 연결은 “누가 관여했는가?”를 설명합니다.
+현재의 실험적 바디 경로는 `computes` 문자열을 파싱해 Go 함수를 만듭니다. 다음은 저장소 예제의 선언입니다.
 
-다만 선언에 적힌 이름과 실제 인증된 실행 주체는 다릅니다. `authored_by`라는 문자열이 있다고 서로 다른 자격증명을 사용했다는 사실까지 증명하지는 않습니다. 인증과 집행 경계는 별도 근거가 필요합니다.
+```gooo
+entity Integer id "bodycodegen://entity/integer"
 
-## 관계: 객체 목록을 프로그램의 의미로 연결하기
+activity ClampBelowZero(Integer) -> Integer computes "let value = input\nvalue = input\nlet accepted = value >= 0\nif accepted { return value } else { return 0 }"
+```
 
-| 관계 | 쉬운 뜻 |
+바디에서는 `let`으로 지역 변수를 만들고, 값을 대입하고, `if/else`에서 분기해 `return`합니다. 일반 바디 프로필은 한 개의 Integer·Boolean·Text 입력과 지원되는 결과 타입을 다룹니다. 함수 호출, 반복문, 다중 입력과 외부 효과는 이 프로필에서 거절합니다. [원본과 실행 명령](Getting-Started).
+
+## 중간 표현과 작은 모델
+
+IR은 원본을 컴파일러가 다루기 쉬운 구조로 옮긴 중간 표현입니다. 조건, 변수 참조, 대입 대상과 분기를 각각 조립 가능한 부품처럼 다룹니다.
+
+실험적 경로 계획은 원래 바디와 허용된 대안을 연결합니다. 소형 모델은 이 대안의 조합에 순위를 주며, 컴파일러가 타입과 범위를 검사하고 예시의 동작을 평가합니다. 현재 자체 공유 모델 연구는 세 이진 결정, 여덟 후보의 정수 함수에서 진행합니다. [구체적인 조립 과정](Models-and-Metaprogramming).
+
+## 작업의 출처를 연결하는 관계
+
+| 관계 | 읽는 법 |
 | --- | --- |
-| `used` | 작업이 무엇을 사용했는가 |
+| `used` | 작업이 어떤 입력을 사용했는가 |
 | `wasGeneratedBy` | 결과가 어떤 작업에서 나왔는가 |
 | `wasDerivedFrom` | 어떤 원본에서 파생되었는가 |
-| `wasAssociatedWith` | 작업에 어떤 주체가 연결되는가 |
+| `wasAssociatedWith` | 작업에 어떤 주체가 관여했는가 |
 
-프로파일은 이런 의미를 어떤 문법·타깃·연산으로 다룰지 제한합니다. 한 프로파일에서 가능하다고 모든 프로파일에서 같은 방식으로 사용할 수 있는 것은 아닙니다.
+이 어휘는 [W3C PROV-O](https://www.w3.org/TR/prov-o/)를 참고합니다. Agent는 관여한 사람·서비스 같은 주체를 표현하며, 실제 인증과 실행 권한은 별도의 관측으로 연결합니다.
 
-## 정책: 변경의 판정도 원본으로 표현하기
+## 정책과 다음 작업
 
-정책 컴파일 경로에는 `policy`, `state`, `transition`, `case`, `evidence`, `resolution`을 다루는 구현이 있습니다. 정책의 특정 조건에서 판정이 어떻게 바뀌는지를 원본에 연결할 수 있습니다.
+Gooo에는 정책의 상태·전이·사례·증거·판정을 다루는 경로도 있습니다. 반례에서 수정 후보를 만들고, 비교 결과를 기록하며, 선택된 정책을 다음 실행에 사용하는 실험으로 이어집니다. [고정 목표를 이용한 정책 선택](Frozen-Goal-Selection)에는 그 실험에 고정된 소스와 입력이 있습니다.
 
-중요한 점은 후보를 만드는 것과 그 후보를 채택하는 것이 다른 연산이라는 것입니다. 반례에서 수정 요청을 만들었다고 그 요청이 옳다는 검증까지 끝나지는 않습니다.
+## 각 부분이 맡는 일
 
-완전한 문법을 추측해서 확장하기보다 [정책 예제](https://github.com/kimjooyoon/meta-ontology-go/tree/cf967409f8462934dee56e159ae7e530da1347a9/examples/meta-policy-compilation)와 [해당 컴파일 구현](https://github.com/kimjooyoon/meta-ontology-go/tree/cf967409f8462934dee56e159ae7e530da1347a9/internal/meta/policycompilation)을 함께 읽으세요.
-
-## 값과 구현: Go와 역할 나누기
-
-Gooo는 모든 Go 표현식을 다시 구현하려는 언어가 아닙니다. 업무 의미, 생성 구조, 등록된 연산, 수작업 구현을 나누는 방향입니다.
-
-| 층 | 주로 맡는 일 |
+| 부분 | 역할 |
 | --- | --- |
-| Gooo 선언 | 업무의 대상·관계·작업·정책 의도 |
-| 의미 모델 | 선언을 정규화하고 비교할 중간 표현 |
-| 생성된 Go | 타깃 언어의 구조 |
-| 수작업 Go | 별도로 구현해야 하는 로직과 외부 연동 |
-| 실행·검증 도구 | 무엇을 실행·관측·판정했는지 기록 |
+| Gooo 선언 | 대상·관계·작업·계산·정책 의도 |
+| 의미 IR | 정규화된 구조와 의미 비교 |
+| 모델과 경로 계획 | 허용된 조립 후보의 순위와 탐색 |
+| 생성 Go | 대상 언어의 구조와 지원되는 바디 |
+| 구현 슬롯 | 외부 연동과 별도의 구현 로직 |
+| 실행·관측 기록 | 입력·출력·출처·실패·미해결 항목 |
 
-데이터 필드, 값 실행, 패키지 실행의 지원 범위는 각각의 계약을 확인해야 합니다. 언어의 큰 그림이 개별 기능의 지원표를 대신하지 않습니다.
+앞으로 자연어에서 계획을 발견하고 더 넓은 타입과 조합을 표현하는 방향으로 발전시키려 합니다. 각 기능은 실행 가능한 사례와 관측으로 연결합니다.
 
----
-
-이전: [시작하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Getting-Started) · [문서 홈](https://github.com/kimjooyoon/meta-ontology-go/wiki/) · 다음: [사용 흐름](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo)
+[시작하기](Getting-Started) · [사용 흐름](Working-with-Gooo) · [현재 상태](Current-Status)

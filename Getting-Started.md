@@ -1,74 +1,74 @@
-# 1. 시작하기
+# 시작하기
 
-**목표:** 작은 선언을 검사하고, Go 구조를 생성하고, 실행 결과가 무엇을 뜻하는지 읽습니다. 결제 서버를 만드는 튜토리얼은 아닙니다.
+업데이트: 2026-10-03. 작은 선언을 검사하고, Go 구조와 함수 바디를 생성해 봅니다.
 
-이 안내는 [개발 스냅샷 `cf967409f846`](https://github.com/kimjooyoon/meta-ontology-go/tree/cf967409f8462934dee56e159ae7e530da1347a9)을 기준으로 합니다. 해당 [`go.mod`](https://github.com/kimjooyoon/meta-ontology-go/blob/cf967409f8462934dee56e159ae7e530da1347a9/go.mod)는 Go 1.27.0을 요구합니다. 공개 프리릴리스와 개발 브랜치는 기능이 같지 않을 수 있습니다.
+## 사용할 소스
 
-## 실행 환경을 준비합니다
+이 안내는 [`75b2b7d`](https://github.com/kimjooyoon/meta-ontology-go/tree/75b2b7d91d601d694f858e347c36eac6e34cde6f)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
 
-이미 저장소가 있다면 그 저장소의 루트에서 아래 예제를 읽으면 됩니다. 별도의 재현 가능한 개발 체크아웃이 필요하다면 다음 경로를 사용할 수 있습니다.
+새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
-git clone --branch dev --single-branch https://github.com/kimjooyoon/meta-ontology-go.git
+git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach cf967409f8462934dee56e159ae7e530da1347a9
+git switch --detach 75b2b7d91d601d694f858e347c36eac6e34cde6f
 ```
 
-이는 개발 소스를 사용하는 방법입니다. 운영 도입이나 최신 배포물 설치가 보장되는 경로라는 뜻은 아닙니다. [배포 상태 확인](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
+이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
 
-## 선언을 검사합니다
+## 1. 선언을 검사하기
 
-`examples/billing/main.gooo`에는 주문과 결제 수단을 받아 결제 결과를 만드는 `PayOrder` 선언이 있습니다.
+[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
 
 ```sh
 go run ./cmd/gooo check examples/billing/main.gooo
 ```
 
-기존 [적합성 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/cf967409f8462934dee56e159ae7e530da1347a9/docs/conformance.md)는 성공 시 종료 코드 0과 `ok:`로 시작하는 출력을 설명합니다. 여기서 성공은 **그 선언을 읽고 의미 관계를 검사했다**는 뜻입니다. 외부 결제 성공이나 전체 저장소의 테스트 통과가 아닙니다.
+성공하면 선언의 이름·참조·의미 관계를 검사했다는 결과를 얻습니다. 여기서 읽을 관계는 `PayOrder used Order`, `PayOrder used PaymentMethod`, `Payment wasGeneratedBy PayOrder`입니다. 실제 결제 호출은 구현과 실행 단계에서 다룹니다.
 
-이 선언에서 읽을 핵심 관계는 세 개입니다.
-
-| 관계 | 뜻 |
-| --- | --- |
-| `PayOrder used Order` | 작업이 주문을 입력으로 사용한다 |
-| `PayOrder used PaymentMethod` | 작업이 결제 수단을 입력으로 사용한다 |
-| `Payment wasGeneratedBy PayOrder` | 결과가 해당 작업의 출력이다 |
-
-관계는 선언에서 도출됩니다. 실제 결제 시점의 관측 로그는 아닙니다.
-
-## Go 구조를 생성합니다
-
-저장소가 제공하는 별도의 작은 conformance 예제를 임시 디렉터리에 생성합니다.
+## 2. Go 구조 생성하기
 
 ```sh
 out="$(mktemp -d)"
 go run ./cmd/gooo generate examples/conformance/main.gooo --out "$out"
 ```
 
-결과는 `$out/semantic.gooo.go`입니다. 이 경로는 원본을 덮어쓰지 않는 예제 출력 위치입니다. 생성된 구조와 구현 슬롯의 역할은 [사용 흐름](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo)에서 설명합니다.
+이 예제는 임시 출력 폴더에 `semantic.gooo.go`를 생성합니다. Gooo 선언이 구조를 소유하며, 별도의 구현 로직은 생성 계약이 정한 슬롯에 들어갑니다. [생성 구조와 슬롯 안내](Working-with-Gooo).
 
-## `run`을 해석합니다
+## 3. 조건과 할당이 있는 바디 생성하기
+
+저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
+
+```sh
+go run ./cmd/gooo body-codegen --activity ClampBelowZero \
+  examples/body-codegen/main.gooo.fixture
+```
+
+타입과 지원 문법을 확인한 뒤 Go 함수가 표준 출력으로 나옵니다. 원본 파일에 결과를 쓰는 작업은 호출자가 별도로 선택합니다.
+
+모델 없이 허용된 조립 경로를 탐색하는 예제도 있습니다.
+
+```sh
+go run ./cmd/gooo body-codegen --json \
+  --path-plan examples/body-codegen/typed-path-compound-plan.json \
+  --activity Combined examples/body-codegen/typed-path-compound.gooo.fixture
+```
+
+이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/docs/three-choice-path-model.md)를 따릅니다.
+
+## 4. 결과의 실행 범위 읽기
 
 ```sh
 go run ./cmd/gooo run --entry PayOrder --json examples/billing/main.gooo
 ```
 
-이 경로의 계약은 `gooo/source-execution-receipt/v1`이며, 범위는 `DECLARATION_RESOLUTION_ONLY`입니다. **선언된 입력과 출력 전이를 해석한 기록**이지 수작업 Go 본문을 실행한 기록이 아닙니다.
+이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/docs/language/language-source-execution.md).
 
-실제 값 연산은 별도로 등록된 값 연산 경로와 그 결과를 확인해야 합니다. `run`이라는 명령 이름 하나로 실행 범위를 추측하지 않습니다. [실행 계약 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/cf967409f8462934dee56e159ae7e530da1347a9/docs/language/language-source-execution.md)
+## 다음 단계
 
-## 문제가 생겼을 때
+- [작은 모델과 메타프로그래밍](Models-and-Metaprogramming): 모델이 판단하는 내용과 실패 피드백.
+- [지표와 증거](Metrics-and-Evidence): 타입 검사, 예시 충족, 생성·실행, 미해결 항목 읽기.
+- [문법 오류와 UNKNOWN](Reading-Syntax-Failures): 오류 위치와 재개할 작업 찾기.
+- [언어 둘러보기](Language-Tour): Entity, Activity, 안정적 ID와 관계.
 
-| 보이는 상황 | 먼저 확인할 것 |
-| --- | --- |
-| Go 도구체인 오류 | 이 스냅샷의 Go 요구 버전과 자신의 실행 환경 |
-| 문법·이름·ID 오류 | 파일 위치, 선언, namespace와 참조 대상 |
-| 찾을 수 없는 entry | 실제 선언된 Activity 이름 |
-| 명령은 성공했는데 외부 결과가 없다 | 해당 결과의 실행 범위와 제외된 효과 |
-| `UNKNOWN` 또는 `FAIL_CLOSED` | 이유와 입력·실행 범위; 성공으로 바꾸지 않는다 |
-
-위 명령은 기존 문서와 소스에 근거한 사용 안내입니다. 이번 위키 편집 중에 로컬에서 재실행한 결과를 붙인 것은 아닙니다. 실제 실행 증거를 확인하는 방법은 [지표와 증거](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)를 참고하세요.
-
----
-
-[문서 홈](https://github.com/kimjooyoon/meta-ontology-go/wiki/) · 다음: [언어 둘러보기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Language-Tour)
+명령은 고정된 구현과 예제를 근거로 정리했습니다. 위키 갱신 자체의 관측은 문서·링크 대조이며, 코드 생성·실행 수치는 [별도의 공개 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/7cc8a38add5b184c1e36980f65b6330f21a44ff6/docs/full-input-native-results-20261003.md)에 연결합니다.

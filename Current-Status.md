@@ -1,54 +1,50 @@
 # 현재 상태와 지원 범위
 
-**조회 기준: 2026-09-13 14:27 KST.** 이 페이지는 조회 시점의 스냅샷입니다. 자동 갱신되는 상태판이 아닙니다.
+조회 기준: **2026-10-03 KST**. 아래는 이 문서를 갱신하며 확인한 공개 상태입니다.
 
-입문은 [문서 홈](https://github.com/kimjooyoon/meta-ontology-go/wiki/)에서 시작하세요. 구현의 큰 그림과 현재 전달 상태를 구분해 읽는 페이지입니다.
+## 코드·모델·배포 위치
 
-## 개발 소스와 배포물을 구분합니다
-
-| 대상 | 확인한 상태 | 해석 |
+| 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 개발 기준 | [`cf967409f846`](https://github.com/kimjooyoon/meta-ontology-go/commit/cf967409f8462934dee56e159ae7e530da1347a9), #832 병합 | 이 위키의 고정 소스 링크 기준 |
-| 최근 공개 배포물 | [v0.4.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.4.0-dev), 2026-08-28 공개 | 프리릴리스; 최신 dev 기능 전체를 포함한다는 뜻 아님 |
-| 공식 안정 릴리스 | 조회한 최근 배포 목록에는 프리릴리스만 있음 | 운영 준비가 끝났다는 주장을 하지 않음 |
+| 컴파일러 개발 소스 | [`75b2b7d`](https://github.com/kimjooyoon/meta-ontology-go/commit/75b2b7d91d601d694f858e347c36eac6e34cde6f), [#1158](https://github.com/kimjooyoon/meta-ontology-go/pull/1158) 병합 | SDK v0.2.15, V3/V4 입력과 계산 규칙 지원 |
+| 기본 브랜치 반영 | [#1159](https://github.com/kimjooyoon/meta-ontology-go/pull/1159) 진행 중 | dev와 같은 트리를 별도의 필수 CI와 승격 증거로 확인 중 |
+| 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
+| Go SDK | [v0.2.15-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.15-experimental) | 고정 배열 추론, V3/V4 로더, 실제 실패를 이용한 탐색 |
+| 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 
-## 처음 사용하는 사람이 알아야 할 범위
+## 현재 사용할 수 있는 언어 경로
 
-| 기능 | 현재 안내 | 중요한 경계 |
+| 경로 | 지원 내용 | 확인 범위 |
 | --- | --- | --- |
-| 선언 검사 | billing 예제로 시작 | 실제 업무 실행의 증거는 아님 |
-| Go 구조 생성 | conformance 예제를 임시 출력으로 생성 | 생성 영역과 수작업 슬롯 구분 |
-| 단일 소스 `run` | 선언과 입력·출력 전이 해석 | `DECLARATION_RESOLUTION_ONLY` |
-| 값·패키지·정책 경로 | 각각의 계약과 예제에서 사용 | 모든 프로파일의 보편적 실행 아님 |
-| 정책 수정과 다음 실행 | 제한된 원본·후보·증거 연결 | 일반적인 자동 채택·외부 효용은 미입증 |
+| 선언 검사와 Go 구조 생성 | Entity·Activity·안정적 ID·관계 검사와 생성 | 원본 선언과 생성 구조의 연결 |
+| 단일 소스 `run` | 선언의 입력·출력 전이 해석 | 결과에 명시된 실행 계약 |
+| 바디 생성 | Integer·Boolean·Text, `let`, 대입, `if/else`, `return` | 한 입력, 지원되는 결과 타입, 닫힌 문법 |
+| 소형 모델 경로 조립 | 조건·참조·대입·분기·순서의 허용된 선택 조합 | 현재 모델 연구는 제한된 Integer→Integer 과제 |
+| 실패 피드백 | 실제 유한 예시의 실패로 남은 경로 재정렬 | 입력·기대값·결과·시도 예산을 기록 |
+| 모델 없는 실행 | 선언된 순서와 대체 경로로 결정론적 진행 | 모델 호출 수 0 |
+| 완전성 비교 | 이전·이후 관측, 미해결 항목과 회귀 비교 | `completeness-delta`와 각 결과의 명시된 범위 |
 
-[시작하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Getting-Started) · [실행 범위](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo) · [구현 참고 자료](https://github.com/kimjooyoon/meta-ontology-go/wiki/Glossary-and-Reference)
+[시작하기](Getting-Started) · [모델과 코드 조립](Models-and-Metaprogramming) · [고정 소스의 상세 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/docs/language/body-codegen.md)
 
-## 현재 자기개선 경로의 진행
+## 최근 확인한 진전
 
-| 작업 | 전달 상태 | 확인한 내용 |
-| --- | --- | --- |
-| [#816](https://github.com/kimjooyoon/meta-ontology-go/pull/816) | 병합 | 원본에 결속된 반례에서 수정 요청 도출 |
-| [#822](https://github.com/kimjooyoon/meta-ontology-go/pull/822) | 병합 | 롤백된 처리 기록과 성공한 조정의 Accepted 분리 |
-| [#831](https://github.com/kimjooyoon/meta-ontology-go/pull/831) | 병합 | 고정한 별도 소비자의 실제 호출과 재구성 |
-| [#832](https://github.com/kimjooyoon/meta-ontology-go/pull/832) | 병합 | 수정된 Gooo 정책을 다음 실행에서 사용 |
-| [#833](https://github.com/kimjooyoon/meta-ontology-go/pull/833) | OPEN | 고정 목표를 이용한 선택·파일 생성·후속 실행의 native 사례; 전체 CI는 진행 중 |
-| 목표 실행에서 반례의 기대 판정 도출 | 로컬 준비 커밋, 미게시 | 원격 CI 실행·PR·병합 근거 없음 |
+- 네 학습 조건, 열두 FP32/PTQ/QAT 모델을 6,400회 로컬 GPU 업데이트 후 공개했습니다.
+- 같은 개발 집합의 첫 경로 전체 예시 충족 수는 FP32 대조군 113/512, 전체 문장 조각 조건 368/512였습니다.
+- 플랫폼별 계산 순위 차이 272건을 기록했고, 계산 규칙을 명시한 후 18,432개 입력 쌍의 중간값과 전체 순위를 일치시켰습니다.
+- 컴파일러 `e461c1d`와 SDK v0.2.15로 400회 생성, 816회 모델 판단, 800회 실행을 관측했습니다. 9,600개 기대값과 192개 저장 표현 비교 쌍이 일치했습니다.
 
-#833의 조회한 head는 `aa09d0b733834d45c433b8ef5224873d6c8d90d9`입니다. 해당 시점의 검사 항목은 성공 66, 생략 10, 진행 1이며, 남은 작업은 [CI policy](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34738883896/job/103676289342)입니다. 항목 집합은 후속 작업이 생성되면 달라질 수 있습니다.
+각 숫자의 분모, 실패한 조건과 원본 자료는 [지표와 증거](Metrics-and-Evidence)에 연결했습니다.
 
-별도 [component 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/34738883919)에서는 합성 후보가 자기 기대값 4개를 만족해도 고정 목표와 다르면 거절되는 사례와 다음 프로세스의 실행 증거를 확보했습니다. 이는 PR 전체의 병합 승인이나 일반적인 자기개선 성과를 대신하지 않습니다. [정확한 증거와 제한](https://github.com/kimjooyoon/meta-ontology-go/pull/833#issuecomment-5651241567)
+## 계속 해결하는 문제
 
-## 아직 주장하지 않는 것
+문장 표현 변화, 연산 순서 구분, 한·영 의미 연결, 더 넓은 타입과 새로운 과제에서의 품질을 연구하고 있습니다. 기존 통합 실행 400건의 첫 미해결 항목은 `permission_boundary`입니다. 유한 동작 확인과 실행 권한의 관측은 각각의 항목에 남습니다.
 
-- 임의의 프로그램을 자동으로 개선하고 채택하는 완성된 언어.
-- 독립 사용자가 실제 업무에서 확인한 외부 효용.
-- 동일 비교 조건에서 입증된 일반적인 속도·메모리 개선.
-- 별도 소비자라는 이유만으로 확보된 의미 모델·인증·권한의 완전한 독립성.
-- 문서에 선언된 정책과 GitHub의 실제 보호 설정이 언제나 일치한다는 보장.
+전체 데이터 분할과 열한 표현을 비교하는 [다음 프로토콜](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/04093a9/docs/full-input-all-forms-protocol-20261003.md)은 공개했습니다. 이 페이지에서는 계획된 호출 수를 완료된 결과에 합산하지 않습니다.
 
-현재는 새 지표 수를 늘리기보다, 문제 관측에서 다음 실행까지의 작은 연결을 닫고 그 경계를 유지하는 데 집중합니다.
+## 검증과 변경 반영
 
-## 과거 상태가 필요하다면
+#1158은 [CI 37075742362](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37075742362)의 여섯 필수 검사와 증거 묶음을 통과했습니다. 별도 [구현 후속 버전 호환성 관측](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37075587369)은 고정된 과거 버전과의 비교가 구현 변경 외의 범위를 포함해 `AXIS_MISMATCH`로 실패했습니다. 해당 실패도 기록에 남아 있습니다.
 
-[개편 직전 상태 문서](https://github.com/kimjooyoon/meta-ontology-go/wiki/Archive-Status-2026-09-13)와 [보관 기록](https://github.com/kimjooyoon/meta-ontology-go/wiki/Archive)을 참고하세요. 과거의 OPEN·실패·진행 수치를 현재 상태로 덮어쓰거나 재사용하지 않습니다.
+현재 main 보호 규칙은 여섯 필수 CI와 승인 리뷰 0건으로 확인했습니다. Guardian은 필수 체크에 없습니다. 변경의 수락 여부는 소스에 결속된 검사와 관측으로 다룹니다. [기여 절차](Governance-and-Contributing).
+
+[이전 2026-09-13 상태](Archive-Status-2026-09-13-1427) · [전체 보관 기록](Archive) · [문서 홈](Home)

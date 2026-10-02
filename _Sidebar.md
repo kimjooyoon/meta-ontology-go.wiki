@@ -1,41 +1,42 @@
-## Gooo 문서
+## Gooo
 
-[문서 홈](https://github.com/kimjooyoon/meta-ontology-go/wiki/)
+- [문서 홈](Home)
+- [현재 상태와 지원 범위](Current-Status)
 
 ### 배우기
 
-- [1. 시작하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Getting-Started)
-- [2. 언어 둘러보기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Language-Tour)
-- [3. 사용 흐름](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo)
-- [실험: 고정 목표로 정책 선택](https://github.com/kimjooyoon/meta-ontology-go/wiki/Frozen-Goal-Selection)
-- [실습: Gooo로 오류 처리 코드 생성](https://github.com/kimjooyoon/meta-ontology-go/wiki/Compiler-Generated-Repairs)
-- [Gooo 수정 프로그램 작성하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Writing-a-Repair-Program)
-- [수정 활동 연결하기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Composing-Repair-Activities)
-- [4. 원리와 경계](https://github.com/kimjooyoon/meta-ontology-go/wiki/Principles-and-Boundaries)
+- [시작하기](Getting-Started)
+- [언어 둘러보기](Language-Tour)
+- [사용 흐름](Working-with-Gooo)
+- [작은 모델과 메타프로그래밍](Models-and-Metaprogramming)
+- [지표와 증거](Metrics-and-Evidence)
+- [참고하고 감사하는 연구](Research-Connections)
 
-### 이해하고 기여하기
+### 직접 다뤄 보기
 
-- [5. Provenance와 결정](https://github.com/kimjooyoon/meta-ontology-go/wiki/Provenance-and-Decisions)
-- [6. 거버넌스와 기여](https://github.com/kimjooyoon/meta-ontology-go/wiki/Governance-and-Contributing)
-- [7. 개발자 경험 설계](https://github.com/kimjooyoon/meta-ontology-go/wiki/Design-and-Developer-Experience)
-- [8. 용어와 참고 자료](https://github.com/kimjooyoon/meta-ontology-go/wiki/Glossary-and-Reference)
+- [고정 목표로 정책 선택](Frozen-Goal-Selection)
+- [오류 처리 코드 생성](Compiler-Generated-Repairs)
+- [수정 프로그램 작성](Writing-a-Repair-Program)
+- [수정 활동 연결](Composing-Repair-Activities)
+- [생성한 수정안 적용](Adopting-a-Generated-Repair)
 
-### 근거 찾아보기
+### 원리와 개발
 
-- [지표와 증거](https://github.com/kimjooyoon/meta-ontology-go/wiki/Metrics-and-Evidence)
-- [현재 상태와 지원 범위](https://github.com/kimjooyoon/meta-ontology-go/wiki/Current-Status)
-- [과거 기록](https://github.com/kimjooyoon/meta-ontology-go/wiki/Archive)
-- [GitHub Actions](https://github.com/kimjooyoon/meta-ontology-go/actions)
-- [소스 저장소](https://github.com/kimjooyoon/meta-ontology-go)
-- [공개 배포물](https://github.com/kimjooyoon/meta-ontology-go/releases)
-
-## 검증 결과 읽기
-
-- [문법 오류와 UNKNOWN 읽기](Reading-Syntax-Failures)
-- [테스트·실행 비용·증거 재사용](https://github.com/kimjooyoon/meta-ontology-go/wiki/Testing-and-Reuse)
-
+- [원리와 경계](Principles-and-Boundaries)
+- [Provenance와 결정](Provenance-and-Decisions)
+- [거버넌스와 기여](Governance-and-Contributing)
+- [개발자 경험 설계](Design-and-Developer-Experience)
+- [용어와 참고 자료](Glossary-and-Reference)
+- [문법 오류와 UNKNOWN](Reading-Syntax-Failures)
+- [테스트·실행 비용·재사용](Testing-and-Reuse)
 - [코드 변환과 효과](Source-Transformations)
+- [과거 기록](Archive)
 
-### 생성 결과의 적용
+### 공개 코드와 모델
 
-- [생성한 수정안을 실제 동작으로 연결하기](Adopting-a-Generated-Repair)
+- [언어 저장소](https://github.com/kimjooyoon/meta-ontology-go)
+- [Go 추론 SDK](https://github.com/kimjooyoon/gooo-decision-runtime)
+- [학습·실험·원본 증거](https://github.com/kimjooyoon/gooo-neural-decision-experiments)
+- [Hugging Face 모델](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1)
+- [Actions](https://github.com/kimjooyoon/meta-ontology-go/actions)
+- [컴파일러 배포물](https://github.com/kimjooyoon/meta-ontology-go/releases)

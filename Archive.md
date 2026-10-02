@@ -6,6 +6,7 @@
 
 ## 날짜가 고정된 기록
 
+- [2026-09-13 14:27 KST 상태 원문](Archive-Status-2026-09-13-1427)
 - [2026-09-11 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Status-2026-09-11)
 - [2026-09-11 실제 CI와 근거의 경계](https://github.com/kimjooyoon/meta-ontology-go/wiki/CI-Evidence-Boundaries-2026-09-11)
 - [2026-09-11 언어 지표 지도](https://github.com/kimjooyoon/meta-ontology-go/wiki/Language-Metric-Atlas-2026-09-11)
@@ -15,7 +16,16 @@
 - [개편 직전 지표·증거 원문](https://github.com/kimjooyoon/meta-ontology-go/wiki/Archive-Metrics-2026-09-13)
 - [개편 직전 상태 원문](https://github.com/kimjooyoon/meta-ontology-go/wiki/Archive-Status-2026-09-13)
 
-## 이번 문서 개편의 결정
+## 2026-10-03 문서 갱신
+
+홈·시작하기·언어 안내·현재 상태·지표·기여 절차를 현재 소스에 맞추고,
+작은 모델과 메타프로그래밍, 참고 연구 페이지를 추가했습니다.
+기준 소스는 `75b2b7d`, 최신 통합 실험의 관측 소스는 `e461c1d`입니다.
+이전 Current Status 원문은 위의 14:27 KST 기록으로 보존했습니다.
+구현 결과는 연구 저장소와 Hugging Face의 원본 증거로 연결하고,
+새 실험의 계획과 완료된 관측을 구분했습니다.
+
+## 2026-09-13 문서 개편의 결정
 
 | 항목 | 기록 |
 | --- | --- |
