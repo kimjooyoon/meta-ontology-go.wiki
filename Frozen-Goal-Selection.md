@@ -1,5 +1,10 @@
 # 실험: 고정된 목표로 정책 후보 선택하기
 
+2026-10-03 안내: 아래 예제와 관측은 각 절에 고정된 소스·도구체인을 기준으로
+읽습니다. 최신 바디 생성과 자체 소형 모델의 흐름은
+[모델과 메타프로그래밍](Models-and-Metaprogramming), 지금 사용할 버전은
+[현재 상태](Current-Status)와 [시작하기](Getting-Started)에 정리했습니다.
+
 잘못된 정책을 고칠 때 후보가 자신의 합격 기준까지 고쳐 버리면, 검사를 통과해도 문제를 해결했다고 말할 수 없습니다.
 
 이 경로는 **먼저 정해 둔 Gooo 목표와 후보를 비교하고, 실제 실행도 일치할 때 그 후보를 다음 실행의 입력으로 사용**합니다. 목표는 후보와 별도 입력이며, 후보가 평가 도중 다시 정하는 값이 아닙니다.
@@ -160,4 +165,3 @@ go run ./cmd/meta-policy-compilation-witness/next-execution \
 ---
 
 [사용 흐름으로 돌아가기](https://github.com/kimjooyoon/meta-ontology-go/wiki/Working-with-Gooo) · [Provenance와 결정](https://github.com/kimjooyoon/meta-ontology-go/wiki/Provenance-and-Decisions) · [문서 홈](https://github.com/kimjooyoon/meta-ontology-go/wiki/)
-

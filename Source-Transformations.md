@@ -1,5 +1,10 @@
 # Source transformations: change structure without inventing permission
 
+2026-10-03 안내: 아래 예제와 관측은 각 절에 고정된 소스·도구체인을 기준으로
+읽습니다. 최신 바디 생성과 자체 소형 모델의 흐름은
+[모델과 메타프로그래밍](Models-and-Metaprogramming), 지금 사용할 버전은
+[현재 상태](Current-Status)와 [시작하기](Getting-Started)에 정리했습니다.
+
 Gooo aims to connect declared intent, a semantic model, generated code, and evidence about what that code does. One practical consequence is that **a proposed source transformation must explain what it preserves, not merely produce shorter code**.
 
 This page explains that boundary. It is not a claim that Gooo can safely refactor every Go program.
