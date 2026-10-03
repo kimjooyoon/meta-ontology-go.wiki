@@ -38,15 +38,33 @@
 생성→실행의 범위 변화와 재사용 때 자원 분모 4→3은 숫자상의 개선으로 계산하지 않습니다.
 [원본 실패와 수정의 재현 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/owned-runtime-comparison-20261003).
 
-### 진행 중: 바디를 여러 줄로 직접 쓰기
+### 최근 추가: 바디를 여러 줄로 직접 쓰기
 
 현재 긴 `computes` 문자열을 `\n`으로 쓰는 부담을 줄이려고 백틱 문자열을
 추가했습니다. 원본 줄바꿈·역슬래시·진단 위치를 보존하고 기존 토큰과 바디 해석에
 연결합니다. [PR #1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)의
 로컬 race/vet가 통과했고 한영·모델·결정론 8회 생성·실제 판단 4회·실제 실행 16회에서
 1,024/1,024 기대값 및 기존 생성 Go 여덟 파일의 일치를 확인했습니다.
-필수 CI와 증거를 확인하고 있으며 현재 설치본에는 아직 포함되지 않습니다.
+개발과 [main #1191](https://github.com/kimjooyoon/meta-ontology-go/pull/1191)의 필수 여섯
+검사·불변 증거를 독립 확인해 병합하고 깨끗한 main `eb8477d5`를 설치했습니다.
+설치본에서 새로 같은 1,024/1,024 기대값·생성 Go 8/8 일치와 별도 clamp 8/8을
+확인했습니다. 이번 반복 응답 77–94ms는 앞선 개발 소스의 28–33ms보다 느렸습니다.
+현재 자식 CPU 합 27.163–34.796ms와 최대 단일 자식 RSS 14.17–14.39MB도 기록했습니다.
+한국어 모델 반복에서 바디 생성은 3.591ms였고 `go version` 자식은 21.568ms였습니다.
+판단 이후의 검증·실행 비용을 나누어 줄일 근거이며, 캐시·호스트 작업이 통제되지
+않은 시간 관측도 원본 그대로 남겼습니다. [작성 안내](Writing-Multiline-Bodies).
 [실제 raw 소스·원본 실패·시간·검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/raw-body-usability-20261003).
+
+### 재현 경로의 사용성
+
+옛 실험의 두 준비 스크립트가 Go1.27.1 갱신 때 바뀌면서 고정 해시 확인에서 멈추는
+문제를 확인했습니다. 현재 파일·옛 사본·원래 freeze를 각각 결속하는 Go 도구를
+공개했습니다. 소스 해시를 붙인 로컬 실행과 Linux 기본 재현 작업은 52/52 저장
+프로그램 및 후보 93/96과 원래 컴파일 실패 세 개를 재확인했습니다.
+같은 32개 과제의 재실행이고 모델 판단은 0회입니다.
+별도 후보 재현 작업에는 같은 버전 문제와 오래된 물리 Go 버전 요구가 남아 있어
+현재 [PR #19](https://github.com/kimjooyoon/gooo-metaprogramming-experiments/pull/19)는 열려 있습니다.
+[원본·버전 결속·미측정 분모·실행법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/go-baseline-replay-20261003).
 
 ### 최근 추가: 같은 실행파일로 현재 입력 검사하기
 

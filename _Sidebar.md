@@ -15,6 +15,7 @@
 
 ### 직접 다뤄 보기
 
+- [여러 줄 바디 작성](Writing-Multiline-Bodies)
 - [파일에서 바디 조립·실행](File-Based-Body-Run)
 - [조립·실행 기록 비교](Comparing-Body-Runs)
 - [고정 목표로 정책 선택](Frozen-Goal-Selection)

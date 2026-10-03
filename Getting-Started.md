@@ -4,14 +4,14 @@
 
 ## 사용할 소스
 
-이 안내는 [`05746e4a`](https://github.com/kimjooyoon/meta-ontology-go/tree/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
+이 안내는 [`eb8477d5`](https://github.com/kimjooyoon/meta-ontology-go/tree/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach 05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5
+git switch --detach eb8477d51f58131e0dc3b7126c547bde2c5d0e5f
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
@@ -38,7 +38,7 @@ go build -o gooo ./cmd/gooo
 
 ## 1. 선언을 검사하기
 
-[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
+[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
 
 ```sh
 go run ./cmd/gooo check examples/billing/main.gooo
@@ -57,7 +57,7 @@ go run ./cmd/gooo generate examples/conformance/main.gooo --out "$out"
 
 ## 3. 조건과 할당이 있는 바디 생성하기
 
-저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
+저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
 
 ```sh
 go run ./cmd/gooo body-codegen --activity ClampBelowZero \
@@ -65,6 +65,16 @@ go run ./cmd/gooo body-codegen --activity ClampBelowZero \
 ```
 
 타입과 지원 문법을 확인한 뒤 Go 함수가 표준 출력으로 나옵니다. 원본 파일에 결과를 쓰는 작업은 호출자가 별도로 선택합니다.
+
+조건·대입을 여러 줄로 직접 작성한 예제도 바로 생성할 수 있습니다.
+
+```sh
+go run ./cmd/gooo body-codegen --activity ClampBelowZero \
+  examples/body-codegen/raw-computes.gooo.fixture
+```
+
+[전체 소스와 문자열 규칙](Writing-Multiline-Bodies)을 참고하세요. 설치본에서 이 바디를
+별도로 컴파일·실행해 int64 경계값을 포함한 8/8 기대값을 확인했습니다.
 
 모델 없이 허용된 조립 경로를 탐색하는 예제도 있습니다.
 
@@ -74,7 +84,7 @@ go run ./cmd/gooo body-codegen --json \
   --activity Combined examples/body-codegen/typed-path-compound.gooo.fixture
 ```
 
-이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/docs/three-choice-path-model.md)를 따릅니다.
+이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f/docs/three-choice-path-model.md)를 따릅니다.
 
 ## 4. 결과의 실행 범위 읽기
 
@@ -82,7 +92,7 @@ go run ./cmd/gooo body-codegen --json \
 go run ./cmd/gooo run --entry PayOrder --json examples/billing/main.gooo
 ```
 
-이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/docs/language/language-source-execution.md).
+이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f/docs/language/language-source-execution.md).
 
 ## 다음 단계
 
@@ -131,8 +141,9 @@ PATH에 둔 것입니다. `--model`을 생략하면 결정론적으로 조립합
 
 명령은 고정된 구현과 예제를 근거로 정리했습니다. 위키 갱신 자체의 관측은 문서·링크 대조이며, 코드 생성·실행 수치는 [별도의 공개 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/7cc8a38add5b184c1e36980f65b6330f21a44ff6/docs/full-input-native-results-20261003.md)에 연결합니다.
 
-이번 갱신에서는 `05746e4a`의 깨끗한 설치본으로 선언 검사, 구조 생성,
-조건 바디 생성, 단일 소스 실행과 새 파일 조립·실행을 확인했습니다.
+이번 갱신에서는 `eb8477d5`의 깨끗한 설치본으로 선언 검사, 구조 생성,
+조건 바디 생성, 단일 소스 실행과 새 파일 조립·실행을 확인했습니다. 새 raw 바디의
+1,024/1,024 기대값과 별도 clamp 8/8, 생성·실행 기록 비교도 확인했습니다.
 앞선 스트림 명령의 설치 관측은 각 절의 공개 기록에 연결했습니다.
 
 ## 생성과 실제 실행을 한 스트림에서 이어가기

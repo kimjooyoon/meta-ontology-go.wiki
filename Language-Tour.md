@@ -64,9 +64,9 @@ return (chosen + (first + second))
 ## 중간 표현과 작은 모델
 
 여러 줄 바디를 백틱 안에 직접 쓰는 [문법 수정 #1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)도
-실험하고 있습니다. 기존 이중 따옴표 형식과 같은 해석값을 생성하며 줄바꿈과
-역슬래시를 그대로 보존합니다. 로컬 실제 실행과 race/vet를 확인했고 정규 CI를
-진행합니다. [설치 상태](Current-Status) · [원본과 사용법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/raw-body-usability-20261003).
+main `eb8477d5`에 병합·설치했습니다. 기존 이중 따옴표 형식과 같은 해석값을 생성하며
+줄바꿈과 역슬래시를 그대로 보존합니다. 정규 CI·증거를 독립 확인했고 설치본의 실제
+모델·결정론 실행도 확인했습니다. [직접 작성하기](Writing-Multiline-Bodies) · [설치 상태](Current-Status).
 
 IR은 원본을 컴파일러가 다루기 쉬운 구조로 옮긴 중간 표현입니다. 조건, 변수 참조, 대입 대상과 분기를 각각 조립 가능한 부품처럼 다룹니다.
 
