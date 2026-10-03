@@ -6,11 +6,12 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`d84e73dd`](https://github.com/kimjooyoon/meta-ontology-go/commit/d84e73dd24ffaf7505022bea3f6f85fff83b4515), [#1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190) 병합 | 파일 조립·즉시 실행·owned runtime 비교에 이어 여러 줄 바디 문법 연결 |
+| 컴파일러 개발 소스 | [`384df90b`](https://github.com/kimjooyoon/meta-ontology-go/commit/384df90b742091844aa8bd30ad3a67f284dbc800), [#1192](https://github.com/kimjooyoon/meta-ontology-go/pull/1192) 병합 | 현재 Go 파일·환경을 확인하면서 첫 버전 확인을 보관하는 runtime v3 추가. 필수 여섯 검사와 독립 증거 검증 통과 |
 | 기본 브랜치·로컬 설치 | [#1191](https://github.com/kimjooyoon/meta-ontology-go/pull/1191) 병합, [`eb8477d5`](https://github.com/kimjooyoon/meta-ontology-go/commit/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f) | 필수 여섯 검사·독립 증거 검증 후 설치. 새로 8회 생성·실제 판단 4회·16회 실행에서 1,024/1,024 확인. 별도 raw clamp 8/8, 기본 명령 다섯 개와 생성/실행 비교 확인 |
 | 파일에서 바디 조립·실행 | [개발 #1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186)·[main #1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187) 병합·설치 | `gooo body-path-run`으로 이름이 다른 활동과 레시피/전체 타입 계획을 사용. 결과 저장, 반복·실행파일 재사용과 종료 상태 안내. [사용법](File-Based-Body-Run) |
 | owned runtime 결과 비교 | [개발 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)·[main #1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189) 병합·설치 | `completeness-delta`에서 정확한 부모와 v2 소유·빌드·관측 연결을 확인. 변경된 기대값·단위·분모를 보존. [명령과 읽는 순서](Comparing-Body-Runs) |
 | 여러 줄 바디 작성 | [#1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)·[#1191](https://github.com/kimjooyoon/meta-ontology-go/pull/1191) 병합·설치 | 백틱 `computes` 문자열로 조건·변수·대입 작성. 생성 Go 8/8 일치, UTF-8 오류 위치 보존. 설치 반복 응답 77–94ms와 앞선 28–33ms를 모두 기록. [작성법](Writing-Multiline-Bodies) |
+| 반복 Go 도구 확인 보관 | [개발 #1192](https://github.com/kimjooyoon/meta-ontology-go/pull/1192) 병합, [main #1193](https://github.com/kimjooyoon/meta-ontology-go/pull/1193) 검사 중 | 기존 한영 과제 반복 응답 중앙값 79.91→63.69ms, 현재 자식 CPU 31.21→13.37ms. 12,288/12,288 기대값·생성 Go 일치. 새 학습·의도 과제 0개. [사용·범위·기록 읽기](Reusing-Body-Tools) |
 | 저장된 후보·피드백 재현 | [실험 저장소 #19](https://github.com/kimjooyoon/gooo-metaprogramming-experiments/pull/19) 병합 | Go1.27.1에서 기존 52개 생성 프로그램과 원래 93/96·수정 96/96 후보를 실제 재실행. 189개 새 결과 파일 대조, 계획 96개·피드백 32묶음 결속. 로컬·Linux 통과. [실행법과 지표 읽기](Replaying-Body-Experiments) |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.20-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental) | 후보 여덟 개를 준비해 재사용하는 API 추가. 3,840회 로컬 탐색과 Linux 후속 재현에서 기존 전체 선택 기록 일치 |
