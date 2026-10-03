@@ -6,6 +6,35 @@
 
 ## 후속 실험: 16 KiB로 전체 코드 후보 판단하기
 
+### 최근 추가: 파일에서 조립하고 결과를 남기는 명령
+
+원본 Gooo·조립 계획·기대값 파일을 `gooo body-path-run`에 직접 연결했습니다.
+이름이 다른 활동, 짧은 레시피와 전체 타입 계획을 받아 바디를 생성하고 곧바로
+현재 입력을 두 번 실행합니다. 원본·생성 Go·세부 기록과 요약을 다음 요청 전에 저장합니다.
+모델을 생략하면 결정론적으로 진행합니다. [파일 실행 안내](File-Based-Body-Run).
+
+[개발 #1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186)과
+[main #1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187)의 필수 여섯 검사와
+원본 증거를 독립 확인해 병합하고, 깨끗한 main `fc854ef4`를 설치했습니다.
+한영·모델·결정론 네 조건을 두 번씩 조립해 8회 생성·실제 모델 판단 4회·실제 실행
+16회와 **1,024/1,024 유한 기대값**을 확인했습니다. 추가 학습은 0회입니다.
+한 정수 연산 가족의 128개 입력을 반복 확인한 범위이며 새로운 과제의 일반 정확도는
+별도로 관측해야 합니다. 조건 분기·변수 선택 예제도 6/6을 충족했습니다.
+
+반복 응답은 약 29–33ms였고 최초 모델 응답 496.27·474.29ms도 남겼습니다.
+반복 요청의 현재 자식 CPU 합은 8.83–10.96ms, 최대 단일 자식 RSS는 약
+14.24–14.42MB였습니다. 과거 빌드와 호스트 전체 CPU·모델 자체 메모리는 포함하지 않습니다.
+기대값을 바꾼 127/128, 모호한 원본의 0/4와 관측 뒤 4/4도 따로 보존했습니다.
+관측으로 후보가 하나가 된 경로의 실제 모델 판단은 0회입니다.
+[사용법·설치·CI·실패·시간과 자원의 모든 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-path-file-cli-20261003).
+
+실행기는 새 owned runtime v2 기록을 내지만 설치본의 `completeness-delta`는 그 형식을
+읽지 못하는 문제를 찾았습니다. [소비자 수정 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)은
+로컬 race/vet를 통과했고 기존 기록 12쌍을 비교한 뒤 같은 모델로 새로 2회 생성·4회 실행,
+256/256 기대값을 확인했습니다. 현재 CI·증거·병합을 진행하고 있습니다.
+생성→실행의 범위 변화와 재사용 때 자원 분모 4→3은 숫자상의 개선으로 계산하지 않습니다.
+[원본 실패와 수정의 재현 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/owned-runtime-comparison-20261003).
+
 ### 최근 추가: 같은 실행파일로 현재 입력 검사하기
 
 반복 조립 뒤 매번 같은 프로그램을 빌드하는 비용을 줄였습니다. 컴파일러의

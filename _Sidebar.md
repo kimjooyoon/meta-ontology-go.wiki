@@ -15,6 +15,7 @@
 
 ### 직접 다뤄 보기
 
+- [파일에서 바디 조립·실행](File-Based-Body-Run)
 - [고정 목표로 정책 선택](Frozen-Goal-Selection)
 - [오류 처리 코드 생성](Compiler-Generated-Repairs)
 - [수정 프로그램 작성](Writing-a-Repair-Program)

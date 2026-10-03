@@ -21,6 +21,12 @@
 진행합니다. [실제 조립 과정](Models-and-Metaprogramming)과
 [실행 명령](Getting-Started)을 따라갈 수 있습니다.
 
+소스·조립 계획·기대값이 파일에 있다면 `gooo body-path-run`으로 생성과 실행을
+이어갑니다. 모델을 생략하면 같은 계획에서 결정론적으로 조립합니다.
+출력 폴더의 `summary.json`에서 요청별 충족 수·분모를 읽고,
+`run-N-generated.go`와 `run-N-runtime.json`에서 실제 코드를 확인합니다.
+[파일 실행 예제와 결과 읽는 법](File-Based-Body-Run).
+
 ## 선언에서 Go 구조를 만들고 싶습니다
 
 ```text
