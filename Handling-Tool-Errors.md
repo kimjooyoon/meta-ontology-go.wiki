@@ -1,0 +1,58 @@
+# 실행 도구 오류를 읽고 다시 실행하기
+
+2026-10-04 KST. 개발 [#1198](https://github.com/kimjooyoon/meta-ontology-go/pull/1198)은
+필수 여섯 검사·독립 소스 증거 검증 뒤 병합했습니다.
+[main #1199](https://github.com/kimjooyoon/meta-ontology-go/pull/1199)의 자체 CI를 진행합니다.
+이 문서 시점의 설치본은 앞선 main `93c6463d`이며 아래 FIFO 수정은 후보에서 확인했습니다.
+
+## 처음 실행할 때
+
+[파일 실행 안내](File-Based-Body-Run)의 원본·레시피·기대값을 준비합니다.
+`--go-bin`은 Go 실행파일 경로, `--out`은 새 결과 폴더입니다.
+`--model`에 호환되는 모델 경로를 지정하면 자체 모델로 허용된 후보를 판단합니다.
+모델 경로를 생략하면 결정론적으로 조립합니다.
+
+```sh
+gooo body-path-run --source file-body-inputs/ko-source.gooo \
+  --activity AssembleKorean --path-plan file-body-inputs/ko-recipe.json \
+  --cases file-body-inputs/cases-128.json --go-bin /path/to/go1.27.1/bin/go \
+  --repeat 2 --out fresh-results --timing
+gooo body-path-run --verify-timing --out fresh-results
+```
+
+결과는 요청별로 보관합니다. 마지막 명령은 파일 지문·구간·합계를 읽기 전용으로
+확인하며 모델 판단과 실제 바디 실행을 추가하지 않습니다.
+
+## 실패했을 때 읽는 순서
+
+| 안내·기록 | 확인할 내용 |
+| --- | --- |
+| 실행 도구를 찾지 못함 | `--go-bin`이 가리키는 파일과 실행 권한 |
+| `Go tool must be a regular executable file` | Unix 후보에서 FIFO 등 일반 파일이 아닌 도구를 거부한 결과 |
+| `native unobserved`, native 0회 | 현재 바디 실행을 관측하지 못함 |
+| 실행 오류 `0/128` | 이 공구 실패에서는 기대값 128개가 미관측; `summary.json`, runtime 오류와 종료 상태를 함께 읽음 |
+| 실제 출력과 기대값이 다름 | 원래 출력·기대값·충족 수·분모를 확인하고 다음 조립에 반영 |
+
+문제의 공구 경로를 고친 뒤 새 결과 폴더로 다시 실행합니다. 원래 실패도 남겨두면
+어디까지 진행됐는지 비교할 수 있습니다. 생성 거부·실행 오류는 종료 1, 사용법
+오류는 2입니다. 유한 기대값의 불일치가 있는 관측 완료는 0일 수 있으므로 자동화는
+`summary.json`의 상태·충족 수·분모·실제 실행 수를 함께 사용합니다.
+
+## 이번에 확인한 범위
+
+쓰기 상대가 없는 실행 권한 FIFO를 지정한 원래 프로세스는 60초를 넘어 살아
+있었습니다. 컨트롤러 중단과 후속 최소 157초 관측, 빈 출력과 입력을 보존하고
+확인한 자기 프로세스 그룹만 종료했습니다. 후보는 Unix에서 비차단으로 열고
+열린 파일 종류를 검사합니다. 실제 후보 요청은 전체 CLI **604.14ms**에 종료 1로
+끝났습니다. 요청 응답은 **7.2885ms**, 실패한 파일 해시 단계는 **0.033959ms**이며
+준비·저장 범위가 달라 각 값을 따로 읽습니다. 판단·바디 실행 0회와 128개 기대값
+미관측을 보존했습니다. 일반 파일을 가리키는 심볼릭 링크 검사도 통과했습니다.
+
+같은 장비·시간창에서 이전 main과 후보를 번갈아 사용한 96회 생성·48회 자체 모델
+판단·192회 실행은 12,288/12,288과 모든 고정 생성 Go를 유지했습니다. 재사용 응답
+중앙값은 21.54/22.07ms로 범위가 겹쳤습니다. 이번 개선은 FIFO 대기 문제의 해소와
+실패 안내입니다. 앞선 느린 관측도 보존합니다. 일반 파일시스템 지연, 다른 장비와
+새로운 의도의 동작은 각각 추가 관측이 필요합니다.
+
+[공개 원본·실패·단계·Go 수집기](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/nonregular-tool-20261004)
+· [현재 상태](Current-Status) · [시간 기록 읽기](Reading-Body-Phase-Costs).
