@@ -73,7 +73,8 @@ go run ./cmd/gooo run --entry PayOrder --json examples/billing/main.gooo
 `--path-model`을 생략하면 같은 후보와 예시에서 결정론적으로 조립합니다.
 
 반복 조립을 한 명령으로 사용하는 `gooo body-path-stream`은
-[#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180)에서 CI 검사 중입니다.
+[#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180)의 검사를 통과해 dev에 반영했습니다.
+공개 기본 브랜치 배포는 [#1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181)에서 검사 중입니다.
 해당 버전의 [실행법과 로컬 검증 결과](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-stream-cli-20261003)를
 공개했습니다. 위 안내의 고정 main 리비전에는 별도 `gooo-body-worker`가 있습니다.
 
