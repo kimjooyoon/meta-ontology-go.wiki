@@ -9,7 +9,7 @@
 | 컴파일러 개발 소스 | [`75b2b7d`](https://github.com/kimjooyoon/meta-ontology-go/commit/75b2b7d91d601d694f858e347c36eac6e34cde6f), [#1158](https://github.com/kimjooyoon/meta-ontology-go/pull/1158) 병합 | SDK v0.2.15, V3/V4 입력과 계산 규칙 지원 |
 | 기본 브랜치 반영 | [#1159](https://github.com/kimjooyoon/meta-ontology-go/pull/1159) 병합, [`fc0e99c4`](https://github.com/kimjooyoon/meta-ontology-go/commit/fc0e99c4efb12dc525d574d2c4b9b0e1101c376b) | 여섯 필수 CI와 승격 증거 확인 완료. 해당 main으로 로컬 실행 파일도 갱신 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
-| Go SDK | [v0.2.16-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.16-experimental) | 고정 배열 추론, V3/V4 로더, 실패 피드백, 후보를 구분하는 관측 입력 추천 |
+| Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
 | 추가 관측 통합 | [#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160), 실험 소스 [`2f02d244`](https://github.com/kimjooyoon/meta-ontology-go/commit/2f02d2441b8f0bc5ce3a7920918158985b9d31c1) | Gooo 기준 함수의 관측을 조립에 반영. 코드 생성 24회와 컴파일된 실행 48회 완료; 병합 상태는 PR 참조 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 

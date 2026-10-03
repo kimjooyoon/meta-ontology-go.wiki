@@ -51,6 +51,21 @@ SDK v0.2.16으로 공개했고, 컴파일러 CLI 자동 관측 연결도
 [사용법과 제한](https://github.com/kimjooyoon/meta-ontology-go/blob/2f02d2441b8f0bc5ce3a7920918158985b9d31c1/docs/path-observation-loop.md)
 · [전체 비교·원본 실행·독립 재검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/path-observation-loop-20261003).
 
+### 같은 관측 결과를 다시 계산하는 비용 줄이기
+
+[SDK v0.2.17](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental)은
+이미 얻은 출력 값을 고정 배열에 보관합니다. 기준 함수가 새 기대값을 주면 이 값으로
+후보를 걸러냅니다. 조건부 후보 네 개에서 두 번 관측을 추가했을 때 전체 재계산과
+같은 후보·추천 입력을 얻었고, 추가 평가 호출은 0회였습니다.
+
+초기 계산을 끝낸 뒤의 처리만 1,000회씩 세 번 측정했습니다. 재계산은
+58.75–72.30µs, 재사용은 1.209–1.245µs였고 재사용 경로의 연산당 할당량은
+993B였습니다. 초기 계산, 전체 코드 생성, 프로세스 메모리는 각각 따로 측정할
+범위입니다. 이 SDK 버전을 컴파일러에 연결하고 확정된 후보의 재탐색도 줄이는
+작업을 이어갑니다. 첫 관측 루프 통합 PR은 SDK v0.2.16으로 검증합니다.
+
+[측정 조건과 원본](https://github.com/kimjooyoon/gooo-decision-runtime/blob/fdea0fda3c8c2f645d8b7429b515add1a6152518/benchmarks/probe-session-20261003.md).
+
 ## 좁은 범위에서도 유용하게
 
 다음에는 연산 순서가 사라지는 특징 표현을 보완하고, 조건부 보정·범위 제한·누적 같은
