@@ -62,8 +62,15 @@
 공개했습니다. 소스 해시를 붙인 로컬 실행과 Linux 기본 재현 작업은 52/52 저장
 프로그램 및 후보 93/96과 원래 컴파일 실패 세 개를 재확인했습니다.
 같은 32개 과제의 재실행이고 모델 판단은 0회입니다.
-별도 후보 재현 작업에는 같은 버전 문제와 오래된 물리 Go 버전 요구가 남아 있어
-현재 [PR #19](https://github.com/kimjooyoon/gooo-metaprogramming-experiments/pull/19)는 열려 있습니다.
+별도 후보 재현도 Go로 연결했습니다. 원래 93/96과 수정 96/96 후보를 실제 실행하고,
+복사본에서 지운 뒤 새로 나온 189개 결과 파일이 고정 결과와 일치함을 확인했습니다.
+계획 96개와 선택 입력 피드백 32묶음을 새 실행에 결속했습니다. 지정된 정답 후보는
+선택 입력 137/137과 평가 입력 95/95를 충족하며, 각 대안의 실패도 따로 기록합니다.
+모델 판단은 0회이고 같은 32개 과제의 후보 동작을 다시 관측한 결과입니다.
+로컬 race/vet·실제 실행 및 공개 CI의 일곱 검사군 통과 뒤
+[PR #19](https://github.com/kimjooyoon/gooo-metaprogramming-experiments/pull/19)를 병합했습니다.
+[새 실행·후보별 충족 수·CI 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/go-revision2-replay-20261003).
+[두 재현 명령과 결과 읽기](Replaying-Body-Experiments).
 [원본·버전 결속·미측정 분모·실행법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/go-baseline-replay-20261003).
 
 ### 최근 추가: 같은 실행파일로 현재 입력 검사하기

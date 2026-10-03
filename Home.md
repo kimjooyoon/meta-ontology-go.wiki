@@ -6,7 +6,7 @@ Gooo는 **프로그램의 의도와 조립 규칙을 선언하고, 생성된 코
 
 설계도와 조립 작업장을 떠올리면 이해하기 쉽습니다. Gooo는 부품의 의미와 연결 규칙을 담은 설계도입니다. 작은 모델은 허용된 조립 순서를 제안합니다. 컴파일러가 타입과 구조를 확인해 Go 코드를 만들고, 실험 실행기가 빌드와 실행 결과를 기록합니다. 실패한 예시는 다음 시도에 전달됩니다.
 
-[시작하기](Getting-Started) · [여러 줄 바디 작성](Writing-Multiline-Bodies) · [파일에서 조립·실행하기](File-Based-Body-Run) · [언어 둘러보기](Language-Tour) · [작은 모델과 메타프로그래밍](Models-and-Metaprogramming) · [현재 상태](Current-Status)
+[시작하기](Getting-Started) · [여러 줄 바디 작성](Writing-Multiline-Bodies) · [파일에서 조립·실행하기](File-Based-Body-Run) · [실험 재현과 결과 읽기](Replaying-Body-Experiments) · [언어 둘러보기](Language-Tour) · [작은 모델과 메타프로그래밍](Models-and-Metaprogramming) · [현재 상태](Current-Status)
 
 ## 왜 이 연결을 만드는가
 
