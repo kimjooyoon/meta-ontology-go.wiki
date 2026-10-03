@@ -39,5 +39,6 @@
 - [Go 추론 SDK](https://github.com/kimjooyoon/gooo-decision-runtime)
 - [학습·실험·원본 증거](https://github.com/kimjooyoon/gooo-neural-decision-experiments)
 - [Hugging Face 모델](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1)
+- [전체 후보 판단기 실험](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1)
 - [Actions](https://github.com/kimjooyoon/meta-ontology-go/actions)
 - [컴파일러 배포물](https://github.com/kimjooyoon/meta-ontology-go/releases)

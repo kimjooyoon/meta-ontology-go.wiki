@@ -22,6 +22,11 @@ Ellis 외의 **DreamCoder**는 프로그램 탐색을 돕는 신경망과 재사
 
 [ConvAI Innovations의 Laya](https://huggingface.co/convaiinnovations/laya)에 상태와 선택지를 전달하는 방식으로 초기 실험을 시작했습니다. 코드 생성 경로, 실패 문맥, 언어 라우팅, 지연과 메모리를 관측하는 데 사용했습니다. 이후 모델의 역할을 Gooo의 작은 판단으로 좁혀 자체 데이터와 새로 초기화한 가중치로 학습을 이어왔습니다. [초기 Laya 실험](https://github.com/kimjooyoon/gooo-metaprogramming-lab)과 [현재 자체 모델](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1)을 함께 공개합니다.
 
+최근에는 Laya의 선택 인터페이스에 더해 [Joy의 분해 판단 연구](https://arxiv.org/abs/2609.33971)를
+참고해 전체 후보를 한 번에 점수 매기는 [별도 소형 판단기](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1)를
+학습했습니다. 16 KiB 가중치로 좁은 두 연산 조립을 다룹니다. 원본 가중치 계보와
+성공·회귀·전체 비용을 모델 카드에 연결했습니다. [최근 실측](Recent-Research-and-Next-Steps).
+
 ## 작은 가중치와 실행 비용: BitNet b1.58
 
 Ma 외의 **The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits**(2024)는 삼진 가중치 `-1, 0, 1`을 사용하는 연구입니다. 이를 참고해 Gooo 소형 모델에서도 PTQ와 QAT를 비교합니다. 현재 Go 실행기는 압축 가중치를 배열로 풀어 계산합니다. 파일 크기, 상주 텐서, 프로세스 RAM과 품질을 각각 측정합니다. [논문](https://arxiv.org/abs/2402.17764).
