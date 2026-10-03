@@ -3,8 +3,10 @@
 2026-10-04 KST. 개발 [#1198](https://github.com/kimjooyoon/meta-ontology-go/pull/1198)은
 필수 여섯 검사·독립 소스 증거 검증 뒤 병합했습니다.
 [main #1199](https://github.com/kimjooyoon/meta-ontology-go/pull/1199)도 자체 필수 검사·독립
-증거·승격 결속 후 정상 병합했습니다. 깨끗한 main `93fa2742`를 Go1.27.1로 설치하고
-FIFO·한영 모델/결정론·변수와 조건 분기 예제를 실제로 확인했습니다.
+증거·승격 결속 후 정상 병합했습니다. 그 설치 main `93fa2742`의 FIFO·한영
+모델/결정론·변수와 조건 예제 원본을 보존합니다. 후속 #1200·main #1201의 필수
+CI·독립 증거와 정상 병합 뒤 현재 main `01d21e92`를 Go1.27.1로 설치했습니다.
+같은 조건을 다시 실행하고 기대값의 미관측·실제 0점 표시를 확인했습니다.
 
 ## 처음 실행할 때
 
@@ -31,7 +33,8 @@ gooo body-path-run --verify-timing --out fresh-results
 | 실행 도구를 찾지 못함 | `--go-bin`이 가리키는 파일과 실행 권한 |
 | `Go tool must be a regular executable file` | Unix에서 FIFO 등 일반 파일이 아닌 도구를 거부한 결과 |
 | `native unobserved`, native 0회 | 현재 바디 실행을 관측하지 못함 |
-| 실행 오류 `0/128` | 이 공구 실패에서는 기대값 128개가 미관측; `summary.json`, runtime 오류와 종료 상태를 함께 읽음 |
+| `finite expectations unobserved (128 declared)` | 선언한 기대값 128개를 실행에서 관측하지 못함; `summary.json`, runtime 오류와 종료 상태를 함께 읽음 |
+| `finite expectations 0/128` | 실제 출력 128개와 재실행을 관측했으나 기대값이 모두 불일치; 원래 출력과 기대값 확인 |
 | 실제 출력과 기대값이 다름 | 원래 출력·기대값·충족 수·분모를 확인하고 다음 조립에 반영 |
 
 문제의 공구 경로를 고친 뒤 새 결과 폴더로 다시 실행합니다. 원래 실패도 남겨두면
@@ -48,7 +51,7 @@ gooo body-path-run --verify-timing --out fresh-results
 끝났습니다. 요청 응답은 **7.2885ms**, 실패한 파일 해시 단계는 **0.033959ms**이며
 준비·저장 범위가 달라 각 값을 따로 읽습니다. 판단·바디 실행 0회와 128개 기대값
 미관측을 보존했습니다. 일반 파일을 가리키는 심볼릭 링크 검사도 통과했습니다.
-새 설치본의 실제 FIFO는 전체 CLI **19.665ms**, 요청 **5.527ms**로 종료 1을
+FIFO 개선을 처음 설치한 main `93fa2742`의 실제 FIFO는 전체 CLI **19.665ms**, 요청 **5.527ms**로 종료 1을
 반환했습니다. 초기 후보와 준비·캐시 조건이 달라 두 관측을 별도로 보존합니다.
 설치본의 한영 성공 8회·실제 판단 4회·실행 16회에서 1,024/1,024와 이전 생성 Go를
 유지했습니다. 공구 조회·FIFO 실패는 각각 128개 기대값 미관측입니다.
@@ -60,4 +63,5 @@ gooo body-path-run --verify-timing --out fresh-results
 새로운 의도의 동작은 각각 추가 관측이 필요합니다.
 
 [공개 원본·실패·단계·Go 수집기](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/nonregular-tool-20261004)
+· [현재 설치의 미관측·실제 0점](Reading-Finite-Observations)
 · [현재 상태](Current-Status) · [시간 기록 읽기](Reading-Body-Phase-Costs).

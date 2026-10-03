@@ -1,9 +1,9 @@
 # 파일에서 함수 바디를 조립하고 실행하기
 
 2026-10-04. 최초 파일 실행은 개발 #1186·main #1187에서 확인했습니다.
-후속 [개발 #1198](https://github.com/kimjooyoon/meta-ontology-go/pull/1198)·
-[main #1199](https://github.com/kimjooyoon/meta-ontology-go/pull/1199)의 자체 CI·독립 증거와
-정상 병합 뒤 깨끗한 main `93fa2742`를 Go1.27.1로 설치했습니다. 아래 가장 작은
+후속 [개발 #1200](https://github.com/kimjooyoon/meta-ontology-go/pull/1200)·
+[main #1201](https://github.com/kimjooyoon/meta-ontology-go/pull/1201)의 자체 CI·독립 증거와
+정상 병합 뒤 깨끗한 main `01d21e92`를 Go1.27.1로 설치했습니다. 아래 가장 작은
 예제의 새 생성 2회·실행 4회에서 6/6과 원래 생성 Go가 일치했습니다. 한영 모델·
 결정론도 새 생성 8회·판단 4회·실행 16회에서 1,024/1,024를 유지했습니다.
 
@@ -29,6 +29,8 @@ gooo body-path-run \
 `--out`은 새 폴더 이름입니다. 이미 있는 경로를 주면 이유를 표시하고 종료합니다.
 실행 도구의 위치가 다르면 `--go-bin /path/to/go1.27.1/bin/go`를 지정합니다.
 공구 경로 오류와 미관측 기대값은 [실패와 다시 실행하기](Handling-Tool-Errors)에 설명했습니다.
+완료 `0/128`과 실행 전 `unobserved`에서 다음 작업을 고르는 법은
+[기대값과 관측 읽기](Reading-Finite-Observations)에 있습니다.
 이 예제는 변수 선택, 조건 분기와 선언 순서를 조립하는 Integer→Integer 과제입니다.
 
 ## 자체 모델로 한영 지시를 사용하기
