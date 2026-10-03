@@ -153,11 +153,21 @@ CPU는 한 코어 기준 86.78→86.53%였으며 전체 컴퓨터의 사용량 �
 조건당 세 표본이고 최초 계수 오류로 멈춘 수집 기록도 별도로 보존했습니다.
 
 [구현 PR #1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168)은 여섯 필수 검사와
-원본 증거 확인을 거쳐 dev에 병합됐습니다. [main 승격 #1169](https://github.com/kimjooyoon/meta-ontology-go/pull/1169)는 검사 중입니다.
+원본 증거 확인을 거쳐 dev에 병합됐습니다. [main 승격 #1169](https://github.com/kimjooyoon/meta-ontology-go/pull/1169)도 전체 CI와 원본 증거 확인 후 병합했고, `b506d0dd`를 로컬에 설치했습니다.
 [측정 조건·원본·독립 재검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/82afdff/publication/source-recipes-20261003)
 · [한국어 설명](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/82afdff/docs/source-recipes-20261003.ko.md).
 
 ## 좁은 범위에서도 유용하게
+
+후속 작업에서는 `return 2 - 3`처럼 선언한 입력을 읽지 않는 함수가 조립에서 막히는
+문제를 고쳤습니다. 입력은 함수의 약속으로 남기고, 본문에서 사용할지는 허용합니다.
+SDK v0.2.18을 공개했고 컴파일러 [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170)을 검사 중입니다.
+
+새 상수 과제를 자체 모델과 결정론적 경로로 각각 세 번 조립했습니다. 총 6회 생성·12회
+실행에서 36/36 기대값을 충족했습니다. 모델은 실제로 3회 호출됐고 추가 학습은 없습니다.
+생성 중앙값은 모델 미사용 9.21ms, 사용 9.73ms였고, 후보 평가는 5회에서 7회로 늘었습니다.
+이 한 과제는 결정론적 경로가 더 적은 비용으로 완성했습니다. 모델을 쓰는 위치는 이런
+실제 비용과 미해결 선택을 기준으로 정합니다. [원본과 측정 범위](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/de2b2e8/publication/constant-recipes-20261003).
 
 연산 순서를 위한 첫 보조 특징을 Go로 구현했습니다. 네 연산 조합의 한영 지시와
 네 표현 방식으로 32쌍을 만들고, 기존 자체 모델을 실제로 64회 호출했습니다.
