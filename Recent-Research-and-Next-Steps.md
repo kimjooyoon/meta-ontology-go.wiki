@@ -43,7 +43,30 @@ return value
 판단기 작업도 통과했습니다. 기존 연구 CI의 과거 산술 비교 실패는 별도로 남아 있습니다.
 새 모델은 [Hugging Face](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1)에 공개했고,
 [GitHub의 원본·소스·실행법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/8a41bb0f825dfd3f950101b33491581492c740f6/publication/order-judge-initial-20261003)에서
-따라 실행할 수 있습니다. 새 모델의 컴파일러 내부 호출과 네이티브 실행은 다음 단계입니다.
+따라 실행할 수 있습니다. 이후 SDK v0.2.19로 공개하고 컴파일러 내부 호출까지 연결했습니다.
+
+### 연결해서 실제로 생성·실행한 결과
+
+기존 새 표현·새 상수 과제 64개에서 256회 생성, 모델 판단 128회, 컴파일된 실행 512회를
+완료했습니다. 모델의 출력으로 소스에 결속된 실제 코드 후보를 고른 뒤, 결과 하나가
+나올 때마다 곧바로 빌드하고 두 번 실행했습니다. 추가 학습은 0회입니다.
+
+| 관측 | 결정론 | 모델과 동일 구조 재사용 |
+| --- | ---: | ---: |
+| 한 번 시도 후 완성 | 32/64 | 52/64 |
+| 최대 여덟 번 시도 후 완성 | 64/64 | 64/64 |
+| 최대 여덟 번 조건의 실제 후보 평가 | 96회 | 76회 |
+| 생성 명령 시간 중앙값 | 8.58ms | 9.26ms |
+| 최대 RSS 중앙값 | 17.56MiB | 18.60MiB |
+
+첫 시도의 모델 완성 수는 영어 28/32, 한국어 24/32입니다. 최대 여덟 번 조건에서는
+양쪽 모두 512/512 유한 기대값을 충족했고, 첫 시도 실패까지 합치면 1,706/2,048입니다.
+각각 새 프로세스를 띄운 관측이며, 모델 판단만의 중앙값은 2.75µs였습니다.
+한 코어 기준 생성 명령 CPU 중앙값은 88.14→92.50%입니다. 평가 횟수와 전체 지연의
+변화를 따로 보고, 이제 후보 준비·모델 로딩·기록 비용을 줄입니다.
+
+[모든 원본·실패·비용과 소스](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-native-20261003)
+· [SDK의 Linux/arm64 전체 기록 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-sdk-20261003).
 
 이 접근은 Laya의 구조화된 선택 방식과 아래 Joy 연구의 확률 분해 문제에서 출발했습니다.
 Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남기고, 실행으로 확인한 동일
@@ -61,6 +84,7 @@ Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남
 | [Meta Muse Spark 1.1](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)의 전체 작업 지연 관점 | 모델 호출뿐 아니라 조립·평가·생성·실행까지 함께 측정합니다. |
 | [Meta의 조립식 절차](https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/), 9월 2일 | 타입·허용 연산·예시를 자료로 두고, 자주 쓰는 조립법을 매개변수로 재사용합니다. |
 | [Context Language Models](https://arxiv.org/abs/2609.37725v1), 9월 29일 | 원본과 관측 이력을 보존하면서 다음 선택에 필요한 사실을 작은 작업 문맥으로 정리합니다. |
+| [Meta KernelEvolve 개발 기록](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/), 4월 2일 | 실행 비용·실패를 다음 탐색에 주고, 성공한 조립 구조를 재사용합니다. |
 
 추가 자료는 조립과 문맥 관리에 대한 설계 단서입니다. Meta의 시스템은 사람의 검토를
 포함하며, Gooo에서는 선언된 기준 함수와 실제 실행을 자동 관측의 근거로 사용합니다.

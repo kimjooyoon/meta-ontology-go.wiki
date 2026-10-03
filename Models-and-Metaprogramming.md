@@ -46,10 +46,30 @@ Gooo 원본 + 조립 계획 + 의도 + 입출력 예시
 | 공유 소형 모델 | 256→8→2 판단망을 세 결정에 재사용 | 2,072개 파라미터로 여덟 경로의 순위 구성 |
 | 전체 입력 표현 비교 | 위치 기반 표현·문장 조각 빈도, 원문·다양한 표현을 비교 | 의도 앞의 문구 민감도, 순서 손실, 양자화 후퇴 발견 |
 | SDK와 실제 생성 연결 | 계산 규칙을 명시하고 생성·빌드·실행 관측 | 플랫폼별 재현성과 전체 처리 비용을 각각 확인 |
+| 전체 후보 판단기 | 4,096 파라미터·16 KiB로 실제 두 연산의 순서와 전체 한영 의도를 비교 | 64개 학습 요청, 컴파일러 내부 판단·즉시 실행, 동일 후보 재사용 |
 
 현재 자체 모델의 계보는 Gooo 데이터와 새로 초기화한 가중치에서 시작합니다. [Laya](https://huggingface.co/convaiinnovations/laya)는 초기 구조화된 선택 실험에 사용했고, 그 경험이 지금의 선택 인터페이스를 설계하는 데 이어졌습니다.
 
 ## 모델 연결과 결정론적 진행
+
+### 전체 후보 판단기
+
+[새 모델](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1)은 소스 조립 계획의
+두 정수 연산과 세 이진 선택을 다룹니다. 모델 메타데이터와 `weights.bin`을 같은 폴더에
+두고 다음처럼 연결합니다. 파일명은 사용할 소스와 계획에 맞춰 바꿉니다.
+
+```sh
+gooo body-codegen --json --activity Compose \
+  --path-plan recipe.json --path-model model/model.json source.gooo
+```
+
+원본 소스를 확인한 뒤 모델을 한 번 호출하고, 그 순위대로 유한 예시를 평가해 Go를
+생성합니다. 전체 후보 순위와 동일 구조 생략은 `body_paths.whole_candidate_judgment`에
+기록됩니다. 이 초기 모델 경로에서는 시드·배치·피드백 옵션과 지원 범위를 벗어난 입력이
+명시적 오류로 기록됩니다. 모델 옵션을 생략하면 결정론적으로 생성합니다.
+[지원 모양·입력 한도·호출 순서](https://github.com/kimjooyoon/meta-ontology-go/blob/9f5d936f41d515ac2707308caef9c072875f3886/docs/source-path-recipes.md).
+
+### 기존 공유 판단기와 단계별 피드백
 
 모델은 명시적으로 파일을 지정해 연결합니다. 다음 명령의 파일명은 호출 형태를 설명하는 자리표시자이며, 실제 파일 묶음과 소스 결속 조건은 [사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/docs/three-choice-path-model.md)를 따릅니다.
 

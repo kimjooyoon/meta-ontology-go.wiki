@@ -9,7 +9,7 @@
 | 컴파일러 개발 소스 | [`5eaea0f5`](https://github.com/kimjooyoon/meta-ontology-go/commit/5eaea0f5bf5d96de29c63bf1726acb6c65b155fc), [#1174](https://github.com/kimjooyoon/meta-ontology-go/pull/1174) 병합 | 소스 기반 상수·연속 조건식 조립과 명시적 타입 계획 추출, SDK v0.2.18 |
 | 기본 브랜치·로컬 설치 | [#1175](https://github.com/kimjooyoon/meta-ontology-go/pull/1175) 병합, [`322ab8d0`](https://github.com/kimjooyoon/meta-ontology-go/commit/322ab8d02a3adfd4b37bcc7a7cd40dcb01dd7cf3) | 소스 결속 타입 계획 추출 반영, SDK v0.2.18. 구조 추출 48건과 기존 모델·결정론 경로의 26/26 기대값, 여덟 컴파일된 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
-| Go SDK | [v0.2.18-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.18-experimental) | 고정 배열 추론·관측 재사용에 이어, 입력을 읽지 않는 상수 바디 지원 |
+| Go SDK | [v0.2.19-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.19-experimental) | 전체 후보 판단기 추가. Linux/arm64에서 160개 요청·960회 탐색·480회 판단의 전체 기록 일치 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |
 | 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166)과 [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 병합 | dev·main의 여섯 검사와 원본 증거 확인 완료 |
@@ -18,7 +18,8 @@
 | 상수 바디 조립 | [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170)과 [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171) 병합 | `return 2 - 3` 같은 입력 미사용 함수의 조립. dev·main·로컬 설치 반영 완료 |
 | 연속 조건식 조립 | [#1172](https://github.com/kimjooyoon/meta-ontology-go/pull/1172)와 [#1173](https://github.com/kimjooyoon/meta-ontology-go/pull/1173) 병합 | 소스 조립 계획의 `else if` 지원. dev·main 전체 CI·원본 증거 확인, 로컬 설치 완료 |
 | 소스 구조를 작은 모델 입력으로 관찰 | [#1174](https://github.com/kimjooyoon/meta-ontology-go/pull/1174)와 [#1175](https://github.com/kimjooyoon/meta-ontology-go/pull/1175) 병합 | dev·main·로컬 설치 반영 완료. 48바이트 순서 표현에 이어 전체 후보 판단기 학습·공개 |
-| 전체 후보 판단기 | [gooo-order-judge-tiny-v1](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 독립 학습 4,096 파라미터·FP32 16 KiB. 실제 타입 인터프리터 탐색 완료, 새 모델의 컴파일러 내부 호출은 연결 전 |
+| 전체 후보 판단기 | [gooo-order-judge-tiny-v1](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 독립 학습 4,096 파라미터·FP32 16 KiB. 컴파일러 내부 판단으로 256회 생성·512회 실제 컴파일된 실행 완료 |
+| 전체 후보 컴파일러 연결 후보 | [#1176](https://github.com/kimjooyoon/meta-ontology-go/pull/1176), `9f5d936f` | 공개 기능 소스와 관측 완료, dev·main 승격 검사 진행 중 |
 
 ## 현재 사용할 수 있는 언어 경로
 
@@ -46,7 +47,8 @@ dev·main과 로컬 설치본에 반영됐습니다.
 
 ## 최근 확인한 진전
 
-- 전체 후보 판단기는 64개 한영 요청으로 CPU에서 400번 학습했습니다. 개발 집합 96건의 첫 선택 완성은 결정론 48건, 모델 82건입니다. 고정 가중치로 같은 기능의 후보를 재사용하면 실제 후보 평가가 144회에서 110회로 줄었습니다. 96/96 요청·768/768 유한 기대값이 충족됐고, 전체 탐색 중앙값은 322→339µs로 늘었습니다. 960회 실제 탐색과 480회 모델 판단, 모든 회귀·비용을 [공개](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/8a41bb0f825dfd3f950101b33491581492c740f6/publication/order-judge-initial-20261003)했습니다. 새 모델의 네이티브 실행 관측은 0회입니다.
+- 전체 후보 판단기는 64개 한영 요청으로 CPU에서 400번 학습했습니다. 개발 집합 96건의 첫 선택 완성은 결정론 48건, 모델 82건입니다. 고정 가중치로 같은 기능의 후보를 재사용하면 실제 후보 평가가 144회에서 110회로 줄었습니다. 96/96 요청·768/768 유한 기대값이 충족됐고, 전체 탐색 중앙값은 322→339µs로 늘었습니다. 960회 실제 탐색과 480회 모델 판단, 모든 회귀·비용을 [공개](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/8a41bb0f825dfd3f950101b33491581492c740f6/publication/order-judge-initial-20261003)했습니다.
+- 새 모델의 컴파일러 내부 연결에서는 추가 학습 없이 256회 생성·128회 판단·512회 컴파일된 실행을 완료했습니다. 기존 개발 과제 64개에서 첫 시도 완성은 결정론 32개, 모델 52개였고 최대 여덟 번 시도하면 모두 완성했습니다. 실제 후보 평가 96→76회, 생성 중앙값 8.58→9.26ms, 최대 RSS 중앙값 17.56→18.60MiB입니다. [원본과 비용·실패](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-native-20261003).
 - 네 학습 조건, 열두 FP32/PTQ/QAT 모델을 6,400회 로컬 GPU 업데이트 후 공개했습니다.
 - 같은 개발 집합의 첫 경로 전체 예시 충족 수는 FP32 대조군 113/512, 전체 문장 조각 조건 368/512였습니다.
 - 플랫폼별 계산 순위 차이 272건을 기록했고, 계산 규칙을 명시한 후 18,432개 입력 쌍의 중간값과 전체 순위를 일치시켰습니다.
