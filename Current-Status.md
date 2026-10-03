@@ -7,7 +7,7 @@
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 컴파일러 개발 소스 | [`91e86c28`](https://github.com/kimjooyoon/meta-ontology-go/commit/91e86c28fe88af0603b62649371d4ba13e6e307c), [#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160) 병합 | SDK v0.2.16, Gooo 기준 함수 관측을 조립에 반영 |
-| 기본 브랜치 반영 | [#1159](https://github.com/kimjooyoon/meta-ontology-go/pull/1159) 병합, [`fc0e99c4`](https://github.com/kimjooyoon/meta-ontology-go/commit/fc0e99c4efb12dc525d574d2c4b9b0e1101c376b) | 여섯 필수 CI와 승격 증거 확인 완료. 해당 main으로 로컬 실행 파일도 갱신 |
+| 기본 브랜치 반영 | [#1161](https://github.com/kimjooyoon/meta-ontology-go/pull/1161) 병합, [`a4f9c1c7`](https://github.com/kimjooyoon/meta-ontology-go/commit/a4f9c1c7dc350a7a4520b4256d338bf1c585b489) | 여섯 필수 CI·승격 증거 확인 완료. 해당 main 설치본에서 관측 기반 생성과 다섯 입력의 실제 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162), 실험 소스 [`87d8afae`](https://github.com/kimjooyoon/meta-ontology-go/commit/87d8afae97c22db4b5bd6e604a88fccb53af20ba) | SDK v0.2.17의 고정 배열 재사용 연결. 96회 생성·192회 실행 완료; 병합 상태는 PR 참조 |
@@ -50,7 +50,9 @@
 
 ## 검증과 변경 반영
 
-#1158은 [CI 37075742362](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37075742362)의 여섯 필수 검사와 증거 묶음을 통과했습니다. 별도 [구현 후속 버전 호환성 관측](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37075587369)은 고정된 과거 버전과의 비교가 구현 변경 외의 범위를 포함해 `AXIS_MISMATCH`로 실패했습니다. 해당 실패도 기록에 남아 있습니다.
+관측 루프의 [dev 검사 37081773326](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37081773326)과 [main 승격 검사 37083395642](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37083395642)는 여섯 필수 검사와 증거 묶음을 통과했습니다. 두 결과의 원본 증거와 소스 연결을 확인한 뒤 일반 PR 병합으로 반영했습니다.
+
+연구 저장소의 [후속 검사 37084031708](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37084031708)에는 이전 계산 방식의 플랫폼별 산술 재현 차이가 남아 있습니다. 명시적 계산 규칙을 쓰는 `separate-arithmetic-replay`는 통과했고, 과거 결과 비교 실패도 원본 로그로 보존합니다.
 
 현재 main 보호 규칙은 여섯 필수 CI와 승인 리뷰 0건으로 확인했습니다. Guardian은 필수 체크에 없습니다. 변경의 수락 여부는 소스에 결속된 검사와 관측으로 다룹니다. [기여 절차](Governance-and-Contributing).
 

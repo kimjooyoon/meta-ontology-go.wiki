@@ -24,7 +24,8 @@
 `PARTIAL`, 기대값이 없거나 관측으로도 구분되지 않으면 해당 미해결 상태를 남깁니다.
 SDK v0.2.16으로 공개했고, 컴파일러 CLI 자동 관측 연결도
 [#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160)으로 dev에 병합했습니다.
-main 반영은 [#1161](https://github.com/kimjooyoon/meta-ontology-go/pull/1161)에서 확인할 수 있습니다.
+main에도 [#1161](https://github.com/kimjooyoon/meta-ontology-go/pull/1161)로 반영했습니다.
+설치된 `a4f9c1c7` 버전에서 모델 없는 관측 기반 생성과 실제 실행을 확인했습니다.
 [코드와 실행 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/main/examples/probe-ranking).
 
 이 예제는 후보 2개를 1개로 좁혔고, 실제 main 컴파일러로 생성한 Go도 다섯 입력의
