@@ -19,6 +19,7 @@
 - [파일에서 바디 조립·실행](File-Based-Body-Run)
 - [반복 조립의 검사·실행 비용](Reusing-Body-Tools)
 - [바디 조립의 단계별 비용 읽기](Reading-Body-Phase-Costs)
+- [반복 파일 확인의 메모리 비용 읽기](Reading-Hash-Allocation)
 - [조립·실행 기록 비교](Comparing-Body-Runs)
 - [실험 재현과 결과 읽기](Replaying-Body-Experiments)
 - [모델 결과의 재현과 과거 차이](Replaying-Legacy-Arithmetic)

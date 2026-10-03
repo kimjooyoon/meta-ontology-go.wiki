@@ -6,6 +6,7 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
+| 반복 파일 해시의 할당·실패 표시 | 개발 [#1196](https://github.com/kimjooyoon/meta-ontology-go/pull/1196) 후보, 필수 CI 진행 | 32KiB 보관 배열로 재사용 해시 할당 약 33.5→0.8kB. 96회 생성·48회 판단·192회 실행, 12,288/12,288와 생성 Go 일치. 이전/후보 응답 64.13/65.88ms, 새 학습·의도 0개. [범위와 사용법](Reading-Hash-Allocation) |
 | 과거 모델 결과의 재현 | [연구 PR #1](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/1) 병합, [Linux 19개 검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37126899513) 통과 | 환경마다 18,432개 기록·24개 모델 파일 일치. 원래 101개 요약 차이·272개 순위 차이도 보존. [두 결과 읽기](Replaying-Legacy-Arithmetic) |
 | 컴파일러 개발 소스 | [`69aebdb5`](https://github.com/kimjooyoon/meta-ontology-go/commit/69aebdb5c87f1be02d5bd59c9b0e8b961dd51d56), [#1194](https://github.com/kimjooyoon/meta-ontology-go/pull/1194) 병합 | 선택적인 단계별 시간과 저장 파일 결속 읽기 추가. 필수 여섯 검사와 독립 증거 검증 통과 |
 | 바디 단계별 시간·파일 지문 | 개발 #1194·[main #1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195) 병합·설치 | `--timing`, `--verify-timing --out` 추가. 두 후보에서 192회 생성·96회 판단·384회 실행, 24,576/24,576 유한 기대값과 원래 생성 Go 일치. [구간·범위·사용법](Reading-Body-Phase-Costs) |
