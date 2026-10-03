@@ -6,11 +6,11 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`75b2b7d`](https://github.com/kimjooyoon/meta-ontology-go/commit/75b2b7d91d601d694f858e347c36eac6e34cde6f), [#1158](https://github.com/kimjooyoon/meta-ontology-go/pull/1158) 병합 | SDK v0.2.15, V3/V4 입력과 계산 규칙 지원 |
+| 컴파일러 개발 소스 | [`91e86c28`](https://github.com/kimjooyoon/meta-ontology-go/commit/91e86c28fe88af0603b62649371d4ba13e6e307c), [#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160) 병합 | SDK v0.2.16, Gooo 기준 함수 관측을 조립에 반영 |
 | 기본 브랜치 반영 | [#1159](https://github.com/kimjooyoon/meta-ontology-go/pull/1159) 병합, [`fc0e99c4`](https://github.com/kimjooyoon/meta-ontology-go/commit/fc0e99c4efb12dc525d574d2c4b9b0e1101c376b) | 여섯 필수 CI와 승격 증거 확인 완료. 해당 main으로 로컬 실행 파일도 갱신 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
-| 추가 관측 통합 | [#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160), 실험 소스 [`2f02d244`](https://github.com/kimjooyoon/meta-ontology-go/commit/2f02d2441b8f0bc5ce3a7920918158985b9d31c1) | Gooo 기준 함수의 관측을 조립에 반영. 코드 생성 24회와 컴파일된 실행 48회 완료; 병합 상태는 PR 참조 |
+| 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162), 실험 소스 [`87d8afae`](https://github.com/kimjooyoon/meta-ontology-go/commit/87d8afae97c22db4b5bd6e604a88fccb53af20ba) | SDK v0.2.17의 고정 배열 재사용 연결. 96회 생성·192회 실행 완료; 병합 상태는 PR 참조 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 
 ## 현재 사용할 수 있는 언어 경로
@@ -25,7 +25,7 @@
 | 모델 없는 실행 | 선언된 순서와 대체 경로로 결정론적 진행 | 모델 호출 수 0 |
 | 완전성 비교 | 이전·이후 관측, 미해결 항목과 회귀 비교 | `completeness-delta`와 각 결과의 명시된 범위 |
 
-[시작하기](Getting-Started) · [모델과 코드 조립](Models-and-Metaprogramming) · [고정 소스의 상세 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/75b2b7d91d601d694f858e347c36eac6e34cde6f/docs/language/body-codegen.md)
+[시작하기](Getting-Started) · [모델과 코드 조립](Models-and-Metaprogramming) · [고정 소스의 상세 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/91e86c28fe88af0603b62649371d4ba13e6e307c/docs/language/body-codegen.md)
 
 다음 개발은 [최근 연구와 작은 기능](Recent-Research-and-Next-Steps)을 따릅니다.
 학습 없이 다음 관측 입력을 고르는 Go SDK API와 컴파일러 연결을 구현했습니다.
@@ -37,6 +37,8 @@
 - 같은 개발 집합의 첫 경로 전체 예시 충족 수는 FP32 대조군 113/512, 전체 문장 조각 조건 368/512였습니다.
 - 플랫폼별 계산 순위 차이 272건을 기록했고, 계산 규칙을 명시한 후 18,432개 입력 쌍의 중간값과 전체 순위를 일치시켰습니다.
 - 컴파일러 `e461c1d`와 SDK v0.2.15로 400회 생성, 816회 모델 판단, 800회 실행을 관측했습니다. 9,600개 기대값과 192개 저장 표현 비교 쌍이 일치했습니다.
+- 최근 관측 재사용 비교에서는 자체 소형 모델을 120회 호출했고, 새 학습 없이 96회 생성과 192회 실행을 마쳤습니다. 기준 함수를 쓴 조건은 288/288 기대값을 충족했고, 모든 대조군을 포함하면 396/576입니다.
+- 재사용은 요청당 후보 평가를 33회에서 14회로 줄였습니다. 모델 연결 시 전체 생성 시간 중앙값은 9.21ms에서 9.37ms로 소폭 늘어, 전체 속도 개선은 다음 과제로 남았습니다.
 
 각 숫자의 분모, 실패한 조건과 원본 자료는 [지표와 증거](Metrics-and-Evidence)에 연결했습니다.
 
