@@ -22,11 +22,34 @@
 최대 후보 64개, 기존 예시 128개, 관측 입력 32개를 다룹니다. 출력 행렬은
 연속 배열 16 KiB이며, 모델 호출·추가 학습은 0회입니다. 제한된 후보만 봤으면
 `PARTIAL`, 기대값이 없거나 관측으로도 구분되지 않으면 해당 미해결 상태를 남깁니다.
-현재 SDK API와 예제까지 구현했으며 컴파일러 CLI의 자동 관측 연결은 후속 작업입니다.
+SDK v0.2.16으로 공개했고, 컴파일러 CLI 자동 관측 연결도
+[#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160)에 구현했습니다.
+해당 PR에서 병합·배포 상태를 확인할 수 있습니다.
 [코드와 실행 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/main/examples/probe-ranking).
 
 이 예제는 후보 2개를 1개로 좁혔고, 실제 main 컴파일러로 생성한 Go도 다섯 입력의
 실행 검사를 통과했습니다. [원본 기록과 범위](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/agile-probes-20261003)를 공개했습니다.
+
+## 컴파일러에 연결해서 본 결과
+
+새 `--path-observation` 경로는 같은 Gooo 소스의 별도 기준 함수에서 실제 결과를
+얻고, 예시를 추가한 뒤 모델 또는 결정론적 탐색으로 몸체를 조립합니다. 원래 예시와
+추가 관측을 따로 기록하며, 실제 실행 전에 후보 출력과 기준 함수 결과를 재현합니다.
+
+세 번의 뺄셈 순서를 조립하는 한 과제에서 **24회 생성, 자체 모델 판단 24회,
+컴파일된 프로그램 실행 48회**를 관측했습니다. 한영 지시와 두 번의 반복을 사용했습니다.
+기준 함수 관측을 켠 8회는 48/48 실행 기대값을 충족했습니다. 대조군까지 포함하면
+84/144이며, 원래의 예시 하나에는 모든 조건이 맞았습니다. 모델의 영어 지시는 바로
+맞는 경로를 골랐고 한국어 지시는 추가 탐색이 필요했습니다.
+
+모델을 연결한 관측 경로의 코드 생성 중앙값은 9.94 ms, 최대 RSS 중앙값은 19.08 MiB,
+프로세스 CPU는 한 코어 기준 92.37%였습니다. 관측을 끈 모델 경로는 8.58 ms였습니다.
+조건당 네 프로세스의 작은 관측이며, 컴퓨터 전체 CPU 증가량은 측정하지 않았습니다.
+이번에는 가중치 갱신 없이 완성을 도왔고, 후보를 다시 계산하는 비용이 추가됐습니다.
+다음에는 관측으로 후보가 하나로 좁혀졌을 때 계산을 재사용하는 경로를 다룹니다.
+
+[사용법과 제한](https://github.com/kimjooyoon/meta-ontology-go/blob/2f02d2441b8f0bc5ce3a7920918158985b9d31c1/docs/path-observation-loop.md)
+· [전체 비교·원본 실행·독립 재검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/path-observation-loop-20261003).
 
 ## 좁은 범위에서도 유용하게
 
