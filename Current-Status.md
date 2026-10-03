@@ -9,7 +9,8 @@
 | 컴파일러 개발 소스 | [`1ee5a528`](https://github.com/kimjooyoon/meta-ontology-go/commit/1ee5a528c0543c15e2af28a7af1b152919762145), [#1176](https://github.com/kimjooyoon/meta-ontology-go/pull/1176) 병합 | 전체 후보 판단을 소스 결속 바디 생성에 연결, SDK v0.2.19 |
 | 기본 브랜치·로컬 설치 | [#1177](https://github.com/kimjooyoon/meta-ontology-go/pull/1177) 병합, [`98701e47`](https://github.com/kimjooyoon/meta-ontology-go/commit/98701e473bc4084a422c5fa7acaa6631118779e4) | SDK v0.2.19 전체 후보 판단 연결. 새 모델·결정론 경로의 16회 생성, 32회 컴파일된 실행과 128/128 기대값 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
-| Go SDK | [v0.2.19-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.19-experimental) | 전체 후보 판단기 추가. Linux amd64와 macOS arm64에서 160개 요청·960회 탐색·480회 판단의 전체 기록 일치 |
+| Go SDK | [v0.2.20-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental) | 후보 여덟 개를 준비해 재사용하는 API 추가. 3,840회 로컬 탐색과 Linux 후속 재현에서 기존 전체 선택 기록 일치 |
+| 후보 준비 재사용의 컴파일러 연결 | [#1178](https://github.com/kimjooyoon/meta-ontology-go/pull/1178) | 소스 결속 이후 같은 계획의 후보를 재사용. PR 검사와 실제 생성·실행 비교 진행 중 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |
 | 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166)과 [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 병합 | dev·main의 여섯 검사와 원본 증거 확인 완료 |
@@ -47,6 +48,7 @@ dev·main과 로컬 설치본에 반영됐습니다.
 
 ## 최근 확인한 진전
 
+- SDK에서 전체 후보 준비를 재사용하도록 했습니다. 같은 16 KiB 모델로 추가 학습 없이 탐색 중앙값이 기존 357µs, 매번 준비하는 새 경로 244µs, 준비물 재사용 4.83µs였습니다. 이것은 SDK 구간의 비용입니다. 실제 컴파일러는 소스 결속·생성 비용까지 따로 측정하고 있습니다. [측정 범위·초기 메모리 측정 문제·모든 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-prepared-sdk-20261003).
 - 전체 후보 판단기는 64개 한영 요청으로 CPU에서 400번 학습했습니다. 개발 집합 96건의 첫 선택 완성은 결정론 48건, 모델 82건입니다. 고정 가중치로 같은 기능의 후보를 재사용하면 실제 후보 평가가 144회에서 110회로 줄었습니다. 96/96 요청·768/768 유한 기대값이 충족됐고, 전체 탐색 중앙값은 322→339µs로 늘었습니다. 960회 실제 탐색과 480회 모델 판단, 모든 회귀·비용을 [공개](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/8a41bb0f825dfd3f950101b33491581492c740f6/publication/order-judge-initial-20261003)했습니다.
 - 새 모델의 컴파일러 내부 연결에서는 추가 학습 없이 256회 생성·128회 판단·512회 컴파일된 실행을 완료했습니다. 기존 개발 과제 64개에서 첫 시도 완성은 결정론 32개, 모델 52개였고 최대 여덟 번 시도하면 모두 완성했습니다. 실제 후보 평가 96→76회, 생성 중앙값 8.58→9.26ms, 최대 RSS 중앙값 17.56→18.60MiB입니다. [원본과 비용·실패](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-native-20261003).
 - 네 학습 조건, 열두 FP32/PTQ/QAT 모델을 6,400회 로컬 GPU 업데이트 후 공개했습니다.
