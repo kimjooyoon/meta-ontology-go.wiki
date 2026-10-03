@@ -181,7 +181,8 @@ main에도 [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171)로 
 생성 중앙값은 7.96/9.23ms, 최대 RSS 중앙값은 17.45/17.91MiB였습니다.
 첫 미사용 실행에는 367.18ms가 걸렸고 원인은 분리하지 않았습니다. 모든 표본과
 시도하지 않은 7/8 조합을 공개합니다. 이 결과는 조건식 표현과 연결을 확인한 작은
-관측입니다. [PR #1172](https://github.com/kimjooyoon/meta-ontology-go/pull/1172)에서 CI를 진행하며 main 반영 전입니다.
+관측입니다. [PR #1172](https://github.com/kimjooyoon/meta-ontology-go/pull/1172)는 전체 CI와 원본 증거 확인 후 dev에 병합했습니다.
+[PR #1173](https://github.com/kimjooyoon/meta-ontology-go/pull/1173)에서 main 반영 검사를 진행합니다.
 [개발 소스·원본·재현 방법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/855ae1c318160a8134494bfb4650ea557220fe91/publication/condition-chain-recipes-20261003).
 
 별도 후속 관측에서는 8개 조합을 모두 살폈습니다. 기존 예시에서 6개가 탈락하고 2개가
