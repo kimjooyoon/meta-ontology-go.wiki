@@ -66,7 +66,14 @@ return value
 변화를 따로 보고, 이제 후보 준비·모델 로딩·기록 비용을 줄입니다.
 
 [모든 원본·실패·비용과 소스](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-native-20261003)
-· [SDK의 Linux/arm64 전체 기록 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-sdk-20261003).
+· [SDK의 Linux amd64·macOS arm64 전체 기록 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-sdk-20261003).
+
+이 연결은 [main #1177](https://github.com/kimjooyoon/meta-ontology-go/pull/1177)에 반영했습니다.
+깨끗한 설치본에서도 한영 요청 여덟 개를 모델 사용·미사용으로 생성해 32회 실행했고,
+128/128 기대값과 기존 순위·선택 결과가 일치했습니다.
+[설치 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-judge-installed-main-20261003)
+· [바로 실행할 예제](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/examples/whole-candidate-order)
+· [준비 비용을 줄이는 다음 실험 계획](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/order-preparation-protocol-20261003.ko.md).
 
 이 접근은 Laya의 구조화된 선택 방식과 아래 Joy 연구의 확률 분해 문제에서 출발했습니다.
 Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남기고, 실행으로 확인한 동일

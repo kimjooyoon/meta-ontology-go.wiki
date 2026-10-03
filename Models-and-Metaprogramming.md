@@ -67,7 +67,11 @@ gooo body-codegen --json --activity Compose \
 생성합니다. 전체 후보 순위와 동일 구조 생략은 `body_paths.whole_candidate_judgment`에
 기록됩니다. 이 초기 모델 경로에서는 시드·배치·피드백 옵션과 지원 범위를 벗어난 입력이
 명시적 오류로 기록됩니다. 모델 옵션을 생략하면 결정론적으로 생성합니다.
-[지원 모양·입력 한도·호출 순서](https://github.com/kimjooyoon/meta-ontology-go/blob/9f5d936f41d515ac2707308caef9c072875f3886/docs/source-path-recipes.md).
+[지원 모양·입력 한도·호출 순서](https://github.com/kimjooyoon/meta-ontology-go/blob/98701e473bc4084a422c5fa7acaa6631118779e4/docs/source-path-recipes.md).
+
+main `98701e47`에 반영됐으며, 설치본에서 모델 사용·미사용 양쪽의 실제 실행을
+확인했습니다. [한국어 예제의 소스·계획·명령](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/examples/whole-candidate-order)을
+그대로 실행할 수 있습니다.
 
 ### 기존 공유 판단기와 단계별 피드백
 
