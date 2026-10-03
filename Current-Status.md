@@ -6,14 +6,14 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`94e9813c`](https://github.com/kimjooyoon/meta-ontology-go/commit/94e9813c5a5d9de590e2293b26791c25a74cf6e4), [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166) 병합 | SDK v0.2.17, 관측 재사용·직접 조립 및 언어 방향 문서 갱신 |
-| 기본 브랜치 반영 | [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합, [`57dfe4ec`](https://github.com/kimjooyoon/meta-ontology-go/commit/57dfe4ec70d33675fad9824b84a675c43e2aa1bb) | 여섯 필수 CI·승격 증거 확인 완료. 깨끗한 main 빌드를 설치하고 세 경로·여섯 컴파일된 실행 확인 |
+| 컴파일러 개발 소스 | [`79e7e20c`](https://github.com/kimjooyoon/meta-ontology-go/commit/79e7e20cb348d6e3e0858c6d44798acd4a40f3ba), [#1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168) 병합 | 소스에서 짧은 조립 계획을 전개하는 기능, SDK v0.2.17 |
+| 기본 브랜치 반영 | [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 병합, [`4ca020d7`](https://github.com/kimjooyoon/meta-ontology-go/commit/4ca020d7ffc6d8b28e3633161641cbcab50ef59b) | 언어 방향 문서 반영. 설치본은 같은 실행 코드인 `57dfe4ec`; 세 경로·여섯 컴파일된 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |
-| 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166) 병합, [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 승격 중 | dev 검사와 원본 증거 확인 완료, main CI 진행 중 |
-| 소스에서 짧은 조립 계획 만들기 | [#1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168), [`3a52232d`](https://github.com/kimjooyoon/meta-ontology-go/commit/3a52232de15c3c6ccaf6489d4d8da3a42913591f) | 구현·로컬 병렬 검사·자체 모델 실측 완료, dev CI 대기 |
+| 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166)과 [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 병합 | dev·main의 여섯 검사와 원본 증거 확인 완료 |
+| 소스에서 짧은 조립 계획 만들기 | [#1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168) 병합, [#1169](https://github.com/kimjooyoon/meta-ontology-go/pull/1169) 승격 중 | dev 전체 CI·원본 증거·자체 모델 실측 완료, main CI 대기 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 
 ## 현재 사용할 수 있는 언어 경로
@@ -38,7 +38,7 @@
 최근에는 Gooo 바디에서 타입이 있는 기본 계획을 계산하고, 바꿀 위치만 짧게 지정하는
 조립 계획을 구현했습니다. 피연산자·분기·참조·대입·문장 순서를 다룹니다.
 [사용법과 현재 지원 문법](https://github.com/kimjooyoon/meta-ontology-go/blob/3a52232de15c3c6ccaf6489d4d8da3a42913591f/docs/source-path-recipes.md).
-현재 설치본에는 아직 반영되지 않은 실험 브랜치 기능입니다.
+dev에 반영됐으며 main 승격과 설치본 갱신을 진행하는 기능입니다.
 
 ## 최근 확인한 진전
 
@@ -75,5 +75,7 @@
 순서 특징을 추가한 연구 CI에서는 새 파일이 기존 계산 소스 목록에 포함돼 과거 실험과의 비교가 중단됐습니다. 실험을 독립 패키지로 옮긴 뒤 [Linux 검사 37087469678](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37087469678)의 산술 재현과 순서 관측이 통과했습니다. 18,432개 입력의 명시적 계산값·순위가 일치했고, 과거 계산 방식의 차이도 보존했습니다. [원인·수정·Linux 원본 비교](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/intent-order-isolation-20261003.md).
 
 현재 main 보호 규칙은 여섯 필수 CI와 승인 리뷰 0건으로 확인했습니다. Guardian은 필수 체크에 없습니다. 변경의 수락 여부는 소스에 결속된 검사와 관측으로 다룹니다. [기여 절차](Governance-and-Contributing).
+
+짧은 조립 계획의 [dev 검사 37089430689](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37089430689)는 전체 성공했고, 해당 소스에서 만든 검증기로 원본 증거를 확인한 뒤 병합했습니다. 공개 실측의 [Linux 재검사 37089649006](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37089649006)도 같은 검산 결과를 냈습니다. 연구 전체 실행에서는 과거 산술 재현 비교 한 건의 실패를 계속 보존합니다. 로컬 macOS의 파일 교체·소스 분할 관련 실패는 변경 전 dev에서도 재현해 별도 문제로 기록했습니다.
 
 [이전 2026-09-13 상태](Archive-Status-2026-09-13-1427) · [전체 보관 기록](Archive) · [문서 홈](Home)

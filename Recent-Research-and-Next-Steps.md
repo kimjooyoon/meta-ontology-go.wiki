@@ -152,7 +152,8 @@ Meta의 조립식 절차에서 가져온 작은 원리를 구현했습니다. `c
 CPU는 한 코어 기준 86.78→86.53%였으며 전체 컴퓨터의 사용량 증가는 측정하지 않았습니다.
 조건당 세 표본이고 최초 계수 오류로 멈춘 수집 기록도 별도로 보존했습니다.
 
-[구현 PR #1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168)은 공개 검사 중입니다.
+[구현 PR #1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168)은 여섯 필수 검사와
+원본 증거 확인을 거쳐 dev에 병합됐습니다. [main 승격 #1169](https://github.com/kimjooyoon/meta-ontology-go/pull/1169)는 검사 중입니다.
 [측정 조건·원본·독립 재검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/82afdff/publication/source-recipes-20261003)
 · [한국어 설명](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/82afdff/docs/source-recipes-20261003.ko.md).
 
