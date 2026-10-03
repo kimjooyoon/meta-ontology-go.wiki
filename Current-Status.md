@@ -7,11 +7,11 @@
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 컴파일러 개발 소스 | [`e9d1fd0f`](https://github.com/kimjooyoon/meta-ontology-go/commit/e9d1fd0f87fc1aa95756fd55293421051f6f3650), [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180) 병합 | 반복 조립 통합 명령과 후보 준비 재사용, SDK v0.2.20 |
-| 기본 브랜치·로컬 설치 | [#1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179) 병합, [`8117fbae`](https://github.com/kimjooyoon/meta-ontology-go/commit/8117fbaefac490a28e78c956bf1d40aed1372608) | SDK v0.2.20. 설치본에서 모델·결정론 경로의 16회 생성, 32회 실제 실행과 128/128 기대값 확인 |
+| 기본 브랜치·로컬 설치 | [#1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181) 병합, [`cb2892cb`](https://github.com/kimjooyoon/meta-ontology-go/commit/cb2892cb583e693190bd68f75eb4df223819f053) | SDK v0.2.20, 반복 조립 통합 명령. 설치본에서 모델·결정론 경로의 4회 생성, 8회 실제 실행과 32/32 기대값 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.20-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental) | 후보 여덟 개를 준비해 재사용하는 API 추가. 3,840회 로컬 탐색과 Linux 후속 재현에서 기존 전체 선택 기록 일치 |
 | 후보 준비 재사용의 컴파일러 연결 | [#1178](https://github.com/kimjooyoon/meta-ontology-go/pull/1178)·[#1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179) 병합 | 512회 생성·1,024회 실제 실행 비교 완료, dev·main·로컬 설치 반영 |
-| 반복 조립 명령의 사용성 | [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180) dev 병합, [main #1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181) CI 진행 중 | 기존 워커를 `gooo body-path-stream`에 연결. 별도 워커 빌드 단계 축소, 모델 생략 시 결정론 처리. 로컬 4회 생성·8회 실제 실행·32/32 기대값 확인 |
+| 반복 조립 명령의 사용성 | [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180)·[main #1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181) 병합 | `gooo body-path-stream`으로 별도 워커 빌드 단계 축소. 모델 생략 시 결정론 처리. 설치본 4회 생성·8회 실제 실행·32/32 기대값 확인, 두 번째 모델 요청의 준비물 재사용 |
 | 레시피 안의 원본 검증 재사용 | [#1182](https://github.com/kimjooyoon/meta-ontology-go/pull/1182), CI 진행 중 | 한 요청 안에서 같은 검증 결과를 사용. 512회 생성·1,024회 실행 결과 유지. 교차 측정의 전개 중앙값 0.371→0.292ms, 호출당 할당량 약 729→572KB |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |

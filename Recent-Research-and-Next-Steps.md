@@ -99,9 +99,11 @@ Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남
 `gooo body-path-stream` 명령을 추가했습니다. 별도 워커 파일을 빌드하는 단계가 줄고,
 짧은 소스 레시피를 한 줄씩 보낼 수 있습니다. 모델 옵션을 생략하면 결정론적으로
 진행합니다. 로컬에서 공개 모델로 네 개 바디를 조립해 여덟 번 실행했고 32/32 기대값이
-일치했습니다. 전체 CI를 통과해 dev에 병합했고, [main #1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181)을 검사 중입니다.
-[예제와 확인 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-stream-cli-20261003)을
-함께 공개했습니다.
+일치했습니다. dev와 [main #1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181)의
+전체 CI와 원본 증거를 확인한 뒤 병합했습니다. 깨끗한 main `cb2892cb` 설치본에서도
+같은 네 개 바디와 32/32 기대값이 일치했고, 두 번째 모델 요청은 후보 준비를
+재사용했습니다. [설치 원본과 따라 실행할 예제](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-stream-installed-main-20261003)를
+공개했습니다. 각 요청의 성공 여부는 결과의 `status`에서 읽습니다.
 
 ## 지금 가져오는 원리
 
