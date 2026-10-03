@@ -108,7 +108,7 @@ dev·main과 로컬 설치본에 반영됐습니다.
 
 연구 저장소의 [후속 검사 37084031708](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37084031708)에는 이전 계산 방식의 플랫폼별 산술 재현 차이가 남아 있습니다. 명시적 계산 규칙을 쓰는 `separate-arithmetic-replay`는 통과했고, 과거 결과 비교 실패도 원본 로그로 보존합니다.
 
-관측 재사용의 [dev 검사 37083886767](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37083886767)는 여섯 필수 검사와 독립 증거 확인을 통과한 뒤 병합했습니다. 위 표의 진행 중인 PR은 각 소스에 대한 후속 검사이며 배포 완료와 구분해 읽습니다.
+관측 재사용의 [dev 검사 37083886767](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37083886767)는 여섯 필수 검사와 독립 증거 확인을 통과한 뒤 병합했습니다. 각 검사 기록은 그 소스 시점의 근거이며, 현재 설치 소스와 새 실행 결과는 위 표에서 확인할 수 있습니다.
 
 재사용의 [main 검사 37085326320](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37085326320)도 전체 성공했습니다. 내려받은 원본 증거를 독립 확인한 뒤 일반 PR 병합으로 반영했고, 해당 main의 깨끗한 빌드에서 재사용한 관측을 재현하고 두 차례 컴파일된 실행을 완료했습니다.
 
