@@ -1,8 +1,11 @@
 # 파일에서 함수 바디를 조립하고 실행하기
 
-2026-10-03. [개발 #1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186)과
-[main #1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187)을 병합하고
-깨끗한 main `fc854ef4`를 Go 1.27.1로 설치해 아래 명령을 실행했습니다.
+2026-10-04. 최초 파일 실행은 개발 #1186·main #1187에서 확인했습니다.
+후속 [개발 #1198](https://github.com/kimjooyoon/meta-ontology-go/pull/1198)·
+[main #1199](https://github.com/kimjooyoon/meta-ontology-go/pull/1199)의 자체 CI·독립 증거와
+정상 병합 뒤 깨끗한 main `93fa2742`를 Go1.27.1로 설치했습니다. 아래 가장 작은
+예제의 새 생성 2회·실행 4회에서 6/6과 원래 생성 Go가 일치했습니다. 한영 모델·
+결정론도 새 생성 8회·판단 4회·실행 16회에서 1,024/1,024를 유지했습니다.
 
 원본 Gooo는 설계도, 레시피는 허용한 조립 순서, 기대값은 결과를 확인하는 작은
 측정표입니다. 컴파일러가 바디를 조립하면 곧바로 Go로 빌드해 현재 입력을 두 번
@@ -25,6 +28,7 @@ gooo body-path-run \
 
 `--out`은 새 폴더 이름입니다. 이미 있는 경로를 주면 이유를 표시하고 종료합니다.
 실행 도구의 위치가 다르면 `--go-bin /path/to/go1.27.1/bin/go`를 지정합니다.
+공구 경로 오류와 미관측 기대값은 [실패와 다시 실행하기](Handling-Tool-Errors)에 설명했습니다.
 이 예제는 변수 선택, 조건 분기와 선언 순서를 조립하는 Integer→Integer 과제입니다.
 
 ## 자체 모델로 한영 지시를 사용하기
