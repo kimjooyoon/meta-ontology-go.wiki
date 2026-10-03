@@ -34,7 +34,39 @@ activity ClampBelowZero(Integer) -> Integer computes "let value = input\nvalue =
 
 바디에서는 `let`으로 지역 변수를 만들고, 값을 대입하고, `if/else`에서 분기해 `return`합니다. 일반 바디 프로필은 한 개의 Integer·Boolean·Text 입력과 지원되는 결과 타입을 다룹니다. 함수 호출, 반복문, 다중 입력과 외부 효과는 이 프로필에서 거절합니다. [원본과 실행 명령](Getting-Started).
 
+## 조립 계획에서 실제 로직 선택하기
+
+`Combined` 예제의 원본은 `first = input + 2`, `second = input * 2`를 만들고
+`chosen = first`로 시작합니다. 타입 계획에서 선택할 위치와 대안을 선언하면,
+생성기는 허용된 변수 참조와 조건 분기를 조립합니다. 설치본에서 생성한 바디의 핵심은
+다음과 같습니다. 전체 Go 파일에는 안정적 ID의 생성 영역 marker도 있습니다.
+
+```go
+var first = (input + 2)
+var second = (input * 2)
+var chosen = second
+if input < 0 {
+    chosen = (chosen - 3)
+} else {
+    chosen = (chosen + 3)
+}
+return (chosen + (first + second))
+```
+
+조립 계획의 예시 입력은 -3, 0, 3이고 별도 실행 입력은 -4, 1, 4입니다.
+별도 입력에서 각각 -21, 10, 25를 확인했습니다. `Unrelated` 활동은 이 조립 대상 밖에
+있습니다. 전체 생성 파일과 기록은 [공개 설치 관측](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-path-file-cli-20261003)에 있습니다.
+
+이 예제는 모델 없이 선언된 경로와 예시를 탐색합니다. 한영 지시에서 두 연산의
+순서를 판단하는 자체 모델은 [별도 파일 예제](File-Based-Body-Run)로 연결합니다.
+소스·계획·선택·실행을 각 기록에서 추적할 수 있습니다.
+
 ## 중간 표현과 작은 모델
+
+여러 줄 바디를 백틱 안에 직접 쓰는 [문법 수정 #1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)도
+실험하고 있습니다. 기존 이중 따옴표 형식과 같은 해석값을 생성하며 줄바꿈과
+역슬래시를 그대로 보존합니다. 로컬 실제 실행과 race/vet를 확인했고 정규 CI를
+진행합니다. [설치 상태](Current-Status) · [원본과 사용법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/raw-body-usability-20261003).
 
 IR은 원본을 컴파일러가 다루기 쉬운 구조로 옮긴 중간 표현입니다. 조건, 변수 참조, 대입 대상과 분기를 각각 조립 가능한 부품처럼 다룹니다.
 

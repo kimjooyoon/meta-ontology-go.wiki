@@ -6,10 +6,11 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`92e2c017`](https://github.com/kimjooyoon/meta-ontology-go/commit/92e2c017cba1d73c1961f4f06bd454b2e4f1a5a3), [#1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186) 병합 | 소스·계획·기대값 파일에서 바디 조립·즉시 실행, 한 실행파일 보관, SDK v0.2.20 |
-| 기본 브랜치·로컬 설치 | [#1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187) 병합, [`fc854ef4`](https://github.com/kimjooyoon/meta-ontology-go/commit/fc854ef49be02644006c956c652e60cc8d1d06bf) | 필수 여섯 검사·독립 증거 검증 후 설치. 한영·모델·결정론 8회 생성, 실제 실행 16회와 1,024/1,024 유한 기대값 확인. 조건·변수 예제 6/6, 바꾼 기대값의 127/128도 보존 |
+| 컴파일러 개발 소스 | [`952e0b4b`](https://github.com/kimjooyoon/meta-ontology-go/commit/952e0b4ba534ce3733a645f4dc5660077d878531), [#1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188) 병합 | 파일 조립·즉시 실행에 이어 owned runtime v2 기록을 다음 비교의 입력으로 연결 |
+| 기본 브랜치·로컬 설치 | [#1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189) 병합, [`05746e4a`](https://github.com/kimjooyoon/meta-ontology-go/commit/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5) | 필수 여섯 검사·독립 증거 검증 후 설치. 새 모델 2회 생성·4회 실행에서 256/256, 별도 조건·변수 예제 6/6 확인. 과거 기록 18쌍의 비교 출력도 원본과 일치 |
 | 파일에서 바디 조립·실행 | [개발 #1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186)·[main #1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187) 병합·설치 | `gooo body-path-run`으로 이름이 다른 활동과 레시피/전체 타입 계획을 사용. 결과 저장, 반복·실행파일 재사용과 종료 상태 안내. [사용법](File-Based-Body-Run) |
-| owned runtime 결과 비교 수정 | [#1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188), CI 진행 | 로컬 race/vet 성공. 기존 기록 12쌍 읽기와 새 모델 2회 생성·4회 실행·256/256 기대값 확인. 현재 설치본의 v2 읽기는 아직 실패하며 원본 실패를 보존 |
+| owned runtime 결과 비교 | [개발 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)·[main #1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189) 병합·설치 | `completeness-delta`에서 정확한 부모와 v2 소유·빌드·관측 연결을 확인. 변경된 기대값·단위·분모를 보존. [명령과 읽는 순서](Comparing-Body-Runs) |
+| 여러 줄 바디 작성 | [#1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190), CI 진행 | 백틱 `computes` 문자열 추가. 로컬 race/vet 성공. 한영·모델·결정론 8회 생성·실제 판단 4회·16회 실행, 1,024/1,024 및 기존 생성 Go 8/8 일치. 현재 설치본에는 아직 포함되지 않음 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.20-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental) | 후보 여덟 개를 준비해 재사용하는 API 추가. 3,840회 로컬 탐색과 Linux 후속 재현에서 기존 전체 선택 기록 일치 |
 | 후보 준비 재사용의 컴파일러 연결 | [#1178](https://github.com/kimjooyoon/meta-ontology-go/pull/1178)·[#1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179) 병합 | 512회 생성·1,024회 실제 실행 비교 완료, dev·main·로컬 설치 반영 |

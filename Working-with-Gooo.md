@@ -27,6 +27,10 @@
 `run-N-generated.go`와 `run-N-runtime.json`에서 실제 코드를 확인합니다.
 [파일 실행 예제와 결과 읽는 법](File-Based-Body-Run).
 
+이전 생성·실행 기록을 다음 입력으로 사용할 때에는
+`gooo completeness-delta --before ... --after ...`로 같은 조건의 충족 수와
+변경된 기대값·단위·분모를 읽습니다. [실제 명령과 읽는 순서](Comparing-Body-Runs).
+
 ## 선언에서 Go 구조를 만들고 싶습니다
 
 ```text

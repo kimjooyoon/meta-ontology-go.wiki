@@ -4,14 +4,14 @@
 
 ## 사용할 소스
 
-이 안내는 [`fc854ef4`](https://github.com/kimjooyoon/meta-ontology-go/tree/fc854ef49be02644006c956c652e60cc8d1d06bf)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/fc854ef49be02644006c956c652e60cc8d1d06bf/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
+이 안내는 [`05746e4a`](https://github.com/kimjooyoon/meta-ontology-go/tree/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach fc854ef49be02644006c956c652e60cc8d1d06bf
+git switch --detach 05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
@@ -38,7 +38,7 @@ go build -o gooo ./cmd/gooo
 
 ## 1. 선언을 검사하기
 
-[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/fc854ef49be02644006c956c652e60cc8d1d06bf/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
+[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
 
 ```sh
 go run ./cmd/gooo check examples/billing/main.gooo
@@ -57,7 +57,7 @@ go run ./cmd/gooo generate examples/conformance/main.gooo --out "$out"
 
 ## 3. 조건과 할당이 있는 바디 생성하기
 
-저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/fc854ef49be02644006c956c652e60cc8d1d06bf/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
+저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
 
 ```sh
 go run ./cmd/gooo body-codegen --activity ClampBelowZero \
@@ -74,7 +74,7 @@ go run ./cmd/gooo body-codegen --json \
   --activity Combined examples/body-codegen/typed-path-compound.gooo.fixture
 ```
 
-이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/fc854ef49be02644006c956c652e60cc8d1d06bf/docs/three-choice-path-model.md)를 따릅니다.
+이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/docs/three-choice-path-model.md)를 따릅니다.
 
 ## 4. 결과의 실행 범위 읽기
 
@@ -82,7 +82,7 @@ go run ./cmd/gooo body-codegen --json \
 go run ./cmd/gooo run --entry PayOrder --json examples/billing/main.gooo
 ```
 
-이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/fc854ef49be02644006c956c652e60cc8d1d06bf/docs/language/language-source-execution.md).
+이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/05746e4ae712cfcdcc22aa9fb463d0c88ee90dd5/docs/language/language-source-execution.md).
 
 ## 다음 단계
 
@@ -131,7 +131,7 @@ PATH에 둔 것입니다. `--model`을 생략하면 결정론적으로 조립합
 
 명령은 고정된 구현과 예제를 근거로 정리했습니다. 위키 갱신 자체의 관측은 문서·링크 대조이며, 코드 생성·실행 수치는 [별도의 공개 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/7cc8a38add5b184c1e36980f65b6330f21a44ff6/docs/full-input-native-results-20261003.md)에 연결합니다.
 
-이번 갱신에서는 `fc854ef4`의 깨끗한 설치본으로 선언 검사, 구조 생성,
+이번 갱신에서는 `05746e4a`의 깨끗한 설치본으로 선언 검사, 구조 생성,
 조건 바디 생성, 단일 소스 실행과 새 파일 조립·실행을 확인했습니다.
 앞선 스트림 명령의 설치 관측은 각 절의 공개 기록에 연결했습니다.
 

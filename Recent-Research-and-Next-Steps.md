@@ -31,9 +31,22 @@
 실행기는 새 owned runtime v2 기록을 내지만 설치본의 `completeness-delta`는 그 형식을
 읽지 못하는 문제를 찾았습니다. [소비자 수정 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)은
 로컬 race/vet를 통과했고 기존 기록 12쌍을 비교한 뒤 같은 모델로 새로 2회 생성·4회 실행,
-256/256 기대값을 확인했습니다. 현재 CI·증거·병합을 진행하고 있습니다.
+256/256 기대값을 확인했습니다. 개발과 [main #1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189)의
+필수 여섯 검사·원본 증거를 독립 확인해 병합하고 깨끗한 main `05746e4a`를 설치했습니다.
+설치본에서도 같은 모델로 새로 256/256 기대값과 별도 조건·변수 예제 6/6을 확인했습니다.
+과거 설치 기록 18쌍은 수정 후보와 바이트 단위로 같은 비교 결과를 냈습니다.
 생성→실행의 범위 변화와 재사용 때 자원 분모 4→3은 숫자상의 개선으로 계산하지 않습니다.
 [원본 실패와 수정의 재현 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/owned-runtime-comparison-20261003).
+
+### 진행 중: 바디를 여러 줄로 직접 쓰기
+
+현재 긴 `computes` 문자열을 `\n`으로 쓰는 부담을 줄이려고 백틱 문자열을
+추가했습니다. 원본 줄바꿈·역슬래시·진단 위치를 보존하고 기존 토큰과 바디 해석에
+연결합니다. [PR #1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)의
+로컬 race/vet가 통과했고 한영·모델·결정론 8회 생성·실제 판단 4회·실제 실행 16회에서
+1,024/1,024 기대값 및 기존 생성 Go 여덟 파일의 일치를 확인했습니다.
+필수 CI와 증거를 확인하고 있으며 현재 설치본에는 아직 포함되지 않습니다.
+[실제 raw 소스·원본 실패·시간·검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/raw-body-usability-20261003).
 
 ### 최근 추가: 같은 실행파일로 현재 입력 검사하기
 

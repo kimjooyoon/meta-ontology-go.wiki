@@ -81,9 +81,10 @@ CI 문맥을 사용하는 피드백에는 지원 모델, `step_attempts`, `feedb
 옵션을 거부합니다. 원본 확인과 실제 실행은 현재 요청에서 수행합니다.
 
 지원 범위는 순수 Integer→Integer 바디, 실행 입력 1..128개, 순차 반복 1..16회입니다.
-`completeness-delta`가 owned runtime v2를 읽는 [소비자 수정 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)은
-CI를 진행하고 있습니다. 지금 설치본에서는 원본 실행 기록과 `summary.json`에서
-각 분자·분모를 읽습니다.
+owned runtime v2를 읽는 소비자 수정은 [main #1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189)에
+병합해 main `05746e4a`로 설치했습니다. 저장한 생성·실행 파일을
+`completeness-delta --before ... --after ...`에 전달할 수 있습니다.
+[비교 명령과 결과 읽기](Comparing-Body-Runs).
 
 ## 설치본에서 확인한 범위
 
