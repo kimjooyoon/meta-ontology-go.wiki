@@ -82,6 +82,22 @@ Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남
 
 ## 지금 가져오는 원리
 
+### 준비한 후보의 실제 재사용
+
+SDK v0.2.20은 합법적인 후보 여덟 개와 모델 지문을 준비해 보관합니다. 컴파일러는 소스를
+매번 읽고 계획과 연결한 뒤, 같은 계획일 때 그 준비물을 씁니다. 모델 판단과 현재 예시의
+평가는 매번 새로 합니다. 마치 같은 부품용 작업대를 다음 공작물에도 쓰는 방식입니다.
+
+추가 학습 없이 512회 생성·512회 판단·1,024회 컴파일된 실행을 관측했습니다. 두 번째
+API 호출의 생성 중앙값은 1.02→0.69ms, 계획 읽기·모델 준비를 합치면 2.22→1.63ms였습니다.
+기존의 전체 선택과 실제 결과가 같았고, 예산 한 번에서의 미완성도 남겼습니다. 새 프로세스를
+띄운 과거 CLI 비용과 직접 비교하지 않습니다. 다음 비용 후보는 약 0.85ms가 드는 반복
+소스·조립 계획 전개입니다. 문법과 소스가 바뀌었는지 확인하는 비용을 함께 봐야 합니다.
+
+[원본·실패·재현법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-prepared-native-20261003)
+· [공개 SDK](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental)
+· [진행 중인 컴파일러 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1178).
+
 | 단서 | Gooo에서 할 일 |
 | --- | --- |
 | [Laya](https://huggingface.co/convaiinnovations/laya)의 구조화된 판단 | 조건·연산·변수처럼 좁은 선택지에 모델을 사용합니다. |
