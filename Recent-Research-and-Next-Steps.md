@@ -161,13 +161,34 @@ CPU는 한 코어 기준 86.78→86.53%였으며 전체 컴퓨터의 사용량 �
 
 후속 작업에서는 `return 2 - 3`처럼 선언한 입력을 읽지 않는 함수가 조립에서 막히는
 문제를 고쳤습니다. 입력은 함수의 약속으로 남기고, 본문에서 사용할지는 허용합니다.
-SDK v0.2.18을 공개했고 컴파일러 [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170)을 검사 중입니다.
+SDK v0.2.18을 공개했고 컴파일러 [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170)을 dev에 병합했습니다.
+main에도 [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171)로 병합했고,
+`729482ed`를 로컬에 설치한 뒤 두 경로의 12/12 기대값과 네 실행을 확인했습니다.
 
 새 상수 과제를 자체 모델과 결정론적 경로로 각각 세 번 조립했습니다. 총 6회 생성·12회
 실행에서 36/36 기대값을 충족했습니다. 모델은 실제로 3회 호출됐고 추가 학습은 없습니다.
 생성 중앙값은 모델 미사용 9.21ms, 사용 9.73ms였고, 후보 평가는 5회에서 7회로 늘었습니다.
 이 한 과제는 결정론적 경로가 더 적은 비용으로 완성했습니다. 모델을 쓰는 위치는 이런
 실제 비용과 미해결 선택을 기준으로 정합니다. [원본과 측정 범위](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/de2b2e8/publication/constant-recipes-20261003).
+
+이어 `else if`를 짧은 조립 계획에 넣을 때 막히던 부분을 고쳤습니다. 다음 조건을
+이전 조건의 else 안에 담아 기존 분기 구조로 조립합니다. 조건의 순서와 변수 범위를
+유지하며, SDK나 모델 크기를 늘리지 않았습니다. 예를 들어 “음수는 0, 10 미만은
+입력 그대로, 그 이상은 10”이라는 세 구간을 하나의 Gooo 바디로 표현할 수 있습니다.
+
+한 범위 제한 함수의 6회 생성·12회 실행에서 42/42 기대값을 충족했습니다. 모델은
+실제로 3회 판단했고, 양쪽 경로 모두 첫 후보로 완성했습니다. 모델 미사용/사용의
+생성 중앙값은 7.96/9.23ms, 최대 RSS 중앙값은 17.45/17.91MiB였습니다.
+첫 미사용 실행에는 367.18ms가 걸렸고 원인은 분리하지 않았습니다. 모든 표본과
+시도하지 않은 7/8 조합을 공개합니다. 이 결과는 조건식 표현과 연결을 확인한 작은
+관측입니다. [PR #1172](https://github.com/kimjooyoon/meta-ontology-go/pull/1172)에서 CI를 진행하며 main 반영 전입니다.
+[개발 소스·원본·재현 방법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/855ae1c318160a8134494bfb4650ea557220fe91/publication/condition-chain-recipes-20261003).
+
+별도 후속 관측에서는 8개 조합을 모두 살폈습니다. 기존 예시에서 6개가 탈락하고 2개가
+남았으며, 준비한 7개 입력으로도 둘을 구별하지 못했습니다. 컴파일러는 `AMBIGUOUS`를
+기록한 채 조립을 이어갔고, 두 생성 결과의 14/14 실행 기대값은 일치했습니다.
+기능을 충족한 정도와 경로를 하나로 확정한 정도를 별도로 읽을 수 있습니다.
+이 관측에는 요청마다 후보 평가 38회가 추가됐습니다. [모든 후보 관측과 비용 범위](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/72775fbc48bcbbd99cbe3de6973dd470bfe5db7a/publication/condition-chain-observation-20261003).
 
 연산 순서를 위한 첫 보조 특징을 Go로 구현했습니다. 네 연산 조합의 한영 지시와
 네 표현 방식으로 32쌍을 만들고, 기존 자체 모델을 실제로 64회 호출했습니다.

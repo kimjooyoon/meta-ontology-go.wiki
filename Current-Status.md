@@ -6,8 +6,8 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`79e7e20c`](https://github.com/kimjooyoon/meta-ontology-go/commit/79e7e20cb348d6e3e0858c6d44798acd4a40f3ba), [#1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168) 병합 | 소스에서 짧은 조립 계획을 전개하는 기능, SDK v0.2.17 |
-| 기본 브랜치·로컬 설치 | [#1169](https://github.com/kimjooyoon/meta-ontology-go/pull/1169) 병합, [`b506d0dd`](https://github.com/kimjooyoon/meta-ontology-go/commit/b506d0dd9f2062a5f81b381f2759e7c11b46fa3a) | 소스 기반 조립 계획 반영. 모델·결정론·직접 조립의 같은 코드, 18/18 기대값과 여섯 컴파일된 실행 확인 |
+| 컴파일러 개발 소스 | [`c06d2528`](https://github.com/kimjooyoon/meta-ontology-go/commit/c06d2528c04dbb5f3fc0743840177dbae1ece2c8), [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170) 병합 | 소스 기반 조립 계획에서 상수 바디 지원, SDK v0.2.18 |
+| 기본 브랜치·로컬 설치 | [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171) 병합, [`729482ed`](https://github.com/kimjooyoon/meta-ontology-go/commit/729482ed6ff6c3fd2a5664db415ced48e14e122b) | 상수 바디 조립 반영, SDK v0.2.18. 모델·결정론 경로의 같은 코드, 12/12 기대값과 네 컴파일된 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.18-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.18-experimental) | 고정 배열 추론·관측 재사용에 이어, 입력을 읽지 않는 상수 바디 지원 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
@@ -15,7 +15,8 @@
 | 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166)과 [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 병합 | dev·main의 여섯 검사와 원본 증거 확인 완료 |
 | 소스에서 짧은 조립 계획 만들기 | [#1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168)와 [#1169](https://github.com/kimjooyoon/meta-ontology-go/pull/1169) 병합 | dev·main 전체 CI·원본 증거 확인, 로컬 설치 완료 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
-| 상수 바디 조립 | [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170) 검사 중, SDK v0.2.18 공개 | `return 2 - 3` 같은 입력 미사용 함수의 조립, 자체 모델·결정론적 실행 실측 완료 |
+| 상수 바디 조립 | [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170)과 [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171) 병합 | `return 2 - 3` 같은 입력 미사용 함수의 조립. dev·main·로컬 설치 반영 완료 |
+| 연속 조건식 조립 | [`bf51d65a`](https://github.com/kimjooyoon/meta-ontology-go/commit/bf51d65ab5e21f9ef662fcc5a7f64a87d9bea9c3), [#1172](https://github.com/kimjooyoon/meta-ontology-go/pull/1172) 검사 중 | 소스 조립 계획의 `else if` 지원. 로컬 회귀 검사와 실측 완료, main 반영 전 |
 
 ## 현재 사용할 수 있는 언어 경로
 
@@ -53,6 +54,7 @@ dev·main과 로컬 설치본에 반영됐습니다.
 - 순서 표현 사전 실험에서는 기존 V4가 같은 특징으로 만들던 32쌍을 128바이트 절 연결 배열로 구별했습니다. 기존 V3 위치 표현도 이 쌍들을 구별하며, 새 배열에는 반복 순서 충돌이 남습니다. 실제 기존 모델 호출은 64회였고 새 특징의 학습은 아직 진행하지 않았습니다.
 - 짧은 조립 계획 실험은 24회 생성·48회 실행과 자체 모델의 공동 판단 6회를 기록했습니다. 12쌍의 전체 계획·짧은 계획은 같은 코드로 조립됐고, 압축 JSON 작성량은 약 63% 줄었습니다. 기준 함수 조건 72/72, 모든 조건 84/144의 실행 기대값을 충족했습니다. 모델 연결 생성 중앙값은 8.14→8.60ms로 늘어, 추가 전개 비용도 기록했습니다. [원본과 한계](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/82afdff/publication/source-recipes-20261003).
 - 상수 바디 후속 실험은 6회 생성·12회 실행·자체 모델 판단 3회로 36/36 기대값을 충족했습니다. 모델 사용 시 후보 평가 5→7회, 생성 중앙값 9.21→9.73ms, 최대 RSS 중앙값 17.42→19.31MiB였습니다. 이 한 과제에서는 결정론적 경로가 더 경제적이었습니다. [모든 시도와 비용](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/de2b2e8/publication/constant-recipes-20261003).
+- 연속 조건식의 범위 제한 함수는 6회 생성·12회 실행에서 42/42 기대값을 충족했습니다. 양쪽 모두 첫 후보로 완성했고 자체 모델 판단은 3회, 추가 학습은 0회였습니다. 생성 중앙값은 모델 미사용 7.96ms, 사용 9.23ms였습니다. 첫 미사용 실행의 367.18ms도 보존했으며, 한 과제에서의 결과입니다. [선택 범위와 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/855ae1c318160a8134494bfb4650ea557220fe91/publication/condition-chain-recipes-20261003).
 
 각 숫자의 분모, 실패한 조건과 원본 자료는 [지표와 증거](Metrics-and-Evidence)에 연결했습니다.
 
@@ -82,6 +84,8 @@ dev·main과 로컬 설치본에 반영됐습니다.
 
 이어진 [main 검사 37090494947](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37090494947)도 전체 성공했습니다. 원본 증거와 현재 dev·main 소스를 확인한 뒤 일반 PR 병합으로 반영했습니다. 설치본 `b506d0dd`에서 모델 사용·결정론적 탐색·관측 후 직접 조립을 실행했고, 세 경로는 같은 코드를 만들었습니다. 여섯 번의 컴파일된 실행과 18/18 기대값이 일치했습니다.
 
-상수 바디 수정 후 [연구 검사 37091072181](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37091072181)는 과거 산술 비교와 소스 지문 비교에서 실패했습니다. 후자는 6,240개 재생성 예시가 모두 같고 수정한 바디 컴파일러의 지문만 바뀐 경우였습니다. 원본을 보존하면서 새 소스 기록을 별도 버전으로 추가했고, Linux 후속 확인을 진행합니다. [정확한 차이와 비교 규칙](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/9786b59/publication/constant-body-feedback-compatibility-20261003/README.md).
+상수 바디 수정 후 [연구 검사 37091072181](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37091072181)는 과거 산술 비교와 소스 지문 비교에서 실패했습니다. 후자는 6,240개 재생성 예시가 모두 같고 수정한 바디 컴파일러의 지문만 바뀐 경우였습니다. 원본을 보존하면서 새 소스 기록을 별도 버전으로 추가했습니다. [Linux 후속 검사 37091975068](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37091975068)에서 데이터·새 기록·기존 필드 비교가 통과했고 내려받은 원본 기록도 일치했습니다. 전체 16개 작업 중 15개가 통과했으며 과거 산술 비교 실패 한 건은 남아 있습니다. [정확한 차이와 비교 규칙](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/855ae1c318160a8134494bfb4650ea557220fe91/publication/constant-body-feedback-compatibility-20261003/README.md).
+
+상수 바디의 [dev 검사 37091458491](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37091458491)과 [main 검사 37092526966](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37092526966)는 전체 성공했습니다. 각 원본 증거와 실제 소스 연결을 확인한 뒤 일반 PR 병합으로 반영했습니다. main `729482ed`의 깨끗한 빌드를 설치했고, 모델 사용·미사용 경로가 같은 코드를 생성했습니다. 네 번의 컴파일된 실행에서 12/12 기대값이 일치했습니다.
 
 [이전 2026-09-13 상태](Archive-Status-2026-09-13-1427) · [전체 보관 기록](Archive) · [문서 홈](Home)
