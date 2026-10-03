@@ -6,14 +6,15 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`f3fb6491`](https://github.com/kimjooyoon/meta-ontology-go/commit/f3fb64910eb181bf3cfb9cceb8ea1331ae008703), [#1182](https://github.com/kimjooyoon/meta-ontology-go/pull/1182) 병합 | 반복 조립 명령, 후보 준비와 레시피 원본 검증 재사용, SDK v0.2.20 |
-| 기본 브랜치·로컬 설치 | [#1183](https://github.com/kimjooyoon/meta-ontology-go/pull/1183) 병합, [`3bee55da`](https://github.com/kimjooyoon/meta-ontology-go/commit/3bee55daf8063b0daee3d543e57a528975bc63ee) | SDK v0.2.20, 반복 조립과 레시피 검증 재사용. 한영·스트림·Go 예제 24회 생성, 48회 실제 실행과 192/192 기대값 확인 |
+| 컴파일러 개발 소스 | [`da54fcb9`](https://github.com/kimjooyoon/meta-ontology-go/commit/da54fcb975dab1c48dbe7ed74d7aa0cf6450453b), [#1184](https://github.com/kimjooyoon/meta-ontology-go/pull/1184) 병합 | 반복 조립과 즉시 실행, 한 실행파일 보관, SDK v0.2.20 |
+| 기본 브랜치·로컬 설치 | [#1185](https://github.com/kimjooyoon/meta-ontology-go/pull/1185) 병합, [`8c6ec01c`](https://github.com/kimjooyoon/meta-ontology-go/commit/8c6ec01c4931186460244f3a2975013edda62325) | 필수 여섯 검사·독립 증거 검증 후 설치. 모델·결정론 4회 생성, 8회 실제 실행과 32/32 기대값 확인. 새 기대값의 미충족과 잘못된 형식도 재확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.20-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental) | 후보 여덟 개를 준비해 재사용하는 API 추가. 3,840회 로컬 탐색과 Linux 후속 재현에서 기존 전체 선택 기록 일치 |
 | 후보 준비 재사용의 컴파일러 연결 | [#1178](https://github.com/kimjooyoon/meta-ontology-go/pull/1178)·[#1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179) 병합 | 512회 생성·1,024회 실제 실행 비교 완료, dev·main·로컬 설치 반영 |
 | 반복 조립 명령의 사용성 | [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180)·[main #1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181) 병합 | `gooo body-path-stream`으로 별도 워커 빌드 단계 축소. 모델 생략 시 결정론 처리. 설치본 4회 생성·8회 실제 실행·32/32 기대값 확인, 두 번째 모델 요청의 준비물 재사용 |
 | 레시피 안의 원본 검증 재사용 | [#1182](https://github.com/kimjooyoon/meta-ontology-go/pull/1182)·[main #1183](https://github.com/kimjooyoon/meta-ontology-go/pull/1183) 병합·설치 | 한 요청 안에서 같은 검증 결과를 사용. 512회 생성·1,024회 실행 결과 유지. 교차 측정의 전개 중앙값 0.371→0.292ms, 호출당 할당량 약 729→572KB |
 | 한 명령으로 생성·실행하기 | [Go 예제와 사용법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/examples/whole-candidate-order) | 응답이 나오면 즉시 컴파일해 실행. 로컬·Linux 각각 4회 생성·8회 실제 실행과 32/32 기대값 확인, 결과와 시간 기록 보존 |
+| 실행파일 보관과 즉시 실행 | [#1184](https://github.com/kimjooyoon/meta-ontology-go/pull/1184)·[main #1185](https://github.com/kimjooyoon/meta-ontology-go/pull/1185) 병합·설치 | `--execute`, Go 예제의 `--retain-native`. 512회 생성·1,024회 실행에서 기존 미충족까지 유지. 반복 실행 관측 중앙값 294→29ms, 현재 자식 CPU 215→9.8ms. Linux 후속 32/32 기대값 확인 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |
 | 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166)과 [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 병합 | dev·main의 여섯 검사와 원본 증거 확인 완료 |

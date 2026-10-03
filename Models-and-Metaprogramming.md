@@ -112,3 +112,19 @@ gooo body-codegen --json \
 완전성은 작업 지시서의 체크 기록에 가깝습니다. 프로그램이 한 번에 완성되지 않아도, 무엇을 충족했고 무엇이 남았는지가 다음 시도로 이어질 수 있어야 합니다.
 
 [관련 연구와 감사](Research-Connections) · [현재 상태](Current-Status) · [문서 홈](Home)
+
+## 생성 직후 실행하고 같은 조립물을 다시 확인하기
+
+`body-path-stream --execute`는 새 바디가 나오면 같은 요청 안에서 실제 실행으로
+연결합니다. 요청마다 `execution_cases`로 독립 기대값을 전달합니다. 같은 조립물의
+실행파일은 하나만 보관하고, 현재 소스·계획·부모 관측과 실행파일을 다시 확인한 뒤
+현재 입력을 두 번 실행합니다. 다른 기대값을 주면 새로운 충족·미충족 결과가 남습니다.
+모델 판단 기록과 실행 관측은 부모·자식 관계로 연결하며, 실제 새 빌드와 재사용한
+원본 빌드를 구분합니다. 생성은 여러 작업으로 처리할 수 있고 실행 슬롯은 하나입니다.
+
+[Go 예제](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/examples/whole-candidate-order)의
+`--retain-native`가 이 경로를 사용합니다. `--model`을 빼도 같은 실행 관측을
+결정론적으로 얻습니다. 기존 한영 소스의 512회 생성·1,024회 실행 비교에서 결과와
+최초 실패를 유지하며 반복 실행 관측 비용을 줄였습니다.
+[원본·측정 범위와 실패](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/retained-native-execution-20261003).
+현재 지원되는 순수 Integer→Integer 바디에 적용됩니다.

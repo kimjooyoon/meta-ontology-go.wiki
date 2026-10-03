@@ -4,21 +4,21 @@
 
 ## 사용할 소스
 
-이 안내는 [`3bee55da`](https://github.com/kimjooyoon/meta-ontology-go/tree/3bee55daf8063b0daee3d543e57a528975bc63ee)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/3bee55daf8063b0daee3d543e57a528975bc63ee/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
+이 안내는 [`8c6ec01c`](https://github.com/kimjooyoon/meta-ontology-go/tree/8c6ec01c4931186460244f3a2975013edda62325)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/8c6ec01c4931186460244f3a2975013edda62325/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach 3bee55daf8063b0daee3d543e57a528975bc63ee
+git switch --detach 8c6ec01c4931186460244f3a2975013edda62325
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
 
 ## 1. 선언을 검사하기
 
-[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/3bee55daf8063b0daee3d543e57a528975bc63ee/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
+[결제 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/8c6ec01c4931186460244f3a2975013edda62325/examples/billing/main.gooo)는 주문과 결제 수단을 받아 결제 결과를 만드는 작업을 선언합니다.
 
 ```sh
 go run ./cmd/gooo check examples/billing/main.gooo
@@ -37,7 +37,7 @@ go run ./cmd/gooo generate examples/conformance/main.gooo --out "$out"
 
 ## 3. 조건과 할당이 있는 바디 생성하기
 
-저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/3bee55daf8063b0daee3d543e57a528975bc63ee/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
+저장소에 있는 [ClampBelowZero 원본](https://github.com/kimjooyoon/meta-ontology-go/blob/8c6ec01c4931186460244f3a2975013edda62325/examples/body-codegen/main.gooo.fixture)은 지역 변수, 대입과 조건 분기를 사용합니다.
 
 ```sh
 go run ./cmd/gooo body-codegen --activity ClampBelowZero \
@@ -54,7 +54,7 @@ go run ./cmd/gooo body-codegen --json \
   --activity Combined examples/body-codegen/typed-path-compound.gooo.fixture
 ```
 
-이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/3bee55daf8063b0daee3d543e57a528975bc63ee/docs/three-choice-path-model.md)를 따릅니다.
+이 경로는 계획에 선언된 후보와 유한 예시를 사용합니다. 명시적으로 `--path-model`을 추가하면 호환되는 로컬 모델을 연결할 수 있습니다. 가중치 다운로드와 파일 선택은 [모델 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/8c6ec01c4931186460244f3a2975013edda62325/docs/three-choice-path-model.md)를 따릅니다.
 
 ## 4. 결과의 실행 범위 읽기
 
@@ -62,7 +62,7 @@ go run ./cmd/gooo body-codegen --json \
 go run ./cmd/gooo run --entry PayOrder --json examples/billing/main.gooo
 ```
 
-이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/3bee55daf8063b0daee3d543e57a528975bc63ee/docs/language/language-source-execution.md).
+이 단일 소스 예제의 `DECLARATION_RESOLUTION_ONLY` 결과는 선언의 입력·출력 전이를 해석한 기록입니다. 생성된 Go를 빌드하고 실행한 관측은 별도 결과에 남습니다. [실행 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/8c6ec01c4931186460244f3a2975013edda62325/docs/language/language-source-execution.md).
 
 ## 다음 단계
 
@@ -111,6 +111,27 @@ PATH에 둔 것입니다. `--model`을 생략하면 결정론적으로 조립합
 
 명령은 고정된 구현과 예제를 근거로 정리했습니다. 위키 갱신 자체의 관측은 문서·링크 대조이며, 코드 생성·실행 수치는 [별도의 공개 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/7cc8a38add5b184c1e36980f65b6330f21a44ff6/docs/full-input-native-results-20261003.md)에 연결합니다.
 
-이번 갱신에서는 `3bee55da`의 깨끗한 설치본으로 위의 선언 검사, 구조 생성,
+이번 갱신에서는 `8c6ec01c`의 깨끗한 설치본으로 위의 선언 검사, 구조 생성,
 조건 바디 생성, 타입 경로 생성, 단일 소스 실행과 반복 조립 명령을 실행했습니다.
 각 명령의 확인 범위는 해당 절의 설명을 따릅니다.
+
+## 생성과 실제 실행을 한 스트림에서 이어가기
+
+위의 설치본과 연구 저장소에서는 다음 명령으로 실행파일도 보관할 수 있습니다.
+
+```sh
+out_root="$(mktemp -d)"
+go run ./cmd/order-example --retain-native \
+  --model publication/order-judge-initial-20261003/model.json \
+  --out "$out_root/model"
+```
+
+`--model`을 생략하면 결정론적으로 진행합니다. 같은 바디의 두 번째 요청은
+실행파일을 재사용하고 현재 입력은 새로 두 번 실행합니다. `passed/total`은 현재
+기대값의 충족 수입니다. `response_ms`는 생성·실행을 포함하고, `execution_ms`는
+그 안의 실행 구간이므로 둘을 더하지 않습니다. 원본·생성 Go·실제 결과가 폴더에 남습니다.
+
+설치본에서 모델·결정론 경로의 4회 생성·8회 실제 실행과 32/32 기대값을 확인했습니다.
+반복 응답은 약 30ms였고, 첫 모델 응답 1.27초도 함께 기록했습니다. 새 기대값에서는
+합격을 다시 계산했고 잘못된 형식은 생성 전에 거부됐습니다.
+[사용법·CI 원본·설치 지문·모든 결과](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/retained-native-execution-20261003).
