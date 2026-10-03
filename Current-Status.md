@@ -6,7 +6,7 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`9fc26347`](https://github.com/kimjooyoon/meta-ontology-go/commit/9fc2634720f0a43ca7d72bac46aacba5c77822ce), [#1178](https://github.com/kimjooyoon/meta-ontology-go/pull/1178) 병합 | 소스와 계획을 확인한 뒤 후보 준비를 재사용, SDK v0.2.20 |
+| 컴파일러 개발 소스 | [`e9d1fd0f`](https://github.com/kimjooyoon/meta-ontology-go/commit/e9d1fd0f87fc1aa95756fd55293421051f6f3650), [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180) 병합 | 반복 조립 통합 명령과 후보 준비 재사용, SDK v0.2.20 |
 | 기본 브랜치·로컬 설치 | [#1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179) 병합, [`8117fbae`](https://github.com/kimjooyoon/meta-ontology-go/commit/8117fbaefac490a28e78c956bf1d40aed1372608) | SDK v0.2.20. 설치본에서 모델·결정론 경로의 16회 생성, 32회 실제 실행과 128/128 기대값 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.20-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental) | 후보 여덟 개를 준비해 재사용하는 API 추가. 3,840회 로컬 탐색과 Linux 후속 재현에서 기존 전체 선택 기록 일치 |
