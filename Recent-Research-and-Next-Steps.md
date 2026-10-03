@@ -125,6 +125,8 @@ main에도 [#1161](https://github.com/kimjooyoon/meta-ontology-go/pull/1161)로 
 
 [구현 PR 1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)
 · [원본·모든 조건·독립 검산](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/path-observation-resolution-20261003).
+이 기능은 [PR 1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165)로 main에 반영됐고,
+`57dfe4ec` 설치본에서 새 관측·재사용·기존 탐색의 생성 및 실제 실행을 확인했습니다.
 가중치 갱신 없이 작은 계약을 마치는 비용을 줄였습니다. 관측으로도 남는 모호함과
 선언한 후보 밖의 동작은 계속 별도 범위로 기록합니다.
 

@@ -7,11 +7,12 @@
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 컴파일러 개발 소스 | [`96820915`](https://github.com/kimjooyoon/meta-ontology-go/commit/96820915ba5dd00308326e85cb5132626b3081e7), [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164) 병합 | SDK v0.2.17, 관측 결과 재사용과 유일 후보 직접 조립 |
-| 기본 브랜치 반영 | [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합, [`ec76ed7f`](https://github.com/kimjooyoon/meta-ontology-go/commit/ec76ed7fc52de01830165b49b80afcb7b0334316) | 여섯 필수 CI·승격 증거 확인 완료. SDK v0.2.17 설치본에서 재사용 생성과 다섯 입력의 실제 실행 확인 |
+| 기본 브랜치 반영 | [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합, [`57dfe4ec`](https://github.com/kimjooyoon/meta-ontology-go/commit/57dfe4ec70d33675fad9824b84a675c43e2aa1bb) | 여섯 필수 CI·승격 증거 확인 완료. 깨끗한 main 빌드를 설치하고 세 경로·여섯 컴파일된 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
-| 유일 후보 직접 조립 승격 | [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165), 실험 소스 [`9158c3cd`](https://github.com/kimjooyoon/meta-ontology-go/commit/9158c3cd923e299d1d89502fb6ab397179364a74) | dev 검사·증거 확인과 병합 완료. main 승격 CI 진행 중 |
+| 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |
+| 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166) | SDK17과 최신 관측·순서 표현 실험 반영, dev CI 진행 중 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 
 ## 현재 사용할 수 있는 언어 경로
@@ -62,7 +63,7 @@
 
 재사용의 [main 검사 37085326320](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37085326320)도 전체 성공했습니다. 내려받은 원본 증거를 독립 확인한 뒤 일반 PR 병합으로 반영했고, 해당 main의 깨끗한 빌드에서 재사용한 관측을 재현하고 두 차례 컴파일된 실행을 완료했습니다.
 
-직접 조립의 [dev 검사 37085817140](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37085817140)도 전체 성공했습니다. 같은 소스로 만든 도구로 원본 증거를 검증한 뒤 병합했고, [main 승격 검사 37087148654](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37087148654)를 진행합니다.
+직접 조립의 [dev 검사 37085817140](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37085817140)과 [main 승격 검사 37087148654](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37087148654) 모두 성공했습니다. 내려받은 원본 증거와 현재 소스 연결을 확인한 뒤 일반 PR 병합으로 반영했습니다. main `57dfe4ec`에서 새 관측·재사용 관측·기존 탐색 경로를 각각 생성하고 실행했습니다. 세 경로의 생성 코드가 같고, 각 다섯 입력의 기대값과 두 차례 실행 결과가 일치했습니다. 모델 사용을 요청한 직접 조립은 모델 로딩·예측과 탐색을 모두 생략했습니다.
 
 순서 특징을 추가한 연구 CI에서는 새 파일이 기존 계산 소스 목록에 포함돼 과거 실험과의 비교가 중단됐습니다. 실험을 독립 패키지로 옮긴 뒤 [Linux 검사 37087469678](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37087469678)의 산술 재현과 순서 관측이 통과했습니다. 18,432개 입력의 명시적 계산값·순위가 일치했고, 과거 계산 방식의 차이도 보존했습니다. [원인·수정·Linux 원본 비교](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/intent-order-isolation-20261003.md).
 
