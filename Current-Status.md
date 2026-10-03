@@ -7,7 +7,7 @@
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 컴파일러 개발 소스 | [`5eaea0f5`](https://github.com/kimjooyoon/meta-ontology-go/commit/5eaea0f5bf5d96de29c63bf1726acb6c65b155fc), [#1174](https://github.com/kimjooyoon/meta-ontology-go/pull/1174) 병합 | 소스 기반 상수·연속 조건식 조립과 명시적 타입 계획 추출, SDK v0.2.18 |
-| 기본 브랜치·로컬 설치 | [#1173](https://github.com/kimjooyoon/meta-ontology-go/pull/1173) 병합, [`d51d6132`](https://github.com/kimjooyoon/meta-ontology-go/commit/d51d6132d5207a5947d18308bfe5a31b7ac20242) | 연속 조건식 조립 반영, SDK v0.2.18. 조건문·상수 함수의 모델·결정론 경로에서 같은 코드, 26/26 기대값과 여덟 컴파일된 실행 확인 |
+| 기본 브랜치·로컬 설치 | [#1175](https://github.com/kimjooyoon/meta-ontology-go/pull/1175) 병합, [`322ab8d0`](https://github.com/kimjooyoon/meta-ontology-go/commit/322ab8d02a3adfd4b37bcc7a7cd40dcb01dd7cf3) | 소스 결속 타입 계획 추출 반영, SDK v0.2.18. 구조 추출 48건과 기존 모델·결정론 경로의 26/26 기대값, 여덟 컴파일된 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.18-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.18-experimental) | 고정 배열 추론·관측 재사용에 이어, 입력을 읽지 않는 상수 바디 지원 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
@@ -17,7 +17,7 @@
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 | 상수 바디 조립 | [#1170](https://github.com/kimjooyoon/meta-ontology-go/pull/1170)과 [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171) 병합 | `return 2 - 3` 같은 입력 미사용 함수의 조립. dev·main·로컬 설치 반영 완료 |
 | 연속 조건식 조립 | [#1172](https://github.com/kimjooyoon/meta-ontology-go/pull/1172)와 [#1173](https://github.com/kimjooyoon/meta-ontology-go/pull/1173) 병합 | 소스 조립 계획의 `else if` 지원. dev·main 전체 CI·원본 증거 확인, 로컬 설치 완료 |
-| 소스 구조를 작은 모델 입력으로 관찰 | [#1174](https://github.com/kimjooyoon/meta-ontology-go/pull/1174) dev 병합, [#1175](https://github.com/kimjooyoon/meta-ontology-go/pull/1175) main 검사 중 | 명시적 타입 계획 추출. 48바이트 순서 표현에 이어 전체 후보 판단기 학습·공개 |
+| 소스 구조를 작은 모델 입력으로 관찰 | [#1174](https://github.com/kimjooyoon/meta-ontology-go/pull/1174)와 [#1175](https://github.com/kimjooyoon/meta-ontology-go/pull/1175) 병합 | dev·main·로컬 설치 반영 완료. 48바이트 순서 표현에 이어 전체 후보 판단기 학습·공개 |
 | 전체 후보 판단기 | [gooo-order-judge-tiny-v1](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 독립 학습 4,096 파라미터·FP32 16 KiB. 실제 타입 인터프리터 탐색 완료, 새 모델의 컴파일러 내부 호출은 연결 전 |
 
 ## 현재 사용할 수 있는 언어 경로
@@ -94,5 +94,7 @@ dev·main과 로컬 설치본에 반영됐습니다.
 상수 바디의 [dev 검사 37091458491](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37091458491)과 [main 검사 37092526966](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37092526966)는 전체 성공했습니다. 각 원본 증거와 실제 소스 연결을 확인한 뒤 일반 PR 병합으로 반영했습니다. main `729482ed`의 깨끗한 빌드를 설치했고, 모델 사용·미사용 경로가 같은 코드를 생성했습니다. 네 번의 컴파일된 실행에서 12/12 기대값이 일치했습니다.
 
 연속 조건식의 [main 검사 37094805930](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37094805930)도 전체 성공했습니다. 원본 증거 묶음과 실제 dev·main 연결을 다시 확인한 뒤 일반 PR 병합으로 반영했습니다. main `d51d6132`의 깨끗한 빌드를 설치하고 조건문·상수 함수를 모델 사용·미사용으로 생성했습니다. 네 번의 생성과 여덟 번의 컴파일된 실행에서 26/26 기대값이 일치했고, 각 함수의 양쪽 생성 코드가 같았습니다. 자체 모델 판단 2회, 학습 업데이트 0회입니다.
+
+소스 구조 추출의 [main 검사 37096927156](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37096927156)는 전체 성공했습니다. 원본 증거 묶음과 현재 소스 연결을 독립 확인한 뒤 일반 PR 병합으로 반영했습니다. main `322ab8d0`의 깨끗한 빌드를 설치해 구조 추출 48건을 재현했습니다. 순서 반전 24쌍을 구별했고, 이름 변경·교환 연산·한영 지시의 불변성도 유지했습니다. 기존 조건문·상수 함수의 모델 사용·미사용 경로는 같은 코드를 생성했으며, 네 번의 생성·여덟 번의 컴파일된 실행에서 26/26 기대값을 충족했습니다. 이 설치 확인의 모델 판단 2회는 기존 공유 판단기를 사용했습니다.
 
 [이전 2026-09-13 상태](Archive-Status-2026-09-13-1427) · [전체 보관 기록](Archive) · [문서 홈](Home)
