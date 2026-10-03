@@ -80,6 +80,29 @@ Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남
 구조를 재사용하는 것**입니다. 학습 규모를 늘리기 전에 준비된 후보 재사용과
 판단→검사→생성의 연결 비용을 낮추겠습니다.
 
+### 같은 프로세스에서 반복 조립하기
+
+기존 워커를 유지하며 한영 요청 여덟 개를 반복·묶음으로 처리했습니다. 96회 생성,
+48회 모델 판단과 192회 실제 실행에서 768/768 기대값이 일치했습니다. 입력을 닫기
+전에도 결과가 나왔고, 네 요청을 함께 보낸 경우도 완료했습니다. 같은 계획을 연속
+요청한 두 번째 모델 호출 16건은 후보 준비를 재사용했습니다. 서로 다른 두 계획을
+교차한 묶음에서는 재사용이 없었습니다. 최신 계획 하나를 보관하는 메모리 제한의
+특성이므로, 같은 소스의 작업을 모아 처리하는 방법부터 관측하려고 합니다.
+
+한 워커에서 순차 모델 요청의 응답 중앙값은 첫 번째 2.034ms, 두 번째 1.995ms였습니다.
+각 조건이 여덟 건인 작은 관측입니다. 전체 수집은 31.08초였고, 생성 결과의 빌드·실행을
+포함한 CPU 시간은 23.05초, 기록된 최대 RSS는 약 83.6MiB였습니다. 묶음 응답 시간에는
+이전 결과를 실행한 시간이 섞이므로 병렬 속도 향상의 근거로 사용하지 않습니다.
+[원본·한계·즉시 실행 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/prepared-worker-native-20261003).
+
+사용성을 위해 [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180)에서
+`gooo body-path-stream` 명령을 추가했습니다. 별도 워커 파일을 빌드하는 단계가 줄고,
+짧은 소스 레시피를 한 줄씩 보낼 수 있습니다. 모델 옵션을 생략하면 결정론적으로
+진행합니다. 로컬에서 공개 모델로 네 개 바디를 조립해 여덟 번 실행했고 32/32 기대값이
+일치했습니다. 현재 CI·병합 단계이며,
+[예제와 확인 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-stream-cli-20261003)을
+함께 공개했습니다.
+
 ## 지금 가져오는 원리
 
 ### 준비한 후보의 실제 재사용
@@ -96,7 +119,12 @@ API 호출의 생성 중앙값은 1.02→0.69ms, 계획 읽기·모델 준비를
 
 [원본·실패·재현법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-prepared-native-20261003)
 · [공개 SDK](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.20-experimental)
-· [진행 중인 컴파일러 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1178).
+· [병합한 컴파일러 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1178).
+
+이 최적화는 [main #1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179)까지
+병합하고 설치했습니다. 설치본 `8117fbae`에서도 한영 요청의 모델·결정론 경로를
+16회 생성하고 32회 실제 실행해 128/128 기대값과 기존 순위·선택 결과가 일치했습니다.
+[설치와 원본 CI 증거](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-prepared-installed-main-20261003).
 
 | 단서 | Gooo에서 할 일 |
 | --- | --- |
@@ -336,9 +364,10 @@ main에도 [#1171](https://github.com/kimjooyoon/meta-ontology-go/pull/1171)로 
 모델 판단·새 학습·네이티브 실행 0회이며, 새 정답률은 아직 없습니다. 두 단순 정수
 대입을 다루며 중첩 식·분기·여러 변수는 다음 범위입니다.
 
-다음 작은 작업은 이 구조 표현과 전체 지시를 함께 받는 별도 모델의 대비 학습입니다.
-현재 가중치를 보존하고 같은 후보 예산에서 기능 충족률과 추가 시도를 비교합니다.
-작은 테스트와 제한된 재시도로 위 기능을 완성하는 경로는 이미 동작합니다.
+이 구조 표현과 전체 지시를 함께 받는 별도 모델의 학습·SDK·컴파일러 연결을 완료했습니다.
+현재는 가중치를 유지하며 후보 준비를 재사용하고, 한 프로세스에서 반복 조립하는
+사용성을 다듬습니다. 다음 비용 후보는 소스·레시피를 매번 전개하는 구간입니다.
+소스와 예시가 달라지면 새 내용을 검사하는 계약을 유지하면서 반복 비용을 측정합니다.
 
 완전성은 “제공한 기능 중 무엇이 실행됐고 무엇이 남았는가”로 읽습니다.
 첫 선택의 정답률, 예시 충족률, 관측 후 남은 후보, 전체 비용을 따로 표시합니다.
