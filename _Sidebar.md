@@ -20,6 +20,7 @@
 - [반복 조립의 검사·실행 비용](Reusing-Body-Tools)
 - [조립·실행 기록 비교](Comparing-Body-Runs)
 - [실험 재현과 결과 읽기](Replaying-Body-Experiments)
+- [모델 결과의 재현과 과거 차이](Replaying-Legacy-Arithmetic)
 - [고정 목표로 정책 선택](Frozen-Goal-Selection)
 - [오류 처리 코드 생성](Compiler-Generated-Repairs)
 - [수정 프로그램 작성](Writing-a-Repair-Program)
