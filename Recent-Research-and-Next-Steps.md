@@ -105,6 +105,15 @@ Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남
 재사용했습니다. [설치 원본과 따라 실행할 예제](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/body-stream-installed-main-20261003)를
 공개했습니다. 각 요청의 성공 여부는 결과의 `status`에서 읽습니다.
 
+이 예제를 Go 명령 하나로 연결했습니다. 파일을 읽어 요청을 보내고 응답을 받으면
+즉시 컴파일·실행한 뒤 다음 요청을 보냅니다. 로컬과 Linux 각각 네 바디, 여덟 번
+실행과 32/32 기대값을 확인했습니다. 로컬 반복 응답은 약 2ms였고, 전체 실행 명령은
+약 0.31~0.66초였습니다. 빌드와 첫 실행이 각각 비용을 냈습니다. 네 실행파일 지문이
+같아서, 같은 파일을 보관하되 현재 입력·기대값을 새로 실행하는 비교를 다음 과제로
+계획했습니다. 아직 그 실행기를 구현하거나 개선 수치를 관측하지 않았습니다.
+[따라 실행하기·모든 비용·Linux의 긴 첫 실행 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/order-example-immediate-20261003)
+· [다음 비교 계획](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/retained-native-execution-protocol-20261003.ko.md).
+
 ## 지금 가져오는 원리
 
 ### 한 요청 안에서 같은 검증을 반복하지 않기
@@ -126,6 +135,13 @@ Gooo에서 가져가는 작은 원리는 **실제 연산을 후보 입력에 남
 
 [측정 원본·초기 시간 비교·느려진 사례·재현법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/source-recipe-projection-reuse-20261003)
 · [컴파일러 #1182](https://github.com/kimjooyoon/meta-ontology-go/pull/1182).
+
+dev와 [main #1183](https://github.com/kimjooyoon/meta-ontology-go/pull/1183)의 여섯 필수 검사,
+원본 증거와 현재 소스 연결을 확인한 뒤 일반 PR 병합으로 반영했습니다. 새 main
+`3bee55da` 설치본에서 한영 예제·통합 스트림·한 명령 Go 예제를 24회 생성하고
+48회 실제 실행했습니다. 192/192 기대값과 기존 코드·선택 기록이 일치했습니다.
+모델 판단 12회, 추가 학습 0회입니다.
+[설치·CI·실제 실행 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/recipe-projection-installed-main-20261003).
 
 ### 준비한 후보의 실제 재사용
 
