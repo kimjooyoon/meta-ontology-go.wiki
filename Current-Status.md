@@ -1,15 +1,15 @@
 # 현재 상태와 지원 범위
 
-조회 기준: **2026-10-03 KST**. 아래는 이 문서를 갱신하며 확인한 공개 상태입니다.
+조회 기준: **2026-10-04 KST**. 아래는 이 문서를 갱신하며 확인한 공개 상태입니다.
 
 ## 코드·모델·배포 위치
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 과거 모델 결과의 재현 | [연구 PR #1](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/1) 병합, [Linux 19개 검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37126899513) 통과 | 환경마다 18,432개 기록·24개 모델 파일 일치. 원래 101개 요약 차이·272개 순위 차이도 보존. [두 결과 읽기](Replaying-Legacy-Arithmetic) |
-| 컴파일러 개발 소스 | [`69aebdb5`](https://github.com/kimjooyoon/meta-ontology-go/commit/69aebdb5c87f1be02d5bd59c9b0e8b961dd51d56), [#1194](https://github.com/kimjooyoon/meta-ontology-go/pull/1194) 병합 | 선택적인 단계별 시간과 저장 파일 결속 읽기 추가. 필수 여섯 검사와 독립 증거 검증 통과. main #1195 승격 검사 진행 중 |
-| 바디 단계별 시간·파일 지문 | 개발 #1194 병합, [main #1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195) 검사 중 | `--timing`, `--verify-timing --out` 추가. 두 후보에서 192회 생성·96회 판단·384회 실행, 24,576/24,576 유한 기대값과 원래 생성 Go 일치. [구간·범위·사용법](Reading-Body-Phase-Costs) |
-| 기본 브랜치·로컬 설치 | [#1193](https://github.com/kimjooyoon/meta-ontology-go/pull/1193) 병합, [`ed2c2cac`](https://github.com/kimjooyoon/meta-ontology-go/commit/ed2c2cac856d020b88fbf51c1a4d1a9cc223f9b5) | 필수 여섯 검사·독립 증거·승격 결속 후 설치. runtime v3의 첫 도구 확인 보관과 현재 실행 두 개를 새로 확인. 8회 생성·실제 판단 4회·16회 실행에서 1,024/1,024 및 생성 Go 일치, 과거 v2 비교 네 쌍 일치 |
+| 컴파일러 개발 소스 | [`69aebdb5`](https://github.com/kimjooyoon/meta-ontology-go/commit/69aebdb5c87f1be02d5bd59c9b0e8b961dd51d56), [#1194](https://github.com/kimjooyoon/meta-ontology-go/pull/1194) 병합 | 선택적인 단계별 시간과 저장 파일 결속 읽기 추가. 필수 여섯 검사와 독립 증거 검증 통과 |
+| 바디 단계별 시간·파일 지문 | 개발 #1194·[main #1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195) 병합·설치 | `--timing`, `--verify-timing --out` 추가. 두 후보에서 192회 생성·96회 판단·384회 실행, 24,576/24,576 유한 기대값과 원래 생성 Go 일치. [구간·범위·사용법](Reading-Body-Phase-Costs) |
+| 기본 브랜치·로컬 설치 | [#1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195) 병합, [`041c8bbf`](https://github.com/kimjooyoon/meta-ontology-go/commit/041c8bbf3420f83e885f66100868f87fa438bcac) | 필수 여섯 검사·독립 증거·승격 결속 후 설치. 8회 생성·실제 판단 4회·16회 실행에서 1,024/1,024 및 생성 Go 일치. 모델 재사용 66.81·64.48ms, 결정론 67.18·63.34ms와 최초 응답 원본 보존 |
 | 파일에서 바디 조립·실행 | [개발 #1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186)·[main #1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187) 병합·설치 | `gooo body-path-run`으로 이름이 다른 활동과 레시피/전체 타입 계획을 사용. 결과 저장, 반복·실행파일 재사용과 종료 상태 안내. [사용법](File-Based-Body-Run) |
 | owned runtime 결과 비교 | [개발 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)·[main #1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189) 병합·설치 | `completeness-delta`에서 정확한 부모와 v2 소유·빌드·관측 연결을 확인. 변경된 기대값·단위·분모를 보존. [명령과 읽는 순서](Comparing-Body-Runs) |
 | 여러 줄 바디 작성 | [#1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)·[#1191](https://github.com/kimjooyoon/meta-ontology-go/pull/1191) 병합·설치 | 백틱 `computes` 문자열로 조건·변수·대입 작성. 생성 Go 8/8 일치, UTF-8 오류 위치 보존. 설치 반복 응답 77–94ms와 앞선 28–33ms를 모두 기록. [작성법](Writing-Multiline-Bodies) |

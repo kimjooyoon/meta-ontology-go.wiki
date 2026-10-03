@@ -1,17 +1,18 @@
 # 바디 조립의 단계별 비용 읽기
 
-2026-10-03. [개발 #1194](https://github.com/kimjooyoon/meta-ontology-go/pull/1194)의
+측정 2026-10-03, 설치 확인 2026-10-04 KST. [개발 #1194](https://github.com/kimjooyoon/meta-ontology-go/pull/1194)의
 계측 기능을 구현하고 자체 모델·결정론 비교를 완료했습니다. 개발 #1194는 필수
 여섯 검사와 독립 소스 증거 검증 뒤 dev 69aebdb5에 병합했습니다.
-[main #1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195)는 같은 코드
-내용의 승격 검사를 진행 중입니다. 현재 설치본은 앞선 main ed2c2cac입니다.
+[main #1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195)도 필수 여섯 검사와
+독립 증거·현재 개발 tree·main 부모·승격 결속을 확인해 병합했습니다. 깨끗한 main
+041c8bbf를 Go1.27.1로 빌드하고 설치했으며, 아래 명령을 설치본에서 사용할 수 있습니다.
 
 조립 작업대에 단계별 초시계를 붙이는 방식입니다. Gooo가 경로를 만드는 시간,
 원본을 다시 확인하는 시간, 도구를 확인하고 실제 팔을 움직이는 시간을 구분합니다.
 
 ## 사용하기
 
-아래 명령은 새 개발판을 Go1.27.1로 빌드한 `gooo`를 대상으로 합니다.
+아래 명령은 현재 설치한 `gooo`에서 사용할 수 있습니다.
 
 ```sh
 gooo body-path-run --source original.gooo --activity Name \
@@ -49,6 +50,12 @@ gooo body-path-run --verify-timing --out fresh-run
 줄이는 다음 실험도 현재 원본·내용 확인과 실제 두 실행을 유지하는 조건으로 진행합니다.
 
 ## 읽을 때 기준
+
+설치 main에서도 8회 생성·실제 판단 4회·실행 16회로 1,024/1,024와 기존 생성
+Go 일치를 확인했습니다. 모델 재사용 응답은 한국어 66.81ms·영어 64.48ms,
+결정론은 67.18·63.34ms였습니다. 첫 응답 623.77–1,240.08ms도 원본에 남겼습니다.
+추가 파일 결속 읽기 네 번은 새 모델 판단·실행 없이 통과했습니다.
+이 설치 관측과 앞선 번갈아 비교 표는 구분해 읽습니다.
 
 응답은 파일 저장 전에 끝납니다. capture는 원래 결과 저장·결속까지 포함합니다.
 초기 입력·모델 로딩, 계측 부속 파일·요약 저장, stdout와 종료 정리는 capture 밖입니다.
