@@ -7,10 +7,10 @@
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
 | 컴파일러 개발 소스 | [`09ab91a1`](https://github.com/kimjooyoon/meta-ontology-go/commit/09ab91a1d25fe24fefb3270381e2fdbf3b4842d5), [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162) 병합 | SDK v0.2.17, 기준 함수 관측과 고정 배열 출력 재사용 |
-| 기본 브랜치 반영 | [#1161](https://github.com/kimjooyoon/meta-ontology-go/pull/1161) 병합, [`a4f9c1c7`](https://github.com/kimjooyoon/meta-ontology-go/commit/a4f9c1c7dc350a7a4520b4256d338bf1c585b489) | 여섯 필수 CI·승격 증거 확인 완료. 해당 main 설치본에서 관측 기반 생성과 다섯 입력의 실제 실행 확인 |
+| 기본 브랜치 반영 | [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합, [`ec76ed7f`](https://github.com/kimjooyoon/meta-ontology-go/commit/ec76ed7fc52de01830165b49b80afcb7b0334316) | 여섯 필수 CI·승격 증거 확인 완료. SDK v0.2.17 설치본에서 재사용 생성과 다섯 입력의 실제 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
-| 관측 결과 재사용 승격 | [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) | dev의 동일 소스 트리를 main으로 옮기는 CI 진행 중 |
+| 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164), 실험 소스 [`9158c3cd`](https://github.com/kimjooyoon/meta-ontology-go/commit/9158c3cd923e299d1d89502fb6ab397179364a74) | 로컬 검사와 120회 생성·240회 실행 완료; dev 대상 CI 진행 중 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 
@@ -42,6 +42,7 @@
 - 최근 관측 재사용 비교에서는 자체 소형 모델을 120회 호출했고, 새 학습 없이 96회 생성과 192회 실행을 마쳤습니다. 기준 함수를 쓴 조건은 288/288 기대값을 충족했고, 모든 대조군을 포함하면 396/576입니다.
 - 재사용은 요청당 후보 평가를 33회에서 14회로 줄였습니다. 모델 연결 시 전체 생성 시간 중앙값은 9.21ms에서 9.37ms로 소폭 늘어, 전체 속도 개선은 다음 과제로 남았습니다.
 - 이어진 직접 조립 실험에서는 120회 생성·240회 실행을 기록했습니다. 확정 경로 24개 요청은 모델 호출·추가 탐색 0회로 144/144 기대값을 충족했습니다. 모델 요청 조건의 생성 중앙값은 재사용 후 탐색 9.49ms, 직접 조립 8.27ms였습니다. 같은 한 과제의 측정입니다.
+- 순서 표현 사전 실험에서는 기존 V4가 같은 특징으로 만들던 32쌍을 128바이트 절 연결 배열로 구별했습니다. 기존 V3 위치 표현도 이 쌍들을 구별하며, 새 배열에는 반복 순서 충돌이 남습니다. 실제 기존 모델 호출은 64회였고 새 특징의 학습은 아직 진행하지 않았습니다.
 
 각 숫자의 분모, 실패한 조건과 원본 자료는 [지표와 증거](Metrics-and-Evidence)에 연결했습니다.
 
@@ -58,6 +59,8 @@
 연구 저장소의 [후속 검사 37084031708](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37084031708)에는 이전 계산 방식의 플랫폼별 산술 재현 차이가 남아 있습니다. 명시적 계산 규칙을 쓰는 `separate-arithmetic-replay`는 통과했고, 과거 결과 비교 실패도 원본 로그로 보존합니다.
 
 관측 재사용의 [dev 검사 37083886767](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37083886767)는 여섯 필수 검사와 독립 증거 확인을 통과한 뒤 병합했습니다. 위 표의 진행 중인 PR은 각 소스에 대한 후속 검사이며 배포 완료와 구분해 읽습니다.
+
+재사용의 [main 검사 37085326320](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37085326320)도 전체 성공했습니다. 내려받은 원본 증거를 독립 확인한 뒤 일반 PR 병합으로 반영했고, 해당 main의 깨끗한 빌드에서 재사용한 관측을 재현하고 두 차례 컴파일된 실행을 완료했습니다.
 
 현재 main 보호 규칙은 여섯 필수 CI와 승인 리뷰 0건으로 확인했습니다. Guardian은 필수 체크에 없습니다. 변경의 수락 여부는 소스에 결속된 검사와 관측으로 다룹니다. [기여 절차](Governance-and-Contributing).
 
