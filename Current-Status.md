@@ -6,13 +6,14 @@
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 컴파일러 개발 소스 | [`96820915`](https://github.com/kimjooyoon/meta-ontology-go/commit/96820915ba5dd00308326e85cb5132626b3081e7), [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164) 병합 | SDK v0.2.17, 관측 결과 재사용과 유일 후보 직접 조립 |
+| 컴파일러 개발 소스 | [`94e9813c`](https://github.com/kimjooyoon/meta-ontology-go/commit/94e9813c5a5d9de590e2293b26791c25a74cf6e4), [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166) 병합 | SDK v0.2.17, 관측 재사용·직접 조립 및 언어 방향 문서 갱신 |
 | 기본 브랜치 반영 | [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합, [`57dfe4ec`](https://github.com/kimjooyoon/meta-ontology-go/commit/57dfe4ec70d33675fad9824b84a675c43e2aa1bb) | 여섯 필수 CI·승격 증거 확인 완료. 깨끗한 main 빌드를 설치하고 세 경로·여섯 컴파일된 실행 확인 |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
 | Go SDK | [v0.2.17-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.17-experimental) | 고정 배열 추론, 실패 피드백, 관측 입력 추천과 이미 계산한 결과 재사용 |
 | 관측 결과 재사용 | [#1162](https://github.com/kimjooyoon/meta-ontology-go/pull/1162)와 [#1163](https://github.com/kimjooyoon/meta-ontology-go/pull/1163) 병합 | dev·main 반영과 로컬 설치 완료 |
 | 유일 후보 직접 조립 | [#1164](https://github.com/kimjooyoon/meta-ontology-go/pull/1164)와 [#1165](https://github.com/kimjooyoon/meta-ontology-go/pull/1165) 병합 | dev·main·로컬 설치 반영 완료. 새 관측과 재사용 관측 모두 모델 판단·탐색 0회로 조립 |
-| 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166) | SDK17과 최신 관측·순서 표현 실험 반영, dev CI 진행 중 |
+| 언어 방향 문서 갱신 | [#1166](https://github.com/kimjooyoon/meta-ontology-go/pull/1166) 병합, [#1167](https://github.com/kimjooyoon/meta-ontology-go/pull/1167) 승격 중 | dev 검사와 원본 증거 확인 완료, main CI 진행 중 |
+| 소스에서 짧은 조립 계획 만들기 | [#1168](https://github.com/kimjooyoon/meta-ontology-go/pull/1168), [`3a52232d`](https://github.com/kimjooyoon/meta-ontology-go/commit/3a52232de15c3c6ccaf6489d4d8da3a42913591f) | 구현·로컬 병렬 검사·자체 모델 실측 완료, dev CI 대기 |
 | 공개 소형 모델 | [gooo-shared-judgment-tiny-v1](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1) | 자체 학습 모델, FP32/PTQ/QAT, 날짜별 원본 증거 |
 
 ## 현재 사용할 수 있는 언어 경로
@@ -34,6 +35,11 @@
 같은 결과의 재계산을 줄였고, 관측으로 후보가 하나 남으면 바로 조립하는 경로를 추가했습니다.
 연산 순서 표현과 조립법 재사용을 이어갑니다.
 
+최근에는 Gooo 바디에서 타입이 있는 기본 계획을 계산하고, 바꿀 위치만 짧게 지정하는
+조립 계획을 구현했습니다. 피연산자·분기·참조·대입·문장 순서를 다룹니다.
+[사용법과 현재 지원 문법](https://github.com/kimjooyoon/meta-ontology-go/blob/3a52232de15c3c6ccaf6489d4d8da3a42913591f/docs/source-path-recipes.md).
+현재 설치본에는 아직 반영되지 않은 실험 브랜치 기능입니다.
+
 ## 최근 확인한 진전
 
 - 네 학습 조건, 열두 FP32/PTQ/QAT 모델을 6,400회 로컬 GPU 업데이트 후 공개했습니다.
@@ -44,6 +50,7 @@
 - 재사용은 요청당 후보 평가를 33회에서 14회로 줄였습니다. 모델 연결 시 전체 생성 시간 중앙값은 9.21ms에서 9.37ms로 소폭 늘어, 전체 속도 개선은 다음 과제로 남았습니다.
 - 이어진 직접 조립 실험에서는 120회 생성·240회 실행을 기록했습니다. 확정 경로 24개 요청은 모델 호출·추가 탐색 0회로 144/144 기대값을 충족했습니다. 모델 요청 조건의 생성 중앙값은 재사용 후 탐색 9.49ms, 직접 조립 8.27ms였습니다. 같은 한 과제의 측정입니다.
 - 순서 표현 사전 실험에서는 기존 V4가 같은 특징으로 만들던 32쌍을 128바이트 절 연결 배열로 구별했습니다. 기존 V3 위치 표현도 이 쌍들을 구별하며, 새 배열에는 반복 순서 충돌이 남습니다. 실제 기존 모델 호출은 64회였고 새 특징의 학습은 아직 진행하지 않았습니다.
+- 짧은 조립 계획 실험은 24회 생성·48회 실행과 자체 모델의 공동 판단 6회를 기록했습니다. 12쌍의 전체 계획·짧은 계획은 같은 코드로 조립됐고, 압축 JSON 작성량은 약 63% 줄었습니다. 기준 함수 조건 72/72, 모든 조건 84/144의 실행 기대값을 충족했습니다. 모델 연결 생성 중앙값은 8.14→8.60ms로 늘어, 추가 전개 비용도 기록했습니다. [원본과 한계](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/82afdff/publication/source-recipes-20261003).
 
 각 숫자의 분모, 실패한 조건과 원본 자료는 [지표와 증거](Metrics-and-Evidence)에 연결했습니다.
 
