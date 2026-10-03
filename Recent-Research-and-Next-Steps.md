@@ -13,6 +13,14 @@
 | [9월 25일 LAVOIR](https://arxiv.org/abs/2609.30706)의 정보 가치 | 남은 후보들의 차이가 가장 잘 드러나는 실행 입력을 고릅니다. |
 | [OpenAI의 실행 문맥 분석](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) | 실패 입력·실제 출력·남은 후보를 다음 시도까지 유지합니다. |
 | [Meta Muse Spark 1.1](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)의 전체 작업 지연 관점 | 모델 호출뿐 아니라 조립·평가·생성·실행까지 함께 측정합니다. |
+| [Meta의 조립식 절차](https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/), 9월 2일 | 타입·허용 연산·예시를 자료로 두고, 자주 쓰는 조립법을 매개변수로 재사용합니다. |
+| [Context Language Models](https://arxiv.org/abs/2609.37725v1), 9월 29일 | 원본과 관측 이력을 보존하면서 다음 선택에 필요한 사실을 작은 작업 문맥으로 정리합니다. |
+
+추가 자료는 조립과 문맥 관리에 대한 설계 단서입니다. Meta의 시스템은 사람의 검토를
+포함하며, Gooo에서는 선언된 기준 함수와 실제 실행을 자동 관측의 근거로 사용합니다.
+CLM의 접미 캐시 재사용은 이전 문맥의 계산 상태를 사용하는 근사법입니다.
+Gooo의 후보 출력 재사용은 고정된 계획과 입력의 값을 보관하고 원본에서 재현합니다.
+두 방식의 비용과 정확성 범위를 각각 살펴봅니다.
 
 첫 구현은 Go SDK의 `PreparedPlan.RankProbes`와 실행 예제입니다.
 예를 들어 `x-2`와 `2-x`는 `x=2`에서 모두 0입니다. 입력 3을 관측하면
@@ -26,6 +34,7 @@ SDK v0.2.16으로 공개했고, 컴파일러 CLI 자동 관측 연결도
 [#1160](https://github.com/kimjooyoon/meta-ontology-go/pull/1160)으로 dev에 병합했습니다.
 main에도 [#1161](https://github.com/kimjooyoon/meta-ontology-go/pull/1161)로 반영했습니다.
 설치된 `a4f9c1c7` 버전에서 모델 없는 관측 기반 생성과 실제 실행을 확인했습니다.
+이 기록은 최초 배포 시점이며, 이후 반영 상태는 [현재 상태](Current-Status)에 있습니다.
 [코드와 실행 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/main/examples/probe-ranking).
 
 이 예제는 후보 2개를 1개로 좁혔고, 실제 main 컴파일러로 생성한 Go도 다섯 입력의

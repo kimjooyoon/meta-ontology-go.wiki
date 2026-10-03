@@ -64,7 +64,7 @@
 
 직접 조립의 [dev 검사 37085817140](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37085817140)도 전체 성공했습니다. 같은 소스로 만든 도구로 원본 증거를 검증한 뒤 병합했고, [main 승격 검사 37087148654](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37087148654)를 진행합니다.
 
-순서 특징을 추가한 연구 CI에서는 새 파일이 기존 계산 소스 목록에 포함돼 과거 실험과의 비교가 중단됐습니다. 실험을 독립 패키지로 옮겼고, 비교 기준을 유지한 채 로컬 재현을 확인했습니다. [원인·수정·남은 Linux 확인](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/intent-order-isolation-20261003.md).
+순서 특징을 추가한 연구 CI에서는 새 파일이 기존 계산 소스 목록에 포함돼 과거 실험과의 비교가 중단됐습니다. 실험을 독립 패키지로 옮긴 뒤 [Linux 검사 37087469678](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37087469678)의 산술 재현과 순서 관측이 통과했습니다. 18,432개 입력의 명시적 계산값·순위가 일치했고, 과거 계산 방식의 차이도 보존했습니다. [원인·수정·Linux 원본 비교](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/intent-order-isolation-20261003.md).
 
 현재 main 보호 규칙은 여섯 필수 CI와 승인 리뷰 0건으로 확인했습니다. Guardian은 필수 체크에 없습니다. 변경의 수락 여부는 소스에 결속된 검사와 관측으로 다룹니다. [기여 절차](Governance-and-Contributing).
 
