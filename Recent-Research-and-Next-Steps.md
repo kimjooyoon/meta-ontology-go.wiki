@@ -10,7 +10,9 @@
 타입이 정해진 본문 경로 레시피에 `>`, `>=`, `!=`, 불리언 `!`를 추가했습니다.
 컴파일러는 새 SDK 연산을 만들지 않고 기존 `<`, `<=`, 동등 비교로 이를 낮춥니다.
 예제 하나에서 조건, 지역값, 대입, 분기와 반환을 함께 조립합니다. 같은 트리를
-[main 승격 PR #1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212)에서 검사 중입니다.
+[main 승격 PR #1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212)로 병합했습니다.
+main `7da09722`에서 CLI와 실행기를 Go 1.27.1로 다시 빌드해 설치했고, 독립 증거
+검증도 통과했습니다.
 
 선택 실험은 이진 선택 세 개로 가능한 여덟 경로를 선언했습니다. 자체 소형 모델은
 요구한 두 번째 지역값 대신 기본값을 첫 후보로 제안했고, 올바른 선택은 확률 순위
@@ -23,8 +25,9 @@
 1.26.5였지만 실행 자료와 `body-path-run`의 요구 도구는 1.27.1이었습니다.
 `command -v go`를 자식 도구로 넘긴 실행은 정확성 검증 전에 버전 검사에서 멈췄습니다.
 `GOTOOLCHAIN=go1.27.1 go env GOROOT`로 도구체인을 선택하고 그 `bin/go`를 지정하자
-양쪽 경로가 11/11로 완료됐습니다. 이후 [실험 PR #2](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/2)의
-새 Linux 재생 작업도 통과했습니다. 문서와 CI에서 실행 도구 버전을 명시하도록 고쳤습니다.
+양쪽 경로가 11/11로 완료됐습니다. main 설치본에서도 두 모드가 같은 생성 결과를 내고
+각각 11/11 실행을 통과했습니다. [실험 PR #2](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/2)의
+Linux 재생 작업도 통과했습니다. 문서와 CI에서 실행 도구 버전을 명시하도록 고쳤습니다.
 
 모델은 직접 코드젠을 빠르게 하지 않았습니다. 새 프로세스 10회의 중앙값은 모델 사용
 11.087ms·CPU 10.098ms·최대 RSS 21,037,056B, 결정론 8.981ms·CPU 8.609ms·최대 RSS

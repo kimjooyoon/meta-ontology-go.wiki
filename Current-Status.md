@@ -5,9 +5,13 @@
 ## 코드·모델·배포 위치
 
 현재 사용 기준은 깨끗한 main
-[`58e13e4a`](https://github.com/kimjooyoon/meta-ontology-go/commit/58e13e4a13bb397959224179918ab67092767444)·
+[`7da09722`](https://github.com/kimjooyoon/meta-ontology-go/commit/7da097229caf39aa64a277fdc2c200256c834b9c)·
 Go1.27.1·SDK v0.2.21입니다. 개발 #1206과 main #1207은 각각 자체 CI와 독립
 소스 증거 후 정상 병합했고, CLI와 바디 실행기를 함께 새로 설치했습니다.
+개발 [#1210](https://github.com/kimjooyoon/meta-ontology-go/pull/1210)과 main
+[#1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212)도 같은 트리와
+독립 증거 확인 후 병합했습니다. 두 실행기를 main `7da09722`에서 Go1.27.1로
+다시 빌드·설치했고 모델·결정론 코드젠 선택과 별도 실행 11/11을 재확인했습니다.
 설치본의 모델 파일 교체 128회는 해제·시간 초과 0회, 정상 35회는 4,480/4,480입니다.
 별도 일반 실행 1,024/1,024, 한영 동시 실행 512/512, 실제 내려받은 모델의 작은
 예제 6/6도 확인했습니다. [명령부터 따라하기](File-Based-Body-Run)
@@ -20,7 +24,7 @@ Go1.27.1·SDK v0.2.21입니다. 개발 #1206과 main #1207은 각각 자체 CI�
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 조건식이 있는 본문 경로 | 개발 [#1210](https://github.com/kimjooyoon/meta-ontology-go/pull/1210) 병합. 동일 트리의 main 승격 [#1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212) 검사 중 | `>`, `>=`, `!=`, `!`를 기존 타입 비교로 낮춥니다. 모델·결정론이 같은 본문과 digest, 선택 사례 5/5·별도 실행 사례 11/11. 이 한 과제에서는 모델이 기본 경로를 처음 골라 후보 3개를 검사했고 결정론은 2개를 검사했습니다. [연구 결과와 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/2) |
+| 조건식이 있는 본문 경로 | 개발 [#1210](https://github.com/kimjooyoon/meta-ontology-go/pull/1210)·main [#1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212) 병합·설치. main `7da09722`, CI run 37180057186과 독립 증거 PASS | `>`, `>=`, `!=`, `!`를 기존 타입 비교로 낮춥니다. 모델·결정론이 같은 본문과 digest, 선택 사례 5/5·설치본 별도 실행 11/11. 이 한 과제에서는 모델이 기본 경로를 처음 골라 후보 3개를 검사했고 결정론은 2개를 검사했습니다. [연구 결과와 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/2) |
 | 공동 모델의 후속 파일 열기 | [SDK #6](https://github.com/kimjooyoon/gooo-decision-runtime/pull/6) 병합, v0.2.21 공개·컴파일러 설치 반영 | SDK20의 실제 대기를 보존하고 단일·공동 모델의 Unix 비차단·링크 미추적 열기로 수정. 설치 SDK21의 128회 교체와 4,480/4,480, 정상·동시·작은 예제 유지. [원본과 범위](Reading-Input-Files) |
 | 현재 파일·모델 사용 가이드 | 개발 [#1204](https://github.com/kimjooyoon/meta-ontology-go/pull/1204)·main [#1205](https://github.com/kimjooyoon/meta-ontology-go/pull/1205) 각각 자체 CI·독립 소스 증거 후 정상 병합. main `fb91905f` | 모델 생략 시 결정론, 요청한 모델의 준비 실패, 미관측과 실제 0점, 프로필별 파일 규칙과 시간·CPU 범위 설명. 설치 관측의 핀은 `d1bfd273` |
 | SDK v0.2.21 컴파일러 연동 | 개발 [#1206](https://github.com/kimjooyoon/meta-ontology-go/pull/1206)·main [#1207](https://github.com/kimjooyoon/meta-ontology-go/pull/1207) 각각 자체 CI·독립 소스 증거 후 정상 병합·설치 | 후보 128회·4,352/4,352와 새 설치 128회·4,480/4,480을 따로 보존. 정상 1,024/1,024·한영 동시 512/512·실제 다운로드 예제 6/6. 시간·CPU 범위와 이전 오류 보존 |
