@@ -14,10 +14,12 @@ Gooo의 실제 필드 후보식과 한영 의도로 자체 모델을 학습했�
 붙이기를 구조 특징으로 구분합니다. 확인 예시의 입력과 정답은 모델 문맥에서
 제외하며, 실행 관측에서만 충족률을 계산합니다.
 
-후보 구현에서는 `else`가 없는 조건문도 쓸 수 있습니다. 일찍 반환하는 조건과
+새 배포에서는 `else`가 없는 조건문도 쓸 수 있습니다. 일찍 반환하는 조건과
 지역값을 갱신하는 조건 뒤에 나머지 문장이 이어집니다. 모든 경로의 반환,
-변수 범위와 대입 타입을 확인합니다. 개발 변경은
-[#1229](https://github.com/kimjooyoon/meta-ontology-go/pull/1229)에 있습니다.
+변수 범위와 대입 타입을 확인합니다. 개발
+[#1229](https://github.com/kimjooyoon/meta-ontology-go/pull/1229)·main
+[#1230](https://github.com/kimjooyoon/meta-ontology-go/pull/1230)을 각각 전체12개
+CI 후 병합했고, main `aeff3641`로 두 실행기를 설치했습니다.
 
 ## 직접 실행한 학습과 관측
 
@@ -74,7 +76,8 @@ Gooo의 실제 필드 후보식과 한영 의도로 자체 모델을 학습했�
 [공개 모델](https://huggingface.co/asketeddy/gooo-record-field-tiny-v1)에서
 FP32 파일 두 개와 작은 예제를 받을 수 있습니다. 새 필드 기능이 있는
 컴파일러를 사용합니다. 실험의 정확한 컴파일러 소스는
-`af811fe3b5dbb709edd61fe9de216f6af0850911`입니다.
+`af811fe3b5dbb709edd61fe9de216f6af0850911`이고, 현재 설치한 main은 같은 트리의
+`aeff3641254ac5f795fa1fb8c94bed702f10cbe4`입니다.
 
 ```sh
 hf download asketeddy/gooo-record-field-tiny-v1 \

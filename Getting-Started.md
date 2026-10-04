@@ -1,17 +1,17 @@
 # 시작하기
 
-업데이트: 2026-10-04. 작은 선언을 검사하고, Go 구조와 함수 바디를 생성해 봅니다.
+업데이트: 2026-10-05. 작은 선언을 검사하고, Go 구조와 함수 바디를 생성해 봅니다.
 
 ## 사용할 소스
 
-시작 명령은 main [`b629a664`](https://github.com/kimjooyoon/meta-ontology-go/tree/b629a664ea4a667945ab5f894557f42e97cafa35)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/b629a664ea4a667945ab5f894557f42e97cafa35/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`aeff3641`](https://github.com/kimjooyoon/meta-ontology-go/tree/aeff3641254ac5f795fa1fb8c94bed702f10cbe4)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/aeff3641254ac5f795fa1fb8c94bed702f10cbe4/go.mod)는 **Go1.27.1·SDK v0.2.22**를 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone --depth 1 https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git fetch --depth 1 origin b629a664ea4a667945ab5f894557f42e97cafa35
+git fetch --depth 1 origin aeff3641254ac5f795fa1fb8c94bed702f10cbe4
 git switch --detach FETCH_HEAD
 ```
 
@@ -26,7 +26,7 @@ git switch --detach FETCH_HEAD
 ```sh
 gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 "$gooo_go_bin" version
-"$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
+GOWORK=off "$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
 ./gooo body-path-run \
   --source examples/body-codegen/source-assembly.gooo.fixture \
   --activity Clamp \
@@ -95,6 +95,25 @@ gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 기록 생성자, 필드 읽기, 지역값 전체 교체와 기록 비교를 다룹니다. 제공한 여섯
 사례의 이름 있는 출력 기대값은 36개입니다. 실제 필드값과 미충족 부분의 요약은
 [기록 전달 가이드](Native-Record-Values)에서 읽습니다.
+
+## 작은 자체 모델로 실제 필드를 조립하기
+
+제목·상태·사유의 두 후보식을 모델이 한 번 판단해 조립하는 예제입니다.
+위에서 빌드한 새 컴파일러를 사용합니다.
+
+```sh
+hf download asketeddy/gooo-record-field-tiny-v1 \
+  models/fp32/model.json models/fp32/weights.bin demo.gooo.fixture demo-cases.json \
+  --revision 730694bfcceed1bab9b445b58a400b045d343c15 --local-dir ./gooo-field-demo
+./gooo body-compose --source ./gooo-field-demo/demo.gooo.fixture \
+  --cases ./gooo-field-demo/demo-cases.json \
+  --model ./gooo-field-demo/models/fp32/model.json --out field-demo-results
+```
+
+예제는 후보 한 번의 예산을 사용합니다. 모델 옵션을 빼면 결정론적 순서를
+비교할 수 있고, 소스의 `attempts "8"`은 전체 후보를 확인합니다. 출력의
+선택 필드와 실제 실행 기대값 분모를 따로 읽습니다.
+[사용법·측정 결과·반대 의도 실패](Source-Aware-Field-Models).
 
 ## 1. 선언을 검사하기
 

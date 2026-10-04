@@ -32,7 +32,12 @@ entity Integer id "bodycodegen://entity/integer"
 activity ClampBelowZero(Integer) -> Integer computes "let value = input\nvalue = input\nlet accepted = value >= 0\nif accepted { return value } else { return 0 }"
 ```
 
-바디에서는 `let`으로 지역 변수를 만들고, 값을 대입하고, `if/else`에서 분기해 `return`합니다. 일반 바디 프로필은 한 개의 Integer·Boolean·Text 입력과 지원되는 결과 타입을 다룹니다. 함수 호출, 반복문, 다중 입력과 외부 효과는 이 프로필에서 거절합니다. [원본과 실행 명령](Getting-Started).
+바디에서는 `let`으로 지역 변수를 만들고, 값을 대입하고, 조건문에서 분기해
+`return`합니다. 새 배포의 조건문은 `else` 없이 다음 문장으로 이어갈 수 있습니다.
+Integer·Boolean·Text와 레코드 입력·결과, 순서가 있는 여러 입력을 다룹니다.
+함수 호출·반복문·외부 효과는 다음 실행 범위 확장에 남아 있습니다.
+[원본과 실행 명령](Getting-Started) · [여러 입력](Native-Input-Joins)
+· [기록값](Native-Record-Values).
 
 ## 조립 계획에서 실제 로직 선택하기
 

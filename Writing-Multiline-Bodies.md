@@ -35,6 +35,21 @@ gooo body-codegen --activity ClampBelowZero \
 
 ## 읽는 규칙
 
+main `aeff3641`부터는 조건 뒤에서 계속 실행하거나 일찍 반환할 때 `else`를
+생략할 수 있습니다. 위 활동의 본문을 다음처럼 적을 수도 있습니다.
+
+```gooo
+let value = input
+if value < 0 {
+    return 0
+}
+return value
+```
+
+전체 경로의 반환과 지역 변수의 범위·대입 타입을 확인합니다. 레코드 본문의
+중첩 갱신·조기 반환과 [필드 모델 조립](Source-Aware-Field-Models)에도 같은 규칙을
+사용합니다.
+
 - 외부 백틱 안의 줄바꿈과 역슬래시는 그대로 바디에 전달됩니다.
 - 내부 Text 값은 바디의 문자열 규칙으로 해석합니다.
 - 백틱은 문자열을 닫습니다. 그 문자를 포함하는 바디는 이중 따옴표 형식으로 표현합니다.
