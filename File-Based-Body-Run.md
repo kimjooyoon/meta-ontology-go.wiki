@@ -7,10 +7,9 @@
 예제의 새 생성 2회·실행 4회에서 6/6과 원래 생성 Go가 일치했습니다. 한영 모델·
 결정론도 새 생성 8회·판단 4회·실행 16회에서 1,024/1,024를 유지했습니다.
 
-현재는 [배포 #1207](https://github.com/kimjooyoon/meta-ontology-go/pull/1207)의 main
-`4f6c7566`·SDK v0.2.21에서 CLI와 실행기를 함께 설치했습니다. 공동 모델의 후속
-읽기 수정과 새 설치본의 정상 1,024/1,024·실행기 동시 요청 512/512를 확인했습니다.
-[파일·모델 준비 오류와 현재 설치](Reading-Input-Files).
+최신 설치·지원 범위는 [현재 상태](Current-Status)에 기록합니다. 기본 실행은
+이미 설치한 Go1.27.1을 찾아 사용합니다. [자동 도구 선택](Automatic-Native-Tool-Selection)에는
+실제 설치 형태에서 확인한 생성·실행 결과와 도구 선택 순서가 있습니다.
 
 원본 Gooo는 설계도, 레시피는 허용한 조립 순서, 기대값은 결과를 확인하는 작은
 측정표입니다. 컴파일러가 바디를 조립하면 곧바로 Go로 빌드해 현재 입력을 두 번
@@ -23,21 +22,21 @@
 컴파일러 저장소 루트에서 다음 명령을 실행합니다.
 
 ```sh
-gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
-"$gooo_go_bin" version
+gooo version --build
 gooo body-path-run \
   --source examples/body-codegen/typed-path-compound.gooo.fixture \
   --activity Combined \
   --path-plan examples/body-codegen/typed-path-compound-plan.json \
   --cases examples/body-codegen/typed-path-runtime-cases.json \
-  --go-bin "$gooo_go_bin" --repeat 2 --out combined-results
+  --repeat 2 --out combined-results
 ```
 
 `--out`은 새 폴더 이름입니다. 이미 있는 경로를 주면 이유를 표시하고 종료합니다.
-이후 예제도 같은 쉘의 `gooo_go_bin`을 사용합니다. 빌드용 Go를 선택한 뒤에도
-PATH에는 다른 Go가 남을 수 있어 실제 실행 도구를 따로 지정합니다.
-위 명령의 선택 대신 `--go-bin /path/to/go1.27.1/bin/go`를 직접 지정해도 됩니다.
-직접 확인한 간편 설치에서는 모듈 버전만 남고 결과의 Git 소스 항목은 미연결이었습니다.
+기본 실행은 PATH, 컴파일러의 로컬 GOROOT, 정확한 도구체인 캐시 경로 순으로
+Go1.27.1을 확인합니다. 이미 설치된 도구를 사용하며 새 도구를 내려받지 않습니다.
+원하는 도구가 있으면 `--go-bin /path/to/go1.27.1/bin/go`를 명시할 수 있습니다.
+
+과거 설치 관측에서 간편 설치본은 모듈 버전을 기록하고 Git 소스 항목은 미연결이었습니다.
 깨끗한 Git 체크아웃에서 빌드한 실행기는 main `4f6c7566`을 기록했고, 지정한 도구로
 같은 두 요청의 16/16 기대값을 확인했습니다.
 [설치 비교·기본 Go1.26.5 오류·저장 결과 재검산](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/installation-quickstart-20261004).
@@ -57,7 +56,7 @@ gooo body-path-run \
   --path-plan examples/whole-candidate-order/recipe.json \
   --cases examples/whole-candidate-order/cases.json \
   --model publication/order-judge-initial-20261003/model.json \
-  --go-bin "$gooo_go_bin" --repeat 2 --timing --out order-model-results
+  --repeat 2 --timing --out order-model-results
 ```
 
 `--model`을 빼고 새 출력 폴더를 주면 결정론적으로 실행합니다. 깨끗한 후보
@@ -76,7 +75,7 @@ gooo body-path-run --source file-body-inputs/ko-source.gooo \
   --activity AssembleKorean --path-plan file-body-inputs/ko-recipe.json \
   --cases file-body-inputs/cases-128.json \
   --model publication/order-judge-initial-20261003/model.json \
-  --go-bin "$gooo_go_bin" --repeat 2 --out korean-body-results
+  --repeat 2 --out korean-body-results
 ```
 
 첫 명령은 고정 배열의 128개 기대값과 활동 이름을 바꾼 한영 파일을 준비합니다.
@@ -102,7 +101,7 @@ gooo body-path-run \
   --path-plan examples/body-codegen/typed-path-compound-plan.json \
   --cases examples/body-codegen/typed-path-runtime-cases.json \
   --model gooo-models/research/compact-runtime-20261003/models/fp32/model.json \
-  --go-bin "$gooo_go_bin" --repeat 2 --timing --out compound-model-results
+  --repeat 2 --timing --out compound-model-results
 
 gooo body-path-run --verify-timing --out compound-model-results
 ```

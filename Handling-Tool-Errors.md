@@ -5,20 +5,22 @@
 [main #1199](https://github.com/kimjooyoon/meta-ontology-go/pull/1199)도 자체 필수 검사·독립
 증거·승격 결속 후 정상 병합했습니다. 그 설치 main `93fa2742`의 FIFO·한영
 모델/결정론·변수와 조건 예제 원본을 보존합니다. 후속 #1200·main #1201의 필수
-CI·독립 증거와 정상 병합 뒤 현재 main `01d21e92`를 Go1.27.1로 설치했습니다.
+CI·독립 증거와 정상 병합 뒤 당시 main `01d21e92`를 Go1.27.1로 설치했습니다.
 같은 조건을 다시 실행하고 기대값의 미관측·실제 0점 표시를 확인했습니다.
 
 ## 처음 실행할 때
 
 [파일 실행 안내](File-Based-Body-Run)의 원본·레시피·기대값을 준비합니다.
-`--go-bin`은 Go 실행파일 경로, `--out`은 새 결과 폴더입니다.
+`--out`은 새 결과 폴더입니다. 기본 도구 선택은 설치된 Go1.27.1을 확인합니다.
+`--go-bin`은 원하는 실행파일을 명시할 때 사용합니다.
+[선택 순서와 실제 관측](Automatic-Native-Tool-Selection) · [현재 설치](Current-Status).
 `--model`에 호환되는 모델 경로를 지정하면 자체 모델로 허용된 후보를 판단합니다.
 모델 경로를 생략하면 결정론적으로 조립합니다.
 
 ```sh
 gooo body-path-run --source file-body-inputs/ko-source.gooo \
   --activity AssembleKorean --path-plan file-body-inputs/ko-recipe.json \
-  --cases file-body-inputs/cases-128.json --go-bin /path/to/go1.27.1/bin/go \
+  --cases file-body-inputs/cases-128.json \
   --repeat 2 --out fresh-results --timing
 gooo body-path-run --verify-timing --out fresh-results
 ```

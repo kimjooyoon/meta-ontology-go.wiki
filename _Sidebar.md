@@ -17,6 +17,7 @@
 
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)
 - [파일에서 바디 조립·실행](File-Based-Body-Run)
+- [별도 Go 경로 없이 실행](Automatic-Native-Tool-Selection)
 - [반복 조립의 검사·실행 비용](Reusing-Body-Tools)
 - [바디 조립의 단계별 비용 읽기](Reading-Body-Phase-Costs)
 - [반복 파일 확인의 메모리 비용 읽기](Reading-Hash-Allocation)

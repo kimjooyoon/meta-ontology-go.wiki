@@ -5,8 +5,16 @@
 ## 코드·모델·배포 위치
 
 현재 사용 기준은 깨끗한 main
-[`7da09722`](https://github.com/kimjooyoon/meta-ontology-go/commit/7da097229caf39aa64a277fdc2c200256c834b9c)·
-Go1.27.1·SDK v0.2.21입니다. 개발 #1206과 main #1207은 각각 자체 CI와 독립
+[`33846f9e`](https://github.com/kimjooyoon/meta-ontology-go/commit/33846f9e5e9aeb6fed343689cbeea8ef659cf9bd)·
+Go1.27.1·SDK v0.2.21입니다. 자동 실행 도구 선택을 개발
+[#1213](https://github.com/kimjooyoon/meta-ontology-go/pull/1213)과 main
+[#1214](https://github.com/kimjooyoon/meta-ontology-go/pull/1214)의 자체 CI·독립 증거 확인 후
+병합하고 두 실행기를 함께 설치했습니다. 기본 Go가 1.26.5인 환경에서 별도 경로
+설정 없이 캐시의 1.27.1을 골랐습니다. CLI·별도 실행기의 모델·결정론 요청은
+각 모드 두 건씩, 요청마다 별도 실행 11/11과 네이티브 재생 두 번을 완료했습니다.
+[별도 Go 경로 없이 실행](Automatic-Native-Tool-Selection).
+
+앞선 개발 #1206과 main #1207은 각각 자체 CI와 독립
 소스 증거 후 정상 병합했고, CLI와 바디 실행기를 함께 새로 설치했습니다.
 개발 [#1210](https://github.com/kimjooyoon/meta-ontology-go/pull/1210)과 main
 [#1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212)도 같은 트리와
@@ -24,6 +32,7 @@ Go1.27.1·SDK v0.2.21입니다. 개발 #1206과 main #1207은 각각 자체 CI�
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
+| 기본 실행 도구 선택 | 개발 #1213·main #1214 병합·설치, main `33846f9e`. CI37183069159 및 독립 증거 PASS | PATH·컴파일러 GOROOT·정확한 로컬 Go1.27.1 캐시 순으로 확인. 명시 경로는 우선. 실제 설치 CLI와 실행기에서 모델·결정론 각 두 요청이 11/11을 유지했습니다. [사용법과 관측](Automatic-Native-Tool-Selection) |
 | 조건식이 있는 본문 경로 | 개발 [#1210](https://github.com/kimjooyoon/meta-ontology-go/pull/1210)·main [#1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212) 병합·설치. main `7da09722`, CI run 37180057186과 독립 증거 PASS. 연구 기록 PR #2·#3도 자체 CI 후 병합, research main `94bd39c0` | `>`, `>=`, `!=`, `!`를 기존 타입 비교로 낮춥니다. 모델·결정론이 같은 본문과 digest, 선택 사례 5/5·설치본 별도 실행 11/11. 이 한 과제에서는 모델이 기본 경로를 처음 골라 후보 3개를 검사했고 결정론은 2개를 검사했습니다. [연구 결과와 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/condition-path-assembly-20261004) |
 | 공동 모델의 후속 파일 열기 | [SDK #6](https://github.com/kimjooyoon/gooo-decision-runtime/pull/6) 병합, v0.2.21 공개·컴파일러 설치 반영 | SDK20의 실제 대기를 보존하고 단일·공동 모델의 Unix 비차단·링크 미추적 열기로 수정. 설치 SDK21의 128회 교체와 4,480/4,480, 정상·동시·작은 예제 유지. [원본과 범위](Reading-Input-Files) |
 | 현재 파일·모델 사용 가이드 | 개발 [#1204](https://github.com/kimjooyoon/meta-ontology-go/pull/1204)·main [#1205](https://github.com/kimjooyoon/meta-ontology-go/pull/1205) 각각 자체 CI·독립 소스 증거 후 정상 병합. main `fb91905f` | 모델 생략 시 결정론, 요청한 모델의 준비 실패, 미관측과 실제 0점, 프로필별 파일 규칙과 시간·CPU 범위 설명. 설치 관측의 핀은 `d1bfd273` |
