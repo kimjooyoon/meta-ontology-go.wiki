@@ -34,7 +34,7 @@ Linux 재생 작업도 통과했습니다. 문서와 CI에서 실행 도구 버�
 20,201,472B였습니다. 예측 자체의 중앙값은 21.275µs지만 모델 경로가 후보 하나를
 더 평가했습니다. 따라서 현재 이 모델의 역할은 결정론 경로를 대체하는 것보다
 선택 가능한 조립안을 제안하고 유한 검사로 걸러내는 보조자로 제한하는 편이 맞습니다.
-전체 완전성 점수는 계산하지 않았습니다. [측정·한계·원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/2).
+전체 완전성 점수는 계산하지 않았습니다. 실험 저장소 [#2](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/2)를 병합했으며 [측정·한계·원본과 재현 자료](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/condition-path-assembly-20261004)를 공개했습니다. 후속 문서 수정에서는 main 병합 proof를 manifest에 덧붙이고 있습니다.
 
 ## 후속 실험: 16 KiB로 전체 코드 후보 판단하기
 
