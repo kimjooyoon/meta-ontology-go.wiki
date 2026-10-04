@@ -1,8 +1,9 @@
 # 여러 입력을 받아 실제 본문에 연결하기
 
-업데이트: 2026-10-04. 개발 [#1221](https://github.com/kimjooyoon/meta-ontology-go/pull/1221)의
+업데이트: 2026-10-04. 개발 [#1221](https://github.com/kimjooyoon/meta-ontology-go/pull/1221)·
+main [#1222](https://github.com/kimjooyoon/meta-ontology-go/pull/1222)로 병합·설치한
 입력 연결 기능과 실제 관측을 설명합니다. 아래 명령의 소스는
-`6b6c86f2c3d7c5acbd59423544cfff77d8de9f9e`입니다.
+`1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5`입니다.
 설치된 버전은 [현재 상태](Current-Status)에서 확인합니다.
 
 ## 입력은 번호가 붙은 소켓입니다
@@ -62,7 +63,7 @@ bind Add.result -> Label.input0
 ```
 
 전체 파일 형식과 정확한 일곱 활동의 기대값은
-[실행 사례](https://github.com/kimjooyoon/meta-ontology-go/blob/6b6c86f2c3d7c5acbd59423544cfff77d8de9f9e/examples/body-codegen/native-input-joins-cases.json)를
+[실행 사례](https://github.com/kimjooyoon/meta-ontology-go/blob/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5/examples/body-codegen/native-input-joins-cases.json)를
 그대로 받아 시작할 수 있습니다. 위 JSON은 기대값 세 개를 제공하는 한 사례입니다.
 
 ## 한 명령으로 조립하고 실행하기
@@ -73,7 +74,7 @@ bind Add.result -> Label.input0
 
 ```sh
 git fetch origin
-git switch --detach 6b6c86f2c3d7c5acbd59423544cfff77d8de9f9e
+git switch --detach 1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5
 gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 "$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
 ```
@@ -153,10 +154,23 @@ Compare의 본문과 연결 순서는 Gooo 선언을 따릅니다.
 고정된 실행 순서와 따뜻한 Go 캐시에서 측정했으며, 컴퓨터 전체 CPU 사용률은
 이 측정에 함께 수집하지 않았습니다.
 
-[원본·비용·동시 요청·추가 입력 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/agent/native-input-joins-observe-20261004/publication/native-input-joins-20261004)을
+[원본·비용·동시 요청·추가 입력 기록](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/09e4589c58959c4907d4ea262af458e4d4eb648c/publication/native-input-joins-20261004)을
 함께 공개합니다. 측정 후보의 배포 검사에서 준비 함수를 더 작게 나눌 필요가
-확인되어 후속 소스 `6b6c86f2`로 정리했습니다. 배포 완료와 설치 후 관측은
-확인되는 시점에 이 페이지에 이어 기록합니다.
+확인되어 후속 소스 `6b6c86f2`로 정리했습니다. 개발·main의 각 전체 CI와 독립
+증거를 확인해 main `1bef47fc`로 병합하고 CLI·실행기를 함께 설치했습니다.
+
+### 설치본의 별도 관측
+
+같은 열두 제어에서 588/588·입력 1,008개·연결 504개와 동일한 Gooo·Go·연결 코드
+지문을 확인했습니다. 모델은 세 번 실제 호출했고 저장 재실행은 추가 추론 0번입니다.
+동시 요청은 98/98·정상 종료, 추가 입력은 42/42, 의도적으로 바꾼 기대값은 48/49였습니다.
+새 생성 시간 중앙값은 모델 9.449ms·결정론 8.480ms, 전체 명령 중앙값은
+316.959ms·312.954ms였습니다. 전체 열두 제어의 최대 RSS 범위는 81.33~83.56MiB입니다.
+따뜻한 Go 캐시·고정 순서·각 세 번의 새 측정이며 원인별 속도 변화를 추정하지 않습니다.
+[설치 소스·원본·시간·메모리·각 관측 범위](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/798de7168c537a6c338aa2f0b46cf6509431dbcb/research/native-input-joins-20261004/installed).
+같은 설치 기록은 [연구 저장소](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/df98b03e99d6c7ec1a66f93bea19aa0a9af86351/publication/native-input-joins-20261004/installed)에도
+올렸으며, 열두 제어의 소스·생성 코드·실제 추론 횟수·입력 관측을 검산하는
+회귀 검사를 포함해 20개 CI 작업을 통과했습니다.
 
 ## 다음에 이 연결을 활용할 곳
 

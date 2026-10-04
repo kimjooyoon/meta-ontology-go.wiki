@@ -4,14 +4,14 @@
 
 ## 사용할 소스
 
-시작 명령은 main [`2d1ce2d0`](https://github.com/kimjooyoon/meta-ontology-go/tree/2d1ce2d07eaa29f00a412cbaa22c96008f0b7250)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/2d1ce2d07eaa29f00a412cbaa22c96008f0b7250/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`1bef47fc`](https://github.com/kimjooyoon/meta-ontology-go/tree/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach 2d1ce2d07eaa29f00a412cbaa22c96008f0b7250
+git switch --detach 1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
@@ -63,6 +63,22 @@ gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 기본 경로는 결정론적입니다. 모델 파일을 준비했다면 `--model path/to/model.json`을
 추가합니다. 저장 기록의 재실행과 기대값 분모는
 [실제 본문 연결 가이드](Native-Body-Composition)를 따릅니다.
+
+## 여러 입력을 합류시키기
+
+같은 Integer 타입의 두 위치를 구분하고, 입력 일부만 연결하는 예제입니다.
+
+```sh
+./gooo body-compose \
+  --source examples/body-codegen/native-input-joins.gooo.fixture \
+  --cases examples/body-codegen/native-input-joins-cases.json \
+  --out input-joins-results
+```
+
+여러 입력은 `input0`, `input1`처럼 선언 순서대로 읽습니다. 외부에서 제공하는
+위치의 사례 키는 `Label.input1`과 같습니다. 입력 하나는 기존 `input`과
+활동 이름의 사례 키를 사용합니다. 모델 연결, 저장 기록과 실제 값 읽기는
+[여러 입력의 합류 가이드](Native-Input-Joins)를 따릅니다.
 
 ## 1. 선언을 검사하기
 
