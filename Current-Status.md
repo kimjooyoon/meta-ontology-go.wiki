@@ -47,7 +47,10 @@ CI37202543552와 독립 증거 확인 후 `fd359bb2`로 병합했습니다. `Can
 Go 결과 요약 도구는 상태가 다르면 35/36과 `Propose.state`를 안내합니다.
 기록 기대값을 생략한 실제 실행은 해당 출력 필드 36개를 미관측으로 표시합니다.
 설치 관측과 요약 도구의 [후속 연구 PR #10](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/10)은
-검사 중입니다. [Hugging Face의 설치본 원본](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7ee3f107f5bf41854f39310e1a6c9d6b45e155e6/research/native-record-values-20261004/installed)을
+[21개 작업](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37205108385)을
+모두 통과해 research main `f35f6173`로 병합했습니다. 설치 관측 원본과
+Go 요약 도구를 같은 커밋에서 읽고 실행할 수 있습니다.
+[Hugging Face의 설치본 원본](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7ee3f107f5bf41854f39310e1a6c9d6b45e155e6/research/native-record-values-20261004/installed)을
 함께 공개했습니다.
 
 ### 앞선 추가: 여러 입력의 순서와 합류

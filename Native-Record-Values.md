@@ -145,8 +145,10 @@ Gooo에 적은 본문을 따릅니다. 모델과 결정론 경로 모두 같은 
 다른 예제는 새 생성·저장 재실행에서 각 출력 8/8·출력 필드 8/8을 충족했습니다.
 
 별도 연구 저장소의 Go 도구가 숫자와 미충족 필드를 요약합니다.
-[도구와 설치 관측 PR #10](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/10)의
-체크아웃 루트에서 다음 명령을 실행할 수 있습니다.
+[도구와 설치 관측](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/f35f6173f61433d718b262078f006b3c78a3f58c)은
+[PR #10](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/10)의
+21개 검사 후 main에 병합됐습니다. 이 커밋의 체크아웃 루트에서 다음 명령을
+실행할 수 있습니다.
 
 ```sh
 go run ./cmd/record-completeness \
