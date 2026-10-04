@@ -18,6 +18,19 @@
 
 ## 가장 작은 실행
 
+활동 안에 `assembling`을 작성하면 원본이 조립 계획을 함께 제공합니다.
+저장소의 범위 분기 예제는 외부 계획 옵션 없이 실행할 수 있습니다.
+
+```sh
+gooo body-path-run \
+  --source examples/body-codegen/source-assembly.gooo.fixture \
+  --activity Clamp \
+  --cases examples/body-codegen/source-assembly-clamp-cases.json \
+  --repeat 2 --timing --out clamp-results
+```
+
+[선언 문법·모델 연결·유한 충족 지표](Gooo-Source-Assembly)를 함께 읽을 수 있습니다.
+
 안내한 컴파일러 소스를 Go 1.27.1로 빌드하고 `gooo`를 PATH에 둡니다.
 컴파일러 저장소 루트에서 다음 명령을 실행합니다.
 

@@ -4,42 +4,45 @@
 
 ## 사용할 소스
 
-시작 명령은 설치한 main [`4f6c7566`](https://github.com/kimjooyoon/meta-ontology-go/tree/4f6c7566dd4390b04a48589c82eb2d9eea3a6589)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/4f6c7566dd4390b04a48589c82eb2d9eea3a6589/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`8a08adbb`](https://github.com/kimjooyoon/meta-ontology-go/tree/8a08adbb19094af54012b238c0c3c32ca448987b)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/8a08adbb19094af54012b238c0c3c32ca448987b/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach 4f6c7566dd4390b04a48589c82eb2d9eea3a6589
+git switch --detach 8a08adbb19094af54012b238c0c3c32ca448987b
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
 
-## 파일을 받아 생성·실행하기
+## 한 파일에 조립 규칙을 두고 생성·실행하기
 
-소스·계획·기대값을 준비했다면 컴파일러를 빌드하고 한 명령으로 실행할 수 있습니다.
+소스의 `assembling` 선언이 조립 규칙과 선택 예시를 제공합니다. 실제 실행에서
+확인할 기대값을 따로 주고, 컴파일러를 빌드해 한 명령으로 실행할 수 있습니다.
 위 고정 소스의 루트에서 다음 명령을 실행합니다.
 
 ```sh
 gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 "$gooo_go_bin" version
-"$gooo_go_bin" build -o gooo ./cmd/gooo
+"$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
 ./gooo body-path-run \
-  --source examples/body-codegen/typed-path-compound.gooo.fixture \
-  --activity Combined \
-  --path-plan examples/body-codegen/typed-path-compound-plan.json \
-  --cases examples/body-codegen/typed-path-runtime-cases.json \
-  --go-bin "$gooo_go_bin" --repeat 2 --out combined-results
+  --source examples/body-codegen/source-assembly.gooo.fixture \
+  --activity Clamp \
+  --cases examples/body-codegen/source-assembly-clamp-cases.json \
+  --repeat 2 --timing --out clamp-results
+./gooo body-path-run --verify-timing --out clamp-results
 ```
 
-`combined-results`는 새 출력 폴더 이름입니다. 이미 있는 경로는 거부합니다.
+`clamp-results`는 새 출력 폴더 이름입니다. 이미 있는 경로는 거부합니다.
 생성된 코드는 `run-N-generated.go`, 현재 기대값의 충족 수와 분모는
-`summary.json`에서 확인합니다. 설치본에서 이 명령의 2회 생성·4회 실행과
-6/6 기대값을 확인했습니다. [모델 연결·한영 지시·출력 읽기](File-Based-Body-Run).
+`summary.json`에서 확인합니다. 이 예제의 별도 실행 기대값은 int64 경계를 포함한
+일곱 개입니다. [선언 문법과 관측](Gooo-Source-Assembly)
+· [모델 연결·한영 지시·출력 읽기](File-Based-Body-Run).
 
 빌드할 때 Go1.27.1을 선택해도 PATH의 기본 `go`가 바뀌지는 않습니다.
-`--go-bin`은 실제 실행에 사용할 Go를 지정합니다. 소스 연결 기록을 남기려면
+기본 실행은 이미 설치된 정확한 Go1.27.1을 찾습니다. `--go-bin`으로 원하는 도구를
+지정할 수도 있습니다. 소스 연결 기록을 남기려면
 변경이 없는 Git 체크아웃에서 빌드합니다. `go install ...@revision`으로 받은
 실행기는 모듈 버전을 보관하지만, 이번 관측에서는 Git 리비전이 내장되지 않아
 결과의 소스 항목이 `UNBOUND_LOCAL_SOURCE`였습니다.

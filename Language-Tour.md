@@ -1,6 +1,6 @@
 # 언어 둘러보기
 
-업데이트: 2026-10-03.
+업데이트: 2026-10-04.
 
 Gooo는 대상과 작업의 의미를 선언하고, 그 선언에서 구조와 계산 바디를 생성하는 경로를 제공합니다. 선언은 조립 설계도이고 안정적 ID는 부품의 이름표 역할을 합니다.
 
@@ -35,6 +35,22 @@ activity ClampBelowZero(Integer) -> Integer computes "let value = input\nvalue =
 바디에서는 `let`으로 지역 변수를 만들고, 값을 대입하고, `if/else`에서 분기해 `return`합니다. 일반 바디 프로필은 한 개의 Integer·Boolean·Text 입력과 지원되는 결과 타입을 다룹니다. 함수 호출, 반복문, 다중 입력과 외부 효과는 이 프로필에서 거절합니다. [원본과 실행 명령](Getting-Started).
 
 ## 조립 계획에서 실제 로직 선택하기
+
+`assembling`을 활동에 붙이면 본문과 허용된 선택, 한영 지시, 유한 기대값을
+한 선언에 함께 둡니다. 예를 들어 뺄셈의 순서를 선택할 수 있습니다.
+
+```gooo
+activity Offset(Integer) -> Integer computes "return input - 2" assembling {
+    choice "offset-order" operand_order at "0" intent "2에서 입력을 뺀다. Subtract input from two."
+    case "-1" -> "3"
+    case "4" -> "-2"
+    attempts "2"
+}
+```
+
+일반 생성 명령이 이 선언을 발견하고 타입이 정해진 경로를 탐색합니다. 모델을
+생략하면 결정론적으로 진행하며, 선택 예시와 실제 실행 결과를 나누어 기록합니다.
+[문법·실행·관측 결과](Gooo-Source-Assembly).
 
 `Combined` 예제의 원본은 `first = input + 2`, `second = input * 2`를 만들고
 `chosen = first`로 시작합니다. 타입 계획에서 선택할 위치와 대안을 선언하면,

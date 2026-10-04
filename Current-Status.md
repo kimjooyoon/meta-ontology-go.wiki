@@ -5,8 +5,23 @@
 ## 코드·모델·배포 위치
 
 현재 사용 기준은 깨끗한 main
+[`8a08adbb`](https://github.com/kimjooyoon/meta-ontology-go/commit/8a08adbb19094af54012b238c0c3c32ca448987b)·
+Go1.27.1·SDK v0.2.21입니다. Gooo 활동의 `assembling`에 본문 선택, 한영 지시,
+유한 기대값과 예산을 함께 적습니다. 개발
+[#1215](https://github.com/kimjooyoon/meta-ontology-go/pull/1215)·main
+[#1216](https://github.com/kimjooyoon/meta-ontology-go/pull/1216)를 각 자체 CI와 독립
+증거 확인 후 병합하고 CLI·별도 실행기를 함께 설치했습니다.
+
+새 설치본의 CLI 요청 여덟 개와 작업자 두 개를 쓰는 병렬 요청 여덟 개에서
+제공한 실행 기대값 144/144와 네이티브 실행 32회를 확인했습니다. 원본만으로
+조립하며 모델·결정론 경로를 모두 확인했고, 실행기는 정상 EOF로 종료했습니다.
+모델은 요청당 공동 판단 한 번을 수행했습니다. 설치본 모델의 반복 응답은 두
+예제에서 34.745·33.816ms의 단일 재사용 관측입니다.
+[선언·명령·비교 실험과 범위](Gooo-Source-Assembly).
+
+앞선 자동 실행 도구 선택은 main
 [`33846f9e`](https://github.com/kimjooyoon/meta-ontology-go/commit/33846f9e5e9aeb6fed343689cbeea8ef659cf9bd)·
-Go1.27.1·SDK v0.2.21입니다. 자동 실행 도구 선택을 개발
+Go1.27.1·SDK v0.2.21에서 확인했습니다. 개발
 [#1213](https://github.com/kimjooyoon/meta-ontology-go/pull/1213)과 main
 [#1214](https://github.com/kimjooyoon/meta-ontology-go/pull/1214)의 자체 CI·독립 증거 확인 후
 병합하고 두 실행기를 함께 설치했습니다. 기본 Go가 1.26.5인 환경에서 별도 경로
@@ -32,6 +47,7 @@ Go1.27.1·SDK v0.2.21입니다. 자동 실행 도구 선택을 개발
 
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
+| 선언 안의 본문 조립 | 개발 #1215·main #1216 병합·두 실행기 설치. main `8a08adbb`, CI37186044490·독립 증거 PASS. 연구 #4·CI37185711502의 20개 검사 통과·병합, research main `2dd69568` | 별도 계획 없이 조건·지역값·대입·분기·문장 순서를 조립. 두 과제의 32회 생성에서 선택 128/128·별도 실행 288/288. 모델 첫 후보는 결정론보다 약했고 테스트 탐색으로 충족. 설치 후 별도 16요청·144/144도 확인. [명령과 원본](Gooo-Source-Assembly) |
 | 기본 실행 도구 선택 | 개발 #1213·main #1214 병합·설치, main `33846f9e`. CI37183069159 및 독립 증거 PASS | PATH·컴파일러 GOROOT·정확한 로컬 Go1.27.1 캐시 순으로 확인. 명시 경로는 우선. 실제 설치 CLI와 실행기에서 모델·결정론 각 두 요청이 11/11을 유지했습니다. [사용법과 관측](Automatic-Native-Tool-Selection) |
 | 조건식이 있는 본문 경로 | 개발 [#1210](https://github.com/kimjooyoon/meta-ontology-go/pull/1210)·main [#1212](https://github.com/kimjooyoon/meta-ontology-go/pull/1212) 병합·설치. main `7da09722`, CI run 37180057186과 독립 증거 PASS. 연구 기록 PR #2·#3도 자체 CI 후 병합, research main `94bd39c0` | `>`, `>=`, `!=`, `!`를 기존 타입 비교로 낮춥니다. 모델·결정론이 같은 본문과 digest, 선택 사례 5/5·설치본 별도 실행 11/11. 이 한 과제에서는 모델이 기본 경로를 처음 골라 후보 3개를 검사했고 결정론은 2개를 검사했습니다. [연구 결과와 재현](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/condition-path-assembly-20261004) |
 | 공동 모델의 후속 파일 열기 | [SDK #6](https://github.com/kimjooyoon/gooo-decision-runtime/pull/6) 병합, v0.2.21 공개·컴파일러 설치 반영 | SDK20의 실제 대기를 보존하고 단일·공동 모델의 Unix 비차단·링크 미추적 열기로 수정. 설치 SDK21의 128회 교체와 4,480/4,480, 정상·동시·작은 예제 유지. [원본과 범위](Reading-Input-Files) |

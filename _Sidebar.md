@@ -16,6 +16,7 @@
 ### 직접 다뤄 보기
 
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)
+- [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
 - [파일에서 바디 조립·실행](File-Based-Body-Run)
 - [별도 Go 경로 없이 실행](Automatic-Native-Tool-Selection)
 - [반복 조립의 검사·실행 비용](Reusing-Body-Tools)
