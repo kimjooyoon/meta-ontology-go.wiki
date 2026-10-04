@@ -1,8 +1,10 @@
 # 한 번 조립한 그래프로 다음 입력 실행하기
 
 조회 기준: 2026-10-05 KST. 개발 [PR #1227](https://github.com/kimjooyoon/meta-ontology-go/pull/1227)에
-같은 프로그램을 여러 입력에 이어 쓰는 기능을 추가했습니다. 측정 소스는 깨끗한
-후보 `38962397`이며, 이 문단을 작성한 시점에는 main 설치 전입니다.
+같은 프로그램을 여러 입력에 이어 쓰는 기능을 추가했습니다. 개발의 전체
+12개 CI 작업과 원본 결과 확인 후 `84a911a4`로 병합했습니다. 측정 소스는 깨끗한
+후보 `38962397`이며 배포 [PR #1228](https://github.com/kimjooyoon/meta-ontology-go/pull/1228)의
+검사를 진행하고 있습니다. 현재 main 설치 기준은 `f6da667e`입니다.
 
 공구를 조립해 작업대에 둔 뒤 재료만 바꾸는 흐름입니다. Gooo가 본문과 연결을
 선언하고, 선택한 작은 모델이 조립 순서를 제안합니다. 첫 입력에서 프로그램을
@@ -58,12 +60,19 @@ CPU·메모리는 Go 빌드와 자식 실행을 포함하며, 전체 컴퓨터 C
 
 기존 PTQ·QAT 모델도 각각 한 번 실제로 연결했습니다. 같은 프로그램과 결과를
 유지했고, 각 모델의 상주 텐서는18,752바이트였습니다. FP32는74,624바이트입니다.
-가중치와 학습은 이번에 바꾸지 않았습니다. 실제 저장은2비트 포장이며1.58은
-삼진수 정보량입니다.
+가중치와 학습은 이번에 바꾸지 않았습니다. 실제 행렬 저장은 바이트당 삼진값5개로
+가중치당 약1.6비트입니다. FP32 편향을 포함한 각 가중치 파일은3,854바이트이며,
+디코딩한 상주 텐서18,752바이트와 구분합니다. 앞선2비트 표기를 실제 파일과
+메타데이터에 맞게 수정했습니다. 1.58은 삼진수 정보량입니다.
 
 [GitHub 원본·Go 검산 도구](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/83ed57a0d4f2a9cbd58d8e76f859075605b4d10d/publication/retained-composition-20261005) ·
 [후속 연구 PR #13](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/13) ·
 [Hugging Face 공개 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/f07ed1136861ecb6d0d385db630623ab4e447b78/research/retained-composition-20261005).
+
+연구 PR #13은 [CI37214051407](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37214051407)의
+23개 작업을 모두 통과해 연구 main `71cca65a`로 병합됐습니다. Linux에서도
+네 프로필의 새 생성과 저장 재실행을 확인했습니다. 내려받은 여덟 원본을
+따로 검산해 각 요청의 현재 입력·4/4·2/2·1/2 반복과 추가 추론 수를 확인했습니다.
 
 다음에는 다른 본문 모양을 위한 소형 학습과 결과를 읽기 쉬운 짧은 실행 요약을
 진행합니다. 본문 생성자의 후보식과 선언된 연결을 기민하게 조립하는 사용 흐름을
