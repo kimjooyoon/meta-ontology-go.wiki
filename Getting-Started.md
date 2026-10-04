@@ -4,14 +4,15 @@
 
 ## 사용할 소스
 
-시작 명령은 main [`1bef47fc`](https://github.com/kimjooyoon/meta-ontology-go/tree/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`b629a664`](https://github.com/kimjooyoon/meta-ontology-go/tree/b629a664ea4a667945ab5f894557f42e97cafa35)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/b629a664ea4a667945ab5f894557f42e97cafa35/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
-git clone https://github.com/kimjooyoon/meta-ontology-go.git
+git clone --depth 1 https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach 1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5
+git fetch --depth 1 origin b629a664ea4a667945ab5f894557f42e97cafa35
+git switch --detach FETCH_HEAD
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
@@ -79,6 +80,21 @@ gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 위치의 사례 키는 `Label.input1`과 같습니다. 입력 하나는 기존 `input`과
 활동 이름의 사례 키를 사용합니다. 모델 연결, 저장 기록과 실제 값 읽기는
 [여러 입력의 합류 가이드](Native-Input-Joins)를 따릅니다.
+
+## 기록을 만들고 다음 본문에 전달하기
+
+제목·상태를 담은 기록을 만들고, 다음 활동에서 필드를 읽는 여섯 활동 예제입니다.
+
+```sh
+./gooo body-compose \
+  --source examples/body-codegen/native-records.gooo.fixture \
+  --cases examples/body-codegen/native-records-cases.json \
+  --out record-results
+```
+
+기록 생성자, 필드 읽기, 지역값 전체 교체와 기록 비교를 다룹니다. 제공한 여섯
+사례의 이름 있는 출력 기대값은 36개입니다. 실제 필드값과 미충족 부분의 요약은
+[기록 전달 가이드](Native-Record-Values)에서 읽습니다.
 
 ## 1. 선언을 검사하기
 

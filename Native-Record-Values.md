@@ -3,7 +3,8 @@
 업데이트: 2026-10-04. 개발 후보 `fa3c8927`의
 [구현 #1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)은 개발 브랜치에
 병합됐고, [main #1224](https://github.com/kimjooyoon/meta-ontology-go/pull/1224)의 배포
-검사를 진행 중입니다. [실행 관측 #9](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/9)는
+검사를 마쳐 main `b629a664`로 두 실행기를 설치했습니다. 아래 실행 명령은
+이 설치 소스를 기준으로 합니다. [실행 관측 #9](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/9)는
 21개 검사 통과 후 연구 main으로 병합됐습니다.
 현재 설치 리비전과 병합 상태는 [현재 상태](Current-Status)에 따로 기록합니다.
 
@@ -58,9 +59,10 @@ JSON에는 소스의 `title`, `state` 같은 이름을 유지합니다.
 체크아웃은 변경을 보존하고 별도 예제 폴더를 사용합니다.
 
 ```sh
-git clone https://github.com/kimjooyoon/meta-ontology-go.git
+git clone --depth 1 https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach fa3c892791a2fd775a265c7524c9ee59adce45bf
+git fetch --depth 1 origin b629a664ea4a667945ab5f894557f42e97cafa35
+git switch --detach FETCH_HEAD
 gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 "$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
 ./gooo body-compose \
@@ -134,6 +136,29 @@ Gooo에 적은 본문을 따릅니다. 모델과 결정론 경로 모두 같은 
 별도로 측정하지 않았습니다.
 
 [원본·측정·재현 코드](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/ad560a8dfa56c3580293a09ca1cccc131ed04ecc/publication/native-record-values-20261004).
+
+### 설치본과 필드별 요약
+
+설치본의 별도 열두 관측도 출력 432/432·필드 관측 1,152개와 같은 생성 지문을
+유지했습니다. 실제 추론 중앙값은 29.7μs, 생성은 모델 13.17ms·결정론 12.01ms,
+명령 전체는 약 353ms·347ms입니다. 외부 기록을 받아 지역값 전체를 교체하는
+다른 예제는 새 생성·저장 재실행에서 각 출력 8/8·출력 필드 8/8을 충족했습니다.
+
+별도 연구 저장소의 Go 도구가 숫자와 미충족 필드를 요약합니다.
+[도구와 설치 관측 PR #10](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/10)의
+체크아웃 루트에서 다음 명령을 실행할 수 있습니다.
+
+```sh
+go run ./cmd/record-completeness \
+  --input publication/native-record-values-20261004/installed/partial.json
+```
+
+출력과 기록 출력 필드는 각각 35/36 (97.22%)이며, `Propose.state`의 실제
+`ready`와 기대 `wait`를 안내합니다. 기록 기대값을 생략한 실제 실행에서는
+해당 출력 필드 36개를 미관측으로 표시하고 필드 점수는 0/0·비율은 미관측으로
+남깁니다. 입력·출력의 필드 관측 1,152개와 기대 출력 필드의 분모는 각자의
+의미를 유지합니다. `--json`으로 사례·활동·필드와 차이를 다음 작업에 전달할 수
+있습니다. [설치본 원본과 비용](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7ee3f107f5bf41854f39310e1a6c9d6b45e155e6/research/native-record-values-20261004/installed).
 
 다음에는 기록 필드의 선택지를 `assembling`에 표현하고, 기대 필드와 빠진 부분을
 CLI가 바로 요약하며, 컴파일한 그래프를 재사용하는 방식으로 진행합니다.

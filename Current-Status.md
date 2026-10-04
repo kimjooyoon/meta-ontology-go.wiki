@@ -14,14 +14,15 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 진행 중인 배포: 기록을 실제 본문 사이에 전달하기
+### 최근 배포: 기록을 실제 본문 사이에 전달하기
 
 개발 [#1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)은 전체
 CI37202543552와 독립 증거 확인 후 `fd359bb2`로 병합했습니다. `Candidate`의
 제목·상태를 구성하고 다음 본문이 필드를 읽어 `Review`를 만들며, 각 입력과
 출력의 필드 ID·이름·실제 값을 기록합니다. main
-[#1224](https://github.com/kimjooyoon/meta-ontology-go/pull/1224)은 같은 트리의
-배포 검사를 진행 중입니다. 아래 설치 기준은 이 배포가 끝난 뒤 갱신합니다.
+[#1224](https://github.com/kimjooyoon/meta-ontology-go/pull/1224)은 같은 트리로
+전체 CI37203642918와 독립 증거 확인을 마쳐 병합했습니다. main `b629a664`로
+명령 도구와 실행기를 함께 설치했습니다.
 
 후보 `fa3c8927`의 열두 반복 제어에서 출력 432/432와 필드 관측 1,152개를
 확인했습니다. 동시 두 요청은 72/72, 별도 새 실행 사례는 96/96을 충족했고
@@ -35,6 +36,19 @@ CI37202543552와 독립 증거 확인 후 `fd359bb2`로 병합했습니다. `Can
 실제 필드 전달과 저장 재실행을 확인했습니다.
 [Hugging Face의 원본 부록](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/08b2498acc61235d48f31e3a2e781d417628adfb/research/native-record-values-20261004)과
 [사용 가이드](Native-Record-Values)를 함께 공개했습니다.
+
+설치본의 새 열두 제어도 출력 432/432와 필드 관측 1,152개를 유지했고,
+후보와 같은 Gooo·Go·연결 코드 지문을 확인했습니다. 새 추론 중앙값은
+29.7μs, 생성은 모델 13.17ms·결정론 12.01ms, 명령 전체는 약 353ms·347ms입니다.
+동시 두 요청 72/72, 새 실행 사례 96/96, 이전 입력 연결 저장 결과는 두 경로에서
+49/49씩 재실행했습니다. 별도의 외부 기록 입력 예제도 새 생성·저장 재실행에서
+각 8/8 출력과 8/8 출력 필드 기대값을 충족했습니다.
+
+Go 결과 요약 도구는 상태가 다르면 35/36과 `Propose.state`를 안내합니다.
+기록 기대값을 생략한 실제 실행은 해당 출력 필드 36개를 미관측으로 표시합니다.
+설치 관측과 요약 도구의 [후속 연구 PR #10](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/10)은
+검사 중입니다. [Hugging Face의 설치본 원본](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7ee3f107f5bf41854f39310e1a6c9d6b45e155e6/research/native-record-values-20261004/installed)을
+함께 공개했습니다.
 
 ### 앞선 추가: 여러 입력의 순서와 합류
 
@@ -55,6 +69,11 @@ main `1bef47fc`로 병합·설치했습니다. 번호가 붙은 입력의 순서
 ### 설치 근거와 이전 단계
 
 현재 설치 기준은 main
+[`b629a664`](https://github.com/kimjooyoon/meta-ontology-go/commit/b629a664ea4a667945ab5f894557f42e97cafa35)·
+Go1.27.1·SDK v0.2.21입니다. 개발 #1223·main #1224를 각각 전체 CI와 독립 증거
+확인 후 병합했습니다. 설치한 두 실행기의 빌드 소스와 바이트 지문도 기록합니다.
+
+앞선 여러 입력 연결의 설치 기준은 main
 [`1bef47fc`](https://github.com/kimjooyoon/meta-ontology-go/commit/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5)·
 Go1.27.1·SDK v0.2.21입니다. 개발 [#1221](https://github.com/kimjooyoon/meta-ontology-go/pull/1221)·
 main [#1222](https://github.com/kimjooyoon/meta-ontology-go/pull/1222)을 각 전체 CI와
@@ -201,16 +220,16 @@ Go1.27.1·SDK v0.2.21에서 확인했습니다. 개발
 | --- | --- | --- |
 | 선언 검사와 Go 구조 생성 | Entity·Activity·안정적 ID·관계 검사와 생성 | 원본 선언과 생성 구조의 연결 |
 | 단일 소스 `run` | 선언의 입력·출력 전이 해석 | 결과에 명시된 실행 계약 |
-| 바디 생성 | Integer·Boolean·Text, `let`, 대입, `if/else`, `return` | 선언 순서의 입력 1..16개·결과 1개·닫힌 문법 |
+| 바디 생성 | Integer·Boolean·Text·기록, 생성자·필드 읽기·지역값 교체·비교·`if/else`·`return` | 입력 1..16개·결과 1개·기록은 필수 문자열 프로파일 |
 | 소형 모델 경로 조립 | 조건·참조·대입·분기·순서의 허용된 선택 조합 | 현재 모델 연구는 제한된 Integer→Integer 과제 |
 | 실패 피드백 | 실제 유한 예시의 실패로 남은 경로 재정렬 | 입력·기대값·결과·시도 예산을 기록 |
 | 파일 조립·즉시 실행 | 소스·활동·계획·현재 기대값에서 Go 생성·빌드·실행·저장 | 순수 Integer→Integer, 실행 입력 1..128개, 순차 반복 1..16회 |
-| 실제 본문 연결·실행 | `bind`로 조립 본문·일반 본문을 연결하고 한 번 빌드·두 번 실행 | 활동 2..16개·각 입력 1..16개/출력 1개·Integer/Boolean/Text·합류·일부 위치 연결 |
+| 실제 본문 연결·실행 | `bind`로 조립 본문·일반 본문을 연결하고 한 번 빌드·두 번 실행 | 활동 2..16개·각 입력 1..16개/출력 1개·스칼라/기록·합류·일부 위치 연결 |
 | 저장한 전체 조립 재실행 | 각 선택 본문과 연결 코드를 재구성하고 새 기대값으로 실행 | 추가 모델 호출 0회·활동별 실제 값·제공한 기대값의 분모 기록 |
 | 모델 없는 실행 | 선언된 순서와 대체 경로로 결정론적 진행 | 모델 호출 수 0 |
 | 완전성 비교 | 이전·이후 관측, 미해결 항목과 회귀 비교 | `completeness-delta`와 각 결과의 명시된 범위 |
 
-[시작하기](Getting-Started) · [모델과 코드 조립](Models-and-Metaprogramming) · [고정 소스의 상세 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/1bef47fc1e7a4aca8ffb1cbd5a5aa7ded2353ce5/docs/language/body-codegen.md)
+[시작하기](Getting-Started) · [모델과 코드 조립](Models-and-Metaprogramming) · [고정 소스의 상세 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/b629a664ea4a667945ab5f894557f42e97cafa35/docs/language/body-codegen.md)
 
 다음 개발은 [최근 연구와 작은 기능](Recent-Research-and-Next-Steps)을 따릅니다.
 학습 없이 다음 관측 입력을 고르는 Go SDK API와 컴파일러 연결을 구현했습니다.
@@ -247,7 +266,7 @@ dev·main과 로컬 설치본에 반영됐습니다.
 
 ## 계속 해결하는 문제
 
-문장 표현 변화, 연산 순서 구분, 한·영 의미 연결, 더 넓은 타입과 새로운 과제에서의 품질을 연구하고 있습니다. 여러 입력의 합류는 구현·설치했고, 다음 본문 범위는 기록값과 호출·반복, 호출을 넘는 피드백입니다. 현재 모델이 약하게 고른 첫 후보와 추가 탐색 비용도 다음 학습·언어 설계의 자료로 보존합니다.
+문장 표현 변화, 연산 순서 구분, 한·영 의미 연결, 더 넓은 타입과 새로운 과제에서의 품질을 연구하고 있습니다. 여러 입력의 합류와 필수 문자열 기록값은 구현·설치했습니다. 다음 본문 범위는 기록 필드의 모델 조립, 더 풍부한 필드 프로파일, 호출·반복과 호출을 넘는 피드백입니다. 현재 모델의 첫 후보와 추가 탐색 비용도 다음 학습·언어 설계의 자료로 보존합니다.
 
 전체 데이터 분할과 열한 표현을 비교하는 [다음 프로토콜](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/04093a9/docs/full-input-all-forms-protocol-20261003.md)은 공개했습니다. 이 페이지에서는 계획된 호출 수를 완료된 결과에 합산하지 않습니다.
 

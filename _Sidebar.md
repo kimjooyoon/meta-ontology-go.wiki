@@ -19,6 +19,7 @@
 - [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
 - [조립한 활동 본문 연결·실행](Native-Body-Composition)
 - [여러 입력의 순서·합류·일부 연결](Native-Input-Joins)
+- [기록 전달과 필드별 완전성 읽기](Native-Record-Values)
 - [파일에서 바디 조립·실행](File-Based-Body-Run)
 - [별도 Go 경로 없이 실행](Automatic-Native-Tool-Selection)
 - [반복 조립의 검사·실행 비용](Reusing-Body-Tools)
