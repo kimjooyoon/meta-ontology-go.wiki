@@ -22,19 +22,28 @@ git switch --detach 4f6c7566dd4390b04a48589c82eb2d9eea3a6589
 위 고정 소스의 루트에서 다음 명령을 실행합니다.
 
 ```sh
-go build -o gooo ./cmd/gooo
+gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
+"$gooo_go_bin" version
+"$gooo_go_bin" build -o gooo ./cmd/gooo
 ./gooo body-path-run \
   --source examples/body-codegen/typed-path-compound.gooo.fixture \
   --activity Combined \
   --path-plan examples/body-codegen/typed-path-compound-plan.json \
   --cases examples/body-codegen/typed-path-runtime-cases.json \
-  --repeat 2 --out combined-results
+  --go-bin "$gooo_go_bin" --repeat 2 --out combined-results
 ```
 
 `combined-results`는 새 출력 폴더 이름입니다. 이미 있는 경로는 거부합니다.
 생성된 코드는 `run-N-generated.go`, 현재 기대값의 충족 수와 분모는
 `summary.json`에서 확인합니다. 설치본에서 이 명령의 2회 생성·4회 실행과
 6/6 기대값을 확인했습니다. [모델 연결·한영 지시·출력 읽기](File-Based-Body-Run).
+
+빌드할 때 Go1.27.1을 선택해도 PATH의 기본 `go`가 바뀌지는 않습니다.
+`--go-bin`은 실제 실행에 사용할 Go를 지정합니다. 소스 연결 기록을 남기려면
+변경이 없는 Git 체크아웃에서 빌드합니다. `go install ...@revision`으로 받은
+실행기는 모듈 버전을 보관하지만, 이번 관측에서는 Git 리비전이 내장되지 않아
+결과의 소스 항목이 `UNBOUND_LOCAL_SOURCE`였습니다.
+[두 설치 방식·원래 도구 오류·실제 결과](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/installation-quickstart-20261004).
 
 ## 1. 선언을 검사하기
 
