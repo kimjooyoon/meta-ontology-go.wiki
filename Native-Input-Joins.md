@@ -93,6 +93,22 @@ Go 함수, 연결 드라이버와 결과를 보관하고, 한 번 빌드한 프�
 `body-compose`가 담당하는 순수 본문 연결은 등록된 활동 구현을 실행하는
 일반 `run` 명령과 별도의 실행 경로입니다.
 
+출력 폴더에서 다음 파일을 확인할 수 있습니다.
+
+| 파일 | 읽을 내용 |
+|---|---|
+| `original.gooo`, `cases.json` | 실행에 사용한 원본과 기대값 |
+| `realized.gooo` | 선택한 본문을 반영한 다음 개발용 Gooo |
+| `generated.go`, `main.go` | 생성한 함수와 입력 전달 코드 |
+| `composition.json` | 본문 선택과 연결의 저장 기록 |
+| `runtime.json` | 실제 결과, 기대값 충족 수, 입력별 전달 값 |
+
+`runtime.json`의 `traces`에는 사례별 `deliveries`가 있습니다. 각 전달의
+`inputs`는 입력 위치(`port`), 타입의 식별자(`entity_id`), 값을 만든 활동
+(`producer_id`), 실제 값(`value`)을 함께 보관합니다. 연결에서 값이
+뒤바뀌었다면 그 위치를 따라가고, 계산이 달랐다면 `actual`과 `expected`를
+비교할 수 있습니다.
+
 모델을 연결하려면 공개된 자체 모델의 두 파일을 받습니다.
 
 ```sh
