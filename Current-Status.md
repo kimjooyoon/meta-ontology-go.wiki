@@ -17,9 +17,15 @@
 ### 최근 공개: 필드별 공유 판단
 
 추가로 [순차 필드 대입·복사 실험](Sequential-Field-Updates)을 공개했습니다.
-개발 후보 [PR1233](https://github.com/kimjooyoon/meta-ontology-go/pull/1233)은 검사 중입니다.
+[개발 PR1233](https://github.com/kimjooyoon/meta-ontology-go/pull/1233)과
+[main PR1234](https://github.com/kimjooyoon/meta-ontology-go/pull/1234)을 전체12개 검사와
+독립 확인 후 병합했습니다. 현재 설치본은 main `a5f6e8c668ff9fc7cfe3367a5019b50fbcadc1fa`·Go1.27.1·SDKv0.2.23입니다.
 72개 유효한 그래프·144회 네이티브 실행과 초기24개 소스 오류를 함께 보존했습니다.
-아래 설치본은 현재 main2c이며 이 추가 기능의 병합·설치는 아직 진행 중입니다.
+Linux의 새72개 그래프도 독립 재계산했고 연구CI27개 작업이 통과했습니다.
+[빠른 시작](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/sequential-field-quickstart.ko.md)에서
+모델 선택·생성·실행·충족 수 읽기·저장 결과 재실행을 이어갑니다.
+
+아래 공유 필드 모델의 학습과 main2c 설치 관측은 해당 실험 시점의 기록입니다.
 
 [공유 필드 판단](Shared-Field-Judgment)은2,072개 매개변수로 세 필드의 두 후보식을
 각각 판단합니다. 같은3,840회GPU 갱신과 본문 평가에서 첫 완전 조합은FP32 75.0%,

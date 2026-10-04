@@ -2,8 +2,10 @@
 
 Gooo에서 기록값의 필드를 하나씩 바꾸고, 바뀐 값을 다음 필드에서 사용할 수
 있도록 개발하고 있습니다. 제목과 상태를 먼저 정한 뒤, 두 값을 합쳐 설명을
-만드는 식입니다. 현재 공개 개발 후보는
-[PR1233](https://github.com/kimjooyoon/meta-ontology-go/pull/1233)이며 병합 검사를 진행 중입니다.
+만드는 식입니다. [개발 PR1233](https://github.com/kimjooyoon/meta-ontology-go/pull/1233)과
+[main PR1234](https://github.com/kimjooyoon/meta-ontology-go/pull/1234)을 전체12개 검사와
+독립 확인 후 병합했습니다. 현재 설치본은 main `a5f6e8c668ff9fc7cfe3367a5019b50fbcadc1fa`·Go1.27.1·SDKv0.2.23입니다.
+[예제 받기·생성·결과 읽기·재실행](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/sequential-field-quickstart.ko.md)을 따라할 수 있습니다.
 
 ```gooo
 let copy = input0
@@ -46,7 +48,7 @@ choice "state" field_update at "1" alternative "\"ready\"" intent "상태를 rea
 처음에 기본식에서 사용하지 않은 저장 변수로24개 소스가 실패한 기록도 남겼습니다.
 이를 고친 계획·원본·집계와 비용은
 [GitHub 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/record-field-updates-20261005)과
-[Hugging Face](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/3d3f55bc9aa3e326dde4d80e239e6e19cc548efb/experiments/record-field-updates-20261005)에 공개했습니다.
+[Hugging Face](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/48cb8c508d5cd2ff0066eade37df43cc8ea77e3a/experiments/record-field-updates-20261005)에 공개했습니다.
 
 ## 다음에 모델이 알아야 할 것
 
@@ -55,3 +57,18 @@ choice "state" field_update at "1" alternative "\"ready\"" intent "상태를 rea
 들어가지 않습니다. 현재 값과 저장값을 구분하고 이전 갱신을 따라갈 수 있도록
 작은 입력 표현을 준비하고 있습니다. 실행에서 확인한 완전성과 남은 필드를
 계속 분리해 기록합니다.
+
+Linux에서 새로 실행한72개 그래프·144회 실행도 모든 후보·실제 값과 충족 수가
+Mac과 같았습니다. 원본을 내려받아 독립 재계산했고 연구CI27개 작업이 통과했습니다.
+각 환경의 시간은 따로 공개합니다. 설치본은 선택 필드15/15개·실제 출력14/14개와
+추가 추론 없는 저장 결과 재실행을 확인했습니다.
+
+설치 후72개 그래프를 추가로 실행해 이전 후보·응답·실제 값이 같은지 확인했습니다.
+두 작업자의4회 관측은 각각32개 요청·384/384 선택 필드를 완료했습니다.
+모두 입력 종료 전에 첫 응답이 나왔습니다. 첫 관측525.86ms,
+반복6.71~10.37ms·작업자RAM22.88~23.41MiB입니다.
+추가 원본을 모두 합치면18.98MiB로 처음16MiB 목표를 넘었습니다.
+[원본과 용량](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/record-field-updates-20261005/validation)을 함께 보존합니다.
+
+[다음 실험 계획](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/local-value-origin-plan.ko.md)은
+현재 값·저장값의 출처 관측과 혼합 요구를 다룹니다. 아직 학습 결과로 계산하지 않습니다.
