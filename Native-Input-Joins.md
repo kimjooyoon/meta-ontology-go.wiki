@@ -67,7 +67,18 @@ bind Add.result -> Label.input0
 
 ## 한 명령으로 조립하고 실행하기
 
-[시작하기](Getting-Started)의 방식으로 위 소스 리비전을 빌드한 다음 실행합니다.
+[시작하기](Getting-Started)에서 소스를 받은 새 예제 체크아웃의 루트에서
+아래 리비전을 선택하고 빌드합니다. 기존 작업 파일이 있는 체크아웃에서는
+그 변경을 보존합니다.
+
+```sh
+git fetch origin
+git switch --detach 6b6c86f2c3d7c5acbd59423544cfff77d8de9f9e
+gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
+"$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
+```
+
+이어서 같은 루트에서 실행합니다.
 
 ```sh
 ./gooo body-compose \
@@ -114,6 +125,8 @@ Compare의 본문과 연결 순서는 Gooo 선언을 따릅니다.
 점수의 분모는 사용자가 제공한 출력 기대값입니다. 기대값을 생략한 중간 값은
 관측에는 남고 점수에는 더해지지 않습니다. 입력마다 위치·타입의 식별자·생산자·
 실제 값이 기록되어 연결이 어디서 틀렸는지 따라갈 수 있습니다.
+위 세 기대값의 JSON도 후속 후보 `6b6c86f2`에서 자체 모델을 한 번 호출해
+실행했고, 두 실제 실행이 일치하며 3/3을 기록했습니다.
 588개는 같은 그래프를 반복한 제어의 합계입니다. 독립 과제 수와 일반적인
 의도 충족률을 추정할 때는 별도의 과제와 관측이 필요합니다.
 
