@@ -8,12 +8,14 @@ Gooo 본문의 기록 생성자 안에 필드별 후보식을 적을 수 있습�
 ## 현재 단계
 
 개발 [PR #1225](https://github.com/kimjooyoon/meta-ontology-go/pull/1225)는 필수 CI 6개와
-해당 소스의 결과 확인 후 병합했습니다. 배포 [PR #1226](https://github.com/kimjooyoon/meta-ontology-go/pull/1226)은
-자체 CI를 진행하고 있습니다. 현재 설치 기준은 앞선 main `b629a664`이며, 이 페이지의
-필드 조립은 개발 소스 `cb316851`에서 사용할 수 있습니다.
-[컴파일러 작성법](https://github.com/kimjooyoon/meta-ontology-go/blob/cb316851c8701577fdb5d0d426651e68de3a4b88/docs/record-field-assembly.md)과
+해당 소스의 결과 확인 후 병합했습니다. 배포 [PR #1226](https://github.com/kimjooyoon/meta-ontology-go/pull/1226)도
+전체 CI를 통과해 main `f6da667e`로 병합하고 두 실행기를 Go1.27.1·SDK0.2.21로 설치했습니다.
+[컴파일러 작성법](https://github.com/kimjooyoon/meta-ontology-go/blob/f6da667e11951b6939fc5e30442e01a09ca06e85/docs/record-field-assembly.md)과
 [공개 실험 PR #11](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/11)은
 22개 CI 작업을 통과해 병합했고, 전체 예제와 원본 결과가 있습니다.
+설치본의 새 30개 관측도 후보의 소스·생성 Go·선택·완전성 수치를 유지했습니다.
+부분 결과의 남은 필드 요약과 양자화 모델 비교는
+[후속 연구 PR #12](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/12)에서 확인합니다.
 
 ## 선택지를 적는 방법
 
@@ -75,6 +77,18 @@ choice "reason" field_value at "2" alternative "input0.reason + \":accepted\"" i
 
 ## 실제 비용과 다음 학습
 
+설치본의 새 전체 예산 측정에서 추론 중앙값은31.625µs였습니다. 그래프 생성은
+모델9.890ms·결정론9.337ms, 명령 전체는323.462ms·324.194ms, 최대 프로세스
+메모리는82.94MiB·82.42MiB, 사용자·시스템 CPU 시간 합은 각각0.24초였습니다.
+한 본문의 각 조건을 세 번씩 반복한 값입니다. 원래 후보와 설치본 관측의
+소스·Go 지문 및 유한 충족 수는 30개 모두 같았습니다.
+
+Go 요약 도구는 4회 예산의 결과를 선택 필드12/15, 실제 출력6/14,
+실제 기록 필드17/21로 구분하고, 남은 `state`의 실제 값과 기대값을 보여줍니다.
+저장 조립 기록은 추가 추론을 생략하며, 현재 실제 실행은 매 호출 Go를 다시
+빌드합니다. 다음 시간 개선은 작업자가 컴파일한 그래프를 보관해 반복 입력에
+사용하는 것입니다. 입력과 기대값은 매번 실행해 새로 관측합니다.
+
 깨끗한 개발 후보의 전체 예산 측정에서 모델 추론 중앙값은 29µs였습니다.
 그래프 생성은 모델 9.57ms·결정론 9.60ms, 명령 전체는 349ms·342ms였습니다.
 최대 프로세스 메모리는 약 82MiB, 사용자·시스템 CPU 시간 합은 약 0.26초였습니다.
@@ -85,5 +99,5 @@ Go 빌드와 자식 실행을 포함한 값이며, 호스트 전체 CPU 사용�
 것을 목표로 합니다. 같은 예산에서 얼마나 더 채우는지와 후보 검사 수, 추론
 시간, 가중치 메모리를 함께 비교합니다.
 
-[공개 모델의 후보 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/668b4fd141cf7c7c75df29d0e30266abb42b4acf/research/record-field-assembly-20261004) ·
+[공개 모델의 후보·설치 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7aee6a2093caba3eb4f213a6cb62cb0e4b10c81e/research/record-field-assembly-20261004) ·
 [앞선 기록 값 전달](Native-Record-Values) · [최근 연구와 다음 작업](Recent-Research-and-Next-Steps)

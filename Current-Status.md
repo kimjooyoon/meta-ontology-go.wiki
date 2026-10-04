@@ -1,6 +1,6 @@
 # 현재 상태와 지원 범위
 
-조회 기준: **2026-10-04 KST**. 아래는 이 문서를 갱신하며 확인한 공개 상태입니다.
+조회 기준: **2026-10-05 KST**. 아래는 이 문서를 갱신하며 확인한 공개 상태입니다.
 
 ## 코드·모델·배포 위치
 
@@ -14,7 +14,32 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 배포: 기록을 실제 본문 사이에 전달하기
+### 최근 배포: 필드 후보식을 조립하고 남은 값을 읽기
+
+개발 [#1225](https://github.com/kimjooyoon/meta-ontology-go/pull/1225)와 main
+[#1226](https://github.com/kimjooyoon/meta-ontology-go/pull/1226)을 각 전체 CI 후
+병합했습니다. main `f6da667e`에서 두 실행기를 Go1.27.1·SDK0.2.21로 빌드해
+설치했습니다. 기록 생성자의 실제 필드 값에 후보식을 선언하고, 작은 모델이나
+결정론 경로로 조립하며, 시도 예산이 남긴 부분 결과도 사용할 수 있습니다.
+
+설치본의 24개 새 생성과 6개 저장 재실행은 후보의 소스·Go 지문과 유한 결과를
+모두 유지했습니다. 한 작성 본문에서 1·2·4·8회 예산의 선택 필드 충족률은
+40·60·80·100%이며, 양쪽 방식의 수는 같았습니다. 실제 전체 예산 실행은
+14/14 출력·21/21 기록 필드를 충족했습니다. Go 요약 도구는 선택과 실제 실행의
+분모를 따로 표시하고, 남은 `state` 같은 필드 이름·실제 값·기대값을 보여줍니다.
+
+새 전체 예산 추론 중앙값은31.625µs, 그래프 생성은9.890ms·9.337ms,
+명령 전체는323.462ms·324.194ms, 최대 프로세스 메모리는82.94MiB·82.42MiB입니다.
+사용자·시스템 CPU 시간 합은 양쪽0.24초입니다. Go 빌드와 자식 실행을 포함하며,
+호스트 CPU 사용률 증가는 미측정입니다. 기존 가중치를 실제로 사용했습니다.
+
+[작성법·사용 흐름](Native-Record-Field-Assembly) ·
+[설치 관측과 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/59487fb/publication/record-field-assembly-20261004/installed) ·
+[후속 연구 PR #12](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/12) ·
+[Hugging Face 설치 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7aee6a2093caba3eb4f213a6cb62cb0e4b10c81e/research/record-field-assembly-20261004/installed).
+후속 연구 CI는 설치한 main을 고정해 FP32·결정론·PTQ·QAT를 네 예산에서 확인합니다.
+
+### 앞선 배포: 기록을 실제 본문 사이에 전달하기
 
 개발 [#1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)은 전체
 CI37202543552와 독립 증거 확인 후 `fd359bb2`로 병합했습니다. `Candidate`의
@@ -72,6 +97,11 @@ main `1bef47fc`로 병합·설치했습니다. 번호가 붙은 입력의 순서
 ### 설치 근거와 이전 단계
 
 현재 설치 기준은 main
+[`f6da667e`](https://github.com/kimjooyoon/meta-ontology-go/commit/f6da667e11951b6939fc5e30442e01a09ca06e85)·
+Go1.27.1·SDK v0.2.21입니다. 개발 #1225·main #1226을 각 전체 CI와 결과 확인 후
+병합했고, 설치한 두 실행기의 빌드 소스와 바이트 지문을 기록했습니다.
+
+앞선 기록 값 전달의 설치 관측 기준은 main
 [`b629a664`](https://github.com/kimjooyoon/meta-ontology-go/commit/b629a664ea4a667945ab5f894557f42e97cafa35)·
 Go1.27.1·SDK v0.2.21입니다. 개발 #1223·main #1224를 각각 전체 CI와 독립 증거
 확인 후 병합했습니다. 설치한 두 실행기의 빌드 소스와 바이트 지문도 기록합니다.
