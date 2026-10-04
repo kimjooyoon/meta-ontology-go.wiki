@@ -37,7 +37,11 @@
 [설치 관측과 원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/59487fb/publication/record-field-assembly-20261004/installed) ·
 [후속 연구 PR #12](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/12) ·
 [Hugging Face 설치 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/7aee6a2093caba3eb4f213a6cb62cb0e4b10c81e/research/record-field-assembly-20261004/installed).
-후속 연구 CI는 설치한 main을 고정해 FP32·결정론·PTQ·QAT를 네 예산에서 확인합니다.
+후속 연구 [CI37211460592](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37211460592)는
+22개 작업을 모두 통과해 연구 main `ad007f6b`로 병합했습니다. 설치한 컴파일러를
+고정해 FP32·결정론·PTQ·QAT를 네 예산에서 생성·실행하고, 저장 재실행도
+확인했습니다. Linux의 32개 원본을 따로 내려받아 값과 필드 수를 검산했으며,
+저장 재실행 16개는 추가 추론 0번입니다.
 
 ### 앞선 배포: 기록을 실제 본문 사이에 전달하기
 

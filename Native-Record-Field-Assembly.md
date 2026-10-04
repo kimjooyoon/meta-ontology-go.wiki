@@ -16,6 +16,10 @@ Gooo 본문의 기록 생성자 안에 필드별 후보식을 적을 수 있습�
 설치본의 새 30개 관측도 후보의 소스·생성 Go·선택·완전성 수치를 유지했습니다.
 부분 결과의 남은 필드 요약과 양자화 모델 비교는
 [후속 연구 PR #12](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/12)에서 확인합니다.
+이 연구 PR도 [22개 작업](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37211460592)을
+모두 통과해 연구 main `ad007f6b`로 병합했습니다. 설치한 컴파일러의 Linux
+생성·저장 재실행 32개 기록을 따로 내려받아 실제 값과 필드 수를 검산했습니다.
+그중 저장 재실행 16개는 추가 추론이 모두 0번입니다.
 
 ## 선택지를 적는 방법
 
