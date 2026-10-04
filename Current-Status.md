@@ -14,6 +14,20 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
+### 최근 개발: 여러 입력의 순서와 합류
+
+개발 [#1221](https://github.com/kimjooyoon/meta-ontology-go/pull/1221)은 순수 본문에
+Integer·Boolean·Text 입력 1~16개를 선언 순서로 전달합니다. 같은 타입을 여러
+위치에 받을 수 있고 일부 위치만 생산자의 실제 결과에 연결할 수 있습니다.
+현재 후보 `6b6c86f2`는 배포 검사 중입니다. 아래 설치 기준은 이전 배포를 유지합니다.
+
+개발 측정의 열두 반복 제어에서 588/588·입력 관측 1,008개·연결 504개를
+확인했습니다. 모델은 후보 2개, 결정론적 탐색은 8개를 확인했고 전체 생성
+중앙값은 9.711ms·6.396ms였습니다. 원본 측정 소스 `5af78bcb`와 준비 함수
+분할을 정리한 후속 후보를 구분해 공개합니다.
+[입력 작성법·모델 연결·각 분모](Native-Input-Joins) ·
+[공개 모델 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/38118cee9f5b15bee5e8bb28a194fb2a1b1c5add/research/native-input-joins-20261004).
+
 ### 설치 근거와 이전 단계
 
 현재 설치 기준은 main
