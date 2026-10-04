@@ -1,0 +1,86 @@
+# Gooo로 만드는 언어 생태계 도구
+
+업데이트: 2026-10-05 KST.
+
+[gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench)를
+새 공개 저장소로 배포했습니다. Gooo로 표준 함수, 실행 결과의 진단 규칙,
+새 Gooo 소스를 만드는 프로그램을 작성했습니다. 언어를 사용하는 데 필요한
+작은 공구를 언어 자체로 만들어 보는 단계입니다.
+
+## 세 가지 구현
+
+| 도구 | Gooo가 구성하는 내용 | 실제 결과 |
+| --- | --- | --- |
+| 표준 함수 | 정수 범위·경계 처리, 논리 연산, 텍스트 선택 | 13개 함수·7개 입력 묶음·91개 기대 출력 |
+| 진단 프로그램 | 완료·부분 충족·관측 부족·잘못된 수에 따른 분기와 다음 작업 | code/message/action 레코드와 설명 문장 |
+| 시작 프로그램 | scalar/record 요청에 맞는 파일명·Gooo 본문·다음 명령 | 검사와 Go 본문 생성을 거친 main.gooo |
+
+동작과 선택지는 `.gooo`에 있고, Go 연결 코드가 파일과 실행 명령을 전달합니다.
+예를 들어 시작 프로그램은 템플릿을 지역 변수로 보관하고 Gooo 프로그램을
+실행해 새 Gooo 소스를 반환합니다. 반환한 소스는 컴파일러로 다시 확인합니다.
+
+## 모델이 맡는 부분
+
+진단과 시작 프로그램에는 세 필드의 두 후보식, 한영 의도와 유한 선택 사례가
+있습니다. `--model builtin`을 쓰면 공개 자체 공유 QAT 모델이 여덟 조합의
+탐색 순서를 제안합니다. 컴파일러가 실제 사례를 확인해 구현을 선택합니다.
+모델 옵션을 생략하면 결정론적인 순서로 같은 후보를 탐색합니다.
+
+선택지 안의 상세 본문은 Gooo 소스가 소유합니다. 현재 공유 모델의 후보별
+입력 범위는512바이트여서 긴 템플릿은 지역 변수에 두고 짧은 참조식과
+의도를 전달했습니다. 표준 함수는 작성한 Gooo 본문을 그대로 생성합니다.
+이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
+새 가중치 학습은 별도 후속 작업입니다.
+
+[v0.1.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.1.0-experimental)에
+macOS arm64·Linux amd64 실행 파일과 Linux 원본을 함께 제공합니다.
+Gooo 컴파일러와 Go1.27.1을 준비해 연결합니다.
+
+## 바로 써 보기
+
+Go1.27.1과 `gooo` 컴파일러가 준비됐다면:
+
+```sh
+git clone https://github.com/kimjooyoon/gooo-ecosystem-workbench.git
+cd gooo-ecosystem-workbench
+go run ./cmd/workbench verify --model builtin --out out/verified
+go run ./cmd/workbench scaffold --profile record --model builtin --out out/my-project
+go run ./cmd/workbench diagnose --input examples/partial-composition.json \
+  --model builtin --out out/next-work
+```
+
+컴파일러의 별도 경로는 `--compiler /path/to/gooo`로 지정합니다.
+이번 관측은 main `f144dddb8261b9b525181dee510afc65f1603153`을 사용했습니다.
+[컴파일러 준비와 상세 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/usage.ko.md).
+
+시작 도구의 `main.gooo`를 수정해 다음 프로그램을 만듭니다. 생성 폴더에는
+원래 계획과 실제 생성 기록도 있습니다. 진단 도구는 실제 값과 기대값을 다시
+비교해17/21필드·타입 탈락1개를 읽고 `partial`, `repair-and-replay`를 반환합니다.
+`captured-input.json`에 원래 입력 전체를 보관하고, 상세가1,024바이트를 넘으면
+관측 수와 원본 해시를 담은 요약을 전달합니다.
+
+## 관측을 읽는 기준
+
+초기 로컬 관측에서 이름 있는 출력은151/151개, 레코드 필드는66/66개가
+기대값과 일치했습니다. 진단·시작의 같은 사례를 결정론과 모델 순서로
+각각 실행한 수를 포함합니다. 다섯 생성 결과를 저장 재실행했고 실제 값을
+다시 셌습니다. 확인 명령 전체의 생성 판단은2회이며 실행과 재실행의
+추가 판단은0회입니다.
+
+Linux의 [초기 생성·실행 검사](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37244391742)도
+통과했습니다. CI가 만든 다섯 생성·다섯 저장 재실행의 원본을 내려받아
+실제 값과 필드를 독립적으로 다시 세었고 같은 수를 확인했습니다.
+
+[고정 사례·원본·분모](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/main/publication/initial-20261005)를
+함께 공개했습니다. 새로운 부분 결과의 진단 요청에는 상세 전달을 확인하는
+관측 기대값이 있고, 진단 결과 자체에 새 정답을 붙여 세지는 않습니다.
+분류와 작업 선택의 정답은 별도의 고정 진단 사례에서 확인합니다.
+
+현재는 한 Gooo 선언 묶음 안에서 함수를 `bind`로 연결합니다. 라이브러리 참조,
+공개 함수 계약, 편집기 연결과 선언 기반 사용 안내 생성을 다음 생태계 요소로
+개발하려 합니다. 부분 결과를 실제로 수정하는 후속 실행기도 남아 있습니다.
+각 도구를 사용할 흐름과 실제 결과를 함께 공개할 계획입니다.
+
+[공개 코드](https://github.com/kimjooyoon/gooo-ecosystem-workbench) ·
+[자동 생성·실행 확인](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions) ·
+[포함한 자체 모델의 출처](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/models/shared-qat/README.md).

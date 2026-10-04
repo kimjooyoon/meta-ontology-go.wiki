@@ -15,6 +15,8 @@
 
 ### 직접 다뤄 보기
 
+- [Gooo로 만드는 생태계 도구](Ecosystem-Workbench)
+
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)
 - [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
 - [조립한 활동 본문 연결·실행](Native-Body-Composition)
@@ -56,6 +58,7 @@
 ### 공개 코드와 모델
 
 - [언어 저장소](https://github.com/kimjooyoon/meta-ontology-go)
+- [Gooo 생태계 도구](https://github.com/kimjooyoon/gooo-ecosystem-workbench)
 - [Go 추론 SDK](https://github.com/kimjooyoon/gooo-decision-runtime)
 - [학습·실험·원본 증거](https://github.com/kimjooyoon/gooo-neural-decision-experiments)
 - [Hugging Face 모델](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1)

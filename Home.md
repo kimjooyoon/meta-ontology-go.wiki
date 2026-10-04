@@ -19,6 +19,7 @@ Gooo는 **의도, 코드의 조립 규칙, 실행에서 확인한 결과를 함�
 
 | 하고 싶은 일 | 사용할 흐름 | 안내 |
 | --- | --- | --- |
+| 언어의 기본 도구를 써 보기 | Gooo 표준 함수·진단·새 Gooo 파일 생성 | [생태계 작업장](Ecosystem-Workbench) |
 | 조합 하나가 실패한 뒤 계속 생성 | 탈락 이유와 부분 결과를 보존하고 다음 후보 시도 | [후보 실패 이후의 생성](Candidate-Continuation) |
 | 현재 값과 저장값을 구분해 보기 | 정의·복사·갱신의 소스 관계와 모델 입력을 내보내기 | [값의 출처](Value-Origins) |
 | 조건·변수·대입을 가진 본문 작성 | Gooo 계산 본문을 Go 함수로 생성 | [여러 줄 본문](Writing-Multiline-Bodies) |
@@ -33,6 +34,12 @@ Gooo는 **의도, 코드의 조립 규칙, 실행에서 확인한 결과를 함�
 함수 호출·반복문 등의 확장은 [현재 지원 범위](Current-Status)에서 확인합니다.
 
 ## 최근 실험에서 배운 점
+
+[생태계 작업장](Ecosystem-Workbench)을 새 공개 저장소로 만들었습니다.
+표준 함수13개와 진단·시작 프로그램을 Gooo로 작성하고, 실제 Gooo 소스를
+생성해 다시 검사합니다. 기존 자체 모델은 선언된 후보의 순서를 제안합니다.
+고정 사례의 출력151/151개와 레코드 필드66/66개, 다섯 저장 재실행을 확인했습니다.
+함수·사례·반복 실행은 각 단위로 기록하며 다음 작업은 언어 사용 도구에 집중합니다.
 
 [순차 필드 조립](Sequential-Field-Updates)은 필드별 대입과 저장한 값을
 후보식으로 조립하는 기능이며 main에 병합·설치했습니다. 여섯 코드 형태를72개 그래프로 실행했습니다.
@@ -84,6 +91,7 @@ Gooo는 이 내용을 선언·중간 표현·생성 결과·관측 기록으로 
 | 구성 | 위치 | 담고 있는 것 |
 | --- | --- | --- |
 | 언어·컴파일러 | [meta-ontology-go](https://github.com/kimjooyoon/meta-ontology-go) | 선언·의미 IR·생성·실행 관측 |
+| Gooo 생태계 도구 | [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench) | Gooo로 작성한 기본 함수·진단·프로젝트 생성 |
 | Go 추론 SDK | [gooo-decision-runtime](https://github.com/kimjooyoon/gooo-decision-runtime) | 고정 배열과 작은 모델의 추론 |
 | 학습·비교 실험 | [연구 저장소](https://github.com/kimjooyoon/gooo-neural-decision-experiments) | 학습 도구·비교 조건·원본 기록 |
 | 자체 모델 | [공유 필드 판단기](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1) · [혼합 필드 v2](https://huggingface.co/asketeddy/gooo-record-field-tiny-v2) · [전체 후보 판단기](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 가중치·사용 예제·측정 범위 |

@@ -4,6 +4,9 @@
 
 ## 사용할 소스
 
+표준 함수·진단·새 프로젝트 만들기부터 시작하려면
+[Gooo 생태계 도구](Ecosystem-Workbench)의 세 명령을 따라해 볼 수 있습니다.
+
 시작 명령은 main [`f144dddb`](https://github.com/kimjooyoon/meta-ontology-go/tree/f144dddb8261b9b525181dee510afc65f1603153)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/f144dddb8261b9b525181dee510afc65f1603153/go.mod)는 **Go1.27.1·SDK v0.2.24**를 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
