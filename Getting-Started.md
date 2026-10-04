@@ -4,14 +4,14 @@
 
 ## 사용할 소스
 
-시작 명령은 main [`8a08adbb`](https://github.com/kimjooyoon/meta-ontology-go/tree/8a08adbb19094af54012b238c0c3c32ca448987b)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/8a08adbb19094af54012b238c0c3c32ca448987b/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`f62eb5f0`](https://github.com/kimjooyoon/meta-ontology-go/tree/f62eb5f05fc500524534a2a7f6e501a2906afeb9)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/f62eb5f05fc500524534a2a7f6e501a2906afeb9/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach 8a08adbb19094af54012b238c0c3c32ca448987b
+git switch --detach f62eb5f05fc500524534a2a7f6e501a2906afeb9
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.

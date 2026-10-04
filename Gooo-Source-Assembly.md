@@ -1,5 +1,58 @@
 # Gooo 선언 안에 본문 조립 의도 적기
 
+## 생성 결과를 다음 개발에 다시 쓰기
+
+개발 [#1217](https://github.com/kimjooyoon/meta-ontology-go/pull/1217)을 CI와 독립
+증거 확인 후 병합했습니다. main [#1218](https://github.com/kimjooyoon/meta-ontology-go/pull/1218)이
+같은 코드를 배포한 PR입니다. main `f62eb5f0`로 CLI·실행기를 함께 설치했고
+CI37190298986의 필수 여섯 검사·전체 실행과 독립 증거가 모두 PASS였습니다.
+생성한 Gooo 본문을 다시 사용할 수 있는
+체크포인트를 추가했습니다. 이전에는 선택된
+본문을 원본에 넣으면 지역값의 대안 이름과 위치가 어긋나 다음 생성이 실패할
+수 있었습니다. 이제 시작 본문 `baseline`, 선택한 경로 `picked`, 현재 실행할
+본문 `computes`를 함께 보관합니다. 기준 지도와 그 지도에서 고른 경로를
+완성한 작업물 옆에 놓는 방식입니다.
+
+```sh
+gooo body-codegen --json --activity Qualified \
+  examples/body-codegen/source-assembly.gooo.fixture > /tmp/generation.json
+gooo body-realize --source examples/body-codegen/source-assembly.gooo.fixture \
+  --generation /tmp/generation.json --out /tmp/gooo-realized
+gooo body-codegen --json --activity Qualified /tmp/gooo-realized/realized.gooo
+```
+
+생성 JSON의 `gooo_source`는 선택된 활동을 반영한 Gooo 파일입니다.
+`body-realize`는 선택·생성 코드·유한 실행 관측을 재구성한 뒤 원본과 기록,
+`realized.gooo`, `realization.json`을 새 폴더에 저장합니다. 모델을 추가로
+호출하지 않으며 낮은 완전성도 그대로 기록합니다. `baseline`과 `picked`는
+구문·의미 중간 표현·양방향 변환에 함께 남습니다. 새 본문으로 계획을 바꾸려면
+기존 두 필드를 지우고 현재 `computes`를 기준으로 선택 위치와 예시를 맞춥니다.
+
+실제 자체 모델을 쓴 두 과제 × 모델/결정론 × 세 번의 연속 생성에서
+**12회 생성, 선택 48/48, 별도 실행 108/108, 실제 실행 24회**를 확인했습니다.
+각 경로는 저장 후 두 번 다시 생성해도 Gooo·Go·계획 지문이 유지됐습니다.
+모델 생성은 총 여섯 번 추론했고 열두 번 저장 과정의 추론은 0번입니다.
+기존 가중치를 사용했으며 새 학습과 Laya 호출은 없었습니다.
+
+모델 경로의 생성 중앙값은 두 과제에서 15.696ms·13.214ms, 저장은
+15.738ms·13.984ms였습니다. 각각 새 명령을 시작하고 모델/자료를 읽는 비용을
+포함합니다. 실제 빌드와 두 번 실행의 중앙값은 319.398ms·310.140ms였습니다.
+세 관측씩 고정 순서로 진행했고 빌드 캐시가 있어 속도 개선 판단에는 부족합니다.
+모델 자체 추론은 19.75–32.88µs, 생성 과정 최대 RSS는 20.0–21.02MiB였습니다.
+시스템 전체 CPU 증가량은 관측하지 않았습니다.
+
+[원본·재현 도구·시간과 메모리](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/source-realization-20261004)에
+실패한 첫 후보도 남겼습니다. 두 과제를 반복하고 제어 조건을 둔 수치입니다.
+현재 기능은 주어진 유한 선택지의 재사용을
+확인하며, 더 넓은 본문·의도와 타입으로 확장하는 작업이 이어집니다.
+
+설치된 main `f62eb5f0`에서도 같은 열두 번의 생성·저장·다음 생성과 실제 실행을
+다시 확인했습니다. 선택 48/48·별도 실행 108/108, 실제 모델 판단 여섯 번과
+저장 과정 판단 0번이었으며 앞선 관측의 Gooo·Go·계획·모델 입력 지문과 같았습니다.
+체크포인트를 입력으로 받은 병렬 실행기도 작업자 두 개로 모델/결정론 요청
+여덟 개를 처리했고 실행 기대값 72/72와 정상 EOF 종료를 확인했습니다.
+이 관측에서 교착은 나타나지 않았습니다.
+
 2026-10-04. 본문과 조립 규칙을 함께 작성하는 `assembling`을 추가했습니다.
 Gooo의 구문, 의미 중간 표현, 양방향 변환과 실행 명령이 이 선언을 보존합니다.
 

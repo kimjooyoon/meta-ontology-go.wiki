@@ -51,6 +51,10 @@ activity Offset(Integer) -> Integer computes "return input - 2" assembling {
 일반 생성 명령이 이 선언을 발견하고 타입이 정해진 경로를 탐색합니다. 모델을
 생략하면 결정론적으로 진행하며, 선택 예시와 실제 실행 결과를 나누어 기록합니다.
 [문법·실행·관측 결과](Gooo-Source-Assembly).
+선택 후에는 `computes`가 현재 구현, `baseline`이 위치와 대안을 해석할 시작
+본문, `picked`가 선택 경로를 담습니다. `body-realize`는 그 관계와 관측을
+재구성해 다음 생성에 쓸 Gooo 파일을 저장합니다. 제공한 예시의 충족 수가
+낮은 경우에도 그 수치와 분모를 함께 남깁니다.
 
 `Combined` 예제의 원본은 `first = input + 2`, `second = input * 2`를 만들고
 `chosen = first`로 시작합니다. 타입 계획에서 선택할 위치와 대안을 선언하면,

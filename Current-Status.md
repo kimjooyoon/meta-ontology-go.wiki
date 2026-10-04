@@ -5,6 +5,26 @@
 ## 코드·모델·배포 위치
 
 현재 사용 기준은 깨끗한 main
+[`f62eb5f0`](https://github.com/kimjooyoon/meta-ontology-go/commit/f62eb5f05fc500524534a2a7f6e501a2906afeb9)·
+Go1.27.1·SDK v0.2.21입니다. 개발 [#1217](https://github.com/kimjooyoon/meta-ontology-go/pull/1217)·
+main [#1218](https://github.com/kimjooyoon/meta-ontology-go/pull/1218)을 각각 CI와
+독립 증거 확인 후 병합하고 CLI·실행기를 함께 설치했습니다. main CI37190298986의
+필수 여섯 검사와 전체 실행이 통과했고 독립 증거도 PASS였습니다.
+
+선택한 Gooo 본문을 다음 개발에 다시 쓰는 `body-realize`와 체크포인트를 추가했습니다.
+기준 본문과 선택 경로를 보존해 변수 대안·위치가 어긋나는 문제를 해결했습니다.
+두 작성 과제의 열두 번 생성에서 선택 48/48·별도 실행 108/108을 확인했습니다.
+자체 모델은 여섯 번 추론했고 저장 과정은 추가 추론 0번입니다. 구문과 계획
+전개를 분리한 수정본의 열두 번 재검사에서도 같은 Gooo·Go·계획·모델 입력
+지문과 기대값을 확인했습니다. 연구 [#5](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/5)도
+CI37189051362의 20개 검사를 통과해 main `6c8ee7cf`로 병합했습니다.
+[선언·명령·원본과 측정](Gooo-Source-Assembly).
+
+새 설치본에서 같은 열두 번을 다시 실행해 48/48·108/108과 동일한 소스·코드·계획·
+모델 입력 지문을 확인했습니다. 저장한 체크포인트를 병렬 작업자 두 개에도
+전달했으며 모델/결정론 여덟 요청에서 72/72 실제 기대값과 정상 종료를 확인했습니다.
+
+앞선 선언 안의 조립은 main
 [`8a08adbb`](https://github.com/kimjooyoon/meta-ontology-go/commit/8a08adbb19094af54012b238c0c3c32ca448987b)·
 Go1.27.1·SDK v0.2.21입니다. Gooo 활동의 `assembling`에 본문 선택, 한영 지시,
 유한 기대값과 예산을 함께 적습니다. 개발
@@ -12,7 +32,7 @@ Go1.27.1·SDK v0.2.21입니다. Gooo 활동의 `assembling`에 본문 선택, �
 [#1216](https://github.com/kimjooyoon/meta-ontology-go/pull/1216)를 각 자체 CI와 독립
 증거 확인 후 병합하고 CLI·별도 실행기를 함께 설치했습니다.
 
-새 설치본의 CLI 요청 여덟 개와 작업자 두 개를 쓰는 병렬 요청 여덟 개에서
+해당 설치본의 CLI 요청 여덟 개와 작업자 두 개를 쓰는 병렬 요청 여덟 개에서
 제공한 실행 기대값 144/144와 네이티브 실행 32회를 확인했습니다. 원본만으로
 조립하며 모델·결정론 경로를 모두 확인했고, 실행기는 정상 EOF로 종료했습니다.
 모델은 요청당 공동 판단 한 번을 수행했습니다. 설치본 모델의 반복 응답은 두
