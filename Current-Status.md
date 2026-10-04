@@ -14,12 +14,27 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 공개: 필드별 공유 판단
+### 최근 배포: 현재 값과 저장값의 출처
+
+[값의 출처](Value-Origins)를 소스 그래프와 새 고정 배열 입력으로 구현했습니다.
+[개발 PR1235](https://github.com/kimjooyoon/meta-ontology-go/pull/1235)와
+[main PR1236](https://github.com/kimjooyoon/meta-ontology-go/pull/1236)을 각각 전체12개 검사와
+독립 확인 후 병합했습니다. 현재 두 실행기는 main `78dd30db84758f7adff61e6cc9628738a34d31d1`·
+Go1.27.1·SDKv0.2.24입니다. 설치 후 네 소스·여덟 내보내기·여섯 관측 검사가 통과했고,
+입력 배열·관계·소스 지문은 개발 관측과 같았습니다. 기존 공개 모델의 선택15/15필드·
+실제14/14출력과 추가 추론 없는 저장 재실행도 확인했습니다.
+
+새 입력용 가중치 학습은 다음 단계입니다. 공개 v1 모델은 기존 계약과 가중치를
+사용합니다. [Hugging Face의 출처 자료·설치 근거](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/14eccbd71f63e5546cc35940d65692cca62b78ad/experiments/record-value-origins-20261005)를
+공개했습니다. [후보 조합 실패 후 이어가기](Candidate-Continuation)는 개발PR1237에서
+검증 중입니다. 아래 공유·순차 모델 관측은 각각의 실험 시점을 유지합니다.
+
+### 앞선 공개: 필드별 공유 판단
 
 추가로 [순차 필드 대입·복사 실험](Sequential-Field-Updates)을 공개했습니다.
 [개발 PR1233](https://github.com/kimjooyoon/meta-ontology-go/pull/1233)과
 [main PR1234](https://github.com/kimjooyoon/meta-ontology-go/pull/1234)을 전체12개 검사와
-독립 확인 후 병합했습니다. 현재 설치본은 main `a5f6e8c668ff9fc7cfe3367a5019b50fbcadc1fa`·Go1.27.1·SDKv0.2.23입니다.
+독립 확인 후 병합했습니다. 순차 실험 당시 설치본은 main `a5f6e8c668ff9fc7cfe3367a5019b50fbcadc1fa`·Go1.27.1·SDKv0.2.23였습니다.
 72개 유효한 그래프·144회 네이티브 실행과 초기24개 소스 오류를 함께 보존했습니다.
 Linux의 새72개 그래프도 독립 재계산했고 연구CI27개 작업이 통과했습니다.
 [빠른 시작](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/sequential-field-quickstart.ko.md)에서

@@ -4,7 +4,7 @@ Gooo에서 기록값의 필드를 하나씩 바꾸고, 바뀐 값을 다음 필�
 있도록 개발하고 있습니다. 제목과 상태를 먼저 정한 뒤, 두 값을 합쳐 설명을
 만드는 식입니다. [개발 PR1233](https://github.com/kimjooyoon/meta-ontology-go/pull/1233)과
 [main PR1234](https://github.com/kimjooyoon/meta-ontology-go/pull/1234)을 전체12개 검사와
-독립 확인 후 병합했습니다. 현재 설치본은 main `a5f6e8c668ff9fc7cfe3367a5019b50fbcadc1fa`·Go1.27.1·SDKv0.2.23입니다.
+독립 확인 후 병합했습니다. 순차 실험 당시 설치본은 main `a5f6e8c668ff9fc7cfe3367a5019b50fbcadc1fa`·Go1.27.1·SDKv0.2.23였습니다.
 [예제 받기·생성·결과 읽기·재실행](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/sequential-field-quickstart.ko.md)을 따라할 수 있습니다.
 
 ```gooo
@@ -52,10 +52,11 @@ choice "state" field_update at "1" alternative "\"ready\"" intent "상태를 rea
 
 ## 다음에 모델이 알아야 할 것
 
-지금 특징 배열은`copy.state`와`saved.state`를 같은 모양으로 봅니다.
+공개 v1 특징 배열은`copy.state`와`saved.state`를 같은 모양으로 봅니다.
 표현 전체는 기록하지만, 모델 계산에는 값이 어느 지역 변수 정의에서 왔는지
 들어가지 않습니다. 현재 값과 저장값을 구분하고 이전 갱신을 따라갈 수 있도록
-작은 입력 표현을 준비하고 있습니다. 실행에서 확인한 완전성과 남은 필드를
+새 [값의 출처 입력](Value-Origins)을 구현해 main에 연결했습니다. 새 가중치
+학습은 다음 단계입니다. 실행에서 확인한 완전성과 남은 필드를
 계속 분리해 기록합니다.
 
 Linux에서 새로 실행한72개 그래프·144회 실행도 모든 후보·실제 값과 충족 수가
