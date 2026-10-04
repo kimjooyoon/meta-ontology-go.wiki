@@ -4,7 +4,38 @@
 
 ## 코드·모델·배포 위치
 
-현재 사용 기준은 깨끗한 main
+### 바로 사용할 수 있는 흐름
+
+- Gooo에 계산 본문과 한영 조립 의도·선택지·확인 예시를 함께 적습니다.
+- `body-compose`로 여러 본문을 명시적 `bind`에 연결해 실제로 빌드·실행합니다.
+- 모델을 연결하면 작은 판단기가 후보 순서를 제안하고, 생략하면 결정론적으로 탐색합니다.
+- 실제 중간 값과 제공한 기대값의 충족 수를 읽습니다. 기대값이 없는 값도 기록합니다.
+- 선택된 Gooo를 다음 생성에 사용하거나 저장 조립 기록을 추가 추론 없이 재실행합니다.
+
+[따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
+
+### 설치 근거와 이전 단계
+
+현재 설치 기준은 main
+[`2d1ce2d0`](https://github.com/kimjooyoon/meta-ontology-go/commit/2d1ce2d07eaa29f00a412cbaa22c96008f0b7250)·
+Go1.27.1·SDK v0.2.21입니다. 개발 [#1219](https://github.com/kimjooyoon/meta-ontology-go/pull/1219)·
+main [#1220](https://github.com/kimjooyoon/meta-ontology-go/pull/1220)을 각 전체 CI와
+독립 증거 확인 후 병합하고 CLI·실행기를 함께 설치했습니다. main CI37193648999는
+전체 성공했고 독립 증거·현재 소스 연결도 PASS입니다.
+
+`body-compose`로 일곱 활동의 실제 본문을 연결합니다. 새 설치본의 반복 제어
+열두 건에서 588/588과 개발 후보와 같은 Gooo·Go·연결 코드 지문을 확인했습니다.
+실제 모델 판단 여섯 번, 저장 기록 재실행은 추가 판단 0번입니다. 동시 두 요청은
+98/98·정상 종료, 추가 세 입력의 두 경로는 42/42였습니다. 틀린 기대값 하나를
+제공한 별도 사례는 정상 실행·재현과 기능 점수 48/49를 함께 남겼습니다.
+연구 [#6](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/6)도
+20개 CI 작업 통과 후 main `a221fb7c`로 병합했습니다.
+[명령·모델 다운로드·각 관측 범위](Native-Body-Composition).
+
+<details>
+<summary>이전 배포와 세부 관측 기록</summary>
+
+이전 소스 재사용 단계는 깨끗한 main
 [`f62eb5f0`](https://github.com/kimjooyoon/meta-ontology-go/commit/f62eb5f05fc500524534a2a7f6e501a2906afeb9)·
 Go1.27.1·SDK v0.2.21입니다. 개발 [#1217](https://github.com/kimjooyoon/meta-ontology-go/pull/1217)·
 main [#1218](https://github.com/kimjooyoon/meta-ontology-go/pull/1218)을 각각 CI와
@@ -104,6 +135,8 @@ Go1.27.1·SDK v0.2.21에서 확인했습니다. 개발
 | 전체 후보 판단기 | [gooo-order-judge-tiny-v1](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 독립 학습 4,096 파라미터·FP32 16 KiB. 컴파일러 내부 판단으로 256회 생성·512회 실제 컴파일된 실행 완료 |
 | 전체 후보 컴파일러 연결 | [#1176](https://github.com/kimjooyoon/meta-ontology-go/pull/1176)과 [#1177](https://github.com/kimjooyoon/meta-ontology-go/pull/1177) 병합 | dev·main 전체 CI·원본 증거 확인, 깨끗한 main 설치본 재현 완료 |
 
+</details>
+
 ## 현재 사용할 수 있는 언어 경로
 
 | 경로 | 지원 내용 | 확인 범위 |
@@ -114,6 +147,8 @@ Go1.27.1·SDK v0.2.21에서 확인했습니다. 개발
 | 소형 모델 경로 조립 | 조건·참조·대입·분기·순서의 허용된 선택 조합 | 현재 모델 연구는 제한된 Integer→Integer 과제 |
 | 실패 피드백 | 실제 유한 예시의 실패로 남은 경로 재정렬 | 입력·기대값·결과·시도 예산을 기록 |
 | 파일 조립·즉시 실행 | 소스·활동·계획·현재 기대값에서 Go 생성·빌드·실행·저장 | 순수 Integer→Integer, 실행 입력 1..128개, 순차 반복 1..16회 |
+| 실제 본문 연결·실행 | `bind`로 조립 본문·일반 본문을 연결하고 한 번 빌드·두 번 실행 | 2..16활동·각 한 입력/출력·Integer/Boolean/Text·여러 시작 입력·분기 전달 |
+| 저장한 전체 조립 재실행 | 각 선택 본문과 연결 코드를 재구성하고 새 기대값으로 실행 | 추가 모델 호출 0회·활동별 실제 값·제공한 기대값의 분모 기록 |
 | 모델 없는 실행 | 선언된 순서와 대체 경로로 결정론적 진행 | 모델 호출 수 0 |
 | 완전성 비교 | 이전·이후 관측, 미해결 항목과 회귀 비교 | `completeness-delta`와 각 결과의 명시된 범위 |
 
@@ -154,11 +189,17 @@ dev·main과 로컬 설치본에 반영됐습니다.
 
 ## 계속 해결하는 문제
 
-문장 표현 변화, 연산 순서 구분, 한·영 의미 연결, 더 넓은 타입과 새로운 과제에서의 품질을 연구하고 있습니다. 기존 통합 실행 400건의 첫 미해결 항목은 `permission_boundary`입니다. 유한 동작 확인과 실행 권한의 관측은 각각의 항목에 남습니다.
+문장 표현 변화, 연산 순서 구분, 한·영 의미 연결, 더 넓은 타입과 새로운 과제에서의 품질을 연구하고 있습니다. 실제 본문 연결의 다음 범위는 기록값과 여러 입력의 합류, 호출·반복, 호출을 넘는 피드백입니다. 현재 모델이 약하게 고른 첫 후보와 추가 탐색 비용도 다음 학습·언어 설계의 자료로 보존합니다.
 
 전체 데이터 분할과 열한 표현을 비교하는 [다음 프로토콜](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/04093a9/docs/full-input-all-forms-protocol-20261003.md)은 공개했습니다. 이 페이지에서는 계획된 호출 수를 완료된 결과에 합산하지 않습니다.
 
 ## 검증과 변경 반영
+
+현재 설치 근거와 새 실제 실행은 위에서 읽을 수 있습니다. 아래는 각 소스 시점의
+과거 연구·배포 기록입니다.
+
+<details>
+<summary>이전 연구와 배포 검사 상세</summary>
 
 전체 후보 판단기의 [main CI 37100166540](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37100166540)도
 전체 성공했습니다. 원본 증거와 실제 dev·main 연결을 독립 확인한 뒤 일반 PR 병합으로
@@ -198,6 +239,8 @@ dev·main과 로컬 설치본에 반영됐습니다.
 상수 바디 수정 후 [연구 검사 37091072181](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37091072181)는 과거 산술 비교와 소스 지문 비교에서 실패했습니다. 후자는 6,240개 재생성 예시가 모두 같고 수정한 바디 컴파일러의 지문만 바뀐 경우였습니다. 원본을 보존하면서 새 소스 기록을 별도 버전으로 추가했습니다. [Linux 후속 검사 37091975068](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37091975068)에서 데이터·새 기록·기존 필드 비교가 통과했고 내려받은 원본 기록도 일치했습니다. 전체 16개 작업 중 15개가 통과했으며 과거 산술 비교 실패 한 건은 남아 있습니다. [정확한 차이와 비교 규칙](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/855ae1c318160a8134494bfb4650ea557220fe91/publication/constant-body-feedback-compatibility-20261003/README.md).
 
 상수 바디의 [dev 검사 37091458491](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37091458491)과 [main 검사 37092526966](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37092526966)는 전체 성공했습니다. 각 원본 증거와 실제 소스 연결을 확인한 뒤 일반 PR 병합으로 반영했습니다. main `729482ed`의 깨끗한 빌드를 설치했고, 모델 사용·미사용 경로가 같은 코드를 생성했습니다. 네 번의 컴파일된 실행에서 12/12 기대값이 일치했습니다.
+
+</details>
 
 연속 조건식의 [main 검사 37094805930](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37094805930)도 전체 성공했습니다. 원본 증거 묶음과 실제 dev·main 연결을 다시 확인한 뒤 일반 PR 병합으로 반영했습니다. main `d51d6132`의 깨끗한 빌드를 설치하고 조건문·상수 함수를 모델 사용·미사용으로 생성했습니다. 네 번의 생성과 여덟 번의 컴파일된 실행에서 26/26 기대값이 일치했고, 각 함수의 양쪽 생성 코드가 같았습니다. 자체 모델 판단 2회, 학습 업데이트 0회입니다.
 

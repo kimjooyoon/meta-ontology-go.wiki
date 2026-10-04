@@ -4,14 +4,14 @@
 
 ## 사용할 소스
 
-시작 명령은 main [`f62eb5f0`](https://github.com/kimjooyoon/meta-ontology-go/tree/f62eb5f05fc500524534a2a7f6e501a2906afeb9)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/f62eb5f05fc500524534a2a7f6e501a2906afeb9/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`2d1ce2d0`](https://github.com/kimjooyoon/meta-ontology-go/tree/2d1ce2d07eaa29f00a412cbaa22c96008f0b7250)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/2d1ce2d07eaa29f00a412cbaa22c96008f0b7250/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach f62eb5f05fc500524534a2a7f6e501a2906afeb9
+git switch --detach 2d1ce2d07eaa29f00a412cbaa22c96008f0b7250
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
@@ -47,6 +47,22 @@ gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 실행기는 모듈 버전을 보관하지만, 이번 관측에서는 Git 리비전이 내장되지 않아
 결과의 소스 항목이 `UNBOUND_LOCAL_SOURCE`였습니다.
 [두 설치 방식·원래 도구 오류·실제 결과](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/installation-quickstart-20261004).
+
+## 여러 본문을 연결해 실행하기
+
+위에서 빌드한 컴파일러로 정수·참거짓·텍스트 일곱 활동을 한 번에 조립합니다.
+
+```sh
+./gooo body-compose \
+  --source examples/body-codegen/native-composition.gooo.fixture \
+  --cases examples/body-codegen/native-composition-cases.json \
+  --out composition-results
+```
+
+새 폴더에 원본·선택된 Gooo·생성 함수·연결 코드·실제 실행 기록을 저장합니다.
+기본 경로는 결정론적입니다. 모델 파일을 준비했다면 `--model path/to/model.json`을
+추가합니다. 저장 기록의 재실행과 기대값 분모는
+[실제 본문 연결 가이드](Native-Body-Composition)를 따릅니다.
 
 ## 1. 선언을 검사하기
 

@@ -36,6 +36,12 @@ activity ClampBelowZero(Integer) -> Integer computes "let value = input\nvalue =
 
 ## 조립 계획에서 실제 로직 선택하기
 
+여러 활동을 실행할 때는 `bind Assemble.result -> Clamp.input`처럼 결과와
+입력을 명시적으로 연결합니다. `body-compose`는 각 본문을 실제 함수로 만들고
+타입에 맞는 지역값으로 다음 함수에 전달합니다. 여러 시작 입력과 하나의 결과를
+여러 활동에 전달하는 예제, 실제 값과 완전성 읽기는
+[조립한 활동 본문 연결·실행](Native-Body-Composition)에 있습니다.
+
 `assembling`을 활동에 붙이면 본문과 허용된 선택, 한영 지시, 유한 기대값을
 한 선언에 함께 둡니다. 예를 들어 뺄셈의 순서를 선택할 수 있습니다.
 
