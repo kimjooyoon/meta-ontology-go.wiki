@@ -32,6 +32,11 @@ FP32·PTQ·QAT를 공개했습니다. 768개 소스 관측 중192개를 별도 �
 연구 #15는 전체24개 검사를 통과해 main `2a8f2179`로 병합했습니다.
 Linux에서 같은100회 조립과 부분 필드·반대 의도 실패를 독립 검산했습니다.
 
+설치 후 별도100회 조립·200회 실행도 원래 후보의 Gooo·Go·연결 코드 지문과
+충족 수를 유지했습니다. 실행 단계는 추가 모델 호출0회였고, 부분 결과와
+반대 의도 실패도 같은 수로 남았습니다. 전체 예산30개 조립은 실행 필드와
+이름 있는 기대값을 모두 충족했습니다.
+
 [공개 모델·원본·예제](https://huggingface.co/asketeddy/gooo-record-field-tiny-v1)
 · [연구 PR #15](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/15).
 

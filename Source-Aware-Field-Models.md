@@ -95,6 +95,12 @@ gooo body-compose --source ./gooo-field-demo/demo.gooo.fixture \
 공개 다운로드본의 파일 15개를 다시 비교했고, 실제로 연결해 선택 필드15/15와
 실행 기대값8/8을 확인했습니다. 실행 단계는 추가 추론0번이었습니다.
 
+설치한 main `aeff3641`의 별도100회 조립·200회 실행에서도 원래 후보와
+선택 마스크·충족 수·생성된 Gooo와 Go·연결 코드 지문이 모두 같았습니다.
+두 작업자의8개 동시 조립은 선택 필드120/120개를 확인했습니다.
+레코드 그래프 실행은 `body-compose`에서 이어가며, 상주 작업자는 조립을
+제공합니다. 별도 설치 관측은 공개 모델의 `installed-native.zip`에 있습니다.
+
 ## 원본과 다음 작은 확장
 
 [전체 소스·학습·관측 공개](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/e85ca0adc429980169f92a334ed45a2bdca10661/publication/record-field-learning-20261005)
