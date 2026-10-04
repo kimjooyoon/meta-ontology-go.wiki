@@ -26,7 +26,8 @@ FP32 108/144개, 결정론72/144개이고, 여덟 후보 예산에서는 모두 
 기존 설치 컴파일러 main `aeff3641`·Go1.27.1·SDK0.2.22에 직접 연결했습니다.
 새 모델의 기본 선택은 유지하고, [Hugging Face](https://huggingface.co/asketeddy/gooo-record-field-tiny-v2)
 에 세 가중치·예제·원본을 공개합니다. [연구 PR16](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/16)
-은 새로운Linux 재생 작업을 포함합니다. 현재의 병합 상태는PR에서 확인할 수 있습니다.
+은 새로운Linux 재생 작업을 포함한 전체25개CI를 통과해 main `05db7d6e`로
+병합했습니다. Linux의360회 조립 원본도 내려받아 독립 재계산했습니다.
 
 ### 앞선 공개: 실제 필드 문맥으로 학습한 작은 모델
 
