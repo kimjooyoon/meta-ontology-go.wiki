@@ -7,12 +7,13 @@ Gooo 본문의 기록 생성자 안에 필드별 후보식을 적을 수 있습�
 
 ## 현재 단계
 
-개발 [PR #1225](https://github.com/kimjooyoon/meta-ontology-go/pull/1225)에서 기능과
-검사를 진행하고 있습니다. 현재 설치 기준은 앞선 main `b629a664`이며, 이 페이지의
+개발 [PR #1225](https://github.com/kimjooyoon/meta-ontology-go/pull/1225)는 필수 CI 6개와
+해당 소스의 결과 확인 후 병합했습니다. 배포 [PR #1226](https://github.com/kimjooyoon/meta-ontology-go/pull/1226)은
+자체 CI를 진행하고 있습니다. 현재 설치 기준은 앞선 main `b629a664`이며, 이 페이지의
 필드 조립은 개발 소스 `cb316851`에서 사용할 수 있습니다.
 [컴파일러 작성법](https://github.com/kimjooyoon/meta-ontology-go/blob/cb316851c8701577fdb5d0d426651e68de3a4b88/docs/record-field-assembly.md)과
-[공개 실험 PR #11](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/11)에
-전체 예제와 원본 결과가 있습니다.
+[공개 실험 PR #11](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/11)은
+22개 CI 작업을 통과해 병합했고, 전체 예제와 원본 결과가 있습니다.
 
 ## 선택지를 적는 방법
 
