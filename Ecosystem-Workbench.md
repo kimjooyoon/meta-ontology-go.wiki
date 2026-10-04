@@ -34,8 +34,8 @@
 이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
 새 가중치 학습은 별도 후속 작업입니다.
 
-[v0.1.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.1.0-experimental)에
-macOS arm64·Linux amd64 실행 파일과 Linux 원본을 함께 제공합니다.
+[v0.2.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.2.0-experimental)에
+macOS arm64·Linux amd64 실행 파일과 Linux 참조 생성 CI 증거를 제공합니다.
 Gooo 컴파일러와 Go1.27.1을 준비해 연결합니다.
 
 ## 바로 써 보기
