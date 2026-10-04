@@ -1,7 +1,7 @@
 # 한 판단기를 여러 필드에 사용하는 조립
 
 2026-10-05 KST. [공개 모델](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1)
-· [원본과 지표](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/agent/record-shared-field-20261005/publication/record-shared-field-20261005)
+· [원본과 지표](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/record-shared-field-20261005)
 · [컴파일러 연결 PR1231](https://github.com/kimjooyoon/meta-ontology-go/pull/1231).
 
 Gooo에 필드 이름, 두 후보식과 의도를 적습니다. 작은 판단기가 각 필드의
@@ -72,11 +72,16 @@ flowchart LR
 
 ## 따라 하기
 
-SDK는v0.2.23-experimental이며 컴파일러 연결의 병합/설치는
-[현재 상태](Current-Status)에서 확인합니다. 연결이 들어간 컴파일러를 사용합니다.
+SDK는v0.2.23-experimental이며 컴파일러 main`2c807d461afc68a7ebfbd277d1dd6e97f5168e92`에 연결했습니다.
+두 실행기의 깨끗한 빌드·설치와 공개 모델의 실행을 확인했습니다.
+[설치와 결과 읽기](Getting-Started) · [현재 상태](Current-Status).
 
 ```sh
-hf download asketeddy/gooo-record-shared-field-tiny-v1 --local-dir ./gooo-field-model
+hf download asketeddy/gooo-record-shared-field-tiny-v1 \
+  models/qat_ternary/model.json models/qat_ternary/weights.bin \
+  demo.gooo.fixture demo-cases.json \
+  --revision 87f8c482d23dc0eaa41f5575f652e7ca61f44280 \
+  --local-dir ./gooo-field-model
 
 gooo body-compose --source ./gooo-field-model/demo.gooo.fixture \
   --model ./gooo-field-model/models/qat_ternary/model.json \
@@ -103,3 +108,22 @@ IR에 더 구체적인 판단 자료를 넣고, 작은 범위의 반대·혼합 
 표현을 짧게 강제해 점수를 높이기보다, 전체 요구를 유지하고 어떤 필드/표현에서
 선택이 흔들리는지 관측하려 합니다. 이번 관측은 한 구조 실험입니다.100가지
 서로 다른 접근과 도메인 실행 확장은 계속 진행 중입니다.
+
+## 공개 파일과 실행 확인
+
+연구의 전체26개 검사를 통과한 뒤 Linux360개 그래프 원본을 별도로
+재계산했습니다. 새 표현 퇴행, PTQ 실패, 부분 결과도 유지합니다. 최초로컬
+원본37.91MiB와 후속Linux 원본38.32MiB를 합친 논리적76.22MiB는 최초
+64MiB목표를 넘습니다. 로컬의Linux 관측은8MB압축으로 보관해 메모리에서
+검산했습니다. 두 단계의 용량을 숨기지 않고 기록합니다.
+
+공개 가중치로 두 작업자의32개 요청을4회 관측했습니다. 매회 필드480/480개가
+맞았고, 첫 응답은 입력 종료를 기다리지 않았습니다. 첫 실행497ms, 반복3회
+8.8~12.3ms·RAM22.6~22.9MiB를 기록합니다. 제한된 요청의 완료 관측입니다.
+
+읽기 도구의`--text`는 필드·한영 의도·실제 후보식과 확률을 보여줍니다. 예제의
+제목은50:50동률, 상태는약99.9%로 관측했습니다. 확률은 시도 순서이며 실제
+완전성은 별도의 실행으로 계산합니다. [짧은 사용법](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/shared-field-quickstart.ko.md).
+
+설치본에서도 별도4회 관측했습니다. 설치본의 첫 응답은483.816ms, 세 반복은12.164~36.625ms, 작업자RAM은22.53~23.27MiB였습니다. 모든4회에서32요청·선택 필드480/480개가 맞고 입력 종료 전에 첫 응답이 도착했습니다.
+개발 후보의 수치와 이 설치 관측을 따로 보존하며 가장 빠른 값으로 대체하지 않습니다.

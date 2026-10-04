@@ -26,9 +26,18 @@ QAT87.5%였습니다. 새 본문·새 표현에서는23.4%·19.9%로 떨어졌�
 퇴행도 있습니다. Linux의360개 그래프 원본을 압축 상태로 읽어 모든 소스·입력·
 실제 값과 필드 지표를 독립 확인했습니다. 모델과 원본은
 [Hugging Face](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1)에 공개했습니다.
-SDKv0.2.23은 병합·공개되었고, 컴파일러 연결 [PR1231](https://github.com/kimjooyoon/meta-ontology-go/pull/1231)의
-병합·설치 확인을 진행하고 있습니다. 연구 [PR17](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/17)은
-새 모델의Go 수치·실행 재생을 포함한 전체 검사를 진행합니다.
+SDKv0.2.23을 공개했고 개발 [PR1231](https://github.com/kimjooyoon/meta-ontology-go/pull/1231)과
+[main PR1232](https://github.com/kimjooyoon/meta-ontology-go/pull/1232)을 각각 전체12개 검사와
+독립 확인 후 병합했습니다. 깨끗한 main`2c807d461afc68a7ebfbd277d1dd6e97f5168e92`·Go1.27.1로 두 실행기를
+설치해 공개 가중치로 재확인했습니다. 연구 [PR17](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/17)은
+새 모델의Go 수치·실행 재생을 포함한 전체26개 검사를 통과해 main`172d366a`로
+병합했습니다. 공개 모델의32개 두 작업자 요청을 반복4회 관측했고, 매회 선택
+필드480/480개가 맞았습니다. 첫 응답은 입력 종료 전에 도착했습니다.
+이 개발 후보의 첫 실행497ms·반복8.8~12.3ms와 작업자RAM22.6~22.9MiB를 보존합니다.
+설치본의 첫 응답은483.816ms, 세 반복은12.164~36.625ms, 작업자RAM은22.53~23.27MiB였습니다. 모든4회에서32요청·선택 필드480/480개가 맞고 입력 종료 전에 첫 응답이 도착했습니다.
+
+<details>
+<summary>이전 모델·설치와 개별 관측의 근거</summary>
 
 ### 앞선 공개: 반대·혼합 요구와 새 표현
 
@@ -39,7 +48,7 @@ SDKv0.2.23은 병합·공개되었고, 컴파일러 연결 [PR1231](https://gith
 필드와 조건에 따른 입력 유지 필드를 나눠 읽습니다. 첫 후보의 활성 필드는
 FP32 108/144개, 결정론72/144개이고, 여덟 후보 예산에서는 모두 맞았습니다.
 
-기존 설치 컴파일러 main `aeff3641`·Go1.27.1·SDK0.2.22에 직접 연결했습니다.
+해당 관측에서는 컴파일러 main `aeff3641`·Go1.27.1·SDK0.2.22에 직접 연결했습니다.
 새 모델의 기본 선택은 유지하고, [Hugging Face](https://huggingface.co/asketeddy/gooo-record-field-tiny-v2)
 에 세 가중치·예제·원본을 공개합니다. [연구 PR16](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/16)
 은 새로운Linux 재생 작업을 포함한 전체25개CI를 통과해 main `05db7d6e`로
@@ -320,6 +329,9 @@ Go1.27.1·SDK v0.2.21에서 확인했습니다. 개발
 | 소스 구조를 작은 모델 입력으로 관찰 | [#1174](https://github.com/kimjooyoon/meta-ontology-go/pull/1174)와 [#1175](https://github.com/kimjooyoon/meta-ontology-go/pull/1175) 병합 | dev·main·로컬 설치 반영 완료. 48바이트 순서 표현에 이어 전체 후보 판단기 학습·공개 |
 | 전체 후보 판단기 | [gooo-order-judge-tiny-v1](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 독립 학습 4,096 파라미터·FP32 16 KiB. 컴파일러 내부 판단으로 256회 생성·512회 실제 컴파일된 실행 완료 |
 | 전체 후보 컴파일러 연결 | [#1176](https://github.com/kimjooyoon/meta-ontology-go/pull/1176)과 [#1177](https://github.com/kimjooyoon/meta-ontology-go/pull/1177) 병합 | dev·main 전체 CI·원본 증거 확인, 깨끗한 main 설치본 재현 완료 |
+
+</details>
+
 
 </details>
 

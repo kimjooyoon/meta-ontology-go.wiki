@@ -4,14 +4,14 @@
 
 ## 사용할 소스
 
-시작 명령은 main [`aeff3641`](https://github.com/kimjooyoon/meta-ontology-go/tree/aeff3641254ac5f795fa1fb8c94bed702f10cbe4)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/aeff3641254ac5f795fa1fb8c94bed702f10cbe4/go.mod)는 **Go1.27.1·SDK v0.2.22**를 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+시작 명령은 main [`2c807d46`](https://github.com/kimjooyoon/meta-ontology-go/tree/2c807d461afc68a7ebfbd277d1dd6e97f5168e92)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/2c807d461afc68a7ebfbd277d1dd6e97f5168e92/go.mod)는 **Go1.27.1·SDK v0.2.23**를 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone --depth 1 https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git fetch --depth 1 origin aeff3641254ac5f795fa1fb8c94bed702f10cbe4
+git fetch --depth 1 origin 2c807d461afc68a7ebfbd277d1dd6e97f5168e92
 git switch --detach FETCH_HEAD
 ```
 
@@ -98,22 +98,28 @@ GOWORK=off "$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
 
 ## 작은 자체 모델로 실제 필드를 조립하기
 
-제목·상태·사유의 두 후보식을 모델이 한 번 판단해 조립하는 예제입니다.
-위에서 빌드한 새 컴파일러를 사용합니다.
+제목·상태·사유의 후보식을2,072개 매개변수의 공유 모델이 한 번 판단합니다.
+위에서 빌드한 컴파일러와 공개 네 파일을 사용합니다.
 
 ```sh
-hf download asketeddy/gooo-record-field-tiny-v1 \
-  models/fp32/model.json models/fp32/weights.bin demo.gooo.fixture demo-cases.json \
-  --revision 730694bfcceed1bab9b445b58a400b045d343c15 --local-dir ./gooo-field-demo
-./gooo body-compose --source ./gooo-field-demo/demo.gooo.fixture \
-  --cases ./gooo-field-demo/demo-cases.json \
-  --model ./gooo-field-demo/models/fp32/model.json --out field-demo-results
+hf download asketeddy/gooo-record-shared-field-tiny-v1 \
+  models/qat_ternary/model.json models/qat_ternary/weights.bin \
+  demo.gooo.fixture demo-cases.json \
+  --revision 87f8c482d23dc0eaa41f5575f652e7ca61f44280 \
+  --local-dir ./gooo-field-model
+./gooo body-compose --source ./gooo-field-model/demo.gooo.fixture \
+  --cases ./gooo-field-model/demo-cases.json \
+  --model ./gooo-field-model/models/qat_ternary/model.json \
+  --out field-results > field-result.json
 ```
 
-예제는 후보 한 번의 예산을 사용합니다. 모델 옵션을 빼면 결정론적 순서를
-비교할 수 있고, 소스의 `attempts "8"`은 전체 후보를 확인합니다. 출력의
-선택 필드와 실제 실행 기대값 분모를 따로 읽습니다.
-[사용법·측정 결과·반대 의도 실패](Source-Aware-Field-Models).
+예제의 예산은8이며, 실제 관측은 선택15/15필드·새 입력8/8출력·12/12필드입니다.
+`--model`을 빼면 결정론적으로 조립합니다. 선택 예시와 런타임 입력의 분모를
+따로 읽습니다. 연구 레포의`record-completeness` 도구는 짧은 충족률과 남은
+필드 이름·실제 값·기대값을 보여줍니다. 모델 읽기의`--text`는 후보식별 확률을
+표시하며 이 값과 기능의 완전성을 구분합니다.
+[네 파일부터 결과 읽기까지](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/main/docs/shared-field-quickstart.ko.md)
+· [공유 판단의 성과·퇴행](Shared-Field-Judgment).
 
 ## 1. 선언을 검사하기
 
