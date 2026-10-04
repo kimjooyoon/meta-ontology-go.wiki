@@ -14,7 +14,23 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 배포: 같은 그래프에 새 입력 전달하기
+### 최근 공개: 실제 필드 문맥으로 학습한 작은 모델
+
+[자체 필드 모델](Source-Aware-Field-Models)은 새로운 초기값에서GPU480회 학습해
+FP32·PTQ·QAT를 공개했습니다. 768개 소스 관측 중192개를 별도 평가에 사용했고,
+첫 후보의 완전한 조합 일치는192·70·134개였습니다. 판단 중앙값은약16µs입니다.
+별도100회 조립·200회 실행과 반대 의도에서 떨어진12/24 필드 충족도 공개합니다.
+
+개발 #1229는 전체12개 CI와 독립 확인 후 `e55ff73c`로 병합했습니다.
+실제 필드 후보식·한영 의도의 새 문맥, 조건문에서 `else` 없이 이어가기와
+중첩 갱신·조기 반환을 연결합니다. 같은 트리의 main #1230은 배포 검사가
+진행 중이며, 현재 로컬 설치는 아래 `7acccf56`입니다. 새 모델의 Linux 조립
+100회와 다운로드본의 실제 실행도 확인했습니다.
+
+[공개 모델·원본·예제](https://huggingface.co/asketeddy/gooo-record-field-tiny-v1)
+· [연구 PR #15](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/15).
+
+### 앞선 배포: 같은 그래프에 새 입력 전달하기
 
 [개발 PR #1227](https://github.com/kimjooyoon/meta-ontology-go/pull/1227)은
 `body-compose --case-series ... --repeat 2`를 추가합니다. 첫 실행에서 빌드하고
