@@ -77,12 +77,14 @@ CPU·메모리는 Go 빌드와 자식 실행을 포함하며, 전체 컴퓨터 C
 [후속 연구 PR #13](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/13) ·
 [Hugging Face 공개 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/f07ed1136861ecb6d0d385db630623ab4e447b78/research/retained-composition-20261005).
 
-[최신 모델 부록](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/906132f8b41389807bea5036942f91d1389fed42/research/retained-composition-20261005)은
+[최신 모델 부록](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/fb64fdce676bd644d67a6d7ebdaf4452c7fc5971/research/retained-composition-20261005)은
 설치 관측·Go 요약 도구·Linux 검산과 양자화 표기의 정정을 포함합니다. 게시한
-141개 파일을 해당 개정에서 다시 내려받아 원본 바이트와 일치함을 확인했습니다.
+151개 파일을 해당 개정에서 다시 내려받아 원본 바이트와 일치함을 확인했습니다.
 Go 도구의 `--text`는 실행별 출력·필드 충족률, 실제 미충족 값, 현재 빌드·두 번의
-실행 시간을 보여줍니다. [후속 연구 PR #14](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/14)의
-검사를 진행합니다.
+실행 시간을 보여줍니다. [후속 연구 PR #14](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/14)도
+[23개 작업](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37216379114)을
+모두 통과해 연구 main `d799e9cd`로 병합했습니다. 설치한 main을 고정한 새
+Linux 여덟 응답도 따로 내려받아 검산했고, 실제 원본을 모델 부록에 포함했습니다.
 
 연구 PR #13은 [CI37214051407](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37214051407)의
 23개 작업을 모두 통과해 연구 main `71cca65a`로 병합됐습니다. Linux에서도
