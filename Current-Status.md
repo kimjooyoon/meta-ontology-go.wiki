@@ -24,6 +24,12 @@
 이 수는 진단·시작 사례를 두 선택 순서에서 반복한 관측을 포함합니다.
 [사용 안내와 확인 범위](Ecosystem-Workbench).
 
+추가로 `reference` 명령이 `operation-interface`를 읽어 공개 시그니처와 타입
+ID의 문서를 Gooo 템플릿에서 만듭니다. `ApproveInvoice` 두 입력·출력 계약을
+문서화했고 기대 문서1/1개, 저장 재실행을 확인했습니다. Linux CI37245378549도
+전체 성공입니다. CI의 원본 페이지는 로컬 공개 기록과 바이트 단위로 같았습니다.
+[입력·원본·충족 기준](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/7275550d0506a3cd73deca72fbe85298869f20a5/publication/api-reference-20261005).
+
 ### 앞선 배포: 실패한 후보 이후에도 조립 이어가기
 
 [후보 조합 실패 후 이어가기](Candidate-Continuation)를 main에 병합·설치했습니다.

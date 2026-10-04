@@ -14,6 +14,8 @@
 | 표준 함수 | 정수 범위·경계 처리, 논리 연산, 텍스트 선택 | 13개 함수·7개 입력 묶음·91개 기대 출력 |
 | 진단 프로그램 | 완료·부분 충족·관측 부족·잘못된 수에 따른 분기와 다음 작업 | code/message/action 레코드와 설명 문장 |
 | 시작 프로그램 | scalar/record 요청에 맞는 파일명·Gooo 본문·다음 명령 | 검사와 Go 본문 생성을 거친 main.gooo |
+| API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
+| API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
 
 동작과 선택지는 `.gooo`에 있고, Go 연결 코드가 파일과 실행 명령을 전달합니다.
 예를 들어 시작 프로그램은 템플릿을 지역 변수로 보관하고 Gooo 프로그램을
@@ -47,11 +49,19 @@ go run ./cmd/workbench verify --model builtin --out out/verified
 go run ./cmd/workbench scaffold --profile record --model builtin --out out/my-project
 go run ./cmd/workbench diagnose --input examples/partial-composition.json \
   --model builtin --out out/next-work
+go run ./cmd/workbench reference --package examples/catalog \
+  --entry ApproveInvoice --out out/api-reference
 ```
 
 컴파일러의 별도 경로는 `--compiler /path/to/gooo`로 지정합니다.
 이번 관측은 main `f144dddb8261b9b525181dee510afc65f1603153`을 사용했습니다.
 [컴파일러 준비와 상세 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/usage.ko.md).
+
+`reference`는 컴파일러가 해석한 `operation-interface` JSON을 Gooo 문서
+템플릿에 입력합니다. `reference.md`에는 선언된 활동명·시그니처·안정 ID,
+선언 지문과 인터페이스 지문이 남습니다. 동작 설명을 추론하지 않습니다.
+이 문서와 입력·실행·재실행 근거는 [API 참조 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/7275550d0506a3cd73deca72fbe85298869f20a5/publication/api-reference-20261005)에서
+확인할 수 있습니다.
 
 시작 도구의 `main.gooo`를 수정해 다음 프로그램을 만듭니다. 생성 폴더에는
 원래 계획과 실제 생성 기록도 있습니다. 진단 도구는 실제 값과 기대값을 다시
@@ -76,9 +86,13 @@ Linux의 [초기 생성·실행 검사](https://github.com/kimjooyoon/gooo-ecosy
 관측 기대값이 있고, 진단 결과 자체에 새 정답을 붙여 세지는 않습니다.
 분류와 작업 선택의 정답은 별도의 고정 진단 사례에서 확인합니다.
 
-현재는 한 Gooo 선언 묶음 안에서 함수를 `bind`로 연결합니다. 라이브러리 참조,
-공개 함수 계약, 편집기 연결과 선언 기반 사용 안내 생성을 다음 생태계 요소로
-개발하려 합니다. 부분 결과를 실제로 수정하는 후속 실행기도 남아 있습니다.
+API 참조 예제는 공개 활동의 선언값을 받아 Gooo가 문서를 생성합니다.
+기대 문서1/1개와 저장 재실행이 맞았습니다. [API 원본과 결과](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/7275550d0506a3cd73deca72fbe85298869f20a5/publication/api-reference-20261005)를
+공개했습니다. 이 예제 한 건으로 기능 범위를 일반화하지 않습니다.
+
+표준 함수는 한 Gooo 선언 묶음 안에서 `bind`로 연결합니다. API 참조 도구는
+컴파일러가 해석한 공개 시그니처를 받습니다. Gooo 파일 사이 라이브러리 참조,
+편집기 연결, 부분 본문을 고치는 진단 실행기는 후속 요소로 남아 있습니다.
 각 도구를 사용할 흐름과 실제 결과를 함께 공개할 계획입니다.
 
 [공개 코드](https://github.com/kimjooyoon/gooo-ecosystem-workbench) ·
