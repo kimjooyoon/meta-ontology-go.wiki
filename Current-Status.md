@@ -14,7 +14,23 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 공개: 반대·혼합 요구와 새 표현
+### 최근 공개: 필드별 공유 판단
+
+[공유 필드 판단](Shared-Field-Judgment)은2,072개 매개변수로 세 필드의 두 후보식을
+각각 판단합니다. 같은3,840회GPU 갱신과 본문 평가에서 첫 완전 조합은FP32 75.0%,
+QAT87.5%였습니다. 새 본문·새 표현에서는23.4%·19.9%로 떨어졌습니다.
+삼진 가중치 파일은446 B이며 실제 텐서2,096 B·scale8 B를 사용합니다.
+
+360회 조립·720회 실제 실행을 마쳤습니다. 첫 후보의 활성 필드는 공유 모델
+126/144개, 앞선 v2 108/144개였습니다. 새 표현8개 소스만 보면30/48개와32/48개로
+퇴행도 있습니다. Linux의360개 그래프 원본을 압축 상태로 읽어 모든 소스·입력·
+실제 값과 필드 지표를 독립 확인했습니다. 모델과 원본은
+[Hugging Face](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1)에 공개했습니다.
+SDKv0.2.23은 병합·공개되었고, 컴파일러 연결 [PR1231](https://github.com/kimjooyoon/meta-ontology-go/pull/1231)의
+병합·설치 확인을 진행하고 있습니다. 연구 [PR17](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/17)은
+새 모델의Go 수치·실행 재생을 포함한 전체 검사를 진행합니다.
+
+### 앞선 공개: 반대·혼합 요구와 새 표현
 
 [자체 필드 v2](Paired-Intent-Models)는 같은18,656개 매개변수에GPU3,840회
 갱신을 진행했습니다. 다른 본문1,536개에서 첫 완전 조합FP32 27.6%, 기존

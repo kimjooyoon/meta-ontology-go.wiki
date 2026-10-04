@@ -22,6 +22,7 @@
 - [기록 전달과 필드별 완전성 읽기](Native-Record-Values)
 - [필드 후보식 조립과 부분 완전성](Native-Record-Field-Assembly)
 - [실제 필드 후보식으로 학습한 작은 모델](Source-Aware-Field-Models)
+- [필드별 공유 판단과 조립](Shared-Field-Judgment)
 - [파일에서 바디 조립·실행](File-Based-Body-Run)
 - [별도 Go 경로 없이 실행](Automatic-Native-Tool-Selection)
 - [반복 조립의 검사·실행 비용](Reusing-Body-Tools)

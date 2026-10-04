@@ -21,7 +21,7 @@ Gooo는 **의도, 코드의 조립 규칙, 실행에서 확인한 결과를 함�
 | --- | --- | --- |
 | 조건·변수·대입을 가진 본문 작성 | Gooo 계산 본문을 Go 함수로 생성 | [여러 줄 본문](Writing-Multiline-Bodies) |
 | 제목·상태 같은 기록 전달 | 여러 입력과 레코드 값을 `bind`로 연결해 실행 | [입력 연결](Native-Input-Joins) · [기록값](Native-Record-Values) |
-| 후보식 중 적절한 조합 선택 | 필드 두 후보식과 한영 의도를 작은 모델에 전달 | [혼합 요구 모델](Paired-Intent-Models) · [앞선 모델](Source-Aware-Field-Models) |
+| 후보식 중 적절한 조합 선택 | 필드 두 후보식과 한영 의도를 작은 모델에 전달 | [공유 필드 판단](Shared-Field-Judgment) · [혼합 요구 모델](Paired-Intent-Models) |
 | 몇 퍼센트까지 만들었는지 확인 | 제공한 예시의 출력·필드 충족 수와 실제 값을 읽기 | [부분 완전성](Native-Record-Field-Assembly) |
 | 입력을 바꿔 계속 실행 | 한 번 컴파일한 그래프를 다시 사용 | [그래프 재사용](Retained-Body-Composition) |
 | 선택된 코드를 다음 작업에 사용 | 조립한 Gooo와 실행 기록을 저장하고 재실행 | [소스 조립](Gooo-Source-Assembly) · [기록 비교](Comparing-Body-Runs) |
@@ -31,6 +31,13 @@ Gooo는 **의도, 코드의 조립 규칙, 실행에서 확인한 결과를 함�
 함수 호출·반복문 등의 확장은 [현재 지원 범위](Current-Status)에서 확인합니다.
 
 ## 최근 실험에서 배운 점
+
+[공유 필드 판단](Shared-Field-Judgment)은 같은 판단기를 세 필드에 사용합니다.
+같은 학습량과 본문 평가에서 첫 완전 조합은 앞선27.6%에서FP32 75.0%,
+QAT87.5%로 올랐습니다. 새 표현에서는23.4%·19.9%로 떨어집니다. 원시자료와
+실패도 공개하고, 실제 활성 필드126/144개와 유지 분기의 결과를 따로 셉니다.
+가중치 파일은8,288 B·446 B입니다. 문맥 해석을 포함한 판단은약9µs이며,
+전체 생성·빌드·실행 비용도 함께 읽습니다.
 
 [반대·혼합 요구를 학습한 필드 모델](Paired-Intent-Models)은 같은 크기의
 자체 모델에 작은 짝지은 자료를 가르칩니다.7,168개 소스 관측과GPU3,840회
@@ -65,7 +72,7 @@ Gooo는 이 내용을 선언·중간 표현·생성 결과·관측 기록으로 
 | 언어·컴파일러 | [meta-ontology-go](https://github.com/kimjooyoon/meta-ontology-go) | 선언·의미 IR·생성·실행 관측 |
 | Go 추론 SDK | [gooo-decision-runtime](https://github.com/kimjooyoon/gooo-decision-runtime) | 고정 배열과 작은 모델의 추론 |
 | 학습·비교 실험 | [연구 저장소](https://github.com/kimjooyoon/gooo-neural-decision-experiments) | 학습 도구·비교 조건·원본 기록 |
-| 자체 모델 | [혼합 필드 v2](https://huggingface.co/asketeddy/gooo-record-field-tiny-v2) · [필드 v1](https://huggingface.co/asketeddy/gooo-record-field-tiny-v1) · [전체 후보 판단기](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 가중치·사용 예제·측정 범위 |
+| 자체 모델 | [공유 필드 판단기](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1) · [혼합 필드 v2](https://huggingface.co/asketeddy/gooo-record-field-tiny-v2) · [전체 후보 판단기](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 가중치·사용 예제·측정 범위 |
 
 초기에는 [Laya](https://huggingface.co/convaiinnovations/laya)로 구조화된 경로 선택을
 실험했습니다. 그 경험을 이어 Gooo 자료와 직접 초기화한 가중치로 자체 모델을
