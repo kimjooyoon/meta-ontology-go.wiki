@@ -1,11 +1,16 @@
 # 파일에서 함수 바디를 조립하고 실행하기
 
 2026-10-04. 최초 파일 실행은 개발 #1186·main #1187에서 확인했습니다.
-후속 [개발 #1200](https://github.com/kimjooyoon/meta-ontology-go/pull/1200)·
+작은 예제는 [개발 #1200](https://github.com/kimjooyoon/meta-ontology-go/pull/1200)·
 [main #1201](https://github.com/kimjooyoon/meta-ontology-go/pull/1201)의 자체 CI·독립 증거와
 정상 병합 뒤 깨끗한 main `01d21e92`를 Go1.27.1로 설치했습니다. 아래 가장 작은
 예제의 새 생성 2회·실행 4회에서 6/6과 원래 생성 Go가 일치했습니다. 한영 모델·
 결정론도 새 생성 8회·판단 4회·실행 16회에서 1,024/1,024를 유지했습니다.
+
+현재는 [배포 #1203](https://github.com/kimjooyoon/meta-ontology-go/pull/1203)의 main
+`d1bfd273`에서 CLI와 실행기를 함께 설치했습니다. 소스·모델 파일의 대기 수정과
+새 설치본의 정상 1,024/1,024·실행기 동시 요청 512/512를 확인했습니다.
+[파일·모델 준비 오류와 현재 설치](Reading-Input-Files).
 
 원본 Gooo는 설계도, 레시피는 허용한 조립 순서, 기대값은 결과를 확인하는 작은
 측정표입니다. 컴파일러가 바디를 조립하면 곧바로 Go로 빌드해 현재 입력을 두 번
