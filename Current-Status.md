@@ -14,20 +14,31 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 배포: 현재 값과 저장값의 출처
+### 최근 배포: 실패한 후보 이후에도 조립 이어가기
+
+[후보 조합 실패 후 이어가기](Candidate-Continuation)를 main에 병합·설치했습니다.
+개발PR1237과mainPR1238은 각각 전체12개 검사와 독립 확인을 통과했습니다.
+현재 두 실행기는 main f144dddb8261b9b525181dee510afc65f1603153·Go1.27.1·SDKv0.2.24입니다.
+설치본의 네 생성·네 저장 재실행, 여섯 출처 검사와 두 작업자32요청의 네 반복을 확인했습니다.
+실제 기대값을 다시 세었고, 부분17/21필드와 완전21/21필드를 함께 보존했습니다.
+타입 탈락 후보는 사례 실행0회로 기록하며 같은 예산 안에서 탐색을 계속합니다.
+기존 공개 QAT를 사용했고 추가 학습은0회입니다. 실행·저장 재실행의 새 추론도0회입니다.
+[배포·설치·원본](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/5800946afb35506d66357ee3ea6f956f506795b9/experiments/record-candidate-continuation-20261005) · [실행과 지표 읽기](Candidate-Continuation).
+
+### 앞선 배포: 현재 값과 저장값의 출처
 
 [값의 출처](Value-Origins)를 소스 그래프와 새 고정 배열 입력으로 구현했습니다.
 [개발 PR1235](https://github.com/kimjooyoon/meta-ontology-go/pull/1235)와
 [main PR1236](https://github.com/kimjooyoon/meta-ontology-go/pull/1236)을 각각 전체12개 검사와
-독립 확인 후 병합했습니다. 현재 두 실행기는 main `78dd30db84758f7adff61e6cc9628738a34d31d1`·
+독립 확인 후 병합했습니다. 출처 기능을 설치한 당시 소스는 main `78dd30db84758f7adff61e6cc9628738a34d31d1`·
 Go1.27.1·SDKv0.2.24입니다. 설치 후 네 소스·여덟 내보내기·여섯 관측 검사가 통과했고,
 입력 배열·관계·소스 지문은 개발 관측과 같았습니다. 기존 공개 모델의 선택15/15필드·
 실제14/14출력과 추가 추론 없는 저장 재실행도 확인했습니다.
 
 새 입력용 가중치 학습은 다음 단계입니다. 공개 v1 모델은 기존 계약과 가중치를
 사용합니다. [Hugging Face의 출처 자료·설치 근거](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/14eccbd71f63e5546cc35940d65692cca62b78ad/experiments/record-value-origins-20261005)를
-공개했습니다. [후보 조합 실패 후 이어가기](Candidate-Continuation)는 개발PR1237에서
-검증 중입니다. 아래 공유·순차 모델 관측은 각각의 실험 시점을 유지합니다.
+공개했습니다. [후보 조합 실패 후 이어가기](Candidate-Continuation)는 이후 mainPR1238에
+반영했습니다. 아래 공유·순차 모델 관측은 각각의 실험 시점을 유지합니다.
 
 ### 앞선 공개: 필드별 공유 판단
 

@@ -2,9 +2,11 @@
 
 업데이트: 2026-10-05 KST.
 
-현재는 공개 개발 PR1237의 관측입니다. 아래 새 예제는 해당 작업 브랜치의
-소스와 실행기로 따라할 수 있습니다. main 배포는 진행 중이며, 완료하면
-이 페이지와 [시작하기](Getting-Started)의 고정 소스를 갱신합니다.
+[개발 PR1237](https://github.com/kimjooyoon/meta-ontology-go/pull/1237)과
+[main PR1238](https://github.com/kimjooyoon/meta-ontology-go/pull/1238)을 병합·설치했습니다.
+현재 실행 소스는 main `f144dddb8261b9b525181dee510afc65f1603153`·Go1.27.1·SDKv0.2.24입니다.
+[시작하기](Getting-Started)에 같은 소스를 고정했습니다. 아래 원래 개발 관측과
+설치본 관측은 각각의 시점을 유지합니다.
 
 두 후보식을 하나씩 바꿨을 때는 유효해도, 함께 바꾸면 저장 변수를 읽는
 곳이 모두 사라질 수 있습니다. Go의 미사용 변수 오류가 이 조합에서
@@ -50,6 +52,26 @@ gooo body-compose \
 명령 CPU는 한 코어 기준78.9%·81.5%, 최대 단일 프로세스 메모리는약81~83MiB로
 관측했습니다. 실행 순서와 첫 호출 비용까지 [원본](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/record-candidate-continuation-20261005)에
 보존합니다. 호스트 전체 CPU 증가량과 GPU 이용률은 측정 항목으로 남아 있습니다.
+
+## 설치본에서 다시 확인한 결과
+
+설치한 두 실행기는 변경 없는 main 소스로 빌드했습니다. 새로 실행한 네 생성과
+네 저장 재실행에서 위 표와 같은 충족 수와 타입 탈락 수를 얻었습니다.
+Go 요약 도구가 실제 값과 기대값을 다시 비교했고, 부분 결과는17/21필드,
+완전한 결과는21/21필드였습니다. 새 출처 내보내기의 여섯 검사도 통과했습니다.
+
+설치본의 두 QAT 판단은12.875µs·24.875µs, 전체 생성·빌드·실행은311.87ms·339.17ms입니다.
+명령 CPU는 한 코어 기준74.8%·81.0%이며, 최대 단일 프로세스 메모리는약82~84MiB였습니다.
+첫 결정론 명령567.34ms도 보존했습니다. 실행 순서를 바꿔 비교한 속도 실험은 후속 과제입니다.
+
+두 작업자에32개 요청을 보내는 관측을 네 번 반복했습니다. 매번 선택480/480필드와
+타입 탈락32개를 확인했습니다. 첫 응답은 입력 종료 전에 도착했고, 요청마다
+모델 판단은1회였습니다. 첫 관측의 첫 응답은516.704ms, 다음 세 관측은12.178·7.790·8.267ms였습니다.
+작업자 메모리는각각22.97·22.19·22.61·23.53MiB입니다. 이 요청 규모에서 멈춤 없이 완료했습니다.
+작업자 관측은 본문 선택이며, 실제 프로그램 실행은 위 네이티브 관측에서 확인합니다.
+
+[실제 설치·모든 결과·재현 도구](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/5800946afb35506d66357ee3ea6f956f506795b9/experiments/record-candidate-continuation-20261005)
+· [생성부터 충족 수와 재실행까지](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/blob/5800946afb35506d66357ee3ea6f956f506795b9/docs/continuation-quickstart.ko.md).
 
 ## 결과 읽기
 
