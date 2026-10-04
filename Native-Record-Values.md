@@ -1,0 +1,138 @@
+# 기록을 만들고 다음 본문에 전달하기
+
+업데이트: 2026-10-04. 개발 후보 `fa3c8927`의
+[구현 #1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)과
+[실행 관측 #9](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/9)를 설명합니다.
+현재 설치 리비전과 병합 상태는 [현재 상태](Current-Status)에 따로 기록합니다.
+
+## 작은 서류를 작업대 사이에 전달합니다
+
+`Candidate`가 제목과 상태를 담고, 다음 활동이 상태를 읽어 `Review`를 만들 수
+있습니다. 기록은 이름과 자리가 정해진 서류에 가깝습니다. 연결선은 서류 전체를
+전달하고, 관측에는 실제 필드값이 남습니다.
+
+```gooo
+entity Candidate id "records://candidate" fields {
+    field title id "records://candidate/title" type string required one
+    field state id "records://candidate/state" type string required one
+}
+activity Propose(Integer, Text) -> Candidate computes `
+if input0 >= 0 {
+    return Candidate{title: input1, state: "ready"}
+} else {
+    return Candidate{title: input1, state: "wait"}
+}`
+activity Echo(Candidate) -> Candidate computes "return input"
+bind Propose.result -> Echo.input
+```
+
+이는 선언 부분을 보여주는 예제입니다. 실행할 때는 Integer·Text와 조립 규칙까지
+포함한 아래 전체 파일을 사용합니다. 현재 필드는 필수 문자열 한 값입니다.
+기록은 최대 16개, 각 기록의 필드는 최대 16개이며, 활동의 입력도 선언 순서로
+최대 16개까지 받을 수 있습니다. 정수·참거짓·텍스트와 기록을 섞을 수 있습니다.
+
+## 본문에서 쓸 수 있는 동작
+
+| 동작 | 예 |
+|---|---|
+| 전체 기록 구성 | `Candidate{title: input1, state: "ready"}` |
+| 필드 읽기 | `input.state` |
+| 지역값으로 복사 | `let copy = input` |
+| 지역값 전체 교체 | `copy = Candidate{title: copy.title, state: "wait"}` |
+| 전체 기록 반환 | `return copy` |
+| 같은 기록 타입의 값 비교 | `input0 == input1` |
+
+생성자는 모든 선언 필드를 이름으로 한 번씩 채웁니다. 입력은 읽기 전용입니다.
+지역값 전체를 교체하는 방식으로 변경을 표현합니다. 네이티브 코드는 선언한
+순서의 Go 값 구조체를 사용하고, 안정적 ID에서 타입·필드의 이름을 정합니다.
+JSON에는 소스의 `title`, `state` 같은 이름을 유지합니다.
+
+선택 필드·여러 값·중첩 기록과 다른 필드 타입은 이후 엔티티 프로파일 작업입니다.
+호출·반복·외부 효과는 각 실행 계약을 더 준비해야 합니다.
+
+## 한 명령으로 실행합니다
+
+예제용 새 체크아웃에서 관측한 후보를 빌드합니다. 작업 중인 파일이 있는
+체크아웃은 변경을 보존하고 별도 예제 폴더를 사용합니다.
+
+```sh
+git clone https://github.com/kimjooyoon/meta-ontology-go.git
+cd meta-ontology-go
+git switch --detach fa3c892791a2fd775a265c7524c9ee59adce45bf
+gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
+"$gooo_go_bin" build -trimpath -o gooo ./cmd/gooo
+./gooo body-compose \
+  --source examples/body-codegen/native-records.gooo.fixture \
+  --cases examples/body-codegen/native-records-cases.json \
+  --out record-results
+```
+
+새 폴더에 원본, 선택된 Gooo, Go 함수, 연결 드라이버와 실제 결과를 보관합니다.
+기본 경로는 결정론적입니다. 여섯 사례의 각 활동 결과를 확인해 36/36을
+충족하면 제공한 이름 있는 기대값 36개와 일치한 것입니다.
+
+자체 모델의 고정된 공개 파일 두 개를 받아 연결할 수 있습니다.
+
+```sh
+hf download asketeddy/gooo-three-choice-feedback-tiny-v1 \
+  models/set-feedback/fp32/model.json models/set-feedback/fp32/weights.bin \
+  --revision 24238ca67048b36bc305731799985271bb752dd1 \
+  --local-dir gooo-models
+./gooo body-compose \
+  --source examples/body-codegen/native-records.gooo.fixture \
+  --cases examples/body-codegen/native-records-cases.json \
+  --model gooo-models/models/set-feedback/fp32/model.json \
+  --out record-model-results
+```
+
+모델은 `Score`의 정수 연산 배치를 제안합니다. 기록의 필드 구성과 읽기는
+Gooo에 적은 본문을 따릅니다. 모델과 결정론 경로 모두 같은 최종 소스와 코드를
+만들었습니다. 모델의 첫 후보는 0/6, 후속 후보는 6/6 예시를 충족했습니다.
+가중치는 이번 작업에서 새로 학습하지 않았습니다.
+
+저장한 구성은 새 추론 없이 실행합니다. 출력 폴더는 매번 새 이름을 사용합니다.
+
+```sh
+./gooo body-compose \
+  --source record-model-results/original.gooo \
+  --cases record-model-results/cases.json \
+  --composition record-model-results/composition.json \
+  --out record-replay-results
+```
+
+## 결과를 읽는 순서
+
+1. `runtime.json`의 `finite_passed`, `finite_total`로 작성한 기대값의 충족 수를 봅니다.
+2. `traces[].deliveries[]`의 `actual`과 `expected`를 비교합니다.
+3. 기록 출력은 `actual_fields`, 단일 기록 입력은 `input_fields`, 여러 입력은
+   `inputs[].fields`에서 필드 ID·이름·실제 값을 선언 순서로 읽습니다.
+4. `producer_id`로 그 값을 만든 활동을 찾아 앞선 실제 결과와 비교합니다.
+5. `realized.gooo`를 다음 개발의 입력으로 사용합니다.
+
+외부 기록 입력과 기록 기대값은 정확한 필드 이름과 명시적 문자열을 가진
+완전한 JSON 객체입니다. 멤버 순서는 자유이며, 각 문자열은 UTF-8 1,024바이트까지
+받습니다. 누락·중복·추가 필드와 null·타입 오류는 생성 전에 결과로 안내합니다.
+
+## 완전성과 비용의 관측
+
+같은 여섯 활동 그래프의 열두 반복 제어에서 출력 432/432, 입력 슬롯 648개,
+연결 전달값 432개, 필드 관측 1,152개, 실제 실행 24회를 확인했습니다. 필드
+관측은 입력과 출력 위치를 합하며, 같은 값이 여러 연결에 등장할 수 있습니다.
+
+별도의 동시 두 요청은 72/72로 완료됐고, 새로운 실행 입력 여덟 개를 두 저장
+구성에 전달해 96/96을 확인했습니다. 저장 재실행의 새 추론은 0회입니다.
+상태 기대값 하나만 `ready`에서 `wait`로 바꾸면 35/36, 즉 97.22%로 기록됩니다.
+실제 상태 값과 미충족 기대값도 같이 보입니다. 이 비율의 분모는 작성한 유한
+기대값이며, 더 많은 기능을 요구하면 그 기대값을 추가해 관측합니다.
+
+실제 추론 중앙값은 26.9μs, 전체 그래프 생성은 모델 12.80ms·결정론 11.77ms,
+빌드·실행을 포함한 명령은 약 344ms·335ms였습니다. 최대 관측 메모리는 약
+83MiB이며 자식 빌드 비용이 포함됩니다. 후보는 모델 2개·결정론 8개를 확인했지만,
+이번 표본의 전체 생성 시간은 모델 쪽이 조금 길었습니다. 호스트 CPU 상승량은
+별도로 측정하지 않았습니다.
+
+[원본·측정·재현 코드](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/agent/native-record-observe-20261004/publication/native-record-values-20261004).
+
+다음에는 기록 필드의 선택지를 `assembling`에 표현하고, 기대 필드와 빠진 부분을
+CLI가 바로 요약하며, 컴파일한 그래프를 재사용하는 방식으로 진행합니다.
+등록형 도메인 실행 경로의 #874는 해당 계약을 계속 다룹니다.
