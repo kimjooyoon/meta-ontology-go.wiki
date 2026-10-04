@@ -1,8 +1,10 @@
 # 기록을 만들고 다음 본문에 전달하기
 
 업데이트: 2026-10-04. 개발 후보 `fa3c8927`의
-[구현 #1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)과
-[실행 관측 #9](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/9)를 설명합니다.
+[구현 #1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)은 개발 브랜치에
+병합됐고, [main #1224](https://github.com/kimjooyoon/meta-ontology-go/pull/1224)의 배포
+검사를 진행 중입니다. [실행 관측 #9](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/9)는
+21개 검사 통과 후 연구 main으로 병합됐습니다.
 현재 설치 리비전과 병합 상태는 [현재 상태](Current-Status)에 따로 기록합니다.
 
 ## 작은 서류를 작업대 사이에 전달합니다
@@ -131,7 +133,7 @@ Gooo에 적은 본문을 따릅니다. 모델과 결정론 경로 모두 같은 
 이번 표본의 전체 생성 시간은 모델 쪽이 조금 길었습니다. 호스트 CPU 상승량은
 별도로 측정하지 않았습니다.
 
-[원본·측정·재현 코드](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/agent/native-record-observe-20261004/publication/native-record-values-20261004).
+[원본·측정·재현 코드](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/ad560a8dfa56c3580293a09ca1cccc131ed04ecc/publication/native-record-values-20261004).
 
 다음에는 기록 필드의 선택지를 `assembling`에 표현하고, 기대 필드와 빠진 부분을
 CLI가 바로 요약하며, 컴파일한 그래프를 재사용하는 방식으로 진행합니다.

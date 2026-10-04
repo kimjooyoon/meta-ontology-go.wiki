@@ -14,7 +14,29 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 추가: 여러 입력의 순서와 합류
+### 진행 중인 배포: 기록을 실제 본문 사이에 전달하기
+
+개발 [#1223](https://github.com/kimjooyoon/meta-ontology-go/pull/1223)은 전체
+CI37202543552와 독립 증거 확인 후 `fd359bb2`로 병합했습니다. `Candidate`의
+제목·상태를 구성하고 다음 본문이 필드를 읽어 `Review`를 만들며, 각 입력과
+출력의 필드 ID·이름·실제 값을 기록합니다. main
+[#1224](https://github.com/kimjooyoon/meta-ontology-go/pull/1224)은 같은 트리의
+배포 검사를 진행 중입니다. 아래 설치 기준은 이 배포가 끝난 뒤 갱신합니다.
+
+후보 `fa3c8927`의 열두 반복 제어에서 출력 432/432와 필드 관측 1,152개를
+확인했습니다. 동시 두 요청은 72/72, 별도 새 실행 사례는 96/96을 충족했고
+상태 기대값 하나를 바꾸면 35/36을 기록했습니다. 자체 모델은 정수 조립의
+후보 순위를 제안하고 기록 본문은 Gooo 소스를 따릅니다. 가중치는 유지했습니다.
+추론 중앙값은 26.9μs, 전체 생성은 모델 12.80ms·결정론 11.77ms였습니다.
+
+연구 [#9](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/9)는
+[21개 작업](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37203368291)을
+모두 통과해 research main `ad560a8d`로 병합했습니다. 새 Linux 관측에서도
+실제 필드 전달과 저장 재실행을 확인했습니다.
+[Hugging Face의 원본 부록](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/08b2498acc61235d48f31e3a2e781d417628adfb/research/native-record-values-20261004)과
+[사용 가이드](Native-Record-Values)를 함께 공개했습니다.
+
+### 앞선 추가: 여러 입력의 순서와 합류
 
 개발 [#1221](https://github.com/kimjooyoon/meta-ontology-go/pull/1221)은 순수 본문에
 Integer·Boolean·Text 입력 1~16개를 선언 순서로 전달합니다. 같은 타입을 여러
