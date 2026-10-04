@@ -1,17 +1,17 @@
 # 시작하기
 
-업데이트: 2026-10-03. 작은 선언을 검사하고, Go 구조와 함수 바디를 생성해 봅니다.
+업데이트: 2026-10-04. 작은 선언을 검사하고, Go 구조와 함수 바디를 생성해 봅니다.
 
 ## 사용할 소스
 
-이 안내는 [`eb8477d5`](https://github.com/kimjooyoon/meta-ontology-go/tree/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/eb8477d51f58131e0dc3b7126c547bde2c5d0e5f/go.mod)의 Go 버전은 **1.27.1**입니다. 최신 소스와 배포 태그의 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.
+시작 명령은 설치한 main [`4f6c7566`](https://github.com/kimjooyoon/meta-ontology-go/tree/4f6c7566dd4390b04a48589c82eb2d9eea3a6589)을 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/4f6c7566dd4390b04a48589c82eb2d9eea3a6589/go.mod)는 **Go1.27.1·SDK v0.2.21**을 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 
 ```sh
 git clone https://github.com/kimjooyoon/meta-ontology-go.git
 cd meta-ontology-go
-git switch --detach eb8477d51f58131e0dc3b7126c547bde2c5d0e5f
+git switch --detach 4f6c7566dd4390b04a48589c82eb2d9eea3a6589
 ```
 
 이미 작업 중인 저장소가 있다면 자신의 변경을 보존하고 사용할 리비전을 확인합니다.
@@ -141,7 +141,7 @@ PATH에 둔 것입니다. `--model`을 생략하면 결정론적으로 조립합
 
 명령은 고정된 구현과 예제를 근거로 정리했습니다. 위키 갱신 자체의 관측은 문서·링크 대조이며, 코드 생성·실행 수치는 [별도의 공개 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments/blob/7cc8a38add5b184c1e36980f65b6330f21a44ff6/docs/full-input-native-results-20261003.md)에 연결합니다.
 
-이번 갱신에서는 `eb8477d5`의 깨끗한 설치본으로 선언 검사, 구조 생성,
+앞선 `eb8477d5` 갱신에서는 해당 깨끗한 설치본으로 선언 검사, 구조 생성,
 조건 바디 생성, 단일 소스 실행과 새 파일 조립·실행을 확인했습니다. 새 raw 바디의
 1,024/1,024 기대값과 별도 clamp 8/8, 생성·실행 기록 비교도 확인했습니다.
 앞선 스트림 명령의 설치 관측은 각 절의 공개 기록에 연결했습니다.

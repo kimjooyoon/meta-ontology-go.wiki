@@ -4,26 +4,40 @@
 
 ## 코드·모델·배포 위치
 
+현재 사용 기준은 깨끗한 main
+[`4f6c7566`](https://github.com/kimjooyoon/meta-ontology-go/commit/4f6c7566dd4390b04a48589c82eb2d9eea3a6589)·
+Go1.27.1·SDK v0.2.21입니다. 개발 #1206과 main #1207은 각각 자체 CI와 독립
+소스 증거 후 정상 병합했고, CLI와 바디 실행기를 함께 새로 설치했습니다.
+설치본의 모델 파일 교체 128회는 해제·시간 초과 0회, 정상 35회는 4,480/4,480입니다.
+별도 일반 실행 1,024/1,024, 한영 동시 실행 512/512, 실제 내려받은 모델의 작은
+예제 6/6도 확인했습니다. [명령부터 따라하기](File-Based-Body-Run)
+· [전체 원본과 설치 근거](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/main/publication/legacy-model-open-20261004).
+
+연구 소스 `695f5bc8`의 CI37168510833도 전체 성공했습니다. 각 기록의 소스를
+자기 Git 리비전과 검증해 열네 소스 변경을 보존하고, 로컬·Linux의 18,432개 입력
+재현을 비교했습니다. 명시적 산술은 값·전체 순위·충족 곡선이 같고, 과거 산술의
+272개 순위·38개 충족 곡선 차이는 남아 있습니다.
+
 | 대상 | 확인한 상태 | 읽는 방법 |
 | --- | --- | --- |
-| 공동 모델의 후속 파일 열기 | [SDK #6](https://github.com/kimjooyoon/gooo-decision-runtime/pull/6) 병합, v0.2.21 공개 | 설치 SDK v0.2.20의 정보 파일 교체 대기를 실제 재현. 단일·공동 모델의 Unix 비차단·링크 미추적 열기로 수정. 기존 18,432개 산술 입력 재현. 컴파일러 채택·새 설치 비교 진행. [원본과 범위](Reading-Input-Files) |
+| 공동 모델의 후속 파일 열기 | [SDK #6](https://github.com/kimjooyoon/gooo-decision-runtime/pull/6) 병합, v0.2.21 공개·컴파일러 설치 반영 | SDK20의 실제 대기를 보존하고 단일·공동 모델의 Unix 비차단·링크 미추적 열기로 수정. 설치 SDK21의 128회 교체와 4,480/4,480, 정상·동시·작은 예제 유지. [원본과 범위](Reading-Input-Files) |
 | 현재 파일·모델 사용 가이드 | 개발 [#1204](https://github.com/kimjooyoon/meta-ontology-go/pull/1204)·main [#1205](https://github.com/kimjooyoon/meta-ontology-go/pull/1205) 각각 자체 CI·독립 소스 증거 후 정상 병합. main `fb91905f` | 모델 생략 시 결정론, 요청한 모델의 준비 실패, 미관측과 실제 0점, 프로필별 파일 규칙과 시간·CPU 범위 설명. 설치 관측의 핀은 `d1bfd273` |
-| SDK v0.2.21 컴파일러 연동 | 개발 [#1206](https://github.com/kimjooyoon/meta-ontology-go/pull/1206) 자체 CI 진행 | 후보의 실제 모델 파일 교체 128회에서 해제·시간 초과 0회. 정상 34회·판단 34회·실행 68회에서 4,352/4,352. 별도 실행기 한영 동시 요청 512/512. 원본과 시간 범위 보존 |
+| SDK v0.2.21 컴파일러 연동 | 개발 [#1206](https://github.com/kimjooyoon/meta-ontology-go/pull/1206)·main [#1207](https://github.com/kimjooyoon/meta-ontology-go/pull/1207) 각각 자체 CI·독립 소스 증거 후 정상 병합·설치 | 후보 128회·4,352/4,352와 새 설치 128회·4,480/4,480을 따로 보존. 정상 1,024/1,024·한영 동시 512/512·실제 다운로드 예제 6/6. 시간·CPU 범위와 이전 오류 보존 |
 | 생성 전 입력·모델 파일의 대기 | [개발 #1202](https://github.com/kimjooyoon/meta-ontology-go/pull/1202)·[배포 #1203](https://github.com/kimjooyoon/meta-ontology-go/pull/1203) 각각 자체 CI·독립 증거 확인 후 정상 병합 | 새 설치본 64회 경로 교체에서 해제·시간 초과 0회, 일반 파일 Go·4,224/4,224 유지. 모델 정보·가중치 FIFO도 해제 없이 오류·종료. 정상 1,024/1,024와 실행기 동시 요청 512/512. 프로세스 CPU 시간과 전체 시간을 함께 보존. [입력과 원본](Reading-Input-Files) |
 | 기대값 미관측·실제 0점 표시 | 개발 [#1200](https://github.com/kimjooyoon/meta-ontology-go/pull/1200)·[main #1201](https://github.com/kimjooyoon/meta-ontology-go/pull/1201) 병합·설치 | 실행 전 실패는 `unobserved`, 실제 출력·재실행 뒤 0점은 `0/128`. 정상 8회·판단 4회·실행 16회에서 1,024/1,024 유지. 고의적인 기대값 변경 0/256·세 오류·아홉 합성 상태를 별도 기록. [다음 작업과 지표 읽기](Reading-Finite-Observations) |
 | 실행 도구 FIFO의 대기·실패 안내 | 개발 [#1198](https://github.com/kimjooyoon/meta-ontology-go/pull/1198)·[main #1199](https://github.com/kimjooyoon/meta-ontology-go/pull/1199) 병합·설치 | Unix 비차단 열기와 실제 파일 종류 검사. 후보 전체 CLI 604.14ms, 새 설치 19.665ms에 오류 반환. 준비 조건별 원본 보존. 96회 일반 비교에서 12,288/12,288·생성 Go 유지. [실패와 다시 실행하기](Handling-Tool-Errors) |
 | 반복 파일 해시의 할당·실패 표시 | 개발 [#1196](https://github.com/kimjooyoon/meta-ontology-go/pull/1196)·[main #1197](https://github.com/kimjooyoon/meta-ontology-go/pull/1197) 병합·설치 | 32KiB 보관 배열로 재사용 해시 할당 약 33.5→0.8kB. 96회 비교에서 12,288/12,288와 생성 Go 일치. 설치 8회·4회 판단·16회 실행에서 1,024/1,024, 공구 조회 실패도 보존. [범위와 사용법](Reading-Hash-Allocation) |
 | 과거 모델 결과의 재현 | [연구 PR #1](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/1) 병합, [Linux 19개 검사](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37126899513) 통과 | 환경마다 18,432개 기록·24개 모델 파일 일치. 원래 101개 요약 차이·272개 순위 차이도 보존. [두 결과 읽기](Replaying-Legacy-Arithmetic) |
-| 컴파일러 개발 소스 | [`29df2aea`](https://github.com/kimjooyoon/meta-ontology-go/commit/29df2aeac27f3f673eb49442ca43ed4bf06e1e19), [#1204](https://github.com/kimjooyoon/meta-ontology-go/pull/1204) 병합 | 기존 입력 읽기 수정과 실행 관측에 현재 README 사용법을 연결. 모델 프로필과 오류·기대값·시간 범위 설명. [입력과 관측](Reading-Input-Files) |
+| 컴파일러 개발 소스 | [`66ac5da5`](https://github.com/kimjooyoon/meta-ontology-go/commit/66ac5da55bed6988add22e914013c8d21c078c86), [#1206](https://github.com/kimjooyoon/meta-ontology-go/pull/1206) 병합 | SDK21의 한정된 모델 읽기를 연결하고 현재 사용 가이드를 유지. 실제 후보 관측과 소스 증거 확인. [입력과 관측](Reading-Input-Files) |
 | 바디 단계별 시간·파일 지문 | 개발 #1194·[main #1195](https://github.com/kimjooyoon/meta-ontology-go/pull/1195) 병합·설치 | `--timing`, `--verify-timing --out` 추가. 두 후보에서 192회 생성·96회 판단·384회 실행, 24,576/24,576 유한 기대값과 원래 생성 Go 일치. [구간·범위·사용법](Reading-Body-Phase-Costs) |
-| 기본 브랜치·로컬 설치 | [#1203](https://github.com/kimjooyoon/meta-ontology-go/pull/1203) 병합, [`d1bfd273`](https://github.com/kimjooyoon/meta-ontology-go/commit/d1bfd273ab4e21d0191548b066a27bcb77d7ed86) | 필수 여섯 검사·독립 증거·현재 소스 결속 후 CLI와 실행기 함께 설치. 정상 한영 생성 8회·판단 4회·실행 16회에서 1,024/1,024와 Go 일치. 모델 재사용 전체 응답 25.21·27.78ms와 첫 응답 보존. 실행기 동시 요청 512/512, 프로세스 CPU·EOF 종료 확인. [현재 설치와 원본](Reading-Input-Files) |
+| 기본 브랜치·로컬 설치 | [#1207](https://github.com/kimjooyoon/meta-ontology-go/pull/1207) 병합, [`4f6c7566`](https://github.com/kimjooyoon/meta-ontology-go/commit/4f6c7566dd4390b04a48589c82eb2d9eea3a6589) | 필수 여섯 검사·독립 증거·현재 소스 결속 후 두 실행기 함께 설치. 일반 1,024/1,024·동시 512/512·파일 교체 4,480/4,480·작은 예제 6/6 유지. 첫/반복 시간과 전체 프로세스 CPU·EOF 종료 확인. [현재 설치와 원본](Reading-Input-Files) |
 | 파일에서 바디 조립·실행 | [개발 #1186](https://github.com/kimjooyoon/meta-ontology-go/pull/1186)·[main #1187](https://github.com/kimjooyoon/meta-ontology-go/pull/1187) 병합·설치 | `gooo body-path-run`으로 이름이 다른 활동과 레시피/전체 타입 계획을 사용. 결과 저장, 반복·실행파일 재사용과 종료 상태 안내. [사용법](File-Based-Body-Run) |
 | owned runtime 결과 비교 | [개발 #1188](https://github.com/kimjooyoon/meta-ontology-go/pull/1188)·[main #1189](https://github.com/kimjooyoon/meta-ontology-go/pull/1189) 병합·설치 | `completeness-delta`에서 정확한 부모와 v2 소유·빌드·관측 연결을 확인. 변경된 기대값·단위·분모를 보존. [명령과 읽는 순서](Comparing-Body-Runs) |
 | 여러 줄 바디 작성 | [#1190](https://github.com/kimjooyoon/meta-ontology-go/pull/1190)·[#1191](https://github.com/kimjooyoon/meta-ontology-go/pull/1191) 병합·설치 | 백틱 `computes` 문자열로 조건·변수·대입 작성. 생성 Go 8/8 일치, UTF-8 오류 위치 보존. 설치 반복 응답 77–94ms와 앞선 28–33ms를 모두 기록. [작성법](Writing-Multiline-Bodies) |
 | 반복 Go 도구 확인 보관 | [개발 #1192](https://github.com/kimjooyoon/meta-ontology-go/pull/1192)·[main #1193](https://github.com/kimjooyoon/meta-ontology-go/pull/1193) 병합·설치 | 기존 한영 입력 반복 응답 중앙값 79.91→63.69ms, 현재 자식 CPU 31.21→13.37ms. 12,288/12,288 기대값·생성 Go 일치. 설치 모델 반복 76.82·74.07ms와 원본도 기록. 새 학습·의도 과제 0개. [사용·범위·기록 읽기](Reusing-Body-Tools) |
 | 저장된 후보·피드백 재현 | [실험 저장소 #19](https://github.com/kimjooyoon/gooo-metaprogramming-experiments/pull/19) 병합 | Go1.27.1에서 기존 52개 생성 프로그램과 원래 93/96·수정 96/96 후보를 실제 재실행. 189개 새 결과 파일 대조, 계획 96개·피드백 32묶음 결속. 로컬·Linux 통과. [실행법과 지표 읽기](Replaying-Body-Experiments) |
 | 최근 컴파일러 배포 태그 | [v0.6.0-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.0-dev), 2026-09-29 | 해당 태그 시점의 프리릴리스 |
-| Go SDK | [v0.2.21-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.21-experimental) | 기존 후보 재사용 API에 단일·공동 모델 파일의 읽기 수정 추가. Unix에서 열린 파일을 검증한 뒤 제한된 바이트만 읽음. 설치된 컴파일러의 SDK는 v0.2.20 |
+| Go SDK | [v0.2.21-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.21-experimental) | 기존 후보 재사용 API에 단일·공동 모델 파일의 읽기 수정 추가. Unix에서 열린 파일을 검증한 뒤 제한된 바이트만 읽음. 설치한 컴파일러와 실행기 모두 같은 SDK21 |
 | 후보 준비 재사용의 컴파일러 연결 | [#1178](https://github.com/kimjooyoon/meta-ontology-go/pull/1178)·[#1179](https://github.com/kimjooyoon/meta-ontology-go/pull/1179) 병합 | 512회 생성·1,024회 실제 실행 비교 완료, dev·main·로컬 설치 반영 |
 | 반복 조립 명령의 사용성 | [#1180](https://github.com/kimjooyoon/meta-ontology-go/pull/1180)·[main #1181](https://github.com/kimjooyoon/meta-ontology-go/pull/1181) 병합 | `gooo body-path-stream`으로 별도 워커 빌드 단계 축소. 모델 생략 시 결정론 처리. 설치본 4회 생성·8회 실제 실행·32/32 기대값 확인, 두 번째 모델 요청의 준비물 재사용 |
 | 레시피 안의 원본 검증 재사용 | [#1182](https://github.com/kimjooyoon/meta-ontology-go/pull/1182)·[main #1183](https://github.com/kimjooyoon/meta-ontology-go/pull/1183) 병합·설치 | 한 요청 안에서 같은 검증 결과를 사용. 512회 생성·1,024회 실행 결과 유지. 교차 측정의 전개 중앙값 0.371→0.292ms, 호출당 할당량 약 729→572KB |

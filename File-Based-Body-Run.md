@@ -7,9 +7,9 @@
 예제의 새 생성 2회·실행 4회에서 6/6과 원래 생성 Go가 일치했습니다. 한영 모델·
 결정론도 새 생성 8회·판단 4회·실행 16회에서 1,024/1,024를 유지했습니다.
 
-현재는 [배포 #1203](https://github.com/kimjooyoon/meta-ontology-go/pull/1203)의 main
-`d1bfd273`에서 CLI와 실행기를 함께 설치했습니다. 소스·모델 파일의 대기 수정과
-새 설치본의 정상 1,024/1,024·실행기 동시 요청 512/512를 확인했습니다.
+현재는 [배포 #1207](https://github.com/kimjooyoon/meta-ontology-go/pull/1207)의 main
+`4f6c7566`·SDK v0.2.21에서 CLI와 실행기를 함께 설치했습니다. 공동 모델의 후속
+읽기 수정과 새 설치본의 정상 1,024/1,024·실행기 동시 요청 512/512를 확인했습니다.
 [파일·모델 준비 오류와 현재 설치](Reading-Input-Files).
 
 원본 Gooo는 설계도, 레시피는 허용한 조립 순서, 기대값은 결과를 확인하는 작은
@@ -40,6 +40,24 @@ gooo body-path-run \
 
 ## 자체 모델로 한영 지시를 사용하기
 
+기존 파일을 바로 쓰는 작은 예제도 있습니다. 공개 연구 저장소 루트에서 별도 입력
+준비 없이 다음 한 명령으로 조립하고 실행합니다.
+
+```sh
+gooo body-path-run \
+  --source examples/whole-candidate-order/source.gooo --activity Compose \
+  --path-plan examples/whole-candidate-order/recipe.json \
+  --cases examples/whole-candidate-order/cases.json \
+  --model publication/order-judge-initial-20261003/model.json \
+  --repeat 2 --timing --out order-model-results
+```
+
+`--model`을 빼고 새 출력 폴더를 주면 결정론적으로 실행합니다. 깨끗한 후보
+`2420ad19`에서 두 조건의 생성 4회·실행 8회가 기존 기대값 32/32를 충족했고
+같은 Go로 조립됐습니다. [명령·전체 원본·현재 출력 재검산](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/c2b406333333d18c6bb5b916cb97405293dd80e6/publication/direct-body-quickstart-20261004).
+
+128개 기대값으로 확장한 한영 파일을 준비하는 방법은 다음과 같습니다.
+
 [공개 연구 저장소](https://github.com/kimjooyoon/gooo-neural-decision-experiments)의
 루트에서 다음 명령을 실행합니다. 공개 16 KiB 모델이 이 저장소에 포함돼 있습니다.
 
@@ -58,6 +76,42 @@ gooo body-path-run --source file-body-inputs/ko-source.gooo \
 `--model`을 생략하면 결정론적으로 조립합니다. 영어 파일은 `en-source.gooo`,
 `en-recipe.json`, 활동 이름은 `AssembleEnglish`입니다. 현재 모델은 허용된 두
 정수 연산의 순서를 포함한 여덟 후보를 비교합니다.
+
+## 허깅페이스에서 필요한 모델 파일만 받기
+
+공유 FP32 모델의 정보 JSON과 가중치 두 개를 받습니다. 컴파일러 저장소 루트에서
+아래 기존 변수·분기 예제를 실행합니다. `hf` 도구와 Go1.27.1이 필요합니다.
+
+```sh
+hf download asketeddy/gooo-shared-judgment-tiny-v1 \
+  --revision 7c2781cbbcf81edba89a50d0423276c042b082de \
+  --include 'research/compact-runtime-20261003/models/fp32/*' \
+  --local-dir ./gooo-models
+
+gooo body-path-run \
+  --source examples/body-codegen/typed-path-compound.gooo.fixture \
+  --activity Combined \
+  --path-plan examples/body-codegen/typed-path-compound-plan.json \
+  --cases examples/body-codegen/typed-path-runtime-cases.json \
+  --model gooo-models/research/compact-runtime-20261003/models/fp32/model.json \
+  --repeat 2 --timing --out compound-model-results
+
+gooo body-path-run --verify-timing --out compound-model-results
+```
+
+`--local-dir`로 실제 일반 파일을 준비하고 같은 폴더에 정보와 가중치를 둡니다.
+이 SDK 프로필은 모델 파일의 심볼릭 링크를 거부합니다. 소스·레시피 파일의 규칙은
+[파일 종류와 오류 읽기](Reading-Input-Files)에서 따로 확인합니다.
+
+실제로 내려받은 파일의 지문이 공개 FP32 원본과 같음을 확인했고, 후보 `2420ad19`에서
+생성 2회·모델 판단 2회·실행 4회가 6/6을 충족했습니다. 첫/재사용 응답은
+884.41/70.44ms입니다. 요청 해석·생성·실행 구간이며 모델 최초 준비와 저장·출력은
+별도입니다. 기존 두 예제를 실행하는 사용법 확인으로, 추가 학습과 새 의도 과제는
+0개입니다. 현재 배포 단계는 [지원 상태](Current-Status)에 연결합니다.
+
+새 설치본 main `4f6c7566`에서도 같은 다운로드 예제의 판단 2회·실행 4회·6/6을
+확인했습니다. 첫/재사용 응답 1188.19/75.38ms와 전체 파일을 별도로 보존했고,
+저장 파일 지문 검증도 통과했습니다. 각 시점의 첫 응답을 함께 읽습니다.
 
 ## 무엇을 읽으면 되나
 
