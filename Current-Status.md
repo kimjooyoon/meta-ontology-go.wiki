@@ -14,7 +14,20 @@
 
 [따라할 명령과 일곱 활동 예제](Native-Body-Composition) · [처음 시작하기](Getting-Started)
 
-### 최근 배포: 필드 후보식을 조립하고 남은 값을 읽기
+### 최근 개발: 같은 그래프에 새 입력 전달하기
+
+[개발 PR #1227](https://github.com/kimjooyoon/meta-ontology-go/pull/1227)은
+`body-compose --case-series ... --repeat 2`를 추가합니다. 첫 실행에서 빌드하고
+다음 입력·기대값은 같은 프로그램에서 새로 실행합니다. 깨끗한 후보 `38962397`의
+한 작성 그래프를 비교했으며 현재 main 설치 기준은 아래 `f6da667e`입니다.
+
+새 자체 모델 판단은 한 번, 실행 단계의 추가 추론은0번입니다. 저장 조립의
+FP32-origin 여섯 묶음은 같은 현재 값·부분 기대값을 유지하며 전체 중앙값
+2,324.88ms→509.65ms, CPU 시간1.46초→0.38초를 기록했습니다. 매번 빌드하는
+여섯 명령과 한 번 빌드하는 한 명령의 비교입니다. 최대 프로세스 메모리는
+82.75MiB·82.73MiB로 비슷했습니다. [사용법·원본·현재 범위](Retained-Body-Composition).
+
+### 앞선 배포: 필드 후보식을 조립하고 남은 값을 읽기
 
 개발 [#1225](https://github.com/kimjooyoon/meta-ontology-go/pull/1225)와 main
 [#1226](https://github.com/kimjooyoon/meta-ontology-go/pull/1226)을 각 전체 CI 후
