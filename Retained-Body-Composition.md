@@ -3,8 +3,16 @@
 조회 기준: 2026-10-05 KST. 개발 [PR #1227](https://github.com/kimjooyoon/meta-ontology-go/pull/1227)에
 같은 프로그램을 여러 입력에 이어 쓰는 기능을 추가했습니다. 개발의 전체
 12개 CI 작업과 원본 결과 확인 후 `84a911a4`로 병합했습니다. 측정 소스는 깨끗한
-후보 `38962397`이며 배포 [PR #1228](https://github.com/kimjooyoon/meta-ontology-go/pull/1228)의
-검사를 진행하고 있습니다. 현재 main 설치 기준은 `f6da667e`입니다.
+후보 `38962397`입니다. 배포 [PR #1228](https://github.com/kimjooyoon/meta-ontology-go/pull/1228)도
+[전체12개 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37214664915)을
+통과해 병합됐으며 두 실행기를 깨끗한 main `7acccf56`에서 빌드해 설치했습니다.
+
+[설치본의 새 관측](https://github.com/kimjooyoon/gooo-neural-decision-experiments/tree/3913bd49cb75797a19926b9b41309806aaeacf01/publication/retained-composition-20261005/installed)은
+개발 후보의 프로그램 지문·실제 값·부분 충족 수를20개 작업 모두 유지했습니다.
+FP32에서 만든 저장 조립의 여섯 묶음 중앙값은2,327.40ms→497.14ms,
+CPU 시간1.45초→0.36초, 최대 프로세스 메모리82.88MiB·82.14MiB였습니다.
+여섯 명령·한 명령의 비교이며 새 추론 중앙값은18.792µs입니다. 후보와 설치본의
+원본 관측은 별도로 보존했습니다.
 
 공구를 조립해 작업대에 둔 뒤 재료만 바꾸는 흐름입니다. Gooo가 본문과 연결을
 선언하고, 선택한 작은 모델이 조립 순서를 제안합니다. 첫 입력에서 프로그램을
@@ -12,7 +20,7 @@
 
 ## 따라 할 명령
 
-해당 후보를 포함한 컴파일러 저장소에서 실제 Go1.27.1을 사용합니다.
+현재 main 컴파일러 저장소에서 실제 Go1.27.1을 사용합니다.
 
 ```sh
 go run ./cmd/gooo body-compose \
@@ -69,11 +77,18 @@ CPU·메모리는 Go 빌드와 자식 실행을 포함하며, 전체 컴퓨터 C
 [후속 연구 PR #13](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/13) ·
 [Hugging Face 공개 관측](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/f07ed1136861ecb6d0d385db630623ab4e447b78/research/retained-composition-20261005).
 
+[최신 모델 부록](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1/tree/906132f8b41389807bea5036942f91d1389fed42/research/retained-composition-20261005)은
+설치 관측·Go 요약 도구·Linux 검산과 양자화 표기의 정정을 포함합니다. 게시한
+141개 파일을 해당 개정에서 다시 내려받아 원본 바이트와 일치함을 확인했습니다.
+Go 도구의 `--text`는 실행별 출력·필드 충족률, 실제 미충족 값, 현재 빌드·두 번의
+실행 시간을 보여줍니다. [후속 연구 PR #14](https://github.com/kimjooyoon/gooo-neural-decision-experiments/pull/14)의
+검사를 진행합니다.
+
 연구 PR #13은 [CI37214051407](https://github.com/kimjooyoon/gooo-neural-decision-experiments/actions/runs/37214051407)의
 23개 작업을 모두 통과해 연구 main `71cca65a`로 병합됐습니다. Linux에서도
 네 프로필의 새 생성과 저장 재실행을 확인했습니다. 내려받은 여덟 원본을
 따로 검산해 각 요청의 현재 입력·4/4·2/2·1/2 반복과 추가 추론 수를 확인했습니다.
 
-다음에는 다른 본문 모양을 위한 소형 학습과 결과를 읽기 쉬운 짧은 실행 요약을
-진행합니다. 본문 생성자의 후보식과 선언된 연결을 기민하게 조립하는 사용 흐름을
+다음에는 다른 본문 모양을 위한 소형 학습을 진행합니다. 본문 생성자의 후보식과
+선언된 연결을 기민하게 조립하는 사용 흐름을
 발전시키고 있습니다.
