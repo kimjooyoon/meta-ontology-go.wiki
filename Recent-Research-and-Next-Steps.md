@@ -28,8 +28,9 @@ Gooo의 지역 변수·조건문·필드 선택·명시적 연결을 사용하�
 해시·컴파일러 출처·생성 코드·저장 재실행을 대조합니다. 예제 실행은 선언·생성·
 역관찰·출처를 `PASS`, 독립 사용 사례 범위가 작은 현재 상태를 `PROGRESS`,
 계측하지 않은 외부 효과 경계를 `UNKNOWN`으로 기록했습니다. 한 숫자로 합치지
-않으며 이 결과는 workbench 예제만 설명합니다. CI와 보관 자료는
-[v0.3.0 실험 릴리스](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.3.0-experimental)에 있습니다.
+않으며 이 결과는 workbench 예제만 설명합니다. 저장소 HEAD 불일치나 불완전한
+검증 자료는 출처 `PASS`가 되지 않도록 확인합니다. CI와 보관 자료는
+[v0.3.1 실험 릴리스](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.3.1-experimental)에 있습니다.
 
 다음은 자연어 기능 탐색이나 사용 사례를 실제 선언·생성·역관찰 자료와 연결할
 작은 도메인 하나를 고르는 일입니다. 지금 영수증은 범용 능력 발견이나 저장소 간

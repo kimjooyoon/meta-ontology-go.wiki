@@ -34,8 +34,8 @@
 이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
 새 가중치 학습은 별도 후속 작업입니다.
 
-[v0.3.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.3.0-experimental)에
-macOS arm64·Linux amd64 실행 파일과 CI 완전성 영수증 근거를 제공합니다.
+[v0.3.1-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.3.1-experimental)에
+macOS arm64·Linux amd64 실행 파일과 출처 확인이 포함된 CI 영수증 근거를 제공합니다.
 Gooo 컴파일러와 Go1.27.1을 준비해 연결합니다.
 
 ## 바로 써 보기
@@ -68,7 +68,8 @@ go run ./cmd/workbench receipt --input out/verified --out out/completeness
 `gooo://completeness/domain-completeness-receipt/v1` 구조에 상태와 근거를 넣고,
 미해결 단계 순서도 Gooo 본문이 정합니다. CI 관측에서는 선언·생성·재실행이
 `PASS`, 작성된 유한 예제 범위가 `PROGRESS`, 별도 계측하지 않은 효과 경계가
-`UNKNOWN`이었습니다. [CI 실행과 보관한 결과](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37246575877).
+`UNKNOWN`이었습니다. 다른 체크아웃의 입력은 출처 `UNKNOWN`으로 남깁니다.
+[CI 실행과 보관한 결과](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37246840179).
 이 값은 작업장의 예제에만 해당하며 전체 언어의 완성도를 말하지 않습니다.
 
 시작 도구의 `main.gooo`를 수정해 다음 프로그램을 만듭니다. 생성 폴더에는
