@@ -17,6 +17,7 @@
 | API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
 | 완전성 영수증 | 근거가 있는 여섯 축의 상태와 최초 미해결 단계 | PASS·PROGRESS·UNKNOWN을 보존하고 단일 점수는 만들지 않음 |
 | 인보이스 승인 예제 | 제출 상태와 검토자 상태를 평가하고 승인 레코드 전달 | 3개 시나리오, 실제 출력 6개·필드 18개 통과, 저장 재실행 |
+| CI 계획 예제 | 변경 파일 묶음을 `go`, `docs`, `yaml` 확인 항목에 대응 | 12개 입력, 활동 출력 24개·필드 96개 통과, 저장 재실행 |
 
 동작과 선택지는 `.gooo`에 있고, Go 연결 코드가 파일과 실행 명령을 전달합니다.
 예를 들어 시작 프로그램은 템플릿을 지역 변수로 보관하고 Gooo 프로그램을
@@ -34,6 +35,12 @@
 의도를 전달했습니다. 표준 함수는 작성한 Gooo 본문을 그대로 생성합니다.
 이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
 새 가중치 학습은 별도 후속 작업입니다.
+
+## Gooo로 CI 작업 계획 구성
+
+[CI 계획 레시피](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/52d5d47054765839d14133824b8c33b528274186/recipes/ci-plan.gooo)는 컴파일러 저장소의 기존 계획 사례를 바탕으로 한 작은 Gooo 프로그램입니다. 등록한 변경 파일 묶음에는 확인 항목을 지정하고, 미등록 묶음에는 `UNKNOWN`, 불완전하거나 중복된 입력에는 `FAIL_CLOSED`를 반환합니다. 12개 고정 입력을 Gooo에서 생성한 실행 파일로 확인했으며, `PlanCI`·`Echo` 출력 24개, 레코드 필드 96개가 사례 기대값과 일치했습니다. 모델 호출 없이 저장 재실행도 통과했습니다.
+
+이 예제는 계획 데이터만 반환합니다. CI 명령을 실행하지 않고 일반 저장소의 변경도 자동 해석하지 않습니다. 공개 CI [37247798151](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37247798151)은 성공했습니다. 최신 검증에서 완전성 영수증은 선언·생성·역관찰·출처 `PASS`, 유한 사례 `PROGRESS`, 외부 효과 경계 `UNKNOWN`이며, 첫 미해결 단계는 독립 사용 사례입니다.
 
 [v0.4.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.4.0-experimental)에
 macOS arm64·Linux amd64 실행 파일과 인보이스 실행 근거를 제공합니다.

@@ -38,6 +38,9 @@ ID의 문서를 Gooo 템플릿에서 만듭니다. `ApproveInvoice` 두 입력·
 공개했습니다. 예제 완전성 축은 `PROGRESS`, 계측하지 않은 외부 경계는 `UNKNOWN`으로
 남겼습니다. 실제 회계 업무나 전체 언어 완성도를 주장하지 않습니다.
 
+최근에는 컴파일러 저장소의 파일 기반 CI 계획 예제를 작업장에 옮겼습니다.
+Gooo로 작성한 [한정된 CI 계획 레시피](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/52d5d47054765839d14133824b8c33b528274186/recipes/ci-plan.gooo)는 12개 사례로 24개 출력·96개 필드를 확인하고, 모델 호출 없이 저장 재실행합니다. 명령을 실행하는 기능은 아니며 모르는 파일 묶음은 `UNKNOWN`으로 둡니다. [공개 CI37247798151](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37247798151)이 성공했습니다. 영수증의 첫 미해결 단계는 독립 사용 사례(`use_case=PROGRESS`)입니다.
+
 ### 앞선 배포: 실패한 후보 이후에도 조립 이어가기
 
 [후보 조합 실패 후 이어가기](Candidate-Continuation)를 main에 병합·설치했습니다.
