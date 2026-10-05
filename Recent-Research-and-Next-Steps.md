@@ -46,7 +46,7 @@ JEV가 질의를 카탈로그에 대응하고, Gooo가 상태·선언 지문·�
 JEV 입력 단계에서 발견한 조사 결합과 provenance alias 분류 문제는 공개
 [PR #483](https://github.com/kimjooyoon/gooo-jev/pull/483)에 수정했으며 전체
 usage-contract race CI는 확인 중입니다. [한국어 질의의 선언부터 재실행까지의
-고정 관측과 체크섬](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a21dae06ee646ed1a6dd9967d697b2298a085647/publication/capability-discovery-20261005)도 공개했습니다.
+고정 관측과 체크섬](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a21dae06ee646ed1a6dd9967d697b2298a085647/publication/capability-discovery-20261005)도 공개했습니다. macOS arm64·Linux amd64 실행 파일과 CI 보관물을 포함한 [v0.5.0 실험 릴리스](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.5.0-experimental)도 main `a21dae06ee646ed1a6dd9967d697b2298a085647`에서 배포했습니다. 이 바이너리는 고정된 JEV commit을 포함하며 JEV의 전체 race 검증은 아직 진행 중입니다.
 다음 실질 단계는 해당 생성 능력을 선언에서
 실제 산출물·역관찰 자료까지 연결하는 것입니다. 현재 영수증은 범용 능력 발견이나
 저장소 간 완전성 전파까지 측정하지 않습니다.

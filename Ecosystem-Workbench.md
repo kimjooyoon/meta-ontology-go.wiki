@@ -49,8 +49,10 @@
 
 출력은 질의, 선언, JEV trail·guide digest, Gooo 조립, 22개 필드가 있는 두 활동 출력과 저장 재실행을 함께 보관합니다. [고정 관측 자료](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a21dae06ee646ed1a6dd9967d697b2298a085647/publication/capability-discovery-20261005)에는 각 파일의 체크섬도 있습니다. JEV의 provenance alias가 reverse-observation 항목으로 오분류되는 회귀도 발견해 [PR #483](https://github.com/kimjooyoon/gooo-jev/pull/483)에 바로잡았습니다. 조사 결합, provenance 분류 회귀의 JEV 전체 CI는 검증 중이며, capability-query test와 race 검사는 로컬 통과했습니다. 작업장 PR #1의 [main CI 37249352691](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37249352691)은 성공했고 증거 PR #2도 main에 병합됐습니다.
 
-[v0.4.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.4.0-experimental)에
-macOS arm64·Linux amd64 실행 파일과 인보이스 실행 근거를 제공합니다.
+[v0.5.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.5.0-experimental)에
+macOS arm64·Linux amd64 실행 파일, CI 발견 증거 archive와 체크섬을 제공합니다.
+포함된 JEV 버전은 `ae1a015c`이며, JEV PR #483의 전체 race CI는 아직 완료 전입니다.
+별도의 [고정 capability 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a21dae06ee646ed1a6dd9967d697b2298a085647/publication/capability-discovery-20261005)도 저장소에 있습니다.
 Gooo 컴파일러와 Go1.27.1을 준비해 연결합니다.
 
 ## 바로 써 보기
