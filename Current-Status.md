@@ -30,6 +30,14 @@ ID의 문서를 Gooo 템플릿에서 만듭니다. `ApproveInvoice` 두 입력·
 전체 성공입니다. CI의 원본 페이지는 로컬 공개 기록과 바이트 단위로 같았습니다.
 [입력·원본·충족 기준](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/7275550d0506a3cd73deca72fbe85298869f20a5/publication/api-reference-20261005).
 
+이후 Gooo 완전성 영수증과 인보이스 승인 도메인 예제를 공개했습니다.
+세 입력 사례가 승인·미제출·비활성 검토자 분기를 실행해 결과 6개와 필드 18개를
+확인하고 같은 프로그램을 저장 재실행합니다. 최신
+[CI37247331878](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37247331878)
+와 [v0.4.0 실험 릴리스](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.4.0-experimental)를
+공개했습니다. 예제 완전성 축은 `PROGRESS`, 계측하지 않은 외부 경계는 `UNKNOWN`으로
+남겼습니다. 실제 회계 업무나 전체 언어 완성도를 주장하지 않습니다.
+
 ### 앞선 배포: 실패한 후보 이후에도 조립 이어가기
 
 [후보 조합 실패 후 이어가기](Candidate-Continuation)를 main에 병합·설치했습니다.

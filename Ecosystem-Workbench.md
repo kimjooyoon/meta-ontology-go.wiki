@@ -16,6 +16,7 @@
 | 시작 프로그램 | scalar/record 요청에 맞는 파일명·Gooo 본문·다음 명령 | 검사와 Go 본문 생성을 거친 main.gooo |
 | API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
 | 완전성 영수증 | 근거가 있는 여섯 축의 상태와 최초 미해결 단계 | PASS·PROGRESS·UNKNOWN을 보존하고 단일 점수는 만들지 않음 |
+| 인보이스 승인 예제 | 제출 상태와 검토자 상태를 평가하고 승인 레코드 전달 | 3개 시나리오, 실제 출력 6개·필드 18개 통과, 저장 재실행 |
 
 동작과 선택지는 `.gooo`에 있고, Go 연결 코드가 파일과 실행 명령을 전달합니다.
 예를 들어 시작 프로그램은 템플릿을 지역 변수로 보관하고 Gooo 프로그램을
@@ -34,8 +35,8 @@
 이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
 새 가중치 학습은 별도 후속 작업입니다.
 
-[v0.3.1-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.3.1-experimental)에
-macOS arm64·Linux amd64 실행 파일과 출처 확인이 포함된 CI 영수증 근거를 제공합니다.
+[v0.4.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.4.0-experimental)에
+macOS arm64·Linux amd64 실행 파일과 인보이스 실행 근거를 제공합니다.
 Gooo 컴파일러와 Go1.27.1을 준비해 연결합니다.
 
 ## 바로 써 보기
@@ -71,6 +72,13 @@ go run ./cmd/workbench receipt --input out/verified --out out/completeness
 `UNKNOWN`이었습니다. 다른 체크아웃의 입력은 출처 `UNKNOWN`으로 남깁니다.
 [CI 실행과 보관한 결과](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37246840179).
 이 값은 작업장의 예제에만 해당하며 전체 언어의 완성도를 말하지 않습니다.
+
+새 [인보이스 승인 사례](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/1d569c25978a0258b3679cd8781589ffb4650665/examples/invoice-approval)는
+제출 상태와 검토자 활성 여부에 따라 `approved`·`rejected`를 만들고 이유를 남깁니다.
+세 독립 입력으로 두 연결 활동의 출력 6개와 승인 레코드의 필드 18개를 실행해
+기대값과 대조하고 저장 재실행했습니다. [CI 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37247331878)에는
+Gooo 소스·입력 사례·컴파일 산출물·재실행이 함께 있습니다. 이 예제는 작은
+도메인 시연이며 실제 회계나 결제 규칙은 아닙니다.
 
 시작 도구의 `main.gooo`를 수정해 다음 프로그램을 만듭니다. 생성 폴더에는
 원래 계획과 실제 생성 기록도 있습니다. 진단 도구는 실제 값과 기대값을 다시
