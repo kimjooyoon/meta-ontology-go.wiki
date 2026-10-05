@@ -1,5 +1,34 @@
 # Gooo 선언 안에 본문 조립 의도 적기
 
+## 2026-10-06: 서로 다른 타입의 본문 구멍 채우기
+
+[PR #1267](https://github.com/kimjooyoon/meta-ontology-go/pull/1267)에서
+`source_fill`의 각 구멍이 자신의 후보 문법을 선언할 수 있게 했습니다.
+조건과 정수 반환값처럼 서로 다른 타입의 표현을 함께 조립할 수 있습니다.
+
+```gooo
+derive assignments max_candidates "16" {
+    hole "condition" grammar "integer-predicate/v1" max_expressions "8"
+    hole "yes" grammar "integer-offset-constant/v1" max_expressions "2"
+}
+```
+
+`integer-predicate/v1`은 `true`, `false`와 훈련 입력값에 대한 비교 후보를
+만듭니다. `integer-offset-constant/v1`은 입력값 주변의 정수 표현식을 만듭니다.
+컴파일러는 후보를 모두 연결한 뒤 타입과 선언된 사례를 확인합니다. 모델은
+이 완성 후보에서 선택하고, 모델이 연결되지 않으면 결정론적 선택이 유지됩니다.
+
+[재현 가능한 조건부 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/main/examples/body-codegen/source-ir-fill-conditional.gooo.fixture)는
+세 선언 사례를 모두 맞췄습니다. 조건 문법 후보는 일부만 열거했으므로
+완전성 영수증은 문법 범위를 `PROGRESS`로 기록합니다. 이는 전체 정수 범위에
+대한 보증이 아닙니다. 문법·지표·한계는 [컴파일러 문서](https://github.com/kimjooyoon/meta-ontology-go/blob/main/docs/source-assembly.md#when-holes-need-different-expression-types)에,
+언어의 더 넓은 방향은 [연구 및 다음 단계](Recent-Research-and-Next-Steps)에 있습니다.
+
+PR #1267은 필수 여섯 CI 체크 후 `dev`에 병합됐고, 정확한 트리 스냅샷 PR
+[#1268](https://github.com/kimjooyoon/meta-ontology-go/pull/1268)로 `main`에
+반영됐습니다. 이 조립 경로의 이번 예제 실행은 결정론적이었고, 실제 Laya 응답
+시간은 측정하지 않았습니다.
+
 ## 생성 결과를 다음 개발에 다시 쓰기
 
 개발 [#1217](https://github.com/kimjooyoon/meta-ontology-go/pull/1217)을 CI와 독립

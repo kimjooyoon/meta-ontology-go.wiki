@@ -1,5 +1,30 @@
 # 최근 연구와 다음 작은 언어 기능
 
+## 2026-10-06 갱신: 타입이 다른 IR 구멍을 한 Gooo 선언에서 조립하기
+
+컴파일러 [PR #1267](https://github.com/kimjooyoon/meta-ontology-go/pull/1267)은
+Gooo의 `source_fill`에서 각 코드 구멍에 별도 문법을 지정하도록 확장했습니다.
+예를 들어 조건은 `integer-predicate/v1`, 반환값은
+`integer-offset-constant/v1`로 선언할 수 있습니다. 컴파일러가 후보를 만들고
+완성된 조합을 타입 검사·유한 사례로 평가합니다. Laya가 설정되면 완성된 조합을
+고르는 요청을 보내고, 연결되지 않으면 같은 후보에서 결정론적으로 진행합니다.
+
+조건부 예제는 선언된 입력 3개에서 3/3을 만족했습니다. 동시에 생성 가능한
+조건 후보의 일부만 예산 안에서 탐색했으므로 문법 완전성은 `PROGRESS`입니다.
+3/3은 전체 정수 입력의 정확성이나 자연어 의도 충족률을 뜻하지 않습니다.
+Laya 연동 계약은 가짜 HTTP 서버를 쓰는 테스트로 확인했으며, 이 실험의 로컬
+실행에서 실제 Laya 응답 시간이나 CPU 사용량을 측정하지 않았습니다.
+
+PR #1267의 필수 여섯 CI 체크가 통과한 뒤 `dev`에 병합했습니다. 이어
+[PR #1268](https://github.com/kimjooyoon/meta-ontology-go/pull/1268)의 정확한
+트리 승격 검증을 통과해 `main`에도 반영했습니다. main과 dev의 트리 ID는
+`6c1c6c1a7b1358e425b78cdf68ce42444609ebaf`로 같습니다. 구현 및 Gooo 예제는
+[소스 조립 문서](https://github.com/kimjooyoon/meta-ontology-go/blob/main/docs/source-assembly.md#when-holes-need-different-expression-types)와
+[언어 방향 문서](https://github.com/kimjooyoon/meta-ontology-go/blob/main/docs/language-direction.ko.md)에 있습니다.
+
+다음 단계에서는 조건·값 문법의 범위를 확장하면서 별도 입력 사례와 독립 실행
+결과를 함께 추가하고, 부분 탐색 지표가 놓칠 수 있는 후보도 기록합니다.
+
 2026-10-04에 조회한 Laya, 최근 논문, OpenAI·Meta의 공식 자료와
 해커뉴스·긱뉴스의 사용 기록을 읽고 Gooo의 다음 작업을 좁혔습니다.
 아래 언어·모델 후속 관측은2026-10-05까지 갱신했습니다.
