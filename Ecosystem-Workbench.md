@@ -15,7 +15,7 @@
 | 진단 프로그램 | 완료·부분 충족·관측 부족·잘못된 수에 따른 분기와 다음 작업 | code/message/action 레코드와 설명 문장 |
 | 시작 프로그램 | scalar/record 요청에 맞는 파일명·Gooo 본문·다음 명령 | 검사와 Go 본문 생성을 거친 main.gooo |
 | API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
-| API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
+| 완전성 영수증 | 근거가 있는 여섯 축의 상태와 최초 미해결 단계 | PASS·PROGRESS·UNKNOWN을 보존하고 단일 점수는 만들지 않음 |
 
 동작과 선택지는 `.gooo`에 있고, Go 연결 코드가 파일과 실행 명령을 전달합니다.
 예를 들어 시작 프로그램은 템플릿을 지역 변수로 보관하고 Gooo 프로그램을
@@ -34,8 +34,8 @@
 이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
 새 가중치 학습은 별도 후속 작업입니다.
 
-[v0.2.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.2.0-experimental)에
-macOS arm64·Linux amd64 실행 파일과 Linux 참조 생성 CI 증거를 제공합니다.
+[v0.3.0-experimental](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/v0.3.0-experimental)에
+macOS arm64·Linux amd64 실행 파일과 CI 완전성 영수증 근거를 제공합니다.
 Gooo 컴파일러와 Go1.27.1을 준비해 연결합니다.
 
 ## 바로 써 보기
@@ -51,6 +51,7 @@ go run ./cmd/workbench diagnose --input examples/partial-composition.json \
   --model builtin --out out/next-work
 go run ./cmd/workbench reference --package examples/catalog \
   --entry ApproveInvoice --out out/api-reference
+go run ./cmd/workbench receipt --input out/verified --out out/completeness
 ```
 
 컴파일러의 별도 경로는 `--compiler /path/to/gooo`로 지정합니다.
@@ -62,6 +63,13 @@ go run ./cmd/workbench reference --package examples/catalog \
 선언 지문과 인터페이스 지문이 남습니다. 동작 설명을 추론하지 않습니다.
 이 문서와 입력·실행·재실행 근거는 [API 참조 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/7275550d0506a3cd73deca72fbe85298869f20a5/publication/api-reference-20261005)에서
 확인할 수 있습니다.
+
+`receipt`는 앞서 생성한 `verify` 폴더를 점검합니다. Gooo가 선언한
+`gooo://completeness/domain-completeness-receipt/v1` 구조에 상태와 근거를 넣고,
+미해결 단계 순서도 Gooo 본문이 정합니다. CI 관측에서는 선언·생성·재실행이
+`PASS`, 작성된 유한 예제 범위가 `PROGRESS`, 별도 계측하지 않은 효과 경계가
+`UNKNOWN`이었습니다. [CI 실행과 보관한 결과](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37246575877).
+이 값은 작업장의 예제에만 해당하며 전체 언어의 완성도를 말하지 않습니다.
 
 시작 도구의 `main.gooo`를 수정해 다음 프로그램을 만듭니다. 생성 폴더에는
 원래 계획과 실제 생성 기록도 있습니다. 진단 도구는 실제 값과 기대값을 다시

@@ -91,7 +91,7 @@ Gooo는 이 내용을 선언·중간 표현·생성 결과·관측 기록으로 
 | 구성 | 위치 | 담고 있는 것 |
 | --- | --- | --- |
 | 언어·컴파일러 | [meta-ontology-go](https://github.com/kimjooyoon/meta-ontology-go) | 선언·의미 IR·생성·실행 관측 |
-| Gooo 생태계 도구 | [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench) | Gooo로 작성한 기본 함수·진단·프로젝트 생성 |
+| Gooo 생태계 도구 | [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench) | Gooo로 작성한 기본 함수·진단·프로젝트 생성·완전성 영수증 |
 | Go 추론 SDK | [gooo-decision-runtime](https://github.com/kimjooyoon/gooo-decision-runtime) | 고정 배열과 작은 모델의 추론 |
 | 학습·비교 실험 | [연구 저장소](https://github.com/kimjooyoon/gooo-neural-decision-experiments) | 학습 도구·비교 조건·원본 기록 |
 | 자체 모델 | [공유 필드 판단기](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1) · [혼합 필드 v2](https://huggingface.co/asketeddy/gooo-record-field-tiny-v2) · [전체 후보 판단기](https://huggingface.co/asketeddy/gooo-order-judge-tiny-v1) | 가중치·사용 예제·측정 범위 |
