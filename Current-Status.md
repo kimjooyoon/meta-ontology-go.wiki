@@ -39,7 +39,7 @@ ID의 문서를 Gooo 템플릿에서 만듭니다. `ApproveInvoice` 두 입력·
 남겼습니다. 실제 회계 업무나 전체 언어 완성도를 주장하지 않습니다.
 
 작업장 PR #1을 main `9d0e2d41cf381fbd0f805a6b0aab68bfc373b00a`에 병합하고 CI
-[37249352691](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37249352691)을 통과했습니다. 새 `discover` 명령은 Gooo-jev의 한국어·영어 기능 탐색을 Gooo 활동에서 평가합니다. 선언 출처가 연결된 `AVAILABLE` 카탈로그 결과도 `PROGRESS`에 머물고 첫 미해결 단계가 `generation`임을 표시합니다. 미등록은 `UNKNOWN`, 실행 요청은 `DEFERRED`로 남고 실제 실행은 하지 않습니다. 조사 결합과 provenance 라우팅 수정을 담은 [JEV PR #483](https://github.com/kimjooyoon/gooo-jev/pull/483)은 verification 성공 후 usage-contract race 검증이 진행 중입니다.
+[37249352691](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37249352691)을 통과했습니다. 새 `discover` 명령은 Gooo-jev의 한국어·영어 기능 탐색을 Gooo 활동에서 평가합니다. 선언 출처가 연결된 `AVAILABLE` 카탈로그 결과도 `PROGRESS`에 머물고 첫 미해결 단계가 `generation`임을 표시합니다. 미등록은 `UNKNOWN`, 실행 요청은 `DEFERRED`로 남고 실제 실행은 하지 않습니다. 조사 결합과 provenance 라우팅 수정을 담은 [JEV PR #483](https://github.com/kimjooyoon/gooo-jev/pull/483)은 verification 성공 후 usage-contract race 검증이 진행 중입니다. 입력·산출물·체크섬은 [공개 관측 자료](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a21dae06ee646ed1a6dd9967d697b2298a085647/publication/capability-discovery-20261005)에 보관했습니다. 증거 묶음을 추가한 PR #2가 main `a21dae06ee646ed1a6dd9967d697b2298a085647`에 병합됐고, 새 main CI가 실행 중입니다.
 
 최근에는 컴파일러 저장소의 파일 기반 CI 계획 예제를 작업장에 옮겼습니다.
 Gooo로 작성한 [한정된 CI 계획 레시피](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/52d5d47054765839d14133824b8c33b528274186/recipes/ci-plan.gooo)는 12개 사례로 24개 출력·96개 필드를 확인하고, 모델 호출 없이 저장 재실행합니다. 명령을 실행하는 기능은 아니며 모르는 파일 묶음은 `UNKNOWN`으로 둡니다. [공개 CI37247798151](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37247798151)이 성공했습니다. 영수증의 첫 미해결 단계는 독립 사용 사례(`use_case=PROGRESS`)입니다.

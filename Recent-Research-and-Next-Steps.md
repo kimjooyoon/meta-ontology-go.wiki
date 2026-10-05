@@ -45,7 +45,9 @@ JEV가 질의를 카탈로그에 대응하고, Gooo가 상태·선언 지문·�
 않으므로 `use_case=PROGRESS`, `first_unresolved_stage=generation`으로 남깁니다.
 JEV 입력 단계에서 발견한 조사 결합과 provenance alias 분류 문제는 공개
 [PR #483](https://github.com/kimjooyoon/gooo-jev/pull/483)에 수정했으며 전체
-usage-contract race CI는 확인 중입니다. 다음 실질 단계는 해당 생성 능력을 선언에서
+usage-contract race CI는 확인 중입니다. [한국어 질의의 선언부터 재실행까지의
+고정 관측과 체크섬](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a21dae06ee646ed1a6dd9967d697b2298a085647/publication/capability-discovery-20261005)도 공개했습니다.
+다음 실질 단계는 해당 생성 능력을 선언에서
 실제 산출물·역관찰 자료까지 연결하는 것입니다. 현재 영수증은 범용 능력 발견이나
 저장소 간 완전성 전파까지 측정하지 않습니다.
 
