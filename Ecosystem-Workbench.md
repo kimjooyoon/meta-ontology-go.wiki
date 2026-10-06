@@ -1,6 +1,6 @@
 # Gooo로 만드는 언어 생태계 도구
 
-업데이트: 2026-10-05 KST.
+업데이트: 2026-10-06 KST.
 
 [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench)를
 새 공개 저장소로 배포했습니다. Gooo로 표준 함수, 실행 결과의 진단 규칙,
@@ -19,10 +19,19 @@
 | 인보이스 승인 예제 | 제출 상태와 검토자 상태를 평가하고 승인 레코드 전달 | 3개 시나리오, 실제 출력 6개·필드 18개 통과, 저장 재실행 |
 | CI 계획 예제 | 변경 파일 묶음을 `go`, `docs`, `yaml` 확인 항목에 대응 | 12개 입력, 활동 출력 24개·필드 96개 통과, 저장 재실행 |
 | 자연어 기능 탐색 | JEV의 한·영 탐색 trail을 Gooo 평가 활동으로 전달 | `AVAILABLE`·`DEFERRED`·`UNKNOWN` 유지, 선언 지문·최초 미해결 단계·재실행 기록 |
+| VS Code 확장 | 컴파일러 LSP, 포매터, 프로젝트 시작, 본문 생성 연결 | 0.2.0 VSIX 공개, Gooo 바디 미리보기와 명시적 적용 지원 |
 
 동작과 선택지는 `.gooo`에 있고, Go 연결 코드가 파일과 실행 명령을 전달합니다.
 예를 들어 시작 프로그램은 템플릿을 지역 변수로 보관하고 Gooo 프로그램을
 실행해 새 Gooo 소스를 반환합니다. 반환한 소스는 컴파일러로 다시 확인합니다.
+
+## VS Code에서 바로 사용하기 — 2026-10-06
+
+[Gooo Language Support 0.2.0](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/tag/vscode-v0.2.0)을 공개했습니다. [VSIX 파일을 내려받아](https://github.com/kimjooyoon/gooo-ecosystem-workbench/releases/download/vscode-v0.2.0/gooo-language-support-0.2.0.vsix) VS Code의 **Extensions: Install from VSIX...** 메뉴로 설치할 수 있습니다. 같은 릴리스의 `checksums.sha256`로 파일 체크섬을 확인할 수 있습니다.
+
+확장은 컴파일러의 LSP 진단·자동완성·정의 이동, 결정론적 포매터, 앱·라이브러리 시작 흐름을 연결합니다. **Gooo: Generate Activity Body**는 저장된 소스 스냅샷을 컴파일러에 전달하고, 컴파일러가 후보 본문과 유한 사례를 확인한 결과를 별도 영수증으로 보여줍니다. Gooo 소스가 반환되면 먼저 미리보기를 열며, 사용자가 명시적으로 적용을 선택해야 현재 파일을 바꿉니다. 생성 중 원본 편집 내용이 바뀌면 오래된 결과를 덮어쓰지 않고 미리보기로 전환합니다.
+
+`gooo.layaUrl` 또는 `GOOO_LAYA_URL`로 로컬 Laya `/v1/systemone`을 연결할 수 있습니다. 연결하지 않으면 선언된 후보를 정해진 순서로 평가합니다. Laya가 연결되어도 후보를 새로 쓰지 않고 선언된 후보 중에서 선택하며, 최종 본문은 컴파일러가 확인합니다.
 
 ## 모델이 맡는 부분
 
@@ -123,10 +132,7 @@ API 참조 예제는 공개 활동의 선언값을 받아 Gooo가 문서를 생�
 기대 문서1/1개와 저장 재실행이 맞았습니다. [API 원본과 결과](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/7275550d0506a3cd73deca72fbe85298869f20a5/publication/api-reference-20261005)를
 공개했습니다. 이 예제 한 건으로 기능 범위를 일반화하지 않습니다.
 
-표준 함수는 한 Gooo 선언 묶음 안에서 `bind`로 연결합니다. API 참조 도구는
-컴파일러가 해석한 공개 시그니처를 받습니다. Gooo 파일 사이 라이브러리 참조,
-편집기 연결, 부분 본문을 고치는 진단 실행기는 후속 요소로 남아 있습니다.
-각 도구를 사용할 흐름과 실제 결과를 함께 공개할 계획입니다.
+표준 함수는 한 Gooo 선언 묶음 안에서 `bind`로 연결하며, 패키지 실행은 Gooo 파일 사이의 라이브러리 참조를 사용합니다. 편집기 연결도 0.2.0으로 공개했습니다. 부분 본문을 자동으로 고치는 진단 실행기는 아직 후속 과제입니다. 현재 진단 도구는 누락 근거와 다음 작업을 분류해 반환하며, 결과를 실제 소스에 적용하는 자동 복구는 하지 않습니다.
 
 [공개 코드](https://github.com/kimjooyoon/gooo-ecosystem-workbench) ·
 [자동 생성·실행 확인](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions) ·
