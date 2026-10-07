@@ -1,0 +1,36 @@
+{
+  "status": "EXACT_PROOF_AND_LIVE_PROMOTION_VERIFIED",
+  "pr": 1350,
+  "head": "bfbe67af744e2c88d85f0c76034b8f544e2b44dd",
+  "base": "884d44096455aa8a47ac63e378b7a05f10665bfe",
+  "source": "86d218f05d1b6a48ad295ac8eea7c58165386292",
+  "tree": "9692089977424bcc86c47b130b150c1c51002f36",
+  "run": 37689963398,
+  "attempt": 1,
+  "artifact_id": 11513008964,
+  "archive_sha256": "1e7cece7dbaabdda89e956a54f4e55d07b628fb0cf7c969d80c5c95454cdcd27",
+  "required_jobs": {
+    "gofmt": 113027306606,
+    "go vet": 113027306526,
+    "go test": 113027306321,
+    "go test -race": 113027306615,
+    "Semantic conformance": 113027305921,
+    "CI policy": 113033335398
+  },
+  "proof_digest": "bb0527852c4ae7547e91d6b3a24141a2874659d081c037dbaaea85b6bfff1008",
+  "pr_aggregate_state": "unstable",
+  "non_required_codeql_check": 113027673965,
+  "non_required_codeql_alerts": 4,
+  "non_required_review_failure": "GitHub advanced security monthly quota exceeded; run37689969508",
+  "policy_reference": "scripts/ci-proof/promotion_part01.go: validPromotionObservation allows unstable with complete proof; native PR merge API enforces unchanged six required checks",
+  "merge": {
+    "sha": "8d1b485515d0330b8ba3899014df36c86c323091",
+    "merged_at": "2026-10-07T21:55:39Z",
+    "method": "squash",
+    "expected_head": "bfbe67af744e2c88d85f0c76034b8f544e2b44dd",
+    "main_tree": "9692089977424bcc86c47b130b150c1c51002f36",
+    "dev_tree": "9692089977424bcc86c47b130b150c1c51002f36",
+    "unchanged_source_dev": "86d218f05d1b6a48ad295ac8eea7c58165386292",
+    "url": "https://github.com/kimjooyoon/meta-ontology-go/pull/1350"
+  }
+}

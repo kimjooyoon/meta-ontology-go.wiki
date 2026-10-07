@@ -23,6 +23,20 @@
 [공개 배포 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/summary.json)에 있습니다.
 [설치와 사용](Reusable-Diagnostic-Tools) · [성장 방향](Growing-Gooo-Through-Useful-Tools).
 
+### main 반영
+
+[PR #1350](https://github.com/kimjooyoon/meta-ontology-go/pull/1350)을 병합했습니다.
+main `8d1b4855`와 공개 배포 소스 dev `86d218f0`의 파일 트리가 같습니다.
+[승격 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37689963398)의
+필수 검사 여섯 개, 정확한 소스와 연결된 증거, 실제 브랜치 관계를 확인한 뒤
+예상한 커밋을 지정해 정상 병합했습니다.
+[병합과 증거 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/main-promotion.json).
+
+별도 비필수 [CodeQL 보고](https://github.com/kimjooyoon/meta-ontology-go/runs/113027673965)는
+Critical 1건·High 3건을 표시합니다. 추가 자동 검토는
+[월간 사용량 한도](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37689969508)로 실패했습니다.
+이 관측은 해결된 항목으로 세지 않으며, 현재 배포의 확인 범위에 함께 남깁니다.
+
 ## 이전 0.6.5 개발판의 배포 관측
 
 - [배포 파일 9개](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev)를 공개했습니다.
