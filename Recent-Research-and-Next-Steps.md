@@ -1,5 +1,27 @@
 # 최근 연구와 다음 작은 언어 기능
 
+## 2026-10-08 갱신: 조립 결과를 Gooo 도구로 계속 사용하기
+
+이번에는 [작은 진단 도구](Reusable-Diagnostic-Tools)를 설치하고 재사용하는
+흐름을 완성했습니다. Gooo가 진단 조건과 레코드 선택지를 선언하고, Go가
+파일과 네이티브 실행을 연결합니다. 선택한 프로그램을 저장해 두면 새 입력에는
+다시 추론할 필요가 없습니다. 저장된 조립 기록을 다른 Gooo 설명 패키지에
+전달해 다음 작업을 계산하는 경로도 [0.6.5 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev)에
+포함했습니다. 시작 템플릿은 후속 dev 소스 `25df2948`에 병합했습니다.
+
+기존 자체 QAT 모델을 실제 개발에 사용하면서, 모델의 첫 제안이 설명에서
+빠지는 오류를 발견해 수정했습니다. 첫 후보는 조립 사례 3/5를 맞혔고
+다음 후보가 5/5를 충족했습니다. 그 과정과 수정 전후 기록을
+[공개 관측](https://github.com/kimjooyoon/meta-ontology-go/blob/0771576400adb4eac1853ea44187f8902687efe1/docs/research/release-065-dogfood-20261008/summary.json)에
+남겼습니다. 선택 사례의 충족, 실제 출력의 충족, 모델의 확률을 각각 읽습니다.
+
+성장의 기준은 다른 개발자가 작은 도구를 따라 실행하고 자신의 과제로
+바꿀 수 있는지입니다. 같은 선언·후보·예산·검사 조건에서 결정론 경로와
+모델을 비교하고, 다음에는 다른 도메인과 모델로 넓힙니다. 모델을 바꿀 때도
+Gooo의 구성 규칙과 검사 기준을 유지하며, 예산 안에서 달라진 결과를 기록합니다.
+선택지를 표현할 수 없었던 실패는 다음 언어 기능의 근거로 사용합니다.
+[연구 가설·비교 조건·성장 단계](https://github.com/kimjooyoon/meta-ontology-go/blob/25df294860e1cfdff8e419bc2cf25390a52043b7/docs/research/verified-construction-thesis.md).
+
 ## 2026-10-06 갱신: 타입이 다른 IR 구멍을 한 Gooo 선언에서 조립하기
 
 컴파일러 [PR #1267](https://github.com/kimjooyoon/meta-ontology-go/pull/1267)은

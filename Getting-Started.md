@@ -1,13 +1,26 @@
 # 시작하기
 
-업데이트: 2026-10-05. 작은 선언을 검사하고, Go 구조와 함수 바디를 생성해 봅니다.
+업데이트: 2026-10-08. 작은 Gooo 도구를 조립하고, 저장한 프로그램에 새 입력을 넣어 봅니다.
 
-## 사용할 소스
+## 지금 시작하기
+
+[0.6.5 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev)은
+Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
+[진단 도구 따라 하기](Reusable-Diagnostic-Tools)는 이 배포판의 정확한 소스로
+프로그램을 만들고, 출력 기대값을 확인한 뒤, 저장 결과를 새 입력에 재사용합니다.
+Gooo 선언·실행 기록·작은 자체 모델이 각각 무엇을 하는지도 같은 예제로 설명합니다.
+
+`diagnostic` 시작 템플릿은 [PR #1339](https://github.com/kimjooyoon/meta-ontology-go/pull/1339)의
+필수 검사와 증거 검증을 통과해 dev `25df2948`에 병합했습니다.
+[프로젝트 생성 명령](Reusable-Diagnostic-Tools#새-프로젝트를-바로-만들기)은 이 개발 소스용입니다.
+0.6.5 배포판의 패키지 예제를 사용하는 흐름도 같은 안내에 있습니다.
+
+## 아래 본문 예제의 고정 소스
 
 표준 함수·진단·새 프로젝트 만들기부터 시작하려면
 [Gooo 생태계 도구](Ecosystem-Workbench)의 세 명령을 따라해 볼 수 있습니다.
 
-시작 명령은 main [`f144dddb`](https://github.com/kimjooyoon/meta-ontology-go/tree/f144dddb8261b9b525181dee510afc65f1603153)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/f144dddb8261b9b525181dee510afc65f1603153/go.mod)는 **Go1.27.1·SDK v0.2.24**를 사용합니다. 아래 과거 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 배포 근거를 확인할 수 있습니다.
+이하 본문 예제는 10월 5일의 main [`f144dddb`](https://github.com/kimjooyoon/meta-ontology-go/tree/f144dddb8261b9b525181dee510afc65f1603153)를 기준으로 합니다. 해당 [go.mod](https://github.com/kimjooyoon/meta-ontology-go/blob/f144dddb8261b9b525181dee510afc65f1603153/go.mod)는 **Go 1.27.1·SDK v0.2.24**를 사용합니다. 개별 예제의 링크와 관측은 각 소스 시점을 유지합니다. [현재 상태](Current-Status)에서 새 배포 근거를 확인할 수 있습니다.
 
 새 폴더에 예제용 소스를 받을 경우:
 

@@ -1,6 +1,31 @@
 # 현재 상태와 지원 범위
 
-조회 기준: **2026-10-05 KST**. 아래는 이 문서를 갱신하며 확인한 공개 상태입니다.
+최근 배포 확인: **2026-10-08 KST**. 맨 위는 이번에 확인한 배포 상태이며,
+이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
+
+## 0.6.5 개발판 공개
+
+- [배포 파일 9개](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev)를 공개했습니다.
+  정확한 소스는 dev의 [`07715764`](https://github.com/kimjooyoon/meta-ontology-go/tree/0771576400adb4eac1853ea44187f8902687efe1)입니다.
+- [릴리스 준비 PR #1338](https://github.com/kimjooyoon/meta-ontology-go/pull/1338)은
+  필수 검사 6개와 증거 검증을 통과한 뒤 병합했습니다.
+- [병합 소스의 배포 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37658069293)는
+  Linux amd64, macOS amd64·arm64, Windows amd64에서 실행을 확인했습니다.
+  [발행 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37658613510)도 성공했습니다.
+- 저장한 패키지 프로그램을 새 입력으로 실행하고, 그 조립 기록을 Gooo 설명 도구에
+  전달할 수 있습니다. 모델의 첫 제안과 최종 선택도 구분합니다.
+
+다운로드한 macOS arm64 배포 파일의 체크섬과 버전을 확인하고, 같은 태그의
+진단 예제로 생성·저장 재실행을 각각 8/8 출력 기대값에서 확인했습니다.
+추가 입력 세 건과 조립 설명 네 건은 기대 정답 없이 관측했으며, 새 모델 호출은
+0회였습니다. 이 로컬 확인은 해당 플랫폼과 명시된 예제에 대한 결과입니다.
+[직접 따라 하기](Reusable-Diagnostic-Tools).
+
+`gooo init --template diagnostic`은 후속 [PR #1339](https://github.com/kimjooyoon/meta-ontology-go/pull/1339)의
+[CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37658159330)가 성공한 뒤
+dev [`25df2948`](https://github.com/kimjooyoon/meta-ontology-go/tree/25df294860e1cfdff8e419bc2cf25390a52043b7)에
+병합했습니다. 새로 만든 프로젝트의 조건·대입·레코드 선택지는 Gooo 소스에 들어갑니다.
+템플릿은 이 개발 소스에서 사용할 수 있고, 0.6.5 배포 태그는 위의 `07715764`입니다.
 
 ## 코드·모델·배포 위치
 
@@ -48,7 +73,7 @@ Gooo로 작성한 [한정된 CI 계획 레시피](https://github.com/kimjooyoon/
 
 [후보 조합 실패 후 이어가기](Candidate-Continuation)를 main에 병합·설치했습니다.
 개발PR1237과mainPR1238은 각각 전체12개 검사와 독립 확인을 통과했습니다.
-현재 두 실행기는 main f144dddb8261b9b525181dee510afc65f1603153·Go1.27.1·SDKv0.2.24입니다.
+당시 관측한 두 실행기는 main f144dddb8261b9b525181dee510afc65f1603153·Go1.27.1·SDKv0.2.24였습니다.
 설치본의 네 생성·네 저장 재실행, 여섯 출처 검사와 두 작업자32요청의 네 반복을 확인했습니다.
 실제 기대값을 다시 세었고, 부분17/21필드와 완전21/21필드를 함께 보존했습니다.
 타입 탈락 후보는 사례 실행0회로 기록하며 같은 예산 안에서 탐색을 계속합니다.
