@@ -1,0 +1,27 @@
+{
+  "schema": "gooo/dependent-continuation-integration/v1",
+  "date": "2026-10-08",
+  "repository": "kimjooyoon/meta-ontology-go",
+  "feature_pr": 1351,
+  "tested_head": "66fe522c6fda9897334c6500ef184b0d23f78e62",
+  "dev_merge": "26daac53e9835a6300200a64f9b3ae9fe3469f83",
+  "equal_tree": "9282757e8b71355326a8c1f6ba599d4a13ff13bf",
+  "ci_run": 37695726306,
+  "attempt": 1,
+  "check_suite": 102123977520,
+  "proof_artifact_id": 11516072561,
+  "proof_archive_sha256": "d5d7fb0ea3676b19353eb00b07871d497a4e89e88a9ac19326c25830a5d9e6ab",
+  "proof_bundle_sha256": "24029df733dff62a68196b0a357ffbaf7ee4935bdc1611c3ee9dd2618c4de839",
+  "decision": "PASS",
+  "canonical_checks": [
+    "gofmt",
+    "go vet",
+    "go test",
+    "go test -race",
+    "Semantic conformance",
+    "CI policy"
+  ],
+  "merge_method": "normal GitHub PR API with exact expected head; squash",
+  "main_promotion_pr": 1352,
+  "scope": "accepted development source after published v0.6.6-dev; this record does not publish a new binary release"
+}

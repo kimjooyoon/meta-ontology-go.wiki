@@ -1,6 +1,8 @@
 # 바뀐 보조 함수를 반영하며 조립 이어가기
 
-업데이트: 2026-10-08 KST. [PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)의 후속 개발 소스입니다.
+업데이트: 2026-10-08 KST. [PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)은
+[필수 CI 6개와 증빙](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37695726306) 확인 후
+dev `26daac53`에 병합했습니다. [main 반영 #1352](https://github.com/kimjooyoon/meta-ontology-go/pull/1352)는 진행 중입니다.
 공개 0.6.6 배포 이후의 기능이므로 아래 고정 소스로 빌드해서 실행합니다.
 
 작은 부품을 바꾸면 그 부품을 사용하는 다음 단계도 확인해야 합니다.
