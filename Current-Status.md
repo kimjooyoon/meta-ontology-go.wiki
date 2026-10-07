@@ -9,7 +9,8 @@
 dev `26daac53`에 병합했습니다. 레코드 선택 보조 함수의 후속 조립과 재검사를 지원합니다. 고정 소스의 실제 실행에서 중첩 앱은 0/2 → 2/2,
 진단 앱은 2/4 → 4/4를 관측했습니다. [실행 방법과 범위](Continuing-Constructed-Helpers)는
 개발 소스와 아래 공개 배포를 구분합니다. 같은 파일 트리의
-[main 반영 PR #1352](https://github.com/kimjooyoon/meta-ontology-go/pull/1352)는 별도 CI를 진행 중입니다.
+[main 반영 PR #1352](https://github.com/kimjooyoon/meta-ontology-go/pull/1352)도 필수 검사와 증빙 확인 후
+main `60fef5c0`에 병합했습니다. main 파일 트리는 검증한 dev 소스와 같습니다.
 [dev 병합과 증빙 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/dependent-continuation-20261008/dev-integration.json).
 
 ## 0.6.6 개발판 공개와 설치 확인

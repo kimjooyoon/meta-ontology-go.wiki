@@ -1,0 +1,26 @@
+{
+  "schema": "gooo/public-integration-observation/v1",
+  "pr": 1352,
+  "source_dev": "26daac53e9835a6300200a64f9b3ae9fe3469f83",
+  "snapshot_head": "b782befcf7c515e7fe8107d330126dc3c89b528c",
+  "main_merge": "60fef5c0183311b68ae46c92e94a67c1118090f6",
+  "tree": "9282757e8b71355326a8c1f6ba599d4a13ff13bf",
+  "ci_run": 37698025609,
+  "attempt": 1,
+  "check_suite": 102130168406,
+  "artifact_id": 11517451956,
+  "artifact_zip_sha256": "66578bac71f99eb3b0a16d8e69ec7ff6f1d3557c75ea6f7c1faefce66692baae",
+  "proof_bundle_sha256": "3eb2f993adb32ed865f086f3051aca42d30208054c98c1d12051066f4e1e5cfc",
+  "proof_verifier_exit": 0,
+  "promotion_authorization": "PASS",
+  "required_checks": [
+    "gofmt",
+    "go vet",
+    "go test",
+    "go test -race",
+    "Semantic conformance",
+    "CI policy"
+  ],
+  "merge_method": "normal_expected_head_squash",
+  "binary_release_changed": false
+}
