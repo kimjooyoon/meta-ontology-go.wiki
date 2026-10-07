@@ -18,6 +18,7 @@
 
 - [진단 도구 만들고 재사용하기](Reusable-Diagnostic-Tools)
 - [보조 함수 조립과 Gooo 정책](Constructed-Helpers-and-Policies)
+- [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)
 - [Gooo로 만드는 생태계 도구](Ecosystem-Workbench)
 
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)

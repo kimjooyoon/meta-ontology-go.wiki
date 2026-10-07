@@ -45,11 +45,16 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 이 관측은 두 작은 과제와 명시한 기대값에 적용됩니다. 외부 사용자가 독립적으로
 설치하고 자신의 문제로 확장한 결과를 다음 공개 기록으로 축적합니다.
 
-## 다음 구현 순서
+## 구현된 다음 단계와 이어갈 순서
+
+[보조 함수 후속 조립](Continuing-Constructed-Helpers)을 개발 소스에 구현했습니다.
+중첩 함수 앱은 0/2에서 2/2, 진단 앱은 2/4에서 4/4로 이어졌습니다.
+모델의 과거 제안은 보존하고, 바뀐 함수에 의존하는 후보의 현재 점수를 다시 계산합니다.
+공개 0.6.6 배포 이후의 기능이며, 고정 소스와 원본 관측을 함께 제공합니다.
 
 | 순서 | 만들 것 | 완료를 판단할 실제 사례 |
 | --- | --- | --- |
-| 1 | 보조 함수 변경을 반영하는 후속 조립 | 보조 함수가 바뀌면 영향을 받는 호출자의 기대값을 다시 검사하고, 새 결과와 과거 결과의 출처를 구분 |
+| 1 | 구현된 레코드 후속 조립을 패키지 사용 흐름으로 연결 | 함수 변경 후 호출자를 재검사하는 현재 기능에 패키지 소스와 중첩 입력 이력을 연결 |
 | 2 | Gooo 진단의 제안을 소비하는 작은 개발 도구 | 부분 결과에서 허용된 다음 후보를 정해진 예산으로 조립하고 원래 검사로 평가하며, 예산 소진도 결과로 저장 |
 | 3 | 새로운 도메인의 재사용 패키지 | 공통 보고·호출 구조를 사용하면서 해당 도메인의 타입·조건·의무를 Gooo로 표현 |
 | 4 | 실제 작업에서 얻은 소형 모델 학습 자료 | 시도한 경로, 반례, 결과와 소스의 연결을 유지하고 과제 계열을 나눠 학습·평가 |
@@ -57,8 +62,8 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 
 첫 과제는 언어 의미와 직접 연결됩니다. 보조 함수의 동작이 바뀌면 이전에 맞았던
 호출자의 결과도 바뀔 수 있습니다. 과거 점수를 현재의 판단에 쓰기 전에 다시 검사하고,
-유지한 선택·다시 검사한 선택·새로 시도한 선택을 구분하는 기능부터 만듭니다.
-현재 보조 함수가 포함된 조립을 이어가는 이 경로는 개발 과제입니다.
+유지한 선택·다시 검사한 선택·새로 시도한 선택을 구분합니다.
+현재 `body-compose` 레코드 선택 경로에서 실행과 재현을 확인했습니다.
 
 두 번째 과제에서는 먼저 한정된 레코드 선택 흐름을 연결합니다. 시작 입력 이후에는
 Gooo 정책과 Go 실행기가 다음 조립과 검사를 진행하도록 만들고, 사람이 수정하거나
@@ -99,8 +104,9 @@ permitted construction choices and verification obligations. An optional small
 model suggests a search order. The compiler constructs executable code, while
 receipts retain the selected path, observed behavior and remaining obligations.
 
-The next steps connect useful tools: dependency-aware continuation after a helper
-changes, a bounded follow-up operation driven by a Gooo diagnostic, and another
+Record-choice helper continuation now rechecks dependent candidates and preserves
+their historical sources. The next steps connect this to package workspaces,
+a bounded follow-up operation driven by a Gooo diagnostic, and another
 domain package. Compare deterministic and model-guided runs on the same tasks,
 choices, budgets and checks. Grow the language and training data from reproducible
 failures and independent use.

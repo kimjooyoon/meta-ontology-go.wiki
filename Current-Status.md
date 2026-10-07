@@ -3,6 +3,13 @@
 최근 배포 확인: **2026-10-08 KST**. 맨 위는 이번에 확인한 배포 상태이며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 후속 개발 소스: 보조 함수 조립 이어가기
+
+[PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)에 레코드 선택 보조 함수의
+후속 조립과 재검사를 구현했습니다. 고정 소스의 실제 실행에서 중첩 앱은 0/2 → 2/2,
+진단 앱은 2/4 → 4/4를 관측했습니다. [실행 방법과 범위](Continuing-Constructed-Helpers)는
+개발 소스와 아래 공개 배포를 구분합니다.
+
 ## 0.6.6 개발판 공개와 설치 확인
 
 [0.6.6 배포 파일 9개](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev)의 소스는
