@@ -4,16 +4,16 @@
 
 ## 지금 시작하기
 
-[0.6.5 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev)은
+[0.6.6 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
-[진단 도구 따라 하기](Reusable-Diagnostic-Tools)는 이 배포판의 정확한 소스로
-프로그램을 만들고, 출력 기대값을 확인한 뒤, 저장 결과를 새 입력에 재사용합니다.
-Gooo 선언·실행 기록·작은 자체 모델이 각각 무엇을 하는지도 같은 예제로 설명합니다.
+`gooo init --template diagnostic`도 포함되어 있습니다.
+[진단 도구 따라 하기](Reusable-Diagnostic-Tools)에서 새 프로젝트를 만들고,
+기대 출력을 확인한 뒤 저장한 프로그램을 새 입력에 재사용합니다.
+Gooo 선언·실행 기록·작은 자체 모델의 역할을 같은 예제로 살펴봅니다.
 
-`diagnostic` 시작 템플릿은 [PR #1339](https://github.com/kimjooyoon/meta-ontology-go/pull/1339)의
-필수 검사와 증거 검증을 통과해 dev `25df2948`에 병합했습니다.
-[프로젝트 생성 명령](Reusable-Diagnostic-Tools#새-프로젝트를-바로-만들기)은 이 개발 소스용입니다.
-0.6.5 배포판의 패키지 예제를 사용하는 흐름도 같은 안내에 있습니다.
+[공개 실행 파일의 관측](Constructed-Helpers-and-Policies)에서는 완전한 출력과
+일부만 맞힌 결과를 함께 읽습니다. [발전 방향](Growing-Gooo-Through-Useful-Tools)은
+이 도구에서 드러난 언어의 부족을 다음 구현으로 연결합니다.
 
 ## 아래 본문 예제의 고정 소스
 

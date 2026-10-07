@@ -2,6 +2,7 @@
 
 - [문서 홈](Home)
 - [현재 상태와 지원 범위](Current-Status)
+- [작은 도구로 발전시키는 Gooo](Growing-Gooo-Through-Useful-Tools)
 
 ### 배우기
 

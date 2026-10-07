@@ -1,11 +1,11 @@
 # Gooo 진단 도구 만들고 재사용하기
 
-업데이트: 2026-10-08 KST. 아래 두 소스의 사용 흐름을 다룹니다.
+업데이트: 2026-10-08 KST. 현재 시작 템플릿과 이전 배포 예제를 구분합니다.
 
 | 시작점 | 고정 소스 | 해볼 일 |
 | --- | --- | --- |
-| 새 프로젝트 템플릿 | dev [`25df2948`](https://github.com/kimjooyoon/meta-ontology-go/tree/25df294860e1cfdff8e419bc2cf25390a52043b7) | 여섯 파일을 생성해 자신의 진단 도구로 수정 |
-| 공개 실행 파일과 예제 | [0.6.5 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev), `07715764` | 같은 버전의 저장 프로그램을 실행·설명 |
+| 현재 시작 템플릿 | [0.6.6 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev), `86d218f0` | 여섯 파일을 생성해 자신의 진단 도구로 수정 |
+| 이전 배포 관측 예제 | [0.6.5 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev), `07715764` | 같은 버전의 저장 프로그램을 실행·설명 |
 
 작은 공구를 한 번 조립해 작업대에 두고 쓰는 흐름입니다. Gooo 소스에는
 진단 조건, 변수 대입과 출력 필드의 선택지가 있습니다. 컴파일러가 그중
@@ -13,11 +13,12 @@
 
 ## 새 프로젝트를 바로 만들기
 
-Go 1.27.1을 준비하고 Go의 실행 파일 설치 폴더를 PATH에 넣습니다.
-다음 명령은 템플릿이 병합된 개발 소스를 정확히 지정합니다.
+Go 1.27.1을 준비하고 [0.6.6 배포 페이지](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev)에서
+호스트에 맞는 실행 파일을 받아 PATH에 둡니다. `SHA256SUMS`로 파일을 확인합니다.
+아래 명령은 배포판에 포함된 템플릿으로 시작합니다.
 
 ```sh
-GOTOOLCHAIN=go1.27.1 go install github.com/kimjooyoon/meta-ontology-go/cmd/gooo@25df294860e1cfdff8e419bc2cf25390a52043b7
+gooo version --build --json
 gooo_go_bin="$(GOTOOLCHAIN=go1.27.1 go env GOROOT)/bin/go"
 gooo init --template diagnostic --module example.org/team/diagnostic my-diagnostic
 cd my-diagnostic
@@ -30,7 +31,13 @@ gooo package replay --receipt execution.json --go "$gooo_go_bin" --inputs inputs
 실행 기대값, 추가 입력과 README입니다. 이미 있는 폴더를 덮어쓰지 않으므로
 새 폴더 이름을 사용합니다. 전체 폴더와 실행 기록을 함께 옮겨도 재사용할 수 있습니다.
 
-위 소스를 Go 모듈 방식으로 설치해 실제 생성한 프로젝트에서 결정론·자체 모델
+공개 0.6.6 macOS arm64 실행 파일에서는 결정론·자체 모델 경로가 모두 출력 기대값
+8/8을 충족했습니다. 입력만 넣은 저장 재실행은 추가 추론 0회로 실제 값을 남겼습니다.
+[현재 배포의 원본과 측정 범위](Constructed-Helpers-and-Policies)를 참고합니다.
+
+### 이전 템플릿 소스의 설치 관측
+
+앞선 dev `25df2948` 소스를 Go 모듈 방식으로 설치해 실제 생성한 프로젝트에서 결정론·자체 모델
 경로와 폴더 이동 후 저장 재실행을 각각 8/8 출력 기대값으로 확인했습니다.
 추가 입력 세 건은 `OBSERVED`로 반환됐습니다. 이 설치본의 실행 기록은 Git
 리비전을 `UNBOUND_LOCAL_SOURCE`로 표시합니다. 설치 명령의 고정 리비전과

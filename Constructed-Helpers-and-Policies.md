@@ -1,6 +1,6 @@
 # 부품을 조립하고 Gooo 도구로 다음 작업 정하기
 
-업데이트: 2026-10-08 KST. 최근 개발 소스의 흐름을 설명합니다.
+업데이트: 2026-10-08 KST. 공개 0.6.6 개발판의 흐름을 설명합니다.
 
 Gooo 앱에서 진단 함수를 호출하면, 컴파일러가 먼저 그 함수의 본문을
 소스에 적힌 선택지로 조립합니다. 그다음 앱을 만들고 실제 입력으로 실행합니다.
@@ -11,13 +11,9 @@ Gooo 앱에서 진단 함수를 호출하면, 컴파일러가 먼저 그 함수�
 
 | 위치 | 포함된 내용 | 확인할 자료 |
 | --- | --- | --- |
-| 공개 0.6.5 배포판 | 패키지 조립·저장 재실행·Gooo 설명 도구 | [배포 파일](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev) |
-| dev `33290cf4` | 진단 시작 템플릿, 패키지 간 순수 함수 호출, 재사용하는 Gooo 조립 정책, 호출할 보조 함수의 본문 조립 | [병합 #1347](https://github.com/kimjooyoon/meta-ontology-go/pull/1347) |
-| 후속 #1348 | 실행 중 보조 함수에 실제로 전달된 인자를 기록하고 조립 입력과 비교 | [현재 PR 상태](https://github.com/kimjooyoon/meta-ontology-go/pull/1348) |
-| 0.6.6 개발 후보 | 위 기능을 포함한 새 버전과 로컬 실행 관측 | [고정 후보의 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/4a7981c82fe378315e808845468b147fadcf8e21/docs/research/release-066-dogfood-20261008/README.md) |
-
-0.6.6 관측은 공개 배포 전에 수행했습니다. 설치할 버전과 예제의 소스 리비전을
-함께 선택합니다. 후속 PR의 병합 상태는 링크에서 확인할 수 있습니다.
+| 공개 0.6.6 배포판 | 진단 템플릿, 패키지 함수 호출, Gooo 조립 정책, 보조 함수 본문 조립과 인자 관측 | [배포 파일](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev) |
+| 고정 소스 `86d218f0` | 공개 실행 파일과 같은 예제와 구현 | [소스](https://github.com/kimjooyoon/meta-ontology-go/tree/86d218f05d1b6a48ad295ac8eea7c58165386292) |
+| 공개 파일의 실제 사용 관측 | 생성, 자체 모델, 이전 기록 재실행, 부분 결과와 설명의 여덟 실행 | [측정 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/summary.json) |
 
 ## 실제 연결
 
@@ -31,7 +27,7 @@ Gooo 앱에서 진단 함수를 호출하면, 컴파일러가 먼저 그 함수�
 Gooo 정책의 분기 조건과 메시지도 소스에서 읽고 수정할 수 있습니다.
 저장된 프로그램을 재실행할 때는 새 모델 호출이 필요하지 않습니다.
 
-## 작은 개발 후보에서 관측한 결과
+## 공개 실행 파일로 관측한 결과
 
 | 실행 | 조립 사례 | 앱의 기대 출력 | 새 모델 호출 |
 | --- | --- | --- | ---: |
@@ -48,10 +44,32 @@ Gooo 정책의 분기 조건과 메시지도 소스에서 읽고 수정할 수 �
 기대값 없이 새 입력을 실행하면 실제 값은 남지만 정답률은 미관측입니다.
 모델이 학습 중 본 자료인지와, 선언된 조립 사례에 겹치는 입력인지도 구분합니다.
 
-[전체 기록·시간·메모리·CPU 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/4a7981c82fe378315e808845468b147fadcf8e21/docs/research/release-066-dogfood-20261008/summary.json)
-에는 성공과 부분 결과를 함께 보관했습니다. 단일 로컬 순차 관측이며,
-외부 사용이나 일반적인 속도 우위를 입증하는 결과는 아직 없습니다.
-추가 학습 없이 [현재 자체 모델](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1)을 사용했습니다.
+### 시간과 메모리
+
+macOS 26.5.2, Apple M4, 16 GiB RAM, Go 1.27.1에서 각 명령을 한 번씩 순차 실행했습니다.
+
+| 과제와 순서 | 시도 후보 | 전체 명령 시간 | 모델 판단 | BSD time 최대 RSS |
+| --- | ---: | ---: | ---: | ---: |
+| 진단 템플릿 결정론 | 4 | 0.86 s | 호출 0회 | 86,687,744 B |
+| 진단 템플릿 자체 모델 | 2 | 0.33 s | 19.250 µs | 86,704,128 B |
+| 호출 앱 결정론 | 4 | 0.52 s | 호출 0회 | 86,933,504 B |
+| 호출 앱 자체 모델 | 2 | 0.35 s | 17.833 µs | 86,081,536 B |
+
+모델 경로의 적재 시간은 각각 0.740084 ms와 0.164333 ms,
+복원한 텐서는 2,096 B입니다. 전체 명령 시간에는 검사와 Go 빌드·실행이 들어갑니다.
+CPU 시간은 진단 템플릿 두 경로에서 0.27 s·0.25 s, 호출 앱 두 경로에서 모두 0.28 s였습니다.
+모델 경로의 평균 CPU는 `(user + sys) / real`로 계산하면 한 코어 기준 약 76%·80%입니다.
+이 값은 자식 작업을 포함한 명령 계측이며 호스트 전체 사용률이나 모델 추가 사용량을 뜻하지 않습니다.
+RSS는 macOS BSD time의 자원 계측값이며 동시 프로세스의 메모리를 합한 값은 아닙니다.
+캐시와 다른 작업을 통제하지 않은 단일 관측이므로 후보 수와 시간 차이는 별도로 읽습니다.
+
+[전체 요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/summary.json) · [원본 묶음](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/raw-observations.zip)
+· [재현 스크립트](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/validate-delivery.sh).
+이 원본 묶음에는 실행 파일 없이 결과·시간·시작 파일·배포 기록만 담았습니다.
+스크립트의 여섯 인자는 실행 파일, 소스 SHA, 모델 JSON, 새 출력 폴더, 소스 체크아웃, Go 실행 파일입니다.
+공개 태그의 소스를 사용하며 Bash·jq·macOS `/usr/bin/time -lp`가 필요합니다.
+모델은 [고정된 QAT 파일](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1/tree/5800946afb35506d66357ee3ea6f956f506795b9/models/qat_ternary)을 사용했습니다.
+추가 학습은 0회이며 외부 재현은 후속 과제입니다.
 
 ## 다음 언어 과제
 
@@ -62,6 +80,6 @@ Gooo 정책의 분기 조건과 메시지도 소스에서 읽고 수정할 수 �
 
 이런 실제 도구에서 발견한 표현의 부족과 실패가 다음 언어 기능과 학습 자료가 됩니다.
 다른 개발자의 재현 가능한 작업을 받아 같은 흐름을 넓히려 합니다.
-[언어 방향·성장 기준](https://github.com/kimjooyoon/meta-ontology-go/blob/4a7981c82fe378315e808845468b147fadcf8e21/docs/research/verified-construction-thesis.md).
+[언어 방향·성장 기준](https://github.com/kimjooyoon/meta-ontology-go/blob/86d218f05d1b6a48ad295ac8eea7c58165386292/docs/research/verified-construction-thesis.md).
 
 [진단 도구 시작하기](Reusable-Diagnostic-Tools) · [현재 상태](Current-Status) · [문서 홈](Home)

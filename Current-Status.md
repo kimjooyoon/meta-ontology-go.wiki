@@ -3,7 +3,27 @@
 최근 배포 확인: **2026-10-08 KST**. 맨 위는 이번에 확인한 배포 상태이며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 0.6.5 개발판 공개
+## 0.6.6 개발판 공개와 설치 확인
+
+[0.6.6 배포 파일 9개](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev)의 소스는
+[`86d218f0`](https://github.com/kimjooyoon/meta-ontology-go/tree/86d218f05d1b6a48ad295ac8eea7c58165386292)입니다.
+진단 시작 템플릿, 패키지의 순수 함수 호출, Gooo 조립 정책, 호출할 보조 함수의
+본문 조립과 실제 인자 관측이 들어 있습니다.
+
+- [릴리스 PR #1349](https://github.com/kimjooyoon/meta-ontology-go/pull/1349)는
+  [여섯 필수 검사와 증거 검증](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37687718587) 후 병합했습니다.
+- 병합 소스의 [네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37689817109)와
+  [공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37690502469)이 성공했습니다.
+- 공개 파일 9개를 내려받아 체크섬 8개와 매니페스트의 파일 크기·해시를 대조했습니다.
+  macOS arm64 실행 파일로 여덟 사용 흐름을 확인하고 로컬 기본 실행 파일도 같은 바이트로 교체했습니다.
+
+진단 도구의 출력은 8/8, 호출 앱은 4/4, 이전 기록 재실행은 4/4였습니다.
+일찍 멈춘 호출 앱은 조립 사례 3/5와 앱 출력 2/4를 보존했습니다.
+저장 재실행의 새 모델 호출은 0회입니다. 각 실행의 원본과 측정 범위는
+[공개 배포 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-066-20261008/summary.json)에 있습니다.
+[설치와 사용](Reusable-Diagnostic-Tools) · [성장 방향](Growing-Gooo-Through-Useful-Tools).
+
+## 이전 0.6.5 개발판의 배포 관측
 
 - [배포 파일 9개](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev)를 공개했습니다.
   정확한 소스는 dev의 [`07715764`](https://github.com/kimjooyoon/meta-ontology-go/tree/0771576400adb4eac1853ea44187f8902687efe1)입니다.
@@ -29,15 +49,13 @@ dev [`25df2948`](https://github.com/kimjooyoon/meta-ontology-go/tree/25df294860e
 
 ## 코드·모델·배포 위치
 
-### 0.6.5 이후의 개발 소스
+### 0.6.6에 포함된 언어 기능
 
-[dev `33290cf4`](https://github.com/kimjooyoon/meta-ontology-go/tree/33290cf4a08a80bc64bed0615711e9fd878fe852)에
-패키지 간 순수 함수 호출, Gooo 정책 패키지 재사용과 호출할 보조 함수의 본문 조립을 병합했습니다.
-실제 호출 인자 관측은 [후속 #1348](https://github.com/kimjooyoon/meta-ontology-go/pull/1348)에서 확인합니다.
-[0.6.6 개발 후보의 실행 기록](https://github.com/kimjooyoon/meta-ontology-go/blob/4a7981c82fe378315e808845468b147fadcf8e21/docs/research/release-066-dogfood-20261008/README.md)은
-진단 도구 8/8, 호출 앱 4/4와 부분 조립의 앱 출력 2/4를 보존합니다.
-이 기록은 배포 전에 만든 로컬 후보의 관측입니다.
-[설치 위치와 언어 흐름](Constructed-Helpers-and-Policies)을 함께 읽습니다.
+패키지 간 순수 함수 호출과 Gooo 조립 정책 재사용, 보조 함수의 본문 조립,
+[실제 호출 인자 관측 #1348](https://github.com/kimjooyoon/meta-ontology-go/pull/1348)을 병합했습니다.
+[개발 후보의 실행 기록](https://github.com/kimjooyoon/meta-ontology-go/blob/86d218f05d1b6a48ad295ac8eea7c58165386292/docs/research/release-066-dogfood-20261008/README.md)은
+배포 전 관측으로 남겨 두었습니다. 위 공개 배포 관측은 내려받은 실행 파일로 별도 수행했습니다.
+[언어 흐름과 다음 과제](Constructed-Helpers-and-Policies)를 함께 읽습니다.
 
 ### 바로 사용할 수 있는 흐름
 
