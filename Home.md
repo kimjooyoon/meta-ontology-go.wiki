@@ -12,7 +12,7 @@ Gooo는 **의도, 코드의 조립 규칙, 실행에서 확인한 결과를 함�
 시도할지 제안합니다. 컴파일러가 코드를 만들고 실행한 뒤, 맞은 항목과
 남은 항목을 기록합니다. 모델을 연결하지 않으면 결정론적으로 조립합니다.
 
-**처음이라면:** [Gooo 진단 도구 만들고 재사용하기](Reusable-Diagnostic-Tools) → [시작하기](Getting-Started)
+**처음이라면:** [흐름도로 보는 Gooo](Gooo-in-a-Flowchart) → [Gooo 진단 도구 만들고 재사용하기](Reusable-Diagnostic-Tools) → [시작하기](Getting-Started)
 → [선언 안에 조립 의도 적기](Gooo-Source-Assembly)
 → [기록값을 연결해 실행하기](Native-Record-Values).
 

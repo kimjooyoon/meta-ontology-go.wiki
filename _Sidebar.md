@@ -6,6 +6,7 @@
 
 ### 배우기
 
+- [흐름도로 보는 Gooo](Gooo-in-a-Flowchart)
 - [시작하기](Getting-Started)
 - [언어 둘러보기](Language-Tour)
 - [사용 흐름](Working-with-Gooo)
