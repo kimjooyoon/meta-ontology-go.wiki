@@ -66,6 +66,29 @@ flowchart TD
 · [조립·후보 순서 구현](https://github.com/kimjooyoon/meta-ontology-go/blob/60fef5c0183311b68ae46c92e94a67c1118090f6/internal/bodycodegen/record_assembly.go)
 · [이어가기 구현](https://github.com/kimjooyoon/meta-ontology-go/blob/60fef5c0183311b68ae46c92e94a67c1118090f6/internal/bodycodegen/record_resume.go)
 
+## 다음 행동도 Gooo가 고르게 해보기
+
+위 그림의 점선을 실행하는 작은 실험도 만들었습니다. Gooo 프로그램이 저장된
+조립 기록을 읽고 “남은 후보를 이어 만들자”를 제안하면, Go 실행기가 그 명령을
+실행합니다. 새 결과를 다시 읽었을 때 네 사례가 모두 맞으면 “새 입력을 관측하자”로
+제안이 바뀝니다. 처음에 워크스페이스와 정책을 지정한 뒤에는 두 단계 사이에
+사람이 명령을 다시 입력하지 않았습니다.
+
+여기서는 후보가 몇 개 남았는지와 몇 번 더 시도할 수 있는지를 따로 봅니다.
+조립 사례는 다 맞았는데 실제 실행이 틀리면, 그 실행 사례를 조립 조건에 추가하자는
+제안을 냅니다. 이 판단 규칙은 Gooo 소스에 적혀 있고, 작은 모델은 기본 진단
+프로그램의 후보 순서를 고르는 데 사용했습니다.
+
+[Go 실행기](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/a5a7b9c81f95e7233fb6899dc538ed69e4c60df7/experiments/construction-loop)
+· [Gooo 판단 코드](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/a5a7b9c81f95e7233fb6899dc538ed69e4c60df7/recipes/next-steps.gooo)
+· [모델·결정론 실행 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5dac004b859d31995eb9b9eae6171f99f045e26e/publication/construction-loop-20261008)
+
+실험은 같은 작은 워크스페이스의 실행 사례 2/4를 4/4로 이어 만든 범위입니다.
+선택지와 기대값을 새로 쓰는 작업은 아직 자동화하지 않았습니다.
+컴파일러의 `package resume`는 [dev에 병합](https://github.com/kimjooyoon/meta-ontology-go/pull/1353)됐고,
+[main 반영 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1354)의 CI가 진행 중입니다.
+실행하려면 위 기록에 표시된 컴파일러 커밋을 사용합니다.
+
 후보 탐색과 자동 수정은 여러 개발 도구와 프로그램 합성 연구에서도 다룹니다.
 Gooo에서는 선택지, 판단 규칙, 실행 기록을 `.gooo` 소스와 연결해
 다음 조립에서 다시 쓸 수 있게 만드는 방향을 실험하고 있습니다.
