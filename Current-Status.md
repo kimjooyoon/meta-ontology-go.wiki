@@ -39,8 +39,12 @@ dev `27594824`에 병합하고 공개·설치했습니다. 이 버전에
 다른 입력으로 저장 재실행할 때 새 모델 호출은 0회였습니다. 별도 생태계 작업장의
 기존 도구 검사와 자체 모델 실행도 통과했습니다.
 [공개 파일·설치·실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-published-20261008/README.md).
-기본 브랜치 반영은 [PR 1383](https://github.com/kimjooyoon/meta-ontology-go/pull/1383)의
-검사를 진행 중입니다. 표준 라이브러리와 작업장도 새 배포 버전을 사용하도록 연결하고 있습니다.
+기본 브랜치 반영 [PR 1383](https://github.com/kimjooyoon/meta-ontology-go/pull/1383)도
+필수 CI 여섯 개와 해당 PR의 원본 기록을 확인해 main `57105d8e`에 병합했습니다.
+배포 소스와 main의 파일 트리가 같습니다. 표준 라이브러리는 새 설정을 사용하는
+[0.1.1 실험판](https://github.com/kimjooyoon/gooo-standard-library/releases/tag/v0.1.1-experimental)으로
+공개했고, 작업장도 새 컴파일러를 고정했습니다. 두 저장소의 병합 후 CI까지 통과했습니다.
+[병합·플랫폼 비교·도구 연결 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-adoption-20261008/README.md).
 
 ## 0.6.10 개발판 공개와 설치
 

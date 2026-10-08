@@ -9,9 +9,11 @@
 
 ## 현재 연결과 재사용
 
-[PR 28](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/28)을 병합해
-공개된 Gooo 0.6.10의 정확한 소스 `eb0dc470`를 CI와 실행 안내에 고정했습니다.
-작업장 main `19485bb6`의 CI도 통과했습니다. 아래 초기 관측은 각 링크의 소스를
+[PR 29](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/29)을 병합해
+공개된 Gooo 0.6.11의 정확한 소스 `27594824`를 CI와 실행 안내에 고정했습니다.
+해당 PR과 병합 main `60accf99`의 전체 CI를 통과했습니다. 공개 macOS 설치본으로도
+자체 모델과 기존 도구를 실행했습니다. [비교와 병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-adoption-20261008/README.md).
+아래 초기 관측은 각 링크의 소스를
 기준으로 읽고, 새 [소스 수정 도구](Editing-Gooo-with-Gooo)와
 [자체 그래프 모델 학습](First-Graph-Chooser-Training)은 별도 원본에 연결합니다.
 

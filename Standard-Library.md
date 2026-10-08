@@ -5,9 +5,9 @@
 [gooo-standard-library](https://github.com/kimjooyoon/gooo-standard-library)는
 Gooo로 작성한 작은 함수 모음입니다. 앱마다 범위 계산과 문자열 처리를 다시 쓰는
 대신 같은 함수를 가져다 쓰려는 출발점입니다.
-[0.1.0 실험판](https://github.com/kimjooyoon/gooo-standard-library/releases/tag/v0.1.0-experimental)의
-소스는 `27c0f6a`입니다. 간단한 실행 명령과 다른 입력으로의 재실행을 포함한
-[후속 CI](https://github.com/kimjooyoon/gooo-standard-library/actions/runs/37767752935)도 통과했습니다.
+[0.1.1 실험판](https://github.com/kimjooyoon/gooo-standard-library/releases/tag/v0.1.1-experimental)의
+소스는 `78934d6`입니다. 공개 Gooo 0.6.11을 사용하며 패키지 이름과 import를
+Gooo 소스에서 읽습니다. [병합 소스 CI](https://github.com/kimjooyoon/gooo-standard-library/actions/runs/37777435115)도 통과했습니다.
 
 | 패키지 | 들어 있는 함수 |
 | --- | --- |
@@ -21,7 +21,7 @@ UTF-8 바이트이며 Text 입력은 현재 1,024바이트까지입니다. 각 �
 
 ## 먼저 작은 앱을 실행해 보기
 
-Go 1.27.1과 [Gooo 0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)을
+Go 1.27.1과 [Gooo 0.6.11 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.11-dev)을
 준비하고 라이브러리 저장소 루트에서 실행합니다.
 
 ```sh
@@ -56,9 +56,10 @@ go run ./cmd/preview --title '' --budget 1 \
 그 여덟 조합의 순서를 추천하고 Gooo는 소스에 적힌 다섯 사례로 확인합니다.
 선언한 패키지와 import는 [작업공간 명세](https://github.com/kimjooyoon/gooo-standard-library/blob/main/gooo.workspace.json)에 연결됩니다.
 
-컴파일러 개발 소스에는 [패키지 이름과 import를 Gooo 파일에서 읽는 구성](Source-Owned-Workspace)도
-병합했습니다. 같은 라이브러리와 모델로 반복 설정을 뺀 구성을 실행해 결과를 대조했습니다.
-위의 공개 0.1.0 라이브러리와 0.6.10 컴파일러 조합은 기존 명시형 구성을 사용합니다.
+현재 배포는 [패키지 이름과 import를 Gooo 파일에서 읽는 구성](Source-Owned-Workspace)을
+사용합니다. 같은 라이브러리와 모델로 반복 설정을 뺀 구성을 실행해 결과를 대조했습니다.
+이전 0.1.0은 명시형 설정을 사용했습니다. 그 버전의 저장 기록은 원래 태그에서 재실행하거나
+새 구성에서 한 번 다시 조립합니다.
 
 배포 단위는 버전을 고정한 Gooo 소스와 작업공간 명세입니다. 다른 앱에서도 사용할
 파일을 명세에 등록하고 같은 안정 타입 ID로 인수를 연결합니다. 전체 구성은
@@ -91,3 +92,7 @@ go run ./cmd/preview --title '' --budget 1 \
 · [처음 공개한 CI](https://github.com/kimjooyoon/gooo-standard-library/actions/runs/37766633713).
 
 후속 실행 명령의 Linux 원본은 [위키 보관 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/standard-library-20261008/README.md)에 있습니다.
+
+0.1.1에서도 공개 0.6.11의 macOS·Linux 결과를 같은 방법으로 대조했습니다.
+함수별 입력 79건과 앱의 부분 결과·생성 코드·저장 재실행이 유지됐습니다.
+[배포 버전 적용과 CI 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-adoption-20261008/README.md).
