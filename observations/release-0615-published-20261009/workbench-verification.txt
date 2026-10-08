@@ -1,0 +1,8 @@
+true
+true
+PASS original artifact ZIP sha256 matches exact successful PR run
+true
+true
+PASS final semantic evaluation, all original/selected sources and construction/counterexample rows match local installed-binary observation. Raw result input_sha256 differs between independent runs as retained in original files.
+true
+PASS merged workbench tree matches CI head; local main ff-only updated

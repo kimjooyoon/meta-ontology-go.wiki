@@ -10,6 +10,22 @@ Readiness run 37840120443 executed that merged source on Linux amd64,
 Windows amd64, macOS amd64 and macOS arm64; eligibility closed 7/7.
 Publication run 37841064218 published the exact merged source.
 
+Main promotion PR 1397 passed canonical CI 37840282154. The original proof ZIP
+digest, provenance, exact six jobs, live dev/main tuple, source tree and sole
+parent were rechecked. Expected-head normal squash merge produced
+`2cdffde73b3792b93497301c32cef7103fa7988f`; its tree is the release source tree.
+The original small main proof ZIP and extracted proof are retained here.
+
+Workbench PR 39 passed CI 37842267646 at `3cd25a52`. Its original observation ZIP
+(10,261,226 bytes, SHA-256 `f7e5031a7e2cde79c87fdbb2e27f86be1697f13663b0ebb3f4b11bea7df26564`)
+was digest-verified. The exact compiler identity, five rounds, 13 attempts,
+counterexample rows, all original/selected source files and construction cases
+match the installed public-binary run. Final semantic evaluation is equal; the
+hash of the whole raw input observation differs across independent executions
+with their own timing/build observations. Those original hashes are preserved.
+Normal expected-head squash merge produced workbench main `558b0158a6947cf2bf264599d271e43a8ed4be21`.
+Its tree matches the tested head. Selected small CI records are retained here.
+
 ## Installed bytes
 
 `release.json`, `tag-ref.json`, `tag.json`, the manifest and checksums bind nine

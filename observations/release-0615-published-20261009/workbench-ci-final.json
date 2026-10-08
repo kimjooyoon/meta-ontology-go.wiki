@@ -1,0 +1,111 @@
+{
+  "detail": "{\"gaps\":null,\"type_rejections\":null,\"unit\":\"activity_outputs\"}",
+  "input_sha256": "b6f19a1e11fec9421df82bbc282554ebd121ee5afa5f91ff5035abdf14a4e685",
+  "joint_construction": {
+    "caller_passed": 2,
+    "caller_total": 2,
+    "candidate_kinds": [
+      "source_fill_index"
+    ],
+    "candidate_space": "5",
+    "construction_replayed": true,
+    "decision": "COMPLETE_FINITE",
+    "fill_holdout_passed": 1,
+    "fill_holdout_total": 1,
+    "initial_local_construction": [
+      {
+        "activity_id": "budgetplan://activity/plan-budget",
+        "budget": 5,
+        "budget_known": true,
+        "budget_source": "source_contract",
+        "consistent": true,
+        "kind": "source_fill",
+        "matched": 1,
+        "observed": true,
+        "omitted": 0,
+        "ranked": 5,
+        "rejected": 2,
+        "scored": 3,
+        "space_known": true,
+        "total": 1
+      }
+    ],
+    "local_passed": 1,
+    "local_total": 1,
+    "more_candidates": false,
+    "native_program_attempts": 3,
+    "new_model_calls": 0,
+    "program_attempts": 5,
+    "program_budget": 8,
+    "program_history": [
+      {
+        "caller_passed": 1,
+        "caller_total": 2,
+        "fill_holdout_passed": 0,
+        "fill_holdout_total": 1,
+        "local_passed": 1,
+        "local_total": 1
+      },
+      {
+        "caller_passed": 0,
+        "caller_total": 0,
+        "fill_holdout_passed": 0,
+        "fill_holdout_total": 0,
+        "local_passed": 0,
+        "local_total": 0,
+        "rejection": {
+          "activity": "PlanBudget",
+          "candidate_id": "bad_cap_type",
+          "reason": "typecheck generated activity: body.goo:17:23: cannot use true (untyped bool constant) as int64 value in assignment",
+          "slot": 0,
+          "stage": "LOCAL_SOURCE_FILL"
+        }
+      },
+      {
+        "caller_passed": 0,
+        "caller_total": 0,
+        "fill_holdout_passed": 0,
+        "fill_holdout_total": 0,
+        "local_passed": 0,
+        "local_total": 0,
+        "rejection": {
+          "activity": "PlanBudget",
+          "candidate_id": "bad_boundary_value",
+          "reason": "record case did not return: zero divisor for integer operator /",
+          "slot": 0,
+          "stage": "LOCAL_SOURCE_FILL"
+        }
+      },
+      {
+        "caller_passed": 1,
+        "caller_total": 2,
+        "fill_holdout_passed": 0,
+        "fill_holdout_total": 1,
+        "local_passed": 1,
+        "local_total": 1
+      },
+      {
+        "caller_passed": 2,
+        "caller_total": 2,
+        "fill_holdout_passed": 1,
+        "fill_holdout_total": 1,
+        "local_passed": 1,
+        "local_total": 1
+      }
+    ],
+    "rejected_attempts": 2,
+    "reported_evaluation_inputs": {
+      "construction_inputs": 0,
+      "duplicate_rows": 0,
+      "other_inputs": 4,
+      "scope": "unique caller root-input tuples compared with consumed construction cases; local-example and model-training exposure are not established by this metric",
+      "unique_inputs": 4
+    },
+    "selected_attempt": 4,
+    "stop_reason": "LOCAL_AND_CALLER_CASES_MATCHED"
+  },
+  "passed": 4,
+  "rejected": 0,
+  "total": 4,
+  "unit": "activity_outputs"
+}

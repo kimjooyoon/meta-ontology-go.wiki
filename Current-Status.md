@@ -58,8 +58,11 @@ macOS Intel·Apple Silicon에서 실행 검사를 통과했으며, 원본 기록
 네 플랫폼 검사와 필수 CI 여섯 항목을 통과했습니다. 원본 검증을 확인한 뒤
 PR 1396을 dev `dc75f59f`에 병합했고, 병합 소스의 네 플랫폼 검사와 배포 적격 검증도
 통과했습니다. [배포 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37841064218)이
-완료되어 위와 같이 공개 설치본을 실행했습니다. 같은 파일 트리의 main 반영은
-[PR 1397](https://github.com/kimjooyoon/meta-ontology-go/pull/1397)에서 진행 중입니다.
+완료되어 위와 같이 공개 설치본을 실행했습니다. 같은 파일 트리의
+[PR 1397](https://github.com/kimjooyoon/meta-ontology-go/pull/1397)도 필수 CI·원본 검증·현재 소스 연결을
+확인한 뒤 main `2cdffde7`에 병합했습니다. 작업장 [PR 39](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/39)도
+동일한 배포 소스로 CI를 통과해 main `558b0158`에 병합했습니다. 공개 설치본과 CI의
+원래 입력·선택된 코드·다섯 회차의 조립 사례·마지막 평가가 일치했습니다.
 [원본 결과와 확인 과정](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0615-candidate-20261009/README.md).
 
 다음 병목도 원래 사례를 보존한 채 재현했습니다. 자체 예제와 홀드아웃은 통과하는
