@@ -1,0 +1,1 @@
+PASS: actual installed release reproduces six frozen construction/replay records and two ordinary source executions, including failures, exact values, original budgets and zero-inference replay/reuse.

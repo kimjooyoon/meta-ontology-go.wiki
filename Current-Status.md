@@ -3,7 +3,17 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 새 개발 소스: 잘못된 빈칸 후보 이후에도 조립 계속하기
+## 공개 0.6.15: 잘못된 빈칸 후보 이후에도 조립 계속하기
+
+[0.6.15 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.15-dev)을
+공개하고 macOS arm64 실행 파일을 설치했습니다. 배포 소스는 `dc75f59f`,
+Go 1.27.1과 decision runtime v0.2.26-experimental을 사용합니다.
+공개 태그·파일 목록·해시·빌드 소스와 설치된 파일을 확인했습니다.
+원래 입력과 기대값으로 새 조립 네 번, 저장 재실행 두 번, 선택된 일반 소스 실행 두 번을
+다시 수행했습니다. 시도 한도 3에서는 부분 결과 1/4, 한도 5에서는 4/4를 보존했습니다.
+혼합 예제는 고정 순서 40번, 모델 순서 5번으로 같은 코드를 골랐습니다.
+모델 판단은 1회 38,167ns였고 저장 재실행에는 새 추론이 없었습니다.
+[설치·실행·재집계 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0615-published-20261009/README.md).
 
 컴파일러 [PR 1394](https://github.com/kimjooyoon/meta-ontology-go/pull/1394)와
 작업장 [PR 38](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/38)에
@@ -13,8 +23,7 @@
 `c38201f2`에 병합했습니다. 같은 파일 트리를 올리는
 [PR 1395](https://github.com/kimjooyoon/meta-ontology-go/pull/1395)도 CI와 원본 검증 기록,
 현재 브랜치 상태를 확인한 뒤 main `cc49903d`에 병합했습니다.
-공개 바이너리 0.6.14에는 아직 포함되지 않은
-개발 소스이며, 실행 안내와 CI에 지원 커밋을 고정했습니다.
+이 기능을 위의 공개 0.6.15 바이너리에 포함했습니다.
 
 후보 다섯 개 중 두 개가 탈락해도 나머지를 조립하고, 탈락 이유를 원래 소스와
 함께 남깁니다. **시도 수·탈락 수·실행한 조합 수**를 따로 셉니다. 각 실행 조합은
@@ -34,7 +43,7 @@ Gooo 피드백 프로그램도 탈락 수를 읽습니다. 이미 확인한 실�
 공개 CI에서도 총 13번의 시도 중 탈락 5개·실행 조합 8개, 동일한 원본 사례와
 최종 값을 확인했습니다. [CI 원본과 확인 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-fill-rejection-20261009/README.md).
 
-## 0.6.15 배포 후보
+## 0.6.15 배포 검증과 남은 실행 오류
 
 [PR 1396](https://github.com/kimjooyoon/meta-ontology-go/pull/1396)에 배포 준비와
 [사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/agent/release-0615-fill-rejection-20261009/docs/releases/0.6.15-dev.md)를
@@ -46,8 +55,11 @@ macOS Intel·Apple Silicon에서 실행 검사를 통과했으며, 원본 기록
 그 후보의 별도 언어 규칙 검사에서는 새 검사용 함수를 자동 분리할 때
 생성되는 보조 함수의 크기 제한에 걸렸습니다. 검사 내용을 단계별 함수로
 나누고 동일한 회귀·동시 실행 검사를 다시 통과했습니다. 수정 소스 `9c5c1e37`도
-네 플랫폼 검사와 언어 규칙 검사를 통과했으며 전체 CI는 진행 중입니다.
-아직 0.6.15 공개 배포·설치는 하지 않았습니다.
+네 플랫폼 검사와 필수 CI 여섯 항목을 통과했습니다. 원본 검증을 확인한 뒤
+PR 1396을 dev `dc75f59f`에 병합했고, 병합 소스의 네 플랫폼 검사와 배포 적격 검증도
+통과했습니다. [배포 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37841064218)이
+완료되어 위와 같이 공개 설치본을 실행했습니다. 같은 파일 트리의 main 반영은
+[PR 1397](https://github.com/kimjooyoon/meta-ontology-go/pull/1397)에서 진행 중입니다.
 [원본 결과와 확인 과정](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0615-candidate-20261009/README.md).
 
 다음 병목도 원래 사례를 보존한 채 재현했습니다. 자체 예제와 홀드아웃은 통과하는
