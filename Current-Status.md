@@ -171,6 +171,10 @@ Git이 텍스트 줄바꿈을 CRLF로 바꾸면서, 실행 파일에 포함된 �
 [네 플랫폼 실행 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37725651466)에서
 Linux amd64, Windows amd64, macOS amd64·arm64의 개별 작업이 모두 통과했습니다.
 각 실행 파일로 나눗셈 8개와 재시도 12개 사례를 조립하고 저장 재실행까지 확인했습니다.
+Windows 작업의 원본 파일을 내려받아 아카이브 해시와 실행 소스를 확인하고,
+조립·재실행이 같은 Go 코드를 선택했으며 새 모델 호출이 0회임을 대조했습니다.
+[관측 요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-windows-20261008/summary.json)과
+[파일 체크섬](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-windows-20261008/SHA256SUMS)을 공개합니다.
 전체 CI와 배포 결과 집계는 진행 중입니다. 0.6.8 공개 배포는 아직 완료하지 않았습니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기

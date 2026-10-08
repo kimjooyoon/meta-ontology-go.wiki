@@ -1,0 +1,46 @@
+{
+  "schema": "gooo/toolchain-release-platform-receipt/v1",
+  "decision": "PASS",
+  "reason": "TOOLCHAIN_RELEASE_PLATFORM_READY",
+  "resolution": "EXACT",
+  "head_sha": "0c6381c0aec541cad47565f5769aeb50f0971be2",
+  "toolchain": "go1.27.1",
+  "platform": {
+    "id": "windows-amd64",
+    "runner": "windows-2025",
+    "goos": "windows",
+    "goarch": "amd64",
+    "archive_format": "zip"
+  },
+  "build": {
+    "vcs_revision": "0c6381c0aec541cad47565f5769aeb50f0971be2",
+    "vcs_modified": false,
+    "trimpath": true,
+    "build_vcs": true,
+    "cgo_enabled": false
+  },
+  "binary": {
+    "name": "gooo.exe",
+    "digest": "sha256:4baf67d608008f2c27c798d0a33bc44a3bd766838750172dbc87d13b742edd4d",
+    "bytes": 24663552,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive": {
+    "name": "gooo-windows-amd64.zip",
+    "digest": "sha256:d40c59f3061110d5eb94028ffe18ba9f22ec5f4eb7ca5fc6cba24dbbed3b8b25",
+    "bytes": 13393702,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive_format": "zip",
+  "smoke": {
+    "schema_version": "gooo-version/v1",
+    "language": "gooo",
+    "version": "0.6.8-dev",
+    "status": "development"
+  },
+  "repository_writes": 0,
+  "mutation_authorities": 0,
+  "receipt_digest": "sha256:d5febb91dece37bb7adb2d806e9d245a2eaca17db31d5730b9ea25eaaa2bd7d1"
+}

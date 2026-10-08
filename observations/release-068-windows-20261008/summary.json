@@ -1,0 +1,59 @@
+{
+  "schema": "gooo/windows-native-repair-observation/v1",
+  "source": "0c6381c0aec541cad47565f5769aeb50f0971be2",
+  "run_id": 37725651466,
+  "event": "pull_request",
+  "job_id": 113143085171,
+  "artifact_id": 11527148464,
+  "artifact_sha256": "675eef0724ee375e7da640209513959bd081ba2190dfc3b0190bd7b60cab12e8",
+  "platform": {
+    "id": "windows-amd64",
+    "runner": "windows-2025",
+    "goos": "windows",
+    "goarch": "amd64",
+    "archive_format": "zip"
+  },
+  "observations": [
+    {
+      "file": "windows-amd64-integer-division-construct.json",
+      "generated_now": true,
+      "finite_passed": 8,
+      "finite_total": 8,
+      "model_calls": 0,
+      "generated_sha256": "sha256:bad40bf5048b80056c45b6f3c14f8b46b1fb9b04f04d00a6425c462b21a6b30c",
+      "runtime_elapsed_ns": 550592600,
+      "peak_rss_bytes": null
+    },
+    {
+      "file": "windows-amd64-integer-division-replay.json",
+      "generated_now": false,
+      "finite_passed": 8,
+      "finite_total": 8,
+      "model_calls": 0,
+      "generated_sha256": "sha256:bad40bf5048b80056c45b6f3c14f8b46b1fb9b04f04d00a6425c462b21a6b30c",
+      "runtime_elapsed_ns": 538574900,
+      "peak_rss_bytes": null
+    },
+    {
+      "file": "windows-amd64-candidate-locals-construct.json",
+      "generated_now": true,
+      "finite_passed": 12,
+      "finite_total": 12,
+      "model_calls": 0,
+      "generated_sha256": "sha256:54397e2943710da73fceae357b9ea27e5940a245b95797ffdebf96fa20214af0",
+      "runtime_elapsed_ns": 544663500,
+      "peak_rss_bytes": null
+    },
+    {
+      "file": "windows-amd64-candidate-locals-replay.json",
+      "generated_now": false,
+      "finite_passed": 12,
+      "finite_total": 12,
+      "model_calls": 0,
+      "generated_sha256": "sha256:54397e2943710da73fceae357b9ea27e5940a245b95797ffdebf96fa20214af0",
+      "runtime_elapsed_ns": 548017100,
+      "peak_rss_bytes": null
+    }
+  ],
+  "scope": "Native Windows candidate binary on a GitHub runner. Fixed candidate order; no model invocation. Finite supplied cases and saved replay. This PR observation is not a published release. Timings are single observations, with no before/after performance claim. Windows peak RSS is unmeasured."
+}
