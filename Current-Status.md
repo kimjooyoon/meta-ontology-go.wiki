@@ -68,6 +68,24 @@ Gooo로 적었고, 자체 모델은 결과 필드 세 개의 허용된 조합을
 [사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/examples/retry-policy)
 · [원본 결과와 측정 범위](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/publication/retry-policy-20261008).
 
+## 후속 소스: 정수 나눗셈과 나머지
+
+재시도 모듈을 만드는 중 본문 생성기가 `/`를 받지 않는 점을 확인했습니다.
+[후속 PR #1364](https://github.com/kimjooyoon/meta-ontology-go/pull/1364)에서 `/`와 `%`를
+본문 생성과 후보 평가에 연결했습니다. 음수의 몫·나머지와 int64 양끝의 결과를 생성된
+Go 프로그램과 대조했고, 상수·실행 입력의 0 분모와 단락 평가도 검사했습니다.
+
+Gooo 예제는 분모가 0이면 유효성 필드와 두 결과 값을 직접 정합니다. 자체 모델을
+연결한 조립에서는 첫 후보가 소스 사례 4/4를 만족했고, 고정 순서는 여덟 후보를
+확인했습니다. 별도 실행은 두 경로 모두 8/8, 저장 재실행도 8/8이며 추가 모델 호출은
+0회입니다. [소스와 실행 방법](https://github.com/kimjooyoon/meta-ontology-go/tree/5e9c16511516ba2898cfa67cb18b6f4d2c0b07de/examples/integer-division),
+[모델 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/integer-division-20261008/model.json),
+[재실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/integer-division-20261008/replay.json)을 공개했습니다.
+
+이 관측의 빌드는 `c203fdd6`이며, 본문 생성기·CLI 전체 race 검사와 추가 오류 검사를
+로컬에서 통과했습니다. PR CI는 진행 중이고, 위의 0.6.7 배포 후보에는 아직 포함하지
+않은 후속 변경입니다. 작은 모델의 기존 연산 분류와 탐색 문법의 후보 집합은 유지합니다.
+
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
 [PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)의 필수 CI 6개와 증빙을 확인하고

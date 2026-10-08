@@ -1,0 +1,10 @@
+{
+  "files": {
+    "build.json": "b3e712ff409ecf9e976bc88846337642bdb7e7522025b819f909702a038f06cf",
+    "fixed.json": "e723b18a21bf425b035a1cef0339564f72b4b2acd61490d01f024c332f84dbef",
+    "model.json": "76b1aa9541f968f3c534d564d43deb1e47bf3df29195299a872e8adc04ea2675",
+    "replay.json": "3eeea95df7cb77362edc0734e8ef1aab5e007f7448b8562054411c62245e1737"
+  },
+  "schema": "gooo/publication-file-hashes/v1",
+  "scope": "All retained files except this manifest"
+}
