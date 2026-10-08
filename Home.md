@@ -24,6 +24,10 @@ Gooo로 적은 정책이 실행 결과를 읽고, 소스에 준비한 다음 탐
 바뀌었고, 별도 평가 세 건도 통과했습니다. 후보를 얼마나 봤는지는 따로 기록합니다.
 [쉽게 보는 흐름과 실행 기록](Gooo-in-a-Flowchart) · [병합·배포 상태](Current-Status).
 
+이후 숫자 계산과 모델의 기록 조립을 연결한 작은 센서 예제도 공개했습니다.
+Gooo가 조립 방법을 바꾸고, 작은 모델이 결과 필드의 조합을 추천합니다. 고정 순서와
+모델 사용, 일찍 멈춘 경우를 [네 조건의 실행 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/18204f5894a68e5133276d6f20feeef701a6b584/publication/calibrated-report-20261008)에 함께 담았습니다.
+
 ### 앞서 반영한 기능: 만든 도구를 이어 고치기
 
 [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)를 개발 소스에 추가했습니다.

@@ -17,6 +17,12 @@ Gooo 정책이 실제 실행 결과를 읽고 소스에 선언한 다음 탐색 
 이 변경은 개발 PR의 CI 단계이며, 아래 0.6.6 배포 파일 이후의 소스입니다.
 [설명과 원본](Gooo-in-a-Flowchart#입력이-늘어났을-때-공통으로-쓸-식-고르기).
 
+이 숫자식에 자체 모델의 레코드 조립을 연결한
+[작업장 PR #16](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/16)도 공개했습니다.
+고정 순서와 모델 사용은 활동 출력 20/20·별도 평가 6/6, 한 라운드 제한과 대안 제거는
+2/20·0/6이었습니다. 로컬 전체 race 검사를 통과했고 PR CI를 진행 중입니다.
+[모델 호출·원본·저장 재실행](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/18204f5894a68e5133276d6f20feeef701a6b584/publication/calibrated-report-20261008).
+
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
 [PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)의 필수 CI 6개와 증빙을 확인하고
