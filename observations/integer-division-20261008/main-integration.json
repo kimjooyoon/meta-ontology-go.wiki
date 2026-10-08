@@ -1,0 +1,18 @@
+{
+  "schema": "gooo/public-integration-observation/v1",
+  "pr": 1366,
+  "merge_commit": "ba47c3a12283d8d0c783215d55427096313343a2",
+  "merged_at": "2026-10-08T03:36:04Z",
+  "source_dev_sha": "3d39dcdefe63e8f90cf9bd3d9ed51668834962d4",
+  "candidate_sha": "caa9f98c2b0d9a5e68f7a7a20eadaed3c747dee8",
+  "tree": "3d22a8fe39a7df5134290ded79360a7fddb55fd4",
+  "ci_run_id": 37721540938,
+  "ci_attempt": 1,
+  "ci_event": "pull_request",
+  "ci_conclusion": "success",
+  "artifact_id": 11526528742,
+  "artifact_archive_sha256": "83979bfb75c32ea42739e307aba003317c23d6b0380539d72175e75f912375db",
+  "proof_bundle_sha256": "e593afa02e2be2515ec7d4513ab5d1783c354c6e4cd3d47afae8157f48534f4b",
+  "promotion_authorization": "PASS",
+  "source_candidate_merged_trees_equal": true
+}
