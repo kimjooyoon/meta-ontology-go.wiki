@@ -51,7 +51,7 @@ func runtimeEqual(a, b any, why string) {
 	same(len(x), 2, why+" two fresh runs")
 	same(len(x), len(y), why+" run count")
 	for i := range x {
-		fields(x[i], y[i], why+" process", "started", "completed", "exit_code", "timed_out", "cancelled", "output_truncated", "stdout_sha256", "stderr_sha256", "diagnostics")
+		fields(x[i], y[i], why+" process", "started", "completed", "exit_code", "timed_out", "canceled", "output_truncated", "stdout_sha256", "stderr_sha256", "diagnostics_bytes")
 	}
 }
 func constructionEqual(r, b map[string]any, why string) {

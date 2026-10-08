@@ -29,3 +29,9 @@ are repeated executions of two source examples.
 [local candidate observations](https://github.com/kimjooyoon/meta-ontology-go/tree/51aa9b33a44c57e25602c3610e07b8b3616f796c/docs/research/release-0616-20261009)
 retain the original local outputs, model run, test logs and exact-number recount.
 No new model was trained for the release.
+
+The independent comparison was then tightened to read the protocol's exact
+`canceled` and `diagnostics_bytes` field names (the first helper used absent
+`cancelled`/`diagnostics` keys). The same retained 20 originals passed again;
+`process-fields-recheck.txt` records that comparison. The platform validators
+already checked the correct fields. Source, cases and raw results are unchanged.

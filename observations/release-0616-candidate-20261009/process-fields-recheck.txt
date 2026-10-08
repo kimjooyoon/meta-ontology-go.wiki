@@ -1,0 +1,1 @@
+PASS: 20 raw records across four native platforms agree with original local candidate source, expectations, exact large integers, fault operands/sites, dependency blocking, independent outputs, partial/complete/replay outcomes, native process completion and zero new inference. These are repeated executions of two examples.
