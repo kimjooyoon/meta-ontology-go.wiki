@@ -62,7 +62,9 @@ Gooo로 적었고, 자체 모델은 결과 필드 세 개의 허용된 조합을
 같은 기대값에 도달했습니다. 저장한 프로그램의 새 모델 호출은 0회입니다. 실제 대기와
 작업 실행, 사용한 횟수의 관리는 이 함수를 부르는 프로그램이 맡습니다.
 
-로컬 전체 race 검사와 vet를 통과했고 PR CI는 후속 확인 중입니다.
+로컬 전체 race 검사와 vet에 이어
+[PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37717049176)도 통과해
+작업장 main `e81fa000`에 병합했습니다. CI에서도 공개한 열두 예제와 저장 재실행을 확인했습니다.
 [사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/examples/retry-policy)
 · [원본 결과와 측정 범위](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/publication/retry-policy-20261008).
 
