@@ -21,6 +21,7 @@
 - [보조 함수 조립과 Gooo 정책](Constructed-Helpers-and-Policies)
 - [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)
 - [전체 실행 결과로 다시 조립하기](Caller-Guided-Construction)
+- [계산 실패로 조립 이어가기](Native-Failure-Feedback)
 - [Gooo로 만드는 생태계 도구](Ecosystem-Workbench)
 - [Gooo로 Gooo 소스 바꾸기](Editing-Gooo-with-Gooo)
 - [Gooo 함수 가져다 쓰기](Standard-Library)
