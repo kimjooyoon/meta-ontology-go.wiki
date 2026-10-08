@@ -84,7 +84,7 @@ flowchart TD
 · [모델·결정론 실행 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5dac004b859d31995eb9b9eae6171f99f045e26e/publication/construction-loop-20261008)
 
 실험은 같은 작은 워크스페이스의 실행 사례 2/4를 4/4로 이어 만든 범위입니다.
-선택지와 기대값을 새로 쓰는 작업은 아직 자동화하지 않았습니다.
+이 경로는 이미 선언한 선택지와 기대값을 사용합니다.
 컴파일러의 `package resume`는 [main에 병합](https://github.com/kimjooyoon/meta-ontology-go/pull/1354)됐습니다.
 실행하려면 main의 `720689a216282ecbb7688750b797eeaea4d44df6` 또는
 위 기록에 표시된 컴파일러 커밋을 빌드합니다.
@@ -94,8 +94,28 @@ flowchart TD
 남은 후보를 더 볼 수 있는지, 소스의 조립 조건을 보완해야 하는지 판단할 수 있습니다.
 [한도 네 가지를 모델·고정 순서로 실행한 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/11c8a29fb285e44259a5317d3a953f9d5280b435/publication/source-budget-20261008)을
 공개했습니다. [도구 변경](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/12)은
-CI를 통과해 main에 병합됐으며, [컴파일러 변경](https://github.com/kimjooyoon/meta-ontology-go/pull/1355)은
-전체 CI를 진행하고 있습니다. 도구의 CI는 해당 컴파일러 소스 커밋을 고정해 실행합니다.
+CI를 통과해 main에 병합됐습니다. [컴파일러 변경](https://github.com/kimjooyoon/meta-ontology-go/pull/1355)은
+dev에 병합됐고, [main 반영](https://github.com/kimjooyoon/meta-ontology-go/pull/1356)의 CI가 진행 중입니다.
+도구의 CI는 해당 컴파일러 소스 커밋을 고정해 실행합니다.
+
+## 진단이 소스 수정으로 이어지는 경우
+
+`workbench refine`는 첫 조립 결과를 보고 Gooo가 시도 한도 확대나 사례 추가를
+제안하면, 지정된 Gooo 정책으로 수정본을 만듭니다. 정책은 실패한 직접 입력을
+조립 사례에 넣고 다음 한도를 고릅니다. 수정한 소스로 다시 실행하고, 그 결과를
+Gooo가 읽어 다음 행동을 갱신합니다. 원본과 각 수정본은 함께 보관합니다.
+
+[공개 실행](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/4f9d553cc44cbcd396bb96be414a7026724a9556/publication/source-refinement-20261008)에서는
+고정 순서와 자체 소형 모델 모두 피드백 결과를 6/14에서 14/14로 이어 만들었습니다.
+소스 선택 후에 따로 실행한 평가도 6/6을 맞혔습니다. 반면 시도 한도를 2로 제한한
+실행은 6/14와 4/6에 머물렀고, 남은 결과를 `PROGRESS`로 보관했습니다.
+한 번 명령을 시작한 뒤 중간에 추가 입력 없이 진행한 작은 예제입니다.
+
+[명령과 정책 설명](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/4f9d553cc44cbcd396bb96be414a7026724a9556/examples/source-refinement)
+· [CI를 통과한 도구 변경](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/13)
+
+이때의 피드백은 수정 방향에 영향을 주는 관측입니다. 일곱 피드백 입력과 별도로
+둔 세 평가 입력의 결과를 구분해 기록하며, 모델 학습 자료와의 중복 여부는 미확인입니다.
 
 후보 탐색과 자동 수정은 여러 개발 도구와 프로그램 합성 연구에서도 다룹니다.
 Gooo에서는 선택지, 판단 규칙, 실행 기록을 `.gooo` 소스와 연결해
