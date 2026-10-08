@@ -77,12 +77,15 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)로 개발 브랜치에 병합했습니다.
 호출 결과를 이용한 탐색, 의존 관계에 따른 부품 재검사, 모순된 요구의 부분 결과와
 저장 재실행을 확인했습니다. 필수 CI를 통과했고 0.6.12 후보의 네 플랫폼 검사도
-완료했습니다. 공개 배포는 PR 1385에서 준비합니다.
+완료했습니다. PR 1385도 병합했고 0.6.12를 공개·설치했습니다.
 
 두 함수가 함께 바뀌어야 통과하는 경우와 중첩 함수도 검사했습니다. 자체 모델을
 붙인 한 프로그램에서는 모델 순서 한 번, 고정 순서 여덟 번으로 같은 코드에 도달했습니다.
 해결에 사용한 입력과 이후 평가 입력의 겹침을 기록하고, 적은 한도에서의 실패도 남겼습니다.
 [사용법과 관측 범위](Caller-Guided-Construction)에 원본을 연결했습니다.
+이제 생태계 작업장의 `construct` 명령이 Gooo 규칙으로 다음 시도 한도를 계산하고
+상한 안에서 자동 재실행합니다. 처음 부품을 고른 기록, 전체 조합의 시도,
+후속 평가를 따로 읽습니다. 공개 바이너리와 기존 자체 모델로 이 흐름을 직접 사용했습니다.
 다음에는 패키지를 가로지르는 조립과 Gooo 정책으로 조합을 고르는 범위를 이어갑니다.
 
 다른 남은 범위도 구분합니다. 후보를 검사하는 동안 중첩 호출에 전달했던 인자 이력은
@@ -129,8 +132,9 @@ graph model have executable public observations. PR 1384 implements bounded
 caller-guided construction after a helper satisfies insufficient local examples.
 Local and caller observations remain separate; dependent local examples are
 rechecked as earlier choices change. The feature passed canonical CI and merged
-into dev; its 0.6.12 candidate passed four native platforms. Release preparation
-continues in PR 1385.
+into dev; version 0.6.12 passed four native platforms and was published and
+installed. The workbench now executes a Gooo policy that proposes the next
+whole-program budget, then dispatches fresh construction within explicit limits.
 Cases consumed as construction feedback remain
 distinct from subsequent evaluation. Grow language features and training data
 from such concrete failures and independent use.

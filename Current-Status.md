@@ -5,6 +5,19 @@
 
 ## 전체 실행 결과로 함수 조합 다시 고르기
 
+[0.6.12 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.12-dev)을
+공개하고 macOS arm64 파일을 확인해 설치했습니다. 배포 소스는 `4a0cfdd8`이며,
+Go 1.27.1과 decision runtime v0.2.26-experimental을 사용합니다.
+[배포·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0612-published-20261008/README.md).
+
+생태계 작업장의 [PR 30](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/30)도
+CI 후 병합했습니다. `workbench construct`는 부품·호출부·별도 평가를 구분하고,
+Gooo 규칙이 계산한 다음 시도 한도로 자동 재실행합니다. 기존 자체 모델과 공개
+실행 파일을 직접 연결했습니다. 한 기존 예제에서 고정 순서는 네 회차·15번의
+프로그램 시도, 모델 순서는 한 회차·한 번의 시도를 사용했습니다. 최종 소스와
+일곱 실제 출력이 같고 저장 재실행의 새 추론은 0회였습니다.
+[실행·CI·재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/joint-loop-20261008/README.md).
+
 [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)의 `body-construct`를
 필수 CI 여섯 개와 원본 검증 기록을 확인한 뒤 dev `fe5fbab2`에 병합했습니다.
 검사한 소스와 병합 결과의 파일 트리가 같습니다.
@@ -16,7 +29,7 @@
 소스와 입력을 먼저 고정한 한 프로그램에서 기존 자체 모델은 한 번, 고정 순서는
 여덟 번의 전체 조립으로 같은 코드를 골랐습니다. 일곱 실행 사례의 실제 값이 같고
 저장 재실행의 새 추론은 0회였습니다. 조립에 쓴 입력과 겹치는 사례를 따로 표시했습니다.
-[설명·범위·원본](Caller-Guided-Construction). 공개 0.6.11 파일에는 아직 포함되지 않았습니다.
+[설명·범위·원본](Caller-Guided-Construction). 이 기능은 공개 0.6.12 파일에 포함됩니다.
 
 이 기능을 묶은 0.6.12 후보도 공개 브랜치에 올렸습니다. 로컬 macOS arm64 후보에서
 배포 실행 검사와 두 번의 빌드·압축 결과 일치를 확인했습니다. 새 조립 명령의 실패→성공,
@@ -26,8 +39,10 @@
 0.6.12 후보의 네 플랫폼 검사도 통과했습니다. 내려받은 원본의 해시를 확인하고,
 실행·재실행 기록 여덟 개의 실제 값, 조립 이력, 선택한 코드가 로컬 후보와 같은지
 대조했습니다. [플랫폼별 원본과 비교](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0612-candidate-platforms-20261008/README.md).
-배포 준비 [PR 1385](https://github.com/kimjooyoon/meta-ontology-go/pull/1385)의 CI를 진행 중이며,
-병합 후 배포 검사와 공개·설치는 후속 단계입니다.
+배포 준비 [PR 1385](https://github.com/kimjooyoon/meta-ontology-go/pull/1385)는 CI와 원본
+검증 기록을 확인해 dev `4a0cfdd8`에 병합했습니다. 병합 후 네 플랫폼 검사와 공개
+작업을 통과했고 설치도 완료했습니다. 기본 브랜치 반영은
+[PR 1386](https://github.com/kimjooyoon/meta-ontology-go/pull/1386)에서 검사 중입니다.
 
 ## 패키지 설정에서 반복 항목 줄이기
 

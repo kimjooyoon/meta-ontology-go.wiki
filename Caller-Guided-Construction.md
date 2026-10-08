@@ -1,12 +1,13 @@
 # 부품은 맞는데 전체가 틀릴 때
 
 업데이트: 2026-10-08 KST. [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)를
-필수 CI 확인 후 개발 브랜치에 병합했습니다. 아직 공개 0.6.11 실행 파일에는 들어 있지 않습니다.
+필수 CI 확인 후 개발 브랜치에 병합했고, 공개 0.6.12 실행 파일에 포함했습니다.
 
 [0.6.12 후보 사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/releases/0.6.12-dev.md)과
 [로컬 배포 회귀 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/research/release-0612-20261008)도
 공개했습니다. 네 플랫폼 후보에서 새 명령을 실행·재실행했고 실제 값이 같았습니다.
-배포 준비 PR 1385와 공개·설치 상태는 [현재 상태](Current-Status)에서 구분해 기록합니다.
+배포 준비 PR 1385도 병합했고 공개 파일을 설치해 다시 사용했습니다.
+기본 브랜치 반영 상태는 [현재 상태](Current-Status)에 기록합니다.
 
 함수 하나의 예제가 너무 적으면 서로 다른 구현이 같은 점수를 받을 수 있습니다.
 예를 들어 `0을 넣으면 0`이라는 조건은 `그대로 반환`과 `두 배로 반환`이 모두 맞힙니다.
@@ -58,7 +59,7 @@ flowchart TD
 
 ## 직접 실행하기
 
-현재 개발 소스에서 실행합니다. `--construction-cases`는 조립에 사용하는 입력,
+공개 0.6.12 또는 해당 개발 소스에서 실행합니다. `--construction-cases`는 조립에 사용하는 입력,
 `--cases`는 선택 뒤에 실행할 입력입니다. 두 집합에 겹치는 입력이 있으면 결과에 표시합니다.
 
 ```sh
@@ -76,6 +77,19 @@ go run ./cmd/gooo body-construct \
 현재 범위는 한 구성 안의 레코드 선택 본문 최대 16개와 전체 조립 최대 64회입니다.
 패키지를 가로지르는 동시 조립, source-fill·IR 탐색과의 연결, 여러 함수의 조합을
 고르는 Gooo 정책은 다음 확장 범위입니다.
+
+## 다음 시도를 Gooo가 정하도록 연결하기
+
+생태계 작업장에 `workbench construct`를 추가했습니다.
+부품 검사·전체 호출 검사·별도 평가를 읽고, Gooo 코드가 다음 행동과 시도 한도를
+계산합니다. 후보가 남으면 한도를 늘려 자동으로 다시 조립합니다. 한도 확대는
+처음부터 실행하므로, 1·2·4·8회 한도를 사용한 기록은 총 15번의 프로그램 시도로 셉니다.
+
+같은 예제에 자체 모델을 붙이면 한 회차·한 번의 조립으로 일곱 평가 출력을
+맞혔습니다. 로컬 후보, CI, 공개 실행 파일에서 같은 최종 Gooo 코드가 나왔습니다.
+아직 선택지나 기대값을 자동 수정하지는 않으며, 그런 조치가 필요하면 이유를 남깁니다.
+[소스와 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ce4cd166e886cfd0bd3c8f8557709ba18d5639f2)
+· [실제 실행과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/joint-loop-20261008/README.md).
 
 [소스와 사용법](https://github.com/kimjooyoon/meta-ontology-go/tree/16bdd4cc5b9eb958d190eaec88067e5ab5c44ab1/examples/caller-guided-construction)
 · [고정 계획·원본 결과·Go 재집계](https://github.com/kimjooyoon/meta-ontology-go/tree/16bdd4cc5b9eb958d190eaec88067e5ab5c44ab1/docs/research/caller-guided-construction-20261008)

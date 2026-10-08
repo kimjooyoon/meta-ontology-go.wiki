@@ -1,0 +1,7 @@
+local-fixed: rounds=4 program_attempts=15 final_outputs=7/7 initial_predictions=0 predict_ns=0 construction_command_ns=8139862125
+local-model: rounds=1 program_attempts=1 final_outputs=7/7 initial_predictions=1 predict_ns=28709 construction_command_ns=663178666
+ci-fixed: rounds=4 program_attempts=15 final_outputs=7/7 initial_predictions=0 predict_ns=0 construction_command_ns=2455766637
+ci-model: rounds=1 program_attempts=1 final_outputs=7/7 initial_predictions=1 predict_ns=39590 construction_command_ns=266235341
+published-fixed: rounds=4 program_attempts=15 final_outputs=7/7 initial_predictions=0 predict_ns=0 construction_command_ns=7951807208
+published-model: rounds=1 program_attempts=1 final_outputs=7/7 initial_predictions=1 predict_ns=25084 construction_command_ns=664593541
+selected Gooo source: identical across all six recorded loops
