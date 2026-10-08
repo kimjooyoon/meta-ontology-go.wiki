@@ -140,7 +140,9 @@ main `ba47c3a1`에 병합했습니다. 검사받은 dev 소스와 main의 파일
 이를 실제 사례 점수를 확인하도록 고치고, 타입 오류와 실제 0점을 구분하는 별도 검사를
 추가했습니다. [수정 소스 `24e5e96f`의 전체 CI와 검증 기록](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37723386663)은
 통과했고, 별도 장기 호환성 실험도 성공했습니다.
-[main 반영 #1368](https://github.com/kimjooyoon/meta-ontology-go/pull/1368)은 별도 검사를 진행합니다.
+[main 반영 #1368](https://github.com/kimjooyoon/meta-ontology-go/pull/1368)도
+[별도 CI와 원본 검증 파일](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37725045275)을 확인한 뒤
+main `0e56479b`에 병합했습니다. main과 검사받은 dev의 파일 트리는 같습니다.
 
 자체 모델로 재시도 정책을 조립한 로컬 실행은 첫 후보에서 조립 사례 5/5와 필드 15/15를
 만족했습니다. 고정 순서는 여덟 후보를 확인했습니다. 별도 실행은 두 방식 모두 12/12,
@@ -183,8 +185,9 @@ CI와 같은 Git 작업 경로 설정을 넣어 실패를 재현했습니다. �
 바깥 저장소 설정을 물려받지 않도록 고치고, 바깥 Git 경로가 바뀌지 않는지도 검사합니다.
 관련 네 패키지의 로컬 race 검사와 vet는 통과했습니다.
 [최신 수정 `f9c1adc0`](https://github.com/kimjooyoon/meta-ontology-go/commit/f9c1adc033af7f50ac16676f01a0991219595f53)의
-[전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701718)와
-[네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701442)를 진행합니다.
+[네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701442)도 최종
+배포 준비 판정까지 통과했습니다. [전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701718)의
+일반 검사는 통과했고 동시 실행과 소스 변환 검사는 진행 중입니다.
 병합한 소스의 배포 검사를 거쳐 0.6.8을 공개할 예정입니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기

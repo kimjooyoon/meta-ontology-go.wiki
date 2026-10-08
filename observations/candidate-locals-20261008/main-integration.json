@@ -1,0 +1,22 @@
+{
+  "schema": "gooo/public-integration-observation/v1",
+  "pr": 1368,
+  "merge_commit": "0e56479bee3664fd32bd1b5764112b12a8cc8ccf",
+  "merged_at": "2026-10-08T04:26:42Z",
+  "candidate_sha": "65dda8eff316fdb7997bcbf7619760b4d681b8f6",
+  "source_dev_sha": "459696c4eaaea6ae31823a88546ec3459a2cb11f",
+  "base_main_sha": "ba47c3a12283d8d0c783215d55427096313343a2",
+  "tree": "29f867cfcc3fe8c9b16d857ff740364014873fd3",
+  "ci_run_id": 37725045275,
+  "ci_attempt": 1,
+  "ci_event": "pull_request",
+  "ci_conclusion": "success",
+  "artifact_id": 11528362294,
+  "artifact_archive_sha256": "05cd5589214f27d4aec787f629a9922a3d9b0c9dfb0786218a0415b6d56a0a67",
+  "proof_bundle_sha256": "a51b54dd8e82488e660819557c1854904352787f8cbb41ec29e7ce2dd6dc3ec4",
+  "proof_verification": "PASS",
+  "promotion_authorization": "PASS",
+  "source_candidate_and_merged_trees_equal": true,
+  "live_pr_merge_state_before_merge": "CLEAN",
+  "scope": "Source integration of candidate-local support. Published 0.6.7 assets remain unchanged; 0.6.8 publication is a separate operation."
+}

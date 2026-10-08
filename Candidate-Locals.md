@@ -53,7 +53,10 @@
 예상하던 관측 테스트 하나가 실패했습니다. 수정본 `24e5e96f`는 유효한 후보의 사례 점수를
 확인하고, 타입 오류와 실제 0점을 구분하는 검사를 유지합니다. 관련 실행·본문 생성 race
 검사와 [수정본 전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37723386663)를 통과해
-dev `459696c4`에 병합했습니다. [main 반영 #1368](https://github.com/kimjooyoon/meta-ontology-go/pull/1368)은 진행 중입니다.
+dev `459696c4`에 병합했습니다. [main 반영 #1368](https://github.com/kimjooyoon/meta-ontology-go/pull/1368)도
+[필수 검사와 원본 검증 파일](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37725045275)을 확인해
+main `0e56479b`에 병합했습니다. main과 검사받은 dev의 파일 트리는 같습니다.
+[병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/candidate-locals-20261008/main-integration.json).
 
 이전 컴파일러에서 사용하지 않는 변수를 오류로 기록한 이력은 새 컴파일러에서 결과가
 달라질 수 있습니다. 과거 기록을 재현할 때는 당시 컴파일러를 사용하고, 새 소스의 조립은
