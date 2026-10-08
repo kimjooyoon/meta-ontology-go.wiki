@@ -1,0 +1,6 @@
+true
+true
+PASS exact public compiler identity, all five original/selected sources and unchanged construction cases, all native traces/fault operands, own-model selected source and final semantic counts. Raw result digests retain their separate process/timing observations.
+true
+true
+PASS original CI artifact, normal expected-head merge and identical tested tree

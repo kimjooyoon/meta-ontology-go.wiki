@@ -9,6 +9,13 @@
 
 ## 현재 연결과 재사용
 
+[PR 41](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/41)에서
+공개 0.6.16 소스 `146a5085`를 CI에 고정하고 설치·실행 안내를 갱신했습니다.
+공개 설치본의 전체 race·vet 검사와 두 자동 피드백 예제를 다시 실행했습니다.
+8개 회차의 원래 사례·선택 코드·실패 값이 이전 기록과 같았고, 공개 CI의 원본도
+확인한 뒤 main `29d174aa`에 병합했습니다.
+[현재 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/29d174aa63c3e378a15b22d8c2eea18d86b8f06a/docs/usage.ko.md).
+
 [PR 40](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/40)은 실제 계산 실패와
 의존 활동의 중단을 읽습니다. Gooo 규칙이 실패한 입력과 원래 기대값을 다음 조립에
 넣고 다시 시도합니다. 세 회차·네 번 시도 뒤 별도 입력 3/3을 맞힌 예제와,

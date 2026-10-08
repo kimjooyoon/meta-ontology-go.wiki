@@ -16,7 +16,7 @@ Gooo 선언·실행 기록·작은 자체 모델의 역할을 같은 예제로 �
 
 여러 빈칸을 함께 조립하고 결과를 재사용하려면
 [0.6.16 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.16-dev/docs/releases/0.6.16-dev.md)를
-사용합니다. [생태계 도구의 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/usage.ko.md)는
+사용합니다. [생태계 도구의 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/29d174aa63c3e378a15b22d8c2eea18d86b8f06a/docs/usage.ko.md)는
 실행 파일을 지정해 Gooo 피드백 규칙과 자체 모델로 조립을 반복하는 명령을 제공합니다.
 아래 과거 예제들은 당시 고정 소스와 관측을 유지합니다.
 

@@ -23,7 +23,12 @@ Go 1.27.1과 decision runtime v0.2.26-experimental을 사용합니다.
 [배포·설치·실제 출력·독립 재집계 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0616-published-20261009/README.md).
 
 배포 소스의 main 반영 [PR 1401](https://github.com/kimjooyoon/meta-ontology-go/pull/1401)은
-검증 중이며 작업장의 버전 연결도 갱신하고 있습니다.
+검증 중입니다. 작업장 [PR 41](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/41)은
+같은 공개 소스로 CI를 통과했고 원본 결과를 대조한 뒤 main `29d174aa`에 병합했습니다.
+실제 설치본의 로컬 전체 race·vet 검사와 다섯 회차·14번 및 세 회차·네 번의
+피드백 결과도 확인했습니다. 원래 사례·선택 코드·계산 실패가 이전 기록과 같습니다.
+작업장 병합 후 CI는 진행 중입니다.
+[작업장 CI 원본과 병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0616-published-20261009/workbench-ci/README.md).
 
 ## 0.6.16 구현과 배포 전 관측
 
