@@ -4,7 +4,7 @@
 
 ## 지금 시작하기
 
-[0.6.9 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.9-dev)은
+[0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 `gooo init --template diagnostic`과 저장한 조립 이어가기가 포함되어 있습니다.
 생성한 프로그램의 실제 실행에는 Go 1.27.1이 필요합니다.
@@ -18,7 +18,8 @@ Gooo 선언·실행 기록·작은 자체 모델의 역할을 같은 예제로 �
 조립 완료까지 각각 후보 네 개를 확인했습니다. 저장한 프로그램에 새 입력 세 건을
 넣을 때 새 추론은 0회였습니다.
 [후보 실행 파일과 생성 프로젝트·원본 결과](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-starter-20261008/README.md).
-이 관측의 실행 파일은 로컬 후보이며, 공개 완료 여부는 위 현재 상태에서 확인합니다.
+이 진단 관측은 로컬 후보로 수행했습니다. 이후 0.6.10 공개·설치를 완료했고,
+공개 실행 파일로 소스 수정 도구를 확인한 기록은 위 현재 상태에서 읽을 수 있습니다.
 
 [공개 실행 파일의 관측](Constructed-Helpers-and-Policies)에서는 완전한 출력과
 일부만 맞힌 결과를 함께 읽습니다. [발전 방향](Growing-Gooo-Through-Useful-Tools)은

@@ -1,0 +1,1 @@
+PASS: public nine-asset prerelease; exact annotated source; seven manifest payloads; eight checksum entries; six downloaded files matched their public digests and sizes. Other three platform archives checked by metadata only in this local observation.

@@ -3,7 +3,21 @@
 최근 상태 확인: **2026-10-08 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 0.6.10 개발판 준비
+## 0.6.10 개발판 공개와 설치
+
+[0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)을
+공개하고 macOS arm64 실행 파일을 로컬 `gooo`로 설치했습니다. 소스는 `eb0dc470`입니다.
+병합 소스의 네 플랫폼 검사와 공개 작업을 통과했고, 내려받은 실행 파일의 해시·
+Go 1.27.1·SDK v0.2.26·깨끗한 소스 출처를 확인했습니다.
+
+설치한 공개 파일로 소스 수정 실험을 다시 실행했습니다. 모델은 네 후보,
+고정 순서는 여덟 후보에서 완성됐고 두 결과의 542개 입력과 저장 재실행이
+모두 맞았습니다. 반환된 Gooo 함수를 컴파일해 세 입력의 두 배 값도 확인했습니다.
+기존 프로그램의 배포 회귀 검사이며 새 일반화 실험으로 세지 않습니다.
+[공개 파일·설치·실제 수정 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-published-20261008/README.md).
+기본 브랜치 반영 PR 1380은 별도의 CI를 진행 중입니다.
+
+### 공개 전 후보 확인
 
 [배포 준비 PR 1379](https://github.com/kimjooyoon/meta-ontology-go/pull/1379)에서 패키지
 문자열 연산 수정을 새 버전에 묶고 있습니다. 네 플랫폼의 배포 검사가 실제 입력
@@ -19,7 +33,7 @@
 검사한 소스와 병합 결과의 파일 트리가 같습니다. 병합된 소스로 배포 검사를 다시
 실행하고, [기본 브랜치 반영 PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)을
 진행합니다. [병합 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-integration-20261008/README.md).
-공개 배포와 설치는 아직 완료하지 않았으며 설치 파일은 0.6.9-dev입니다.
+이후 위의 공개 배포와 설치를 완료했습니다.
 
 ## Gooo 소스 수정 도구와 새 프로그램 관측
 

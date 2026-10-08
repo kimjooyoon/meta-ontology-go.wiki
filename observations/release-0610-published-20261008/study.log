@@ -1,0 +1,8 @@
+deterministic budget=1 native=321/542 fields=963/1626 replay=321/542
+deterministic budget=2 native=321/542 fields=1184/1626 replay=321/542
+deterministic budget=4 native=321/542 fields=1405/1626 replay=321/542
+deterministic budget=8 native=542/542 fields=1626/1626 replay=542/542
+model budget=1 native=321/542 fields=963/1626 replay=321/542
+model budget=2 native=321/542 fields=963/1626 replay=321/542
+model budget=4 native=542/542 fields=1626/1626 replay=542/542
+model budget=8 native=542/542 fields=1626/1626 replay=542/542

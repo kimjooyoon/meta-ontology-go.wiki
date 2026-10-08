@@ -15,14 +15,14 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 
 ## 지금 어디까지 왔나
 
-[0.6.9 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.9-dev)을
+[0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)을
 공개했습니다. 정수 계산·재시도 판단·문자열 처리와 자체 모델의 후보 추천을
 실행하고, 저장한 조립을 새 모델 호출 없이 재사용합니다.
 
-현재 [0.6.10 배포 준비](https://github.com/kimjooyoon/meta-ontology-go/pull/1379)를 진행합니다.
-패키지에서 문자열 길이를 계산하는 경로를 고쳤고, 네 플랫폼의 실제 실행 검사와
-전체 필수 CI를 통과해 개발 브랜치에 병합했습니다. 공개 절차는 진행 중입니다. 원래 0.6.9 실행 파일로
-새 소스 수정 도구를 쓰려면 이 수정이 필요합니다.
+패키지에서 문자열 길이를 계산하는 경로를 고쳐 소스 수정 도구를 배포 파일로
+실행할 수 있게 했습니다. 네 플랫폼의 실제 실행 검사와 전체 필수 CI를 통과했고,
+공개된 macOS 실행 파일을 설치해 Gooo 소스 수정과 재실행을 확인했습니다.
+기본 브랜치 반영은 [PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)에서 진행합니다.
 [버전·설치·지원 범위와 원본 기록](Current-Status)에서 완료 여부를 확인할 수 있습니다.
 
 ## Gooo로 무엇을 만들고 있나
