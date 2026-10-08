@@ -20,7 +20,7 @@ expected-head squash merge. Main became
 `29d174aa63c3e378a15b22d8c2eea18d86b8f06a` at 2026-10-08T22:40:44Z; its tree
 matches the tested head. Local main was fast-forwarded to that merge.
 Postmerge [CI 37854972955](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37854972955)
-is running at this observation; its snapshot is retained separately.
+also passed at the exact merged main revision; its snapshot is retained separately.
 
 [Local installed-binary tests, eight feedback rounds and original comparisons](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/29d174aa63c3e378a15b22d8c2eea18d86b8f06a/publication/release-0616-20261009)
 remain in the workbench repository. The unchanged model's direct public-release

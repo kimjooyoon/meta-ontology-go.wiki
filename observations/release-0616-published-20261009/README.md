@@ -68,3 +68,12 @@ current language-fault scope. Original process errors, timeouts and cancellation
 retain their error path. General accuracy is a separate question from these
 preserved finite outcomes. Main promotion and workbench integration status are
 tracked on the wiki's Current Status page.
+
+## Completed integration
+
+Compiler PR 1401 subsequently merged the exact released source tree to main
+`94677148568eec045b9283c754e43733fc071157` after the six canonical checks and
+original PASS promotion proof. Details are in `main-promotion/`.
+Workbench PR 41 merged as `29d174aa63c3e378a15b22d8c2eea18d86b8f06a` after its
+original CI outputs matched the installed-release runs. Its postmerge CI also
+passed. Details are in `workbench-ci/`. Current guides use public 0.6.16.
