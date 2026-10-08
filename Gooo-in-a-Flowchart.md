@@ -96,7 +96,7 @@ flowchart TD
 공개했습니다. [도구 변경](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/12)은
 CI를 통과해 main에 병합됐습니다. [컴파일러 변경](https://github.com/kimjooyoon/meta-ontology-go/pull/1355)은
 dev에 병합됐고, [main 반영](https://github.com/kimjooyoon/meta-ontology-go/pull/1356)도 CI 검증 후 완료됐습니다.
-main 커밋은 `cbb24d119f8a8ce5fa291e3ab8c27904ec425006`입니다.
+당시 main 커밋은 `cbb24d119f8a8ce5fa291e3ab8c27904ec425006`입니다.
 도구의 CI는 해당 컴파일러 소스 커밋을 고정해 실행합니다.
 
 ## 진단이 소스 수정으로 이어지는 경우
@@ -140,7 +140,9 @@ Gooo가 읽어 다음 행동을 갱신합니다. 원본과 각 수정본은 함�
 CI를 통과해 dev에 병합됐고,
 [실험 도구 변경](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/14)도
 CI를 통과해 main에 병합됐습니다.
-[컴파일러 main 반영](https://github.com/kimjooyoon/meta-ontology-go/pull/1358)은 별도 CI가 진행 중입니다.
+[컴파일러 main 반영](https://github.com/kimjooyoon/meta-ontology-go/pull/1358)도
+CI와 해당 소스의 검증 기록을 확인한 뒤 완료했습니다.
+반영된 커밋은 `16d221d81a89fdb665d7a5a81f05d7d5b74bf1ee`입니다.
 
 ## 다음 조립 방법을 소스에 적어두기
 
