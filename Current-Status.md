@@ -175,8 +175,16 @@ Windows 작업의 원본 파일을 내려받아 아카이브 해시와 실행 �
 조립·재실행이 같은 Go 코드를 선택했으며 새 모델 호출이 0회임을 대조했습니다.
 [관측 요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-windows-20261008/summary.json)과
 [파일 체크섬](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-windows-20261008/SHA256SUMS)을 공개합니다.
-배포 준비의 최종 기록도 `EVIDENCE_CLOSED / EXACT`로 확인했습니다. 네 플랫폼의
-검증 기록과 배포 절차 사례 26/26을 집계한 결과입니다. 전체 코드 CI는 진행 중이며,
+이 후보의 배포 준비 최종 기록도 `EVIDENCE_CLOSED / EXACT`로 확인했습니다.
+네 플랫폼의 검증 기록과 배포 절차 사례 26/26을 집계한 결과입니다.
+
+이후 전체 코드 CI의 변환된 소스 검사에서 실패가 발생했습니다. 새 체크아웃 검사에
+CI와 같은 Git 작업 경로 설정을 넣어 실패를 재현했습니다. 임시 저장소의 Git 명령이
+바깥 저장소 설정을 물려받지 않도록 고치고, 바깥 Git 경로가 바뀌지 않는지도 검사합니다.
+관련 네 패키지의 로컬 race 검사와 vet는 통과했습니다.
+[최신 수정 `f9c1adc0`](https://github.com/kimjooyoon/meta-ontology-go/commit/f9c1adc033af7f50ac16676f01a0991219595f53)의
+[전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701718)와
+[네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701442)를 진행합니다.
 병합한 소스의 배포 검사를 거쳐 0.6.8을 공개할 예정입니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
