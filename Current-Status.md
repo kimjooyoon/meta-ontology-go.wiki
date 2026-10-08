@@ -187,8 +187,15 @@ CI와 같은 Git 작업 경로 설정을 넣어 실패를 재현했습니다. �
 [최신 수정 `f9c1adc0`](https://github.com/kimjooyoon/meta-ontology-go/commit/f9c1adc033af7f50ac16676f01a0991219595f53)의
 [네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701442)도 최종
 배포 준비 판정까지 통과했습니다. [전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37726701718)의
-일반 검사는 통과했고 동시 실행과 소스 변환 검사는 진행 중입니다.
-병합한 소스의 배포 검사를 거쳐 0.6.8을 공개할 예정입니다.
+필수 검사 여섯 개와 원본 검증 기록도 모두 통과해 dev `86b182da`에 병합했습니다.
+다운로드한 검증 파일의 해시와 소스·CI 실행·PR 연결을 확인했고, 병합된 파일 트리는
+검사받은 `f9c1adc0`의 트리와 같습니다.
+[병합 기록과 검증 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-integration-20261008/dev.json).
+
+병합된 소스의 [네 플랫폼 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37728471461)를
+진행 중입니다. 이를 통과한 뒤 0.6.8 파일을 공개하고 실제 배포본으로 예제를 다시 실행합니다.
+같은 파일 트리의 [main 반영 PR #1370](https://github.com/kimjooyoon/meta-ontology-go/pull/1370)도
+열었습니다. main 반영은 별도 CI와 현재 dev·main의 연결을 확인한 뒤 진행합니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 

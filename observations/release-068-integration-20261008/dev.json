@@ -1,0 +1,23 @@
+{
+  "schema": "gooo/release-source-integration/v1",
+  "release": "0.6.8-dev",
+  "repository": "kimjooyoon/meta-ontology-go",
+  "pr": 1369,
+  "tested_head": "f9c1adc033af7f50ac16676f01a0991219595f53",
+  "tested_base": "459696c4eaaea6ae31823a88546ec3459a2cb11f",
+  "merged_dev": "86b182da4543efa24ea5bcb504e7b13ea1449c39",
+  "merged_at": "2026-10-08T04:38:41Z",
+  "tested_and_merged_tree": "ca005737a910327e5860e933fbbf56a1919bfb22",
+  "tree_equal": true,
+  "ci_run": 37726701718,
+  "ci_attempt": 1,
+  "ci_event": "pull_request",
+  "canonical_jobs_passed": 6,
+  "proof_artifact": 11529180559,
+  "proof_archive_sha256": "2aea98fc5e75cd3f3962879245e87458811fadcaac07a69a10716029b4ad1a90",
+  "proof_bundle_sha256": "663e554e5d4e9151abc921e20c2b972ab4d836c83ea90ad09912296b3a228c91",
+  "proof_and_provenance_verifier_exit": 0,
+  "pr_readiness_run": 37726701442,
+  "push_readiness_run": 37728471461,
+  "scope": "Verified development integration. Push readiness, publication and main promotion require their own later observations."
+}
