@@ -1,7 +1,9 @@
 # 보조 함수에서 계산한 값까지 따라가기
 
 2026-10-08. [PR #1373](https://github.com/kimjooyoon/meta-ontology-go/pull/1373)의 개발 관측입니다.
-소스는 `246fdf5b`이며, CI 검사는 진행 중입니다.
+아래 원본 관측의 소스는 `246fdf5b`입니다. 이후 CI에서 요구한 문자열 조립 방식으로
+수정한 `2a47da0e`의 [후속 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37735639126)가
+진행 중입니다. 코드 정리 검사는 통과했으며, 아래 관측 파일은 당시 소스로 보존합니다.
 
 파일 이름을 다루는 Gooo 함수들을 만들고 보니, 실행과 모델용 분석 사이에 빈틈이 있었습니다.
 `StripSuffix`를 실행하면 확장자를 뺀 이름이 나오지만, 값의 출처를 분석하는 쪽은
@@ -39,6 +41,23 @@
 위 최대치는 같은 배열에 붙은 정답들이 얼마나 함께 만족될 수 있는지 센 값입니다.
 한 프로그램의 후보 배치에 관한 결과이고, 모델 정답률을 측정한 수치는 아닙니다.
 v2 모델을 새로 학습하지 않았습니다.
+
+## 이 결과를 Gooo 도구가 읽기
+
+작업장의 [PR #22](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/22)에
+출처 입력을 받는 `feature-audit` 명령을 추가했습니다. Go가 실제 특징 배열을 묶고,
+Gooo로 작성한 평가 함수가 그 결과를 읽어 다음 작업을 정합니다.
+두 입력 형식 모두 `preserve-distinguishing-source-facts`를 반환했습니다.
+다음 학습에 앞서, 사라지는 소스의 구분부터 보존하라는 뜻입니다.
+
+로컬 전체 동시 실행 검사와 정적 검사를 통과했고, 새 [CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37736273971)는
+같은 명령의 결과와 재실행 기록도 보관하도록 실행 중입니다.
+기존 v1 모델은 여덟 번 판단해 제공된 선택을 1/8 만족했습니다.
+v2 검사는 모델 호출 없이 진행했습니다. 입력에서 구별되는 경우가 늘어난 것과
+실제 모델의 판단이 좋아진 것은 각각 측정합니다.
+
+[명령과 입력 형식](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/f3f081fe95832cc950d324c701b7b875ddcb0241/examples/feature-audit/README.md)
+· [원본 결과와 재실행 자료](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ab4486df5644adc4ead85ab8303c4e974d1a7d3d/publication/origin-feature-audit-20261008).
 
 ## 동작도 따로 확인했다
 
