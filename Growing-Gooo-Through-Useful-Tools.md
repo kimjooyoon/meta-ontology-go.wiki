@@ -54,7 +54,7 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 
 | 구현한 부분 | 실제 사용 사례 | 이어서 확인할 범위 |
 | --- | --- | --- |
-| 패키지의 조립 이어가기 | 공개 경로는 부분 결과 2/4에서 4/4로 진행하며, PR 1402는 호출 실패를 패키지 조합 선택에 반영 | 새 명령의 CI와 배포, 패키지 기록을 Gooo 다음 작업 규칙에 연결하기 |
+| 패키지의 조립 이어가기 | 패키지 호출 실패를 다음 조립에 반영하며 Gooo 규칙이 사례와 한도를 고름. 작업장 CI 후 main에 병합 | 새 컴파일러의 플랫폼별 실행과 공개 배포, 실제 라이브러리 도구 늘리기 |
 | Gooo 정책으로 계속할지 판단 | 실제 후보 점수와 남은 예산으로 계속·중단을 결정 | 다른 조립 프로필과 여러 함수의 선택을 함께 다루기 |
 | Gooo로 만든 재사용 도구 | 소스 조각 교체 도구, 숫자·논리·문자열 함수 17개 | 이 도구를 이용해 더 긴 프로그램을 구성하고 수정하기 |
 | 자체 소형 모델 학습 | 세 프로그램의 한영 의도·후보 576행, 프로그램 제외 평가 | 새 프로그램에서 고정 순서보다 더 시도했던 원인을 반영하고 별도 과제로 평가 |
@@ -87,10 +87,12 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 상한 안에서 자동 재실행합니다. 처음 부품을 고른 기록, 전체 조합의 시도,
 후속 평가를 따로 읽습니다. 공개 바이너리와 기존 자체 모델로 이 흐름을 직접 사용했습니다.
 패키지를 가로지르는 조립은 [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)로
-구현했고 CI와 병합을 진행합니다. 두 라이브러리를 가져오는 예제는 기존 모델 41번과
+구현했고 필수 CI를 확인해 dev에 병합했습니다. 두 라이브러리를 가져오는 예제는 기존 모델 41번과
 고정 순서 48번으로 같은 코드에 도달했습니다. 별도 입력은 둘 다 4/4였고 원래 실패도 남겼습니다.
 [가져온 함수까지 함께 조립하기](Package-Caller-Construction)에 사용법과 원본이 있습니다.
-다음 연결은 이 패키지 기록을 Gooo 정책이 읽고 다음 조립에 쓸 사례와 한도를 고르게 하는 것입니다.
+작업장 PR 42에서는 이 패키지 기록을 Gooo 정책이 읽고 다음 조립에 쓸 사례와 한도를 고릅니다.
+원래 기대값을 유지한 예제 두 가지는 각각 5회차·14번과 8회차·105번 시도 후 별도 평가 4/4를
+얻었습니다. 회차마다 다시 시도한 조합도 모두 셉니다. CI 원본을 대조한 뒤 작업장 main에 병합했습니다.
 
 다른 남은 범위도 구분합니다. 후보를 검사하는 동안 중첩 호출에 전달했던 인자 이력은
 일부 경로에서 아직 미관측입니다. `body-construct`는 source-fill과 IR search를 함께
@@ -141,9 +143,10 @@ into dev; version 0.6.12 passed four native platforms and was published and
 installed. The workbench now executes a Gooo policy that proposes the next
 whole-program budget, then dispatches fresh construction within explicit limits.
 PR 1402 adds package caller construction, retaining original package identities
-and rechecking all saved attempts without a model. Its local observations pass;
-canonical CI and merging remain in progress. The next tool integration is a
-Gooo policy consuming these package construction records. Cases consumed as construction feedback remain
+and rechecking all saved attempts without a model. Canonical CI passed and the
+feature merged into dev. Workbench PR 42 also passed CI and merged into main:
+Gooo policies consume these package records to select original counterexamples
+and propose the next bounded attempt budget. Cases consumed as construction feedback remain
 distinct from subsequent evaluation. Grow language features and training data
 from such concrete failures and independent use.
 

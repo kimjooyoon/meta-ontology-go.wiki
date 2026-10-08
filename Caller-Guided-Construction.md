@@ -81,7 +81,8 @@ go run ./cmd/gooo body-construct \
 현재 범위는 한 구성 안의 조립 본문 최대 16개와 전체 조립 최대 64회입니다.
 공개 0.6.14에서 레코드 선택, 정수 IR 탐색과 여러 홀의 `source_fill`을
 함께 연결합니다. 패키지를 가로지르는 조립은 [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)에서
-구현했고 CI와 병합을 진행합니다. [패키지 조립 사용법](Package-Caller-Construction).
+구현했고 필수 CI를 거쳐 개발 브랜치에 병합했습니다. 작업장에서도 Gooo 규칙으로
+실패 사례 반영과 다음 시도를 연결했습니다. [패키지 조립 사용법](Package-Caller-Construction).
 
 ## 조건식과 변수식을 한꺼번에 고르기
 

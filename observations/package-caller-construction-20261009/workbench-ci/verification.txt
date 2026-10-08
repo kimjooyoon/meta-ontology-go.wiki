@@ -1,0 +1,7 @@
+true
+true
+PASS clean pinned compiler; original manifest/source/case bytes; all package mappings, selected source, native traces/faults, exact integers, model identities/choices and final counts. Raw timings and process observations remain separate.
+true
+true
+true
+PASS original CI artifact, compiler dependency, normal expected-head merge and identical tested tree

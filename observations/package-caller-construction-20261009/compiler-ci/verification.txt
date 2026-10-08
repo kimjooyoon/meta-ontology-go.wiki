@@ -1,0 +1,7 @@
+true
+true
+true
+false
+true
+true
+PASS six canonical checks and original proof, normal expected-head dev merge, identical tested tree; optional SARIF upload failure retained
