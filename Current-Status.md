@@ -19,8 +19,11 @@ Go 1.27.1·추론 SDK v0.2.26-experimental을 사용합니다.
 16µs였고, 새 그래프 모델을 학습한 결과가 아닙니다.
 [공개 파일·실제 실행·재집계 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-069-published-20261008/README.md).
 
-기본 브랜치 반영 [PR #1377](https://github.com/kimjooyoon/meta-ontology-go/pull/1377)은
-별도 CI가 진행 중입니다. 다음 내용은 공개에 앞서 수행한 후보 검사 기록입니다.
+기본 브랜치 반영 [PR #1377](https://github.com/kimjooyoon/meta-ontology-go/pull/1377)도
+필수 CI 여섯 개와 원본 검사 기록을 확인한 뒤 main `d96c72a7`에 병합했습니다.
+배포 소스와 main의 파일 트리가 같습니다.
+[기본 브랜치 반영 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-069-integration-20261008/README.md).
+다음 내용은 공개에 앞서 수행한 후보 검사 기록입니다.
 
 [PR #1376](https://github.com/kimjooyoon/meta-ontology-go/pull/1376)에서 문자열 처리,
 보조 함수의 값 추적, 모델용 그래프 입력을 이번 개발판에 묶었습니다.
