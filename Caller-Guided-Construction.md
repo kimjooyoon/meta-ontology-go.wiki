@@ -3,6 +3,11 @@
 업데이트: 2026-10-08 KST. **개발 중:** [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)에
 구현과 실행 기록을 공개했습니다. 아직 공개 0.6.11 실행 파일에는 들어 있지 않습니다.
 
+[0.6.12 후보 사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/releases/0.6.12-dev.md)과
+[로컬 배포 회귀 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/research/release-0612-20261008)도
+공개했습니다. macOS 후보에서 새 명령을 실행·재실행했고, 다른 플랫폼과 실제 배포는
+[현재 상태](Current-Status)에서 구분해 기록합니다.
+
 함수 하나의 예제가 너무 적으면 서로 다른 구현이 같은 점수를 받을 수 있습니다.
 예를 들어 `0을 넣으면 0`이라는 조건은 `그대로 반환`과 `두 배로 반환`이 모두 맞힙니다.
 그 함수를 가져다 쓴 프로그램이 `3을 넣으면 6`을 기대하면 차이가 드러납니다.
