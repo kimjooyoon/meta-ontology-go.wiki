@@ -1,0 +1,4 @@
+true
+true
+PASS: 5 rounds; 13 attempts = 5 rejected + 8 native; original source/counterexample preserved; final 4/4 exact traces and selected source match macOS; saved replay has zero new inference
+true

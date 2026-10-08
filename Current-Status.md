@@ -8,11 +8,13 @@
 컴파일러 [PR 1394](https://github.com/kimjooyoon/meta-ontology-go/pull/1394)와
 작업장 [PR 38](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/38)에
 후보 하나의 타입 오류나 계산 실패가 전체 조립을 멈추던 문제를 수정했습니다.
-현재 공개 CI를 확인 중입니다. 공개 바이너리 0.6.14에는 아직 포함되지 않은
+작업장 PR 38은 공개 CI와 원본 결과를 확인한 뒤 main `a4ee9369`에 병합했습니다.
+컴파일러의 전체 CI는 확인 중입니다. 공개 바이너리 0.6.14에는 아직 포함되지 않은
 개발 소스이며, 실행 안내와 CI에 지원 커밋을 고정했습니다.
 
 후보 다섯 개 중 두 개가 탈락해도 나머지를 조립하고, 탈락 이유를 원래 소스와
-함께 남깁니다. **시도 수·탈락 수·실제 실행 수**를 따로 셉니다. 한 후보만
+함께 남깁니다. **시도 수·탈락 수·실행한 조합 수**를 따로 셉니다. 각 실행 조합은
+동일한 결과인지 확인하기 위해 native로 두 번 실행합니다. 한 후보만
 남으면 모델 호출 없이 고르고, 모두 실패하면 전체 실패 이유를 반환합니다.
 
 이번 혼합 예제에서는 기본 순서가 40번 시도해 24개 조합을 실행했고, 기존
@@ -25,6 +27,8 @@ Gooo 피드백 프로그램도 탈락 수를 읽습니다. 이미 확인한 실�
 다시 권하지 않습니다. 실제 반복은 원래 실패 사례를 추가해 5회차·13번의 시도 후
 별도 평가 4/4를 만족했습니다. 기존 공개 0.6.14 기록 두 개도 원래 기대값 그대로
 새 추론 없이 재실행했습니다. [사용법·원본·재집계](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/53d92511dd22b8f0f669627c1d435263b8a0d941/examples/caller-fill-rejection).
+공개 CI에서도 총 13번의 시도 중 탈락 5개·실행 조합 8개, 동일한 원본 사례와
+최종 값을 확인했습니다. [CI 원본과 확인 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-fill-rejection-20261009/README.md).
 
 ## 공개 0.6.14: 여러 빈칸 조립과 자동 피드백
 
