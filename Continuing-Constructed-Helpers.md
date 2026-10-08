@@ -4,7 +4,8 @@
 [필수 CI 6개와 증빙](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37695726306) 확인 후
 dev `26daac53`에 병합했습니다. [main 반영 #1352](https://github.com/kimjooyoon/meta-ontology-go/pull/1352)도
 [별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37698025609) 통과 후 main `60fef5c0`에 병합했습니다.
-공개 0.6.6 배포 이후의 기능이므로 아래 고정 소스로 빌드해서 실행합니다.
+[0.6.7 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.7-dev)에 포함된 기능입니다.
+아래 고정 소스는 최초 관측 시점이며, 공개 실행 파일로 다시 확인한 결과는 [현재 상태](Current-Status)에 있습니다.
 
 작은 부품을 바꾸면 그 부품을 사용하는 다음 단계도 확인해야 합니다.
 Gooo의 `body-compose --resume-composition`은 보조 함수를 먼저 이어 만들고,

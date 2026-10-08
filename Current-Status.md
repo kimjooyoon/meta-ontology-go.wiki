@@ -3,6 +3,39 @@
 최근 배포 확인: **2026-10-08 KST**. 맨 위는 이번에 확인한 배포 상태이며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 0.6.7 개발판 공개와 설치 확인
+
+[0.6.7 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.7-dev)을 공개했습니다.
+소스는 `3579b869b6025e34db87d9a283b6aabf54c39eb3`입니다. 저장한 보조 함수와 패키지의
+조립을 이어가기, 실패한 입력을 반영해 다시 조립하기, 소스에 선언한 다음 숫자식 탐색 방법으로
+옮기기를 담았습니다. [배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37718738019)와
+[공개 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37719107926)이 모두 통과했습니다.
+
+Linux amd64, Windows amd64, macOS amd64·arm64를 제공합니다. 배포 파일 9개를 내려받아
+체크섬 8개와 manifest의 파일별 크기·해시, 태그의 소스를 확인했습니다. macOS arm64 파일을
+설치해 버전, Go 1.27.1, 변경 없는 소스 출처를 확인하고 다음 예제를 직접 실행했습니다.
+
+| 실행 | 처음 | 이어 조립 | 저장 재실행 |
+| --- | --- | --- | --- |
+| 중첩 보조 함수 | 0/2 | 2/2 | 2/2 |
+| 자체 모델로 시작한 진단 패키지 | 2/4 | 4/4 | 4/4 |
+
+패키지의 최초 조립은 자체 소형 모델을 한 번 불렀습니다. 두 이어가기와 저장 재실행의
+새 모델 호출은 0회입니다. 숫자식 예제는 모델 없이 1/10 → 10/10으로 진행했고,
+선택 후 별도 평가도 3/3이었습니다. 후보 목록은 전체 108개 중 16개이며 제외된 92개도 기록합니다.
+
+[설치·관측 요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-published-20261008/summary.json)
+· [모델로 시작한 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-published-20261008/package-first.json)
+· [이어 조립한 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-published-20261008/package-next.json)
+· [숫자식 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-published-20261008/quadratic-fit.json)
+· [소스와 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/3579b869b6025e34db87d9a283b6aabf54c39eb3/docs/releases/0.6.7-dev.md).
+
+수치는 각 예제에 제공한 사례의 결과입니다. 첫 모델 예측은 27,208 ns였으며 텐서는
+2,096바이트였습니다. 한 번의 관측이고, 전체 CPU 사용률과 모델 학습 자료의 중복 여부는
+측정하지 않았습니다. 배포 보고서의 FOUNDATION 설명 한 줄에는 예전 3개 x64·20사례
+문구가 남아 있습니다. 실제 구조화된 집계와 실행 기록은 4개 대상·26개 배포 사례이며,
+공개 원본을 유지하고 설명 수정은 후속 변경에서 다룹니다.
+
 ## 후속 개발 소스: 결과를 보고 조립 방법 바꾸기
 
 Gooo 정책이 실제 실행 결과를 읽고 소스에 선언한 다음 탐색 방법을 고르는
@@ -19,7 +52,7 @@ main `5f89b6c3`에 병합했습니다.
 이 변경은 [CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37714258802)를 통과해
 dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)도
 [별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716278836)와 원본 검증 기록을 확인한 뒤
-main `98d3d3e0`에 병합했습니다. 아래 0.6.6 배포 파일 이후의 소스입니다.
+main `98d3d3e0`에 병합했습니다. 위의 0.6.7 개발판에 포함된 기능입니다.
 [설명과 원본](Gooo-in-a-Flowchart#입력이-늘어났을-때-공통으로-쓸-식-고르기).
 
 이 숫자식에 자체 모델의 레코드 조립을 연결한
@@ -33,14 +66,13 @@ main `98d3d3e0`에 병합했습니다. 아래 0.6.6 배포 파일 이후의 소�
 ## 0.6.7 후보 소스로 직접 실행한 결과
 
 공개한 [후보 소스 `99473378`](https://github.com/kimjooyoon/meta-ontology-go/tree/99473378b011dd61ab323daa96f94a5cfc2624a0)를
-Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 로컬 후보 관측이며, 공개 배포 파일은
-아래 0.6.6 항목에서 확인할 수 있습니다. [배포 준비 PR #1363](https://github.com/kimjooyoon/meta-ontology-go/pull/1363)는
+Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 공개 이전의 로컬 후보 관측이며,
+실제 배포 파일의 관측은 맨 위에 따로 기록했습니다. [배포 준비 PR #1363](https://github.com/kimjooyoon/meta-ontology-go/pull/1363)는
 [CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716374982)와 원본 검증 기록을 확인한 뒤
 dev `3579b869`에 병합했습니다. [후보 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716375008)는
 Linux amd64, Windows amd64, macOS amd64·arm64에서 통과했습니다. 병합된 소스의
-[배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37718738019)와
-[main 반영 #1365](https://github.com/kimjooyoon/meta-ontology-go/pull/1365)는 진행 중이며,
-0.6.7 바이너리는 아직 공개하지 않았습니다.
+[배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37718738019)도 통과했고,
+0.6.7 바이너리는 공개했습니다. [main 반영 #1365](https://github.com/kimjooyoon/meta-ontology-go/pull/1365)는 진행 중입니다.
 
 - 중첩 보조 함수: 저장한 결과의 실행 사례 0/2 → 이어 조립한 결과 2/2 → 저장 재실행 2/2.
 - 진단 패키지: 자체 모델로 시작한 결과 2/4 → 이어 조립한 결과 4/4 → 저장 재실행 4/4.
