@@ -34,10 +34,13 @@ main `98d3d3e0`에 병합했습니다. 아래 0.6.6 배포 파일 이후의 소�
 
 공개한 [후보 소스 `99473378`](https://github.com/kimjooyoon/meta-ontology-go/tree/99473378b011dd61ab323daa96f94a5cfc2624a0)를
 Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 로컬 후보 관측이며, 공개 배포 파일은
-아래 0.6.6 항목에서 확인할 수 있습니다. [배포 준비 PR #1363](https://github.com/kimjooyoon/meta-ontology-go/pull/1363)를
-열었으며, [후보 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716375008)는
-Linux amd64, Windows amd64, macOS amd64·arm64에서 통과했습니다. 병합 뒤 dev 소스로
-실행하는 배포 검사와 실제 바이너리 공개는 후속 단계입니다.
+아래 0.6.6 항목에서 확인할 수 있습니다. [배포 준비 PR #1363](https://github.com/kimjooyoon/meta-ontology-go/pull/1363)는
+[CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716374982)와 원본 검증 기록을 확인한 뒤
+dev `3579b869`에 병합했습니다. [후보 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716375008)는
+Linux amd64, Windows amd64, macOS amd64·arm64에서 통과했습니다. 병합된 소스의
+[배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37718738019)와
+[main 반영 #1365](https://github.com/kimjooyoon/meta-ontology-go/pull/1365)는 진행 중이며,
+0.6.7 바이너리는 아직 공개하지 않았습니다.
 
 - 중첩 보조 함수: 저장한 결과의 실행 사례 0/2 → 이어 조립한 결과 2/2 → 저장 재실행 2/2.
 - 진단 패키지: 자체 모델로 시작한 결과 2/4 → 이어 조립한 결과 4/4 → 저장 재실행 4/4.
