@@ -53,7 +53,7 @@ main `5f89b6c3`에 병합했습니다.
 dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)도
 [별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716278836)와 원본 검증 기록을 확인한 뒤
 main `98d3d3e0`에 병합했습니다. 위의 0.6.7 개발판에 포함된 기능입니다.
-[설명과 원본](Gooo-in-a-Flowchart#입력이-늘어났을-때-공통으로-쓸-식-고르기).
+[설명과 원본](Construction-Experiments-20261008#입력이-늘어났을-때-공통으로-쓸-식-고르기).
 
 이 숫자식에 자체 모델의 레코드 조립을 연결한
 [작업장 PR #16](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/16)도 공개했습니다.
@@ -155,16 +155,23 @@ main `ba47c3a1`에 병합했습니다. 검사받은 dev 소스와 main의 파일
 
 로컬 macOS arm64에서 실행 파일과 압축 파일을 각각 두 번 만들었고 바이트가 일치했습니다.
 그 실행 파일로 나눗셈 8/8, 재시도 12/12를 확인했으며 저장 재실행도 같은 결과였습니다.
-새 실행 중 모델 호출은 0회입니다. 이번 관측은 로컬 결과이며 다른 플랫폼의 CI 관측은
-아직 남아 있습니다. 원본 기록의 `macos-15`는 대상 프로필 이름입니다.
+새 실행 중 모델 호출은 0회입니다. 이 기록은 당시 로컬 실행의 결과입니다.
+원본 기록의 `macos-15`는 대상 프로필 이름이며, 후속 네 플랫폼 CI 결과는 아래에 구분합니다.
 
 [요약과 측정 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-local-20261008/summary.json)
 · [파일 체크섬](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-local-20261008/SHA256SUMS)
 · [후보 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6a8eb6fd07789dcae292bc5b39d41dfa1f1fce5e/docs/releases/0.6.8-dev.md).
-위 로컬 관측 뒤 테스트 수정과 dev 병합을 반영한
-[현재 후보 `771131f0`](https://github.com/kimjooyoon/meta-ontology-go/tree/771131f04b2d43ebf90f4ac6eaf2e288994cfdce)을
+위 로컬 관측 뒤 테스트 수정과 dev 병합을 반영한 소스에서 Windows 문제가 드러났습니다.
+Git이 텍스트 줄바꿈을 CRLF로 바꾸면서, 실행 파일에 포함된 선언의 바이트와 생성 당시
+해시가 달라졌습니다. 저장소의 텍스트 체크아웃을 LF로 고정하고 바이너리 가중치는
+바이트 그대로 유지하도록 고쳤습니다. 같은 Git 설정을 재현하는 회귀 검사도 추가했습니다.
+
+[수정 후보 `0c6381c0`](https://github.com/kimjooyoon/meta-ontology-go/tree/0c6381c0aec541cad47565f5769aeb50f0971be2)을
 [배포 준비 PR #1369](https://github.com/kimjooyoon/meta-ontology-go/pull/1369)에 공개했습니다.
-전체 CI와 네 플랫폼 실행 검사를 진행합니다. 0.6.8 공개 배포는 아직 완료하지 않았습니다. 기존 0.6.7 파일은 유지합니다.
+[네 플랫폼 실행 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37725651466)에서
+Linux amd64, Windows amd64, macOS amd64·arm64의 개별 작업이 모두 통과했습니다.
+각 실행 파일로 나눗셈 8개와 재시도 12개 사례를 조립하고 저장 재실행까지 확인했습니다.
+전체 CI와 배포 결과 집계는 진행 중입니다. 0.6.8 공개 배포는 아직 완료하지 않았습니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
