@@ -1,0 +1,4 @@
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease	0.216s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchaincli	0.420s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime/workspaceexecution	25.809s
+ok  	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	43.107s

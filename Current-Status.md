@@ -3,6 +3,16 @@
 최근 상태 확인: **2026-10-08 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 0.6.10 개발판 준비
+
+[배포 준비 PR 1379](https://github.com/kimjooyoon/meta-ontology-go/pull/1379)에서 패키지
+문자열 연산 수정을 새 버전에 묶고 있습니다. 네 플랫폼의 배포 검사가 실제 입력
+세 건의 패키지 실행과 저장 재실행도 확인하도록 했습니다. 로컬 후보 실행 파일로
+기존 소형 모델의 소스 수정 실험을 다시 돌렸고, 완성된 두 경로의 542개 입력과
+저장 재실행 결과가 유지됐습니다. 이는 이미 관측한 프로그램의 배포 회귀 검사입니다.
+[로컬 후보 원본 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-local-20261008/README.md).
+현재 CI 진행 중이며 설치 파일은 아직 0.6.9-dev입니다.
+
 ## Gooo 소스 수정 도구와 새 프로그램 관측
 
 [소스 조각을 바꾸는 Gooo 도구](Editing-Gooo-with-Gooo)를 만들었습니다. 기존 자체
