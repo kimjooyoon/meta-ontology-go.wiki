@@ -23,8 +23,9 @@ decision runtime은 v0.2.26-experimental입니다. PR 1389의 필수 CI 여섯 �
 작업장 PR 35도 새 배포 소스에서 CI를 통과하고 main `2b87f688`에 병합됐습니다.
 자동 조립은 7회차·49번의 조합 후 별도 평가 4/4를 유지했습니다. README와 설치
 안내의 오래된 소스 버전을 맞추고 같은 실행 명령을 추가했습니다.
-컴파일러 main 반영은 [PR 1390](https://github.com/kimjooyoon/meta-ontology-go/pull/1390)의
-별도 CI가 진행 중입니다.
+컴파일러 [PR 1390](https://github.com/kimjooyoon/meta-ontology-go/pull/1390)도 별도 필수 CI와
+원본 검증을 통과해 main `1fb881e6`에 반영했습니다. main의 파일 트리는 공개 배포
+소스 `772acf4a`와 같습니다. 작업장 병합 후 main CI도 통과했습니다.
 [배포·설치·실제 값·시간·CI 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0613-published-20261009/README.md).
 
 ## 계산식도 전체 결과로 고르고, 잘못된 후보를 지나가기

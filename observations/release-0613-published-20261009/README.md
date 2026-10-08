@@ -90,9 +90,21 @@ go run observe.go /tmp/installed-observations \
 
 작업장의 README·설치 안내·CI가 같은 배포 소스를 사용하고, 직접 실행할 명령과
 각 분모를 읽는 방법을 추가했습니다. 이전 관측의 소스 정보는 역사 그대로 유지합니다.
+병합 후 main CI 37810094963도 같은 main 소스에서 성공했습니다.
 
 ## 메인 브랜치
 
-컴파일러 PR 1390은 공개 소스의 정확한 파일 트리를 main에 반영하는 별도 PR입니다.
-이 기록 작성 시 해당 PR의 CI는 진행 중입니다. 공개 배포·로컬 설치·작업장 병합은
-위와 같이 완료했습니다.
+컴파일러 PR 1390의 필수 CI 여섯 항목과 전체 실행 37809045376이 성공했습니다.
+원본 artifact 11565312767(11,797바이트)의 ZIP SHA-256은
+`6559ebc71e4172257f3dc665ea34a098f9cfa5aa5345c433fa7333a2bb80b51f`입니다.
+내려받은 해시·실행 번호·시도·PR·head·base를 대조하고 proof verifier로 확인했습니다.
+`promotion_authorization`은 dev → main의 정확한 소스에 대해 PASS입니다.
+
+병합 직전에 live dev `772acf4a`, main `c754ccf7`, 열린 PR의 head
+`be9b7e10862ec8fa1f81f52d75e6357a88438837`와 clean·mergeable 상태를 다시 확인했습니다.
+snapshot은 live dev와 같은 파일 트리이며, sole parent는 기존 live main입니다.
+기대 head를 지정한 일반 squash 병합 후 main은
+`1fb881e61e2b19e8d256bde1e89947694f177ee5`입니다. 그 파일 트리가 공개 소스
+`772acf4abaa93c01e666909e1c8b9029406f003a`와 같은 것도 확인했습니다.
+당시 원본은 `main-promotion/`에 있습니다. 새 main push의 후속 CI와 이 PR CI는
+별도 실행이며, 여기서 완료했다고 기록하는 검사는 위 PR 실행입니다.
