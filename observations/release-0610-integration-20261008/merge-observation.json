@@ -1,0 +1,15 @@
+{
+  "schema": "gooo/release-dev-merge-observation/v1",
+  "pr": 1379,
+  "checked_head": "63a39565213e2293468dc354bcc26f022657e78a",
+  "merged_dev": "eb0dc4704705147f9ba944db3df2ba5e3225cbff",
+  "checked_tree": "2c3e4743222dd5f6e32747824e542788c5ff6193",
+  "merged_tree": "2c3e4743222dd5f6e32747824e542788c5ff6193",
+  "tree_equal": true,
+  "proof_artifact_id": 11543245808,
+  "proof_zip_sha256": "52ed033cd099b6f2559c05475cb3c5ac04a031ac4a8cfede7e192c4cedabe187",
+  "local_require_pass_verifier_exit_code": 0,
+  "main_promotion_pr": 1380,
+  "main_promotion_status": "OPEN",
+  "publication_status": "NOT_YET_PUBLISHED"
+}

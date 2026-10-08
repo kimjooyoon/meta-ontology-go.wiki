@@ -15,7 +15,11 @@
 32개 입력을 플랫폼 네 개에서 구성·재실행한 256건의 값을 다시 대조했고,
 별도의 패키지 실제 입력 세 건도 각 플랫폼에서 같은 결과를 반환했습니다.
 [플랫폼별 원본과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-platforms-20261008/README.md).
-전체 필수 CI는 진행 중이며 설치 파일은 아직 0.6.9-dev입니다.
+이후 전체 필수 CI 여섯 개와 원본 검사 기록을 확인해 dev `eb0dc470`에 병합했습니다.
+검사한 소스와 병합 결과의 파일 트리가 같습니다. 병합된 소스로 배포 검사를 다시
+실행하고, [기본 브랜치 반영 PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)을
+진행합니다. [병합 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-integration-20261008/README.md).
+공개 배포와 설치는 아직 완료하지 않았으며 설치 파일은 0.6.9-dev입니다.
 
 ## Gooo 소스 수정 도구와 새 프로그램 관측
 
