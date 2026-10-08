@@ -1,0 +1,109 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"reflect"
+)
+
+func read(path string) map[string]any {
+	f, e := os.Open(path)
+	if e != nil {
+		panic(e)
+	}
+	defer f.Close()
+	d := json.NewDecoder(f)
+	d.UseNumber()
+	var v map[string]any
+	if e = d.Decode(&v); e != nil {
+		panic(e)
+	}
+	return v
+}
+func get(v any, keys ...string) any {
+	for _, k := range keys {
+		v = v.(map[string]any)[k]
+	}
+	return v
+}
+func same(a, b any, why string) {
+	if !reflect.DeepEqual(a, b) {
+		panic(why)
+	}
+}
+func fields(a, b any, why string, keys ...string) {
+	for _, k := range keys {
+		same(get(a, k), get(b, k), why+" "+k)
+	}
+}
+func runtimeEqual(a, b any, why string) {
+	fields(a, b, why, "schema", "stage", "scope", "traces", "outcomes", "fault_sites", "finite_passed", "finite_total", "model_calls", "projection_replayed", "runtime_replayed", "original_source_sha256", "generated_sha256", "selected_source_sha256", "typed_plan_sha256", "driver_sha256", "observed_driver_sha256", "observed_projection_sha256", "runtime_suite_sha256", "input_separation")
+	am := a.(map[string]any)
+	bm := b.(map[string]any)
+	if am["runs"] == nil {
+		same(bm["runs"], nil, why+" unexecuted")
+		return
+	}
+	x, y := am["runs"].([]any), bm["runs"].([]any)
+	same(len(x), 2, why+" two fresh runs")
+	same(len(x), len(y), why+" run count")
+	for i := range x {
+		fields(x[i], y[i], why+" process", "started", "completed", "exit_code", "timed_out", "canceled", "output_truncated", "stdout_sha256", "stderr_sha256", "diagnostics_bytes")
+	}
+}
+func constructionEqual(r, b map[string]any, why string) {
+	same(r["generated_now"], b["generated_now"], why+" construction/replay mode")
+	x, y := r["construction"], b["construction"]
+	fields(x, y, why, "schema", "stage", "scope", "decision", "stop_reason", "program_budget", "candidate_space", "candidate_kinds", "selected_attempt", "selected_source", "original_source_sha256", "construction_cases")
+	fields(get(x, "selected"), get(y, "selected"), why+" selected", "generated_sha256", "gooo_source", "original_source_sha256", "plan", "source")
+	a, z := get(x, "attempts").([]any), get(y, "attempts").([]any)
+	same(len(a), len(z), why+" attempts")
+	for i := range a {
+		fields(a[i], z[i], why+" assignment", "masks", "fill_candidates", "candidates", "local_passed", "local_total", "rejection")
+		runtimeEqual(get(a[i], "runtime"), get(z[i], "runtime"), why+" caller")
+	}
+	fields(r["evaluation"], b["evaluation"], why+" evaluation", "input_separation", "construction_replayed", "new_model_calls")
+	runtimeEqual(get(r, "evaluation", "runtime"), get(b, "evaluation", "runtime"), why+" final")
+}
+func graphEqual(r, b map[string]any, why string) {
+	same(r["generated_now"], b["generated_now"], why+" graph replay")
+	fields(r["composition"], b["composition"], why+" graph", "schema", "stage", "scope", "driver_sha256", "driver_source", "generated_sha256", "gooo_source", "original_source_sha256", "plan", "selected_source_sha256", "source")
+	runtimeEqual(r["runtime"], b["runtime"], why+" graph runtime")
+}
+func main() {
+	if len(os.Args) != 4 {
+		panic("provide published directory, original candidate directory and exact release SHA")
+	}
+	root, baseline, sha := os.Args[1], os.Args[2], os.Args[3]
+	build := read(filepath.Join(root, "installed-build.json"))
+	for k, v := range map[string]any{"vcs_revision": sha, "vcs_modified": "false", "version": "0.6.16-dev", "go_version": "go1.27.1", "source_status": "CLEAN_VCS"} {
+		same(build[k], v, "installed "+k)
+	}
+	same(get(build, "decision_runtime", "version"), "v0.2.26-experimental", "decision runtime")
+	for _, name := range []string{"budget-5", "budget-6", "budget-replay", "mixed-fixed", "mixed-model", "mixed-replay"} {
+		r, b := read(filepath.Join(root, name+".json")), read(filepath.Join(baseline, name+".json"))
+		constructionEqual(r, b, name)
+		same(get(r, "evaluation", "runtime", "producer_source_sha"), sha, name+" native compiler")
+		x, y := get(r, "construction", "initial", "model"), get(b, "construction", "initial", "model")
+		if x == nil || y == nil {
+			same(x, y, name+" model absence")
+		} else {
+			fields(x, y, name+" model", "schema", "loaded", "metadata_sha256", "weights_sha256", "resident_tensor_bytes", "scope", "model_schema", "feature_version", "arithmetic_version")
+		}
+	}
+	for _, mode := range []string{"graph-construct", "graph-replay"} {
+		r := read(filepath.Join(root, mode+".json"))
+		b := read(filepath.Join(baseline, "platform", "darwin-arm64-native-arithmetic-"+mode+".json"))
+		graphEqual(r, b, mode)
+		same(get(r, "runtime", "producer_source_sha"), sha, mode+" native compiler")
+	}
+	for _, pair := range [][2]string{{"budget-reuse", "budget-6"}, {"mixed-reuse", "mixed-model"}} {
+		r := read(filepath.Join(root, pair[0]+".json"))
+		b := read(filepath.Join(root, pair[1]+".json"))
+		fields(r["runtime"], get(b, "evaluation", "runtime"), pair[0], "traces", "finite_passed", "finite_total", "model_calls", "projection_replayed", "runtime_replayed")
+		same(get(r, "runtime", "producer_source_sha"), sha, pair[0]+" native compiler")
+	}
+	fmt.Println("PASS: actual installed release reproduces six original construction/replay records, two original graph observations and two ordinary source reuses with original cases, exact large integers, failed operands/sites, independent results and blocked dependencies; unchanged model identity and zero-inference replay retained.")
+}

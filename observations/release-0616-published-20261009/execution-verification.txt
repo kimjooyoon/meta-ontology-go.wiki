@@ -1,0 +1,2 @@
+PASS: six original native observations, unchanged model, exact source/cases and saved replay
+PASS: actual installed release reproduces six original construction/replay records, two original graph observations and two ordinary source reuses with original cases, exact large integers, failed operands/sites, independent results and blocked dependencies; unchanged model identity and zero-inference replay retained.

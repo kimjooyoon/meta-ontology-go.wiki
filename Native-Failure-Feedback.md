@@ -69,5 +69,7 @@ Go 코드는 결과를 정확한 정수로 읽고 명령과 파일을 연결합�
 - [자동 반복·재집계·모델 실행 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/d84fd7fab89152471e8ac445efeb23908dc0c943/publication/native-outcomes-20261009)
 - [공개 CI·병합·원래 Windows 시간 초과](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/native-outcomes-20261009/README.md)
 
-개발 소스를 명시해 실행합니다. 공개 `v0.6.15-dev` 파일은 이전 소스 `dc75f59`이며,
-위 기능의 배포 완료 여부는 [현재 상태](Current-Status)에 따로 기록합니다.
+이 기능은 [공개 0.6.16](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.16-dev)에 포함됐습니다.
+배포 소스는 `146a5085`이며, 실제 설치본에서 원래 실패·부분 결과·큰 정수·저장 재실행을
+확인했습니다. [공개 파일과 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0616-published-20261009/README.md),
+작업장 연결 상태는 [현재 상태](Current-Status)에서 확인할 수 있습니다.

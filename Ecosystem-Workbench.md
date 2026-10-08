@@ -9,6 +9,16 @@
 
 ## 현재 연결과 재사용
 
+[PR 40](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/40)은 실제 계산 실패와
+의존 활동의 중단을 읽습니다. Gooo 규칙이 실패한 입력과 원래 기대값을 다음 조립에
+넣고 다시 시도합니다. 세 회차·네 번 시도 뒤 별도 입력 3/3을 맞힌 예제와,
+다섯 회차·14번 시도 뒤 별도 평가 4/4를 유지한 예제를 공개했습니다.
+CI 원본을 확인하고 main `83ca2df6`에 병합했습니다. 이제 이 경로를
+[공개 Gooo 0.6.16](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.16-dev)으로
+실행할 수 있습니다. [계산 실패로 조립 이어가기](Native-Failure-Feedback).
+
+아래는 이전 연결의 소스와 관측입니다.
+
 [PR 38](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/38)은 잘못된
 빈칸 후보가 포함된 새 조립 기록을 읽습니다. 탈락 수를 Gooo 후속 판단 규칙에
 전달하고, 시도·탈락·실행 수를 나눕니다. 실제 피드백 반복은 원래 경계 사례를

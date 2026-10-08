@@ -4,10 +4,10 @@
 
 ## 지금 시작하기
 
-[0.6.14 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.14-dev)은
+[0.6.16 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.16-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 `gooo init --template diagnostic`, 저장한 조립 이어가기, 호출 결과에 따른
-계산식·레코드 조립, 조건식·대입식 빈칸 묶음과 잘못된 계산식 거절 후 이어가기가 포함되어 있습니다.
+계산식·레코드 조립, 조건식·대입식 빈칸 묶음과 실제 호출의 계산 실패 후 이어가기가 포함되어 있습니다.
 생성한 프로그램의 실제 실행에는 Go 1.27.1이 필요합니다.
 [진단 도구 따라 하기](Reusable-Diagnostic-Tools)에서 새 프로젝트를 만들고,
 기대 출력을 확인한 뒤 저장한 프로그램을 새 입력에 재사용합니다.
@@ -15,9 +15,9 @@ Gooo 선언·실행 기록·작은 자체 모델의 역할을 같은 예제로 �
 [현재 배포와 설치 관측](Current-Status)에서 버전별 결과를 읽을 수 있습니다.
 
 여러 빈칸을 함께 조립하고 결과를 재사용하려면
-[0.6.14 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.14-dev/docs/releases/0.6.14-dev.md)를
-사용합니다. [생태계 도구의 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/9b636ab047b9b60272d0a79b2dfa417b028ea2f3/docs/usage.ko.md)는
-같은 소스를 준비하고 Gooo 피드백 규칙과 자체 모델로 조립을 반복하는 명령을 제공합니다.
+[0.6.16 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.16-dev/docs/releases/0.6.16-dev.md)를
+사용합니다. [생태계 도구의 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/usage.ko.md)는
+실행 파일을 지정해 Gooo 피드백 규칙과 자체 모델로 조립을 반복하는 명령을 제공합니다.
 아래 과거 예제들은 당시 고정 소스와 관측을 유지합니다.
 
 0.6.10 배포 후보로 새 진단 프로젝트를 만들고 고정 순서·자체 그래프 모델을
