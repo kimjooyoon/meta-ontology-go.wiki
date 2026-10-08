@@ -1,0 +1,3 @@
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/bodycodegen	37.624s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution	157.877s
+ok  	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	110.493s

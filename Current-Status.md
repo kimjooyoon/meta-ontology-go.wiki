@@ -3,6 +3,33 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 여러 빈칸을 호출 결과로 조립하는 개발 경로
+
+컴파일러 [PR 1391](https://github.com/kimjooyoon/meta-ontology-go/pull/1391)과
+작업장 [PR 36](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/36)에
+`source_fill`의 조건식·변수식 묶음을 호출 결과로 다시 고르는 구현을 공개했습니다.
+로컬 race 검사와 실제 소형 모델 실행을 마쳤습니다. 컴파일러는 필수 CI 여섯 항목과
+원본 검증을 확인한 뒤 dev `e37a34cf`에 병합했습니다. 검사한 파일 트리와 같습니다.
+작업장 PR 36은 CI 후 main `e2706442`에 병합했고, 병합 후 CI도 통과했습니다.
+공개 0.6.13 바이너리 이후의 개발 기능입니다.
+
+예산 한도 2에서는 별도 평가 1/4인 부분 결과를 남겼고, 한도 3과 저장 재실행은
+4/4였습니다. 혼합 예제는 고정 순서 24개, 모델 순서 3개 조합을 시도해 같은 코드를
+골랐고 최종 평가는 모두 4/4였습니다. 모델은 레코드 후보를 한 번 골랐고 빈칸
+조립은 결정론적으로 진행했습니다. 두 관련 프로그램에 대한 새 조립 4번과 재실행
+2번입니다. 모든 원래 기대값을 정확한 JSON 숫자로 다시 비교했습니다.
+
+Gooo 피드백 규칙도 새 형식을 사용합니다. 실패 사례 하나를 자동으로 추가했고,
+4회차·7번의 조합 뒤 별도 평가 4/4를 관측했습니다. 소스의 지역 평가와 최종 평가는
+선택에 쓴 사례와 각각 구분합니다.
+[쉬운 설명](Caller-Guided-Construction#조건식과-변수식을-한꺼번에-고르기)
+· [원본·실패·시간·메모리](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c23d2c1d78eb74d7879ce37bfcbdd62d11f68202/publication/caller-source-fill-20261009).
+
+선택된 두 일반 Gooo 소스는 기존 공개 0.6.13 실행 파일에서도 같은 최종 결과를
+재현했습니다. 새 조립 자체에는 개발 소스가 필요하며, 설치된 공개 파일은 0.6.13을
+유지합니다. 컴파일러 main 반영과 다음 배포는 별도 단계입니다.
+[CI·병합·기존 실행 파일 재사용 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-source-fill-20261009/README.md).
+
 ## 공개 0.6.13과 자체 모델 직접 사용
 
 [0.6.13 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.13-dev)을
