@@ -50,6 +50,13 @@ eligibility and successful platform workflow for those existing release cases.
 Main promotion PR 1395 carries exactly dev tree
 `cd4b19921904eb69b591e4484bede9f8f4459014` and sole parent
 `27f81c5901cdbe0ce61263cfe5399eb112daf17d`. Its candidate is
-`3f1da68e6f3d4f97e08bb9be9c82974d63eb340e`. Promotion CI is still in progress.
+`3f1da68e6f3d4f97e08bb9be9c82974d63eb340e`. Promotion CI 37833672963 passed.
+Original proof artifact 11575842514 (11,763 bytes) matched
+`sha256:f3919a18f36822c6f91c9113b2da805787927b9b0c77cdd413355855c12e2a66`.
+The verifier accepted its provenance and all six exact-head canonical jobs.
+Before normal expected-head squash merge, the live dev/main refs, sole parent,
+exact tree, ahead=1/behind=0 topology and PASS promotion authorization were
+checked. Main is now `cc49903dcd6efec96171cda0ea0bf2ad81016941`; its tree equals
+the source dev tree above. No new binary was published by this promotion.
 
 Workbench post-merge main CI 37831919695 also passed at `a4ee9369`.

@@ -10,8 +10,9 @@
 후보 하나의 타입 오류나 계산 실패가 전체 조립을 멈추던 문제를 수정했습니다.
 작업장 PR 38은 공개 CI와 원본 결과를 확인한 뒤 main `a4ee9369`에 병합했습니다.
 컴파일러도 필수 CI 여섯 항목과 커밋에 묶인 검증 원본을 확인한 뒤 dev
-`c38201f2`에 병합했습니다. 같은 파일 트리를 main으로 올리는
-[PR 1395](https://github.com/kimjooyoon/meta-ontology-go/pull/1395)의 CI를 진행 중입니다.
+`c38201f2`에 병합했습니다. 같은 파일 트리를 올리는
+[PR 1395](https://github.com/kimjooyoon/meta-ontology-go/pull/1395)도 CI와 원본 검증 기록,
+현재 브랜치 상태를 확인한 뒤 main `cc49903d`에 병합했습니다.
 공개 바이너리 0.6.14에는 아직 포함되지 않은
 개발 소스이며, 실행 안내와 CI에 지원 커밋을 고정했습니다.
 
@@ -32,6 +33,21 @@ Gooo 피드백 프로그램도 탈락 수를 읽습니다. 이미 확인한 실�
 새 추론 없이 재실행했습니다. [사용법·원본·재집계](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/53d92511dd22b8f0f669627c1d435263b8a0d941/examples/caller-fill-rejection).
 공개 CI에서도 총 13번의 시도 중 탈락 5개·실행 조합 8개, 동일한 원본 사례와
 최종 값을 확인했습니다. [CI 원본과 확인 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-fill-rejection-20261009/README.md).
+
+## 0.6.15 배포 후보
+
+[PR 1396](https://github.com/kimjooyoon/meta-ontology-go/pull/1396)에 배포 준비와
+[사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/agent/release-0615-fill-rejection-20261009/docs/releases/0.6.15-dev.md)를
+올렸습니다. macOS에서 실제 후보 바이너리를 실행했고, 기존 기대값을 바꾸지 않은
+31개 변조 회귀 검사도 통과했습니다. 앞선 후보 `a202e6e5`는 Linux, Windows,
+macOS Intel·Apple Silicon에서 실행 검사를 통과했으며, 원본 기록 12개를 별도로
+읽어 탈락 이유·선택 코드·큰 정수 값·부분 결과와 재생 결과가 같음을 확인했습니다.
+
+그 후보의 별도 언어 규칙 검사에서는 새 검사용 함수를 자동 분리할 때
+생성되는 보조 함수의 크기 제한에 걸렸습니다. 검사 내용을 단계별 함수로
+나누고 동일한 회귀·동시 실행 검사를 다시 통과했습니다. 수정 소스 `9c5c1e37`의
+CI와 네 플랫폼 검사는 진행 중입니다. 아직 0.6.15 공개 배포·설치는 하지 않았습니다.
+[원본 결과와 확인 과정](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0615-candidate-20261009/README.md).
 
 ## 공개 0.6.14: 여러 빈칸 조립과 자동 피드백
 

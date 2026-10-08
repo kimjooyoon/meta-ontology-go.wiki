@@ -1,0 +1,2 @@
+PASS: 12 CI records on four native platforms reproduce the original partial 1/4 and complete/replay 4/4 outcomes, exact assignments and large integer values, separate local/holdout counts, same selected source and zero new model calls. Repeated platform executions are not independent programs.
+true
