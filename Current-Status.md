@@ -42,7 +42,9 @@ CPU 시간/벽시간은 한 코어 기준 약 75%이며, 호스트 전체 CPU �
 소스만 읽어 만든 입력과, 별도로 실행해 얻은 선택 결과를 출처 해시로 연결했습니다.
 각 행에서 선언된 사례를 만족했고, 현재 특징 배열에서는 72행이 서로 구분됐습니다.
 Gooo 평가 함수는 실제 선택기를 측정하라는 `evaluate-chooser`를 반환했습니다.
-로컬 전체 race 검사와 정적 검사를 통과했으며 PR CI가 진행 중입니다.
+로컬 전체 race 검사와 정적 검사, PR·브랜치 CI를 통과해 main `73d6f359`에 병합했습니다.
+Linux 원본의 입력·72개 배열 그룹·Gooo 판단은 로컬과 같았습니다.
+[병합과 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-choice-corpus-integration-20261008/README.md).
 
 새 모델은 아직 학습하지 않았습니다. 다음 학습에서는 프로그램 하나 전체를 평가에 남겨
 같은 코드의 배치나 번역이 학습·평가 양쪽에 들어가지 않게 할 계획입니다.

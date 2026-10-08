@@ -22,6 +22,10 @@
 `evaluate-chooser`, 즉 이제 실제 선택기를 측정하라는 다음 작업을 반환했습니다.
 두 번 수집했을 때 입력 자료와 출처 목록은 바이트 단위로 같았습니다.
 
+PR·브랜치 CI를 통과해 작업장 main `73d6f359`에 병합했습니다. Linux에서도 입력과
+배열 그룹, Gooo 판단이 같았고, 검사 프로그램의 재실행을 확인했습니다.
+[CI 원본과 병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-choice-corpus-integration-20261008/README.md).
+
 ## 학습할 때 나눌 기준
 
 다음 학습에서는 두 프로그램의 48행으로 학습하고 나머지 프로그램의 24행으로 평가하는
