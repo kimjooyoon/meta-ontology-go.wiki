@@ -13,8 +13,14 @@
 
 도구는 [Workbench PR 27](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/27),
 패키지 문자열 연산 수정은 [컴파일러 PR 1378](https://github.com/kimjooyoon/meta-ontology-go/pull/1378)로
-공개했습니다. CI와 병합은 진행 중이며, 기존 설치 파일은 아직 0.6.9-dev입니다.
-새 도구는 수정 소스 `e6150a23`으로 빌드한 컴파일러를 사용합니다.
+공개하고 병합했습니다. 도구 main은 `8ed738d1`, 컴파일러 dev는 `04a6c433`이며
+각각 검사한 PR 소스와 파일 트리가 같습니다. 컴파일러 필수 CI 여섯 개와 원본
+검증 기록을 확인했습니다. 도구의 PR·main CI도 통과했고, Linux와 macOS의 실제
+출력·후보 순서·부분 충족 결과를 대조했습니다.
+[통합 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/dependent-splice-integration-20261008/README.md).
+기존 설치 파일은 아직 0.6.9-dev입니다. 새 도구는 수정 소스 `e6150a23` 또는
+동일한 파일 트리의 dev 소스로 빌드한 컴파일러를 사용합니다. 다음 단계는 이 수정을
+배포 파일에 포함하는 것입니다.
 
 ## 첫 자체 그래프 모델 학습과 실제 조립
 

@@ -1,0 +1,3 @@
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime/workspaceexecution	25.898s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution	37.352s
+ok  	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	42.285s
