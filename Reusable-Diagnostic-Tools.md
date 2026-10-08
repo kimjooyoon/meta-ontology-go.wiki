@@ -1,10 +1,17 @@
 # Gooo 진단 도구 만들고 재사용하기
 
-업데이트: 2026-10-08 KST. 현재 시작 템플릿과 이전 배포 예제를 구분합니다.
+업데이트: 2026-10-08 KST. 아래 실행법은 각 관측 당시의 버전과 소스를 유지합니다.
+새 배포는 [현재 상태](Current-Status)에서 확인합니다.
+
+0.6.10 로컬 후보에서 같은 시작 명령으로 프로젝트를 새로 생성했습니다.
+고정 순서와 자체 그래프 모델 모두 조립 사례 5/5·활동 출력 8/8을 맞혔고,
+두 방식 모두 네 후보를 시도했습니다. 저장 재실행의 출력도 같았으며,
+기대값 없이 새 입력 세 건을 처리한 실행은 `OBSERVED`와 새 모델 호출 0회를 기록했습니다.
+[생성된 여섯 파일과 실제 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-starter-20261008/README.md).
 
 | 시작점 | 고정 소스 | 해볼 일 |
 | --- | --- | --- |
-| 현재 시작 템플릿 | [0.6.6 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev), `86d218f0` | 여섯 파일을 생성해 자신의 진단 도구로 수정 |
+| 템플릿 최초 배포 관측 | [0.6.6 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev), `86d218f0` | 여섯 파일을 생성해 자신의 진단 도구로 수정 |
 | 이전 배포 관측 예제 | [0.6.5 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.5-dev), `07715764` | 같은 버전의 저장 프로그램을 실행·설명 |
 
 작은 공구를 한 번 조립해 작업대에 두고 쓰는 흐름입니다. Gooo 소스에는

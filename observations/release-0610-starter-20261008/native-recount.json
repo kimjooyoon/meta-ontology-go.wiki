@@ -1,0 +1,133 @@
+{
+  "observations": [
+    {
+      "assemblies": [
+        {
+          "attempted_candidates": 4,
+          "cases_passed": 5,
+          "cases_total": 5,
+          "fields_passed": 15,
+          "fields_total": 15,
+          "original_model_calls": 0,
+          "original_prediction_ns": 0,
+          "status": "COMPLETE_FINITE"
+        }
+      ],
+      "file": "fixed-composition.json",
+      "generated_now": false,
+      "generated_sha256": "sha256:dad2267145dbe03383f802f759e683d1f5f8155a36d28e0d53057e10380882c8",
+      "input_separation": {
+        "disjoint_cases_passed": 4,
+        "disjoint_inputs": 4,
+        "duplicate_rows": 0,
+        "overlapping_inputs": 0,
+        "reason": "DISJOINT_EXPECTATIONS_MATCHED",
+        "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+        "status": "PASS",
+        "unique_inputs": 4,
+        "unknown_inputs": 0
+      },
+      "model": {
+        "loaded": false,
+        "resident_tensor_bytes": 0,
+        "schema": "gooo/retained-path-model/v1",
+        "scope": "one constructor load; excluded from request timing; fresh source and plan each request",
+        "setup_ms": 0.00025
+      },
+      "native_passed": 8,
+      "native_total": 8,
+      "new_runtime_model_calls": 0,
+      "producer_source_sha": "a22eb0823ed0923e3bd73c99c2ab3ae83ab60d57"
+    },
+    {
+      "assemblies": [
+        {
+          "attempted_candidates": 4,
+          "cases_passed": 5,
+          "cases_total": 5,
+          "fields_passed": 15,
+          "fields_total": 15,
+          "original_model_calls": 1,
+          "original_prediction_ns": 82292,
+          "status": "COMPLETE_FINITE"
+        }
+      ],
+      "file": "model-composition.json",
+      "generated_now": false,
+      "generated_sha256": "sha256:dad2267145dbe03383f802f759e683d1f5f8155a36d28e0d53057e10380882c8",
+      "input_separation": {
+        "disjoint_cases_passed": 4,
+        "disjoint_inputs": 4,
+        "duplicate_rows": 0,
+        "overlapping_inputs": 0,
+        "reason": "DISJOINT_EXPECTATIONS_MATCHED",
+        "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+        "status": "PASS",
+        "unique_inputs": 4,
+        "unknown_inputs": 0
+      },
+      "model": {
+        "arithmetic_version": "float32_separate_v1",
+        "feature_version": "triple_record_value_graph_v3_shared_v1",
+        "loaded": true,
+        "metadata_sha256": "3c68205a660695103712e2115ce90accd298b406dced8ad5ad5c9b84bab0a202",
+        "model_schema": "gooo/tiny-shared-three-choice-path-model/v1",
+        "resident_tensor_bytes": 2096,
+        "schema": "gooo/retained-path-model/v1",
+        "scope": "one constructor load; excluded from request timing; fresh source and plan each request",
+        "setup_ms": 1.0265,
+        "weights_sha256": "76f68845a03ed8c8bc261a57c919e96dcdd352d3c35bcdaeb3d9b51a88975c6f"
+      },
+      "native_passed": 8,
+      "native_total": 8,
+      "new_runtime_model_calls": 0,
+      "producer_source_sha": "a22eb0823ed0923e3bd73c99c2ab3ae83ab60d57"
+    },
+    {
+      "assemblies": [
+        {
+          "attempted_candidates": 4,
+          "cases_passed": 5,
+          "cases_total": 5,
+          "fields_passed": 15,
+          "fields_total": 15,
+          "original_model_calls": 1,
+          "original_prediction_ns": 82292,
+          "status": "COMPLETE_FINITE"
+        }
+      ],
+      "file": "replay-cases-composition.json",
+      "generated_now": false,
+      "generated_sha256": "sha256:dad2267145dbe03383f802f759e683d1f5f8155a36d28e0d53057e10380882c8",
+      "input_separation": {
+        "disjoint_cases_passed": 4,
+        "disjoint_inputs": 4,
+        "duplicate_rows": 0,
+        "overlapping_inputs": 0,
+        "reason": "DISJOINT_EXPECTATIONS_MATCHED",
+        "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+        "status": "PASS",
+        "unique_inputs": 4,
+        "unknown_inputs": 0
+      },
+      "model": {
+        "arithmetic_version": "float32_separate_v1",
+        "feature_version": "triple_record_value_graph_v3_shared_v1",
+        "loaded": true,
+        "metadata_sha256": "3c68205a660695103712e2115ce90accd298b406dced8ad5ad5c9b84bab0a202",
+        "model_schema": "gooo/tiny-shared-three-choice-path-model/v1",
+        "resident_tensor_bytes": 2096,
+        "schema": "gooo/retained-path-model/v1",
+        "scope": "one constructor load; excluded from request timing; fresh source and plan each request",
+        "setup_ms": 1.0265,
+        "weights_sha256": "76f68845a03ed8c8bc261a57c919e96dcdd352d3c35bcdaeb3d9b51a88975c6f"
+      },
+      "native_passed": 8,
+      "native_total": 8,
+      "new_runtime_model_calls": 0,
+      "producer_source_sha": "a22eb0823ed0923e3bd73c99c2ab3ae83ab60d57"
+    }
+  ],
+  "schema": "gooo/release-native-recount/v1",
+  "scope": "Exact JSON values, finite case/field recount and replay flags; no claim about unobserved inputs or model-training independence."
+}
