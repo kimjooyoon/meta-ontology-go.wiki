@@ -28,6 +28,14 @@ Gooo로 적은 정책이 실행 결과를 읽고, 소스에 준비한 다음 탐
 Gooo가 조립 방법을 바꾸고, 작은 모델이 결과 필드의 조합을 추천합니다. 고정 순서와
 모델 사용, 일찍 멈춘 경우를 [네 조건의 실행 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/18204f5894a68e5133276d6f20feeef701a6b584/publication/calibrated-report-20261008)에 함께 담았습니다.
 
+### 작은 기능을 Gooo로 만들어 쓰기
+
+[재시도 판단 모듈](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/examples/retry-policy)은
+성공 여부, 실패 종류와 사용한 횟수를 받아 다음 시도 여부와 대기 시간을 돌려줍니다.
+분기와 정수 계산을 Gooo에 두고 작은 모델이 결과 필드를 조립합니다. 고정 순서로도
+같은 기능을 만들며, 저장한 코드는 새 모델 호출 없이 재사용합니다.
+입력 200개의 검사와 별도 실행 기록을 공개했고, 병합 상태는 [현재 상태](Current-Status)에서 확인합니다.
+
 ### 앞서 반영한 기능: 만든 도구를 이어 고치기
 
 [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)를 개발 소스에 추가했습니다.

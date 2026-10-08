@@ -33,7 +33,10 @@ dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kim
 
 공개한 [후보 소스 `99473378`](https://github.com/kimjooyoon/meta-ontology-go/tree/99473378b011dd61ab323daa96f94a5cfc2624a0)를
 Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 로컬 후보 관측이며, 공개 배포 파일은
-아래 0.6.6 항목에서 확인할 수 있습니다.
+아래 0.6.6 항목에서 확인할 수 있습니다. [배포 준비 PR #1363](https://github.com/kimjooyoon/meta-ontology-go/pull/1363)를
+열었으며, [후보 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716375008)는
+Linux amd64, Windows amd64, macOS amd64·arm64에서 통과했습니다. 병합 뒤 dev 소스로
+실행하는 배포 검사와 실제 바이너리 공개는 후속 단계입니다.
 
 - 중첩 보조 함수: 저장한 결과의 실행 사례 0/2 → 이어 조립한 결과 2/2 → 저장 재실행 2/2.
 - 진단 패키지: 자체 모델로 시작한 결과 2/4 → 이어 조립한 결과 4/4 → 저장 재실행 4/4.
@@ -47,6 +50,21 @@ Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 로컬 �
 [센서 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-candidate-20261008/calibrated-dispatch.json)을
 소스와 사례, 파일별 체크섬과 함께 보관했습니다. 수치는 각 예제에 제공한 사례의 결과이며,
 모델 학습 자료와의 중복 여부와 전체 입력에서의 성능은 별도로 확인할 과제입니다.
+
+## Gooo로 재사용 가능한 재시도 판단 만들기
+
+[작업장 PR #17](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/17)에 재시도 여부,
+상한이 있는 대기 시간, 중단 이유를 만드는 작은 모듈을 공개했습니다. 조건 분기와 지역 변수는
+Gooo로 적었고, 자체 모델은 결과 필드 세 개의 허용된 조합을 추천합니다.
+
+별도 계산기를 기준으로 200개 입력과 600개 결과 필드를 검사해 고정 순서와 모델 사용 모두
+통과했습니다. 공개한 열두 예제에서는 고정 순서가 여덟 후보를, 모델은 첫 후보를 확인해
+같은 기대값에 도달했습니다. 저장한 프로그램의 새 모델 호출은 0회입니다. 실제 대기와
+작업 실행, 사용한 횟수의 관리는 이 함수를 부르는 프로그램이 맡습니다.
+
+로컬 전체 race 검사와 vet를 통과했고 PR CI는 후속 확인 중입니다.
+[사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/examples/retry-policy)
+· [원본 결과와 측정 범위](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/5f2eff007d9ae24ce9c9a4566b614fb88be24f86/publication/retry-policy-20261008).
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
