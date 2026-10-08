@@ -172,6 +172,24 @@ go run ./cmd/gooo body-construct \
 [소스와 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ce4cd166e886cfd0bd3c8f8557709ba18d5639f2)
 · [실제 실행과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/joint-loop-20261008/README.md).
 
+## 타입 오류가 있는 빈칸 후보도 기록하기
+
+새 개발 소스는 `source_fill`의 후보를 먼저 확인하고, 타입이나 조립 사례 평가에서
+실패한 후보를 따로 보관합니다. 나머지 후보로 조립을 계속할 수 있습니다.
+`candidate_scores`에는 점수를 계산한 후보만, `rejected_candidates`에는 실패
+이유와 채우려던 식을 기록합니다. 전체 조립에서는 탈락한 조합도 시도 한도에
+포함됩니다. 그 조합의 실행 결과나 정답률을 만들어 넣지 않습니다.
+
+다섯 후보 예제에서 한도 3은 시도 3·탈락 2·실행 1로 별도 평가 1/4를 남겼고,
+한도 5는 시도 5·탈락 2·실행 3으로 4/4를 만족했습니다. 기록의 실패 이유나
+점수를 바꾸면 컴파일러 재실행 검증이 이를 거부합니다. 새 기록은 v5이고,
+탈락이 없던 이전 v4 기록도 재사용할 수 있습니다. 별도 holdout 평가와 native
+실행 자체의 실패는 여전히 중단 사유이며, 후보 선택 점수로 바꾸지 않습니다.
+
+[구현 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1394)
+· [고정 실험과 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/a6eac63de3ee602faec8788f503a2b2975bbe17b/docs/research/caller-fill-rejection-20261009).
+공개 0.6.14 바이너리보다 새 개발 소스를 사용한 결과입니다.
+
 ## 실패한 예제를 다음 조립에 넣기
 
 CI를 통과해 병합한 작업장 [PR 32](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/32)에서는

@@ -9,6 +9,15 @@
 
 ## 현재 연결과 재사용
 
+[PR 38](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/38)은 잘못된
+빈칸 후보가 포함된 새 조립 기록을 읽습니다. 탈락 수를 Gooo 후속 판단 규칙에
+전달하고, 시도·탈락·실행 수를 나눕니다. 실제 피드백 반복은 원래 경계 사례를
+그대로 추가해 5회차·총 13번의 시도 후 별도 평가 4/4를 유지했습니다.
+로컬 전체 native/race 검사를 통과했고 공개 CI를 확인 중입니다. 이 경로는
+새 컴파일러 소스가 필요합니다. [실행 안내와 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/53d92511dd22b8f0f669627c1d435263b8a0d941/examples/caller-fill-rejection).
+
+아래는 공개 0.6.14 바이너리에서 확인한 연결입니다.
+
 [PR 37](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/37)에서 공개 Gooo
 0.6.14와 같은 소스를 CI에 고정했습니다. 여러 빈칸을 호출 결과로 고르는 조립도
 Gooo 피드백 규칙으로 반복합니다. 원래 실패 사례 하나를 추가하고 네 회차·일곱 조합
