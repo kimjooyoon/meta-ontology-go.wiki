@@ -33,5 +33,15 @@ Original observations are in `../joint-loop-20261008/`.
 The original final publication ZIP is retained and SHA256-checked:
 `877486bfec08c5939b486ff5311f2dc1762d443c60252b7e8a44764215f2c095`.
 `publication.json` reports `PUBLISHED / EXACT`, nine assets and eight checksum
-entries. Source promotion to main has its own PR 1386 and source-bound CI.
-Its status is recorded separately in the current-status page.
+entries.
+
+Main promotion PR 1386 passed its six canonical checks, source-bound promotion
+authorization and overall CI run 37789282075. Original proof artifact 11555894227
+was downloaded and verified; ZIP SHA256:
+`2664f0967a2fddbaba51772c9420efeacbb32057486f6d13514c6a45d69fdd5c`.
+The proof binds head `2b31dd0474845675dbb8ea78bd6ef00268c6e93f`, base
+`57105d8e839e59f264589aab33e5c5f3ac3c70d8`, live dev 4a0cfdd8 and the matching
+dev/snapshot trees. Normal merge used the expected head after confirming live
+dev and clean, mergeable PR state. Main is now
+`c754ccf7da8120afc1fddf781ddd458b34bf3aef`; its file tree equals the public release
+source. The original proof, run and premerge/merge records are in `main-promotion/`.

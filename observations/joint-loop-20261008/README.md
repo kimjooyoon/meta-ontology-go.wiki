@@ -3,6 +3,9 @@
 2026-10-08. Workbench PR 30 merged as
 `ce4cd166e886cfd0bd3c8f8557709ba18d5639f2` after native CI at
 `d5d3e8eafae293d78bb94c596cb117d6d2af97e1`. Their file trees match.
+Documentation PR 31 then passed CI and merged as
+`e1e35fd88ec7805e5b9efc78b24460cdc9a401c4`, updating the first-run guide to
+published Gooo 0.6.12. Its premerge and merge records are retained here.
 
 Gooo source `recipes/joint-next.gooo` computes the next action and program budget.
 The Go dispatcher freezes source/expectation bytes, executes the proposal inside

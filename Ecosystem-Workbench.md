@@ -9,10 +9,13 @@
 
 ## 현재 연결과 재사용
 
-[PR 29](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/29)을 병합해
-공개된 Gooo 0.6.11의 정확한 소스 `27594824`를 CI와 실행 안내에 고정했습니다.
-해당 PR과 병합 main `60accf99`의 전체 CI를 통과했습니다. 공개 macOS 설치본으로도
-자체 모델과 기존 도구를 실행했습니다. [비교와 병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-adoption-20261008/README.md).
+[PR 30](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/30)으로
+Gooo가 다음 시도 한도를 정하는 `construct` 명령을 추가했습니다. 공개 0.6.12의
+정확한 소스 `4a0cfdd8`를 CI에 고정했고 전체 검사를 통과했습니다. PR 31에서
+시작 문서도 갱신했습니다. 공개 macOS 설치본에 자체 그래프 모델을 연결해 자동
+조립과 저장 재실행을 확인했습니다. 같은 기존 예제에서 고정 순서는 네 회차·15번,
+모델은 한 회차·한 번의 프로그램 시도를 사용했고 최종 코드와 평가 7개가 같았습니다.
+[실행·CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/joint-loop-20261008/README.md).
 아래 초기 관측은 각 링크의 소스를
 기준으로 읽고, 새 [소스 수정 도구](Editing-Gooo-with-Gooo)와
 [자체 그래프 모델 학습](First-Graph-Chooser-Training)은 별도 원본에 연결합니다.
@@ -27,6 +30,7 @@
 | --- | --- | --- |
 | 표준 함수 | 정수 범위·경계 처리, 논리 연산, 텍스트 선택 | 13개 함수·7개 입력 묶음·91개 기대 출력 |
 | 진단 프로그램 | 완료·부분 충족·관측 부족·잘못된 수에 따른 분기와 다음 작업 | code/message/action 레코드와 설명 문장 |
+| 전체 조립 반복 | 부품·호출부·평가를 구분해 다음 시도 한도를 계산 | 상한 안에서 자동 재실행, 회차별 결과와 중단 이유 보존 |
 | 시작 프로그램 | scalar/record 요청에 맞는 파일명·Gooo 본문·다음 명령 | 검사와 Go 본문 생성을 거친 main.gooo |
 | API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
 | 완전성 영수증 | 근거가 있는 여섯 축의 상태와 최초 미해결 단계 | PASS·PROGRESS·UNKNOWN을 보존하고 단일 점수는 만들지 않음 |

@@ -22,7 +22,8 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 패키지 이름과 import를 Gooo 소스에서 읽어 작업공간의 반복 설정을 줄였습니다.
 네 플랫폼 배포 검사와 필수 CI를 통과했고, 공개 macOS 파일을 설치해 표준 라이브러리와
 자체 모델을 다시 사용했습니다. 저장 재실행에서도 같은 값과 생성 코드를 확인했습니다.
-0.6.12의 기본 브랜치 반영은 [PR 1386](https://github.com/kimjooyoon/meta-ontology-go/pull/1386)에서 검사 중입니다.
+0.6.12의 기본 브랜치 반영도 [PR 1386](https://github.com/kimjooyoon/meta-ontology-go/pull/1386)으로
+완료했습니다. main과 공개 배포 소스의 파일 내용이 같습니다.
 [버전·설치·지원 범위와 원본 기록](Current-Status)에서 완료 여부를 확인할 수 있습니다.
 
 [패키지 설정 예제](Source-Owned-Workspace)에서 새 형식을 볼 수 있습니다.

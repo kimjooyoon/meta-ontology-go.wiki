@@ -41,8 +41,10 @@ Gooo 규칙이 계산한 다음 시도 한도로 자동 재실행합니다. 기�
 대조했습니다. [플랫폼별 원본과 비교](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0612-candidate-platforms-20261008/README.md).
 배포 준비 [PR 1385](https://github.com/kimjooyoon/meta-ontology-go/pull/1385)는 CI와 원본
 검증 기록을 확인해 dev `4a0cfdd8`에 병합했습니다. 병합 후 네 플랫폼 검사와 공개
-작업을 통과했고 설치도 완료했습니다. 기본 브랜치 반영은
-[PR 1386](https://github.com/kimjooyoon/meta-ontology-go/pull/1386)에서 검사 중입니다.
+작업을 통과했고 설치도 완료했습니다. 기본 브랜치 반영을 위한
+[PR 1386](https://github.com/kimjooyoon/meta-ontology-go/pull/1386)도 해당 PR의 필수 CI와
+원본 승인 기록을 확인해 main `c754ccf7`에 병합했습니다. 기본 브랜치와 배포 소스의
+파일 트리가 같습니다. 생태계 작업장의 시작 문서도 PR 31로 공개 0.6.12에 맞췄습니다.
 
 ## 패키지 설정에서 반복 항목 줄이기
 
