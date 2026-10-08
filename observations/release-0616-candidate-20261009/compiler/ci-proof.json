@@ -1,0 +1,238 @@
+{
+  "schema": "gooo/ci-proof/v5",
+  "repository": "kimjooyoon/meta-ontology-go",
+  "event": "pull_request",
+  "pr_number": 1400,
+  "base_ref": "dev",
+  "base_sha": "815635e985489617bffe16612d9a4dd554d747a4",
+  "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+  "head_ref": "agent/release-0616-native-outcomes-20261009",
+  "ref": "refs/pull/1400/merge",
+  "event_ref": "refs/pull/1400/merge",
+  "checkout_ref": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+  "run_id": 37850934693,
+  "run_attempt": 1,
+  "workflow_sha": "32c492019cbce988d97b25b2610d30c81288a753",
+  "jobs": [
+    {
+      "id": 113563371812,
+      "name": "gofmt",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    },
+    {
+      "id": 113563371748,
+      "name": "go vet",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    },
+    {
+      "id": 113563371732,
+      "name": "go test",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    },
+    {
+      "id": 113563372194,
+      "name": "go test -race",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    },
+    {
+      "id": 113563371482,
+      "name": "Semantic conformance",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    },
+    {
+      "id": 113567349486,
+      "name": "CI policy",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    }
+  ],
+  "actors": {
+    "actor": "kimjooyoon",
+    "builder": "kimjooyoon",
+    "gate": "CI policy"
+  },
+  "domain_evidence": {
+    "schema": "gooo/domain-evidence/v2",
+    "repository": "kimjooyoon/meta-ontology-go",
+    "event": "pull_request",
+    "base_ref": "dev",
+    "base_sha": "815635e985489617bffe16612d9a4dd554d747a4",
+    "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+    "event_ref": "refs/pull/1400/merge",
+    "checkout_ref": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+    "run_id": 37850934693,
+    "run_attempt": 1,
+    "workflow_sha": "32c492019cbce988d97b25b2610d30c81288a753",
+    "cli": {
+      "command": "go run ./cmd/gooo check examples/billing/main.gooo",
+      "fixture": "examples/billing/main.gooo",
+      "status": "verified",
+      "available": true,
+      "output": "ok: examples/billing/main.gooo\n",
+      "output_sha256": "40c6b6033f6b1826c829d1e22df88dfe1b4eaac0ada8e8ed1e73c2a95cd461cf"
+    },
+    "graph": {
+      "command": "go run ./cmd/gooo graph dump examples/billing/main.gooo",
+      "status": "deferred",
+      "available": false,
+      "reason": "GRAPH_OBSERVER_NOT_RUN",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "state": "UNKNOWN",
+        "stage": "DOMAIN_EVIDENCE",
+        "step": "GRAPH_DUMP",
+        "reason": "GRAPH_OBSERVER_NOT_RUN",
+        "unknown_class": "DIRECT_MISSING",
+        "next_operation": "RUN_GRAPH_DUMP_OBSERVER",
+        "blocked_by": []
+      }
+    },
+    "observer_receipt_refs": [],
+    "observer_status": "unavailable",
+    "protection_status": "unavailable",
+    "provenance_status": "not_applicable",
+    "digests": {
+      "source_sha256": "33e82d6531e885fcf42a4aecca6e77b72e21749257eedd2ebd67dd01b9dc57df",
+      "ir_sha256": "ca6b1ab4f49e9a36ac6daa15d947a80160e6bcdd044e481d59990553e538afff",
+      "generated_output_sha256": "0f5cd90c63c154b958629de2cae9c57f19a78752c61391c5ff7fe653e87692d5",
+      "bundle_sha256": "c0c54ec0c01005ab36fb53538570195f72ec0afb5d6bdeb584e2db43c1e2de66",
+      "domain_sha256": "03f8a1d60c1ac4802fb9f60cede0470560d1260f9fc006e4def63a28987807dc"
+    },
+    "missing_reasons": {
+      "protection": "domain_protection_observer_unavailable"
+    }
+  },
+  "artifact_provenance": {
+    "schema_version": "gooo/meta-artifact-provenance/v1",
+    "base_sha": "815635e985489617bffe16612d9a4dd554d747a4",
+    "head_sha": "51aa9b33a44c57e25602c3610e07b8b3616f796c",
+    "plan_digest": "75cc4ba400f175e83c34d62cde9562930850b147c9964359195f07ce6759fcaa",
+    "execution_manifest_digest": "4d9554663edbb696a504f47206a0bd7ff6f31ec1a076b1fcb5bd8b43fd847c74",
+    "receipt_report_digest": "53b87ef3173d77ef9b323758b4c502b4f9e28e2f105ca6d0d3208fb4b8a05859",
+    "indicator_decision_ledger_digest": "sha256:71742fd93b088a04efc2fd9a1aab681f4cdfc7505fabfde7356753bac53c7f30",
+    "indicator_decision_ledger_count": 33884,
+    "input_digest": "364294c3fddc8bc2af54db7b97ac36bf9a3e2bdf5c21368375edce882df26a3f",
+    "decision": "BOUND",
+    "reason": "ARTIFACT_PROVENANCE_BOUND",
+    "indicators": [
+      {
+        "id": "coherence.execution-ledger",
+        "route": "COHERENCE",
+        "verdict": "PASS",
+        "evidence_digest": "d05331d0580efc2bee8b7267a379c422ea932fd5def9ce57ae0948f0c0d8c395"
+      },
+      {
+        "id": "coherence.receipt-ledger",
+        "route": "COHERENCE",
+        "verdict": "PASS",
+        "evidence_digest": "c95a7dbc3c97b98711f4e24dc4ec7c968a8be71824fb758f9da498d26adb87a4"
+      },
+      {
+        "id": "foundation.plan-ledger",
+        "route": "FOUNDATION",
+        "verdict": "PASS",
+        "evidence_digest": "7bd5798cf21257a7c97a6e1358cb9648691a23d5f42af0f0791e7e7457d41240"
+      },
+      {
+        "id": "regression.canonical-replay",
+        "route": "REGRESSION",
+        "verdict": "PASS",
+        "evidence_digest": "12487958a7d5cad7a22baeb2503500cf5500e432b3bf21bb45c3ff727b89ec14"
+      }
+    ],
+    "summary": {
+      "pass": 4,
+      "fail": 0,
+      "unknown": 0
+    },
+    "promotion_authorized": false,
+    "envelope_digest": "0e507a35ca5c9641004b9ec19dd00dec5fc5e63a12fb10379934da732db41b6d",
+    "replay_digest": "d7240c6e6a97c049a342e6ca551b2f416904e69a31b945d7d83c3c97ba91551c"
+  },
+  "scope": {
+    "decision": "passed",
+    "status": "verified"
+  },
+  "fixtures": {
+    "paths": [
+      "examples/billing/main.gooo"
+    ],
+    "status": "verified",
+    "source_status": "verified",
+    "semantic_status": "verified",
+    "provenance_status": "verified"
+  },
+  "artifacts": [
+    {
+      "id": 11583335547,
+      "name": "ci-evidence-37850934693-1",
+      "size_bytes": 2995,
+      "expired": false,
+      "digest": "sha256:3be289dc249bc4dc1d015360ca32e7fb5bcecc03908613ba0518eaf3a9beefd6",
+      "run_id": 37850934693,
+      "run_attempt": 1
+    }
+  ],
+  "cache": {
+    "cache_key": "none",
+    "outcome": "not_run",
+    "status": "not_applicable",
+    "artifact_kind": "",
+    "semantic_closure_digest": "",
+    "dependency_root": "",
+    "direct_dependencies": null,
+    "policy_digest": "",
+    "schema_digest": "",
+    "toolchain_digest": "",
+    "target_digest": "",
+    "build_tags": null,
+    "evidence_refs": null,
+    "producer_host": "",
+    "content_size": 0,
+    "hit_content_size": 0,
+    "predecessor": ""
+  },
+  "digests": {
+    "source_sha256": "33e82d6531e885fcf42a4aecca6e77b72e21749257eedd2ebd67dd01b9dc57df",
+    "semantic_sha256": "ca6b1ab4f49e9a36ac6daa15d947a80160e6bcdd044e481d59990553e538afff",
+    "provenance_sha256": "9d3156c01eff4520018e51b8e38d2ea4e4df72d38f9b6e0b14c8c9edd9d5ae48",
+    "projection_sha256": "0f5cd90c63c154b958629de2cae9c57f19a78752c61391c5ff7fe653e87692d5",
+    "build_sha256": "72db8defc4410eb81dfb574a36cc9d5446e4716cc1a8eca498d25d41acf498de",
+    "policy_sha256": "d70bd25501bdff4594262dfc16e9523e0d8132dc65365d8e6c0759c984e61f2c",
+    "schema_sha256": "abd993b005a533797e2c094736876934c2203e8dc069e1473c0b40650a0817c4",
+    "toolchain_sha256": "38ab9dca8107e227b6b33b5f4346ce4328ec598c7cce64f2730776d4eaa4a9d7",
+    "target_sha256": "b0ebf745429fb7574ffe60672d4919ecd17570c659d511d7544b09a78653c616",
+    "bundle_sha256": "cb8f978c1406c70789021a29f3bf85c178a44f391665166f1a23c17c2541a87a"
+  },
+  "write_effect": "none",
+  "decision": "PASS",
+  "no_write_outside_generated": true,
+  "rejections": [],
+  "predecessors": [],
+  "missing_reasons": {
+    "protection": "domain_protection_observer_unavailable"
+  }
+}

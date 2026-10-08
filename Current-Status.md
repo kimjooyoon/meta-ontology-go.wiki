@@ -30,7 +30,9 @@ main `83ca2df6`에 병합했으며 병합 후 CI도 통과했습니다.
 [PR 1400](https://github.com/kimjooyoon/meta-ontology-go/pull/1400)은 네 플랫폼 실행과 배포 절차 검사를 통과했습니다.
 플랫폼별 부분 조립·완료 조립·저장 재실행·그래프 실행·그래프 재실행 결과 20개를
 로컬 원본과 대조했고, 원래 입력·기대값·실패 위치·의존 관계·큰 정수 값이 같았습니다.
-이 20개는 두 예제를 여러 환경에서 반복한 결과입니다. 전체 컴파일러 CI는 진행 중입니다.
+이 20개는 두 예제를 여러 환경에서 반복한 결과입니다. 전체 컴파일러 CI 여섯 항목과
+원본 검증도 통과해 dev `146a5085`에 병합했습니다. 병합 소스의 배포 검사와
+동일한 파일 트리의 [main 반영 PR 1401](https://github.com/kimjooyoon/meta-ontology-go/pull/1401)이 진행 중입니다.
 [배포 후보 원본과 대조 과정](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0616-candidate-20261009/README.md).
 
 ## 공개 0.6.15: 잘못된 빈칸 후보 이후에도 조립 계속하기

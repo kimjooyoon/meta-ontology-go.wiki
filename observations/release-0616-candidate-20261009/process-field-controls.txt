@@ -1,0 +1,2 @@
+PASS rejected changed canceled; original file unchanged
+PASS rejected changed diagnostics_bytes; original file unchanged
