@@ -1,0 +1,35 @@
+{
+  "schema": "gooo/artifact-download-verification/v1",
+  "run_id": 37759864792,
+  "head_sha": "63a39565213e2293468dc354bcc26f022657e78a",
+  "artifacts": [
+    {
+      "platform": "darwin-arm64",
+      "id": 11541916890,
+      "digest": "4d1b252d60bd47dc379e2717189794dd5d93aa8f42f2c82039b64b387e17d0f7",
+      "actual_sha256": "4d1b252d60bd47dc379e2717189794dd5d93aa8f42f2c82039b64b387e17d0f7",
+      "verified": true
+    },
+    {
+      "platform": "darwin-amd64",
+      "id": 11541866825,
+      "digest": "fc61cdb8174d93d4401b5197081ac157563088f2dddf48285641306d14573657",
+      "actual_sha256": "fc61cdb8174d93d4401b5197081ac157563088f2dddf48285641306d14573657",
+      "verified": true
+    },
+    {
+      "platform": "windows-amd64",
+      "id": 11541399543,
+      "digest": "0ac336b1232e727743482056f4dfcde9e208d4042429887d4fa2fae1f9e04fdd",
+      "actual_sha256": "0ac336b1232e727743482056f4dfcde9e208d4042429887d4fa2fae1f9e04fdd",
+      "verified": true
+    },
+    {
+      "platform": "linux-amd64",
+      "id": 11541359633,
+      "digest": "0683f55fad3054da13d33782c9f71c2eb83f827673b8a7dc22f43ef226bb2d3d",
+      "actual_sha256": "0683f55fad3054da13d33782c9f71c2eb83f827673b8a7dc22f43ef226bb2d3d",
+      "verified": true
+    }
+  ]
+}

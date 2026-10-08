@@ -11,7 +11,11 @@
 기존 소형 모델의 소스 수정 실험을 다시 돌렸고, 완성된 두 경로의 542개 입력과
 저장 재실행 결과가 유지됐습니다. 이는 이미 관측한 프로그램의 배포 회귀 검사입니다.
 [로컬 후보 원본 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-local-20261008/README.md).
-현재 CI 진행 중이며 설치 파일은 아직 0.6.9-dev입니다.
+최신 후보 `63a39565`의 네 플랫폼 실행과 배포 근거 집계가 모두 통과했습니다.
+32개 입력을 플랫폼 네 개에서 구성·재실행한 256건의 값을 다시 대조했고,
+별도의 패키지 실제 입력 세 건도 각 플랫폼에서 같은 결과를 반환했습니다.
+[플랫폼별 원본과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-platforms-20261008/README.md).
+전체 필수 CI는 진행 중이며 설치 파일은 아직 0.6.9-dev입니다.
 
 ## Gooo 소스 수정 도구와 새 프로그램 관측
 

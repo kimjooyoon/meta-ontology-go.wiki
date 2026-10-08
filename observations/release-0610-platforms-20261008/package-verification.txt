@@ -1,0 +1,1 @@
+PASS: four native package constructions and saved replays; three actual outputs per pass; exact source and unchanged generated program; zero new inference; input-only status retained.
