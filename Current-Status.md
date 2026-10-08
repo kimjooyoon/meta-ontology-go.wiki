@@ -3,7 +3,21 @@
 최근 배포 확인: **2026-10-08 KST**. 맨 위는 이번에 확인한 배포 상태이며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 후속 개발 소스: 보조 함수 조립 이어가기
+## 후속 개발 소스: 결과를 보고 조립 방법 바꾸기
+
+Gooo 정책이 실제 실행 결과를 읽고 소스에 선언한 다음 탐색 방법을 고르는
+[PR #1359](https://github.com/kimjooyoon/meta-ontology-go/pull/1359)를 dev `af837c4e`에 병합했습니다.
+[원본 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37711893735)의 필수 검사 여섯 개와
+정확한 소스에 연결된 검증 기록을 확인했습니다. 같은 파일 트리를 main으로 옮기는
+[PR #1360](https://github.com/kimjooyoon/meta-ontology-go/pull/1360)은 CI를 진행 중입니다.
+
+이어서 [제곱식의 빈칸 조립 #1361](https://github.com/kimjooyoon/meta-ontology-go/pull/1361)을 공개했습니다.
+열 입력에 공통으로 쓸 식을 먼저 담자 같은 후보 한도에서 1/10 → 10/10이 됐고,
+선택 후 별도 평가 세 건도 통과했습니다. 후보 목록은 전체 108개 중 16개로 유지합니다.
+이 변경은 개발 PR의 CI 단계이며, 아래 0.6.6 배포 파일 이후의 소스입니다.
+[설명과 원본](Gooo-in-a-Flowchart#입력이-늘어났을-때-공통으로-쓸-식-고르기).
+
+## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
 [PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)의 필수 CI 6개와 증빙을 확인하고
 dev `26daac53`에 병합했습니다. 레코드 선택 보조 함수의 후속 조립과 재검사를 지원합니다. 고정 소스의 실제 실행에서 중첩 앱은 0/2 → 2/2,
