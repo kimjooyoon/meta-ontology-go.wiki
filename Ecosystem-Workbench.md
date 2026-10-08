@@ -9,6 +9,11 @@
 
 ## 현재 연결과 재사용
 
+[PR 32](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/32)는 CI를 통과해
+main `47a09d0e`에 병합했습니다. 실패한 평가 사례를 Gooo 규칙으로 골라 다음 조립에
+자동 반영하며, `--holdout-cases`는 선택이 끝난 뒤 별도로 실행합니다. 두 프로그램에서
+모델의 이득과 실패를 함께 관측했습니다. [사용법과 원본 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/47a09d0eeba78fc430ad41cf601433a223d2bd76/publication/joint-feedback-20261008).
+
 [PR 30](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/30)으로
 Gooo가 다음 시도 한도를 정하는 `construct` 명령을 추가했습니다. 공개 0.6.12의
 정확한 소스 `4a0cfdd8`를 CI에 고정했고 전체 검사를 통과했습니다. PR 31에서
@@ -30,7 +35,7 @@ Gooo가 다음 시도 한도를 정하는 `construct` 명령을 추가했습니�
 | --- | --- | --- |
 | 표준 함수 | 정수 범위·경계 처리, 논리 연산, 텍스트 선택 | 13개 함수·7개 입력 묶음·91개 기대 출력 |
 | 진단 프로그램 | 완료·부분 충족·관측 부족·잘못된 수에 따른 분기와 다음 작업 | code/message/action 레코드와 설명 문장 |
-| 전체 조립 반복 | 부품·호출부·평가를 구분해 다음 시도 한도를 계산 | 상한 안에서 자동 재실행, 회차별 결과와 중단 이유 보존 |
+| 전체 조립 반복 | 부품·호출부·평가를 구분해 다음 시도 한도와 반례 포함 여부를 계산 | 기대값을 보존한 자동 피드백, 별도 마지막 평가, 회차별 결과와 중단 이유 |
 | 시작 프로그램 | scalar/record 요청에 맞는 파일명·Gooo 본문·다음 명령 | 검사와 Go 본문 생성을 거친 main.gooo |
 | API 참조 | 컴파일러가 만든 공개 활동 시그니처와 안정 타입 ID | Gooo가 조립한 Markdown 참조 문서와 지문 |
 | 완전성 영수증 | 근거가 있는 여섯 축의 상태와 최초 미해결 단계 | PASS·PROGRESS·UNKNOWN을 보존하고 단일 점수는 만들지 않음 |

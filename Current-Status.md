@@ -3,6 +3,26 @@
 최근 상태 확인: **2026-10-08 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 실패한 예제를 자동으로 다음 조립에 넣기
+
+생태계 작업장 [PR 32](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/32)를
+CI 확인 후 main `47a09d0e`에 병합했습니다. 공개 Gooo 0.6.12를 그대로 사용합니다.
+실패 사례를 Gooo 규칙으로 골라 기대값 전체를 다음 조립에 추가합니다. 중복은
+한 번만 추가하고 모순은 그대로 남기며, 한도나 오류가 생기면 진행 기록을 보존합니다.
+
+`--evaluation-cases`는 반복에 쓰고, `--holdout-cases`는 선택이 끝난 뒤 새 추론 없이
+평가합니다. 기존 산술 예제는 기본 순서 16번·모델 순서 1번, 새 요금 계산은 기본
+순서 1번·모델 순서 16번의 프로그램 시도로 끝났습니다. 네 실행 모두 마지막 평가
+4/4를 통과했고, 각 프로그램의 두 경로가 같은 Gooo 소스를 만들었습니다.
+
+모델 가중치와 원래 기대값을 유지한 두 프로그램의 관측입니다. 로컬 전체 race 검사와
+[PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37795092578)를
+통과했습니다. 내려받은 CI 원본의 해시와 실제 값·반례 복사·입력 분리를 다시 확인했고,
+회차·시도·모델 호출·최종 소스가 로컬 결과와 같았습니다.
+[쉬운 설명](Caller-Guided-Construction#실패한-예제를-다음-조립에-넣기)
+· [시간·실패·로컬 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/47a09d0eeba78fc430ad41cf601433a223d2bd76/publication/joint-feedback-20261008)
+· [CI·병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/joint-feedback-20261008/README.md).
+
 ## 전체 실행 결과로 함수 조합 다시 고르기
 
 [0.6.12 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.12-dev)을

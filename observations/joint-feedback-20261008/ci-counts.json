@@ -1,0 +1,50 @@
+[
+  {
+    "run": "arithmetic-fixed",
+    "rounds": 5,
+    "program_attempts": 16,
+    "initial_model_calls": 0,
+    "added_rows": 2,
+    "holdout_passed": 4,
+    "holdout_total": 4,
+    "holdout_other_inputs": 4,
+    "holdout_new_model_calls": 0,
+    "selected_source_sha256": "246fc29396908681debfb6097aef56ca2f79684c8278b0d9e5e15e755adf9818"
+  },
+  {
+    "run": "arithmetic-model",
+    "rounds": 1,
+    "program_attempts": 1,
+    "initial_model_calls": 1,
+    "added_rows": 0,
+    "holdout_passed": 4,
+    "holdout_total": 4,
+    "holdout_other_inputs": 4,
+    "holdout_new_model_calls": 0,
+    "selected_source_sha256": "246fc29396908681debfb6097aef56ca2f79684c8278b0d9e5e15e755adf9818"
+  },
+  {
+    "run": "charge-fixed",
+    "rounds": 1,
+    "program_attempts": 1,
+    "initial_model_calls": 0,
+    "added_rows": 0,
+    "holdout_passed": 4,
+    "holdout_total": 4,
+    "holdout_other_inputs": 4,
+    "holdout_new_model_calls": 0,
+    "selected_source_sha256": "8a35735baa3813d217bb282d4ddc87caa2f1a933c00b0bef3df3024ad9bf688a"
+  },
+  {
+    "run": "charge-model",
+    "rounds": 5,
+    "program_attempts": 16,
+    "initial_model_calls": 5,
+    "added_rows": 4,
+    "holdout_passed": 4,
+    "holdout_total": 4,
+    "holdout_other_inputs": 4,
+    "holdout_new_model_calls": 0,
+    "selected_source_sha256": "8a35735baa3813d217bb282d4ddc87caa2f1a933c00b0bef3df3024ad9bf688a"
+  }
+]

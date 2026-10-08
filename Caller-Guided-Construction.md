@@ -91,6 +91,31 @@ go run ./cmd/gooo body-construct \
 [소스와 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ce4cd166e886cfd0bd3c8f8557709ba18d5639f2)
 · [실제 실행과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/joint-loop-20261008/README.md).
 
+## 실패한 예제를 다음 조립에 넣기
+
+CI를 통과해 병합한 작업장 [PR 32](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/32)에서는
+평가에 실패한 사례를 Gooo 규칙이 골라 다음 조립에 반영합니다. 입력과 기대값 전체를
+복사하고, 원본과 추가한 행의 출처를 남깁니다. 중복은 한 번만 추가하며 모순된
+기대값은 둘 다 보존합니다. 회차나 사례 수의 상한에 닿으면 결과와 이유를 저장합니다.
+
+반복에 쓰는 `--evaluation-cases`는 선택에 영향을 줍니다. 마지막에 별도로 확인할
+예제는 `--holdout-cases`로 전달합니다. 마지막 파일은 선택이 끝나야 컴파일러에
+전달되며, 저장한 조립을 새 추론 없이 재실행합니다.
+
+| 프로그램 | 기본 순서의 시도 | 기존 모델 순서의 시도 | 각 경로의 마지막 평가 |
+| --- | ---: | ---: | ---: |
+| 산술 예제 | 16 | 1 | 4/4 |
+| 새 요금 계산 | 1 | 16 | 4/4 |
+
+요금 계산에서는 모델이 잘못된 조합을 먼저 골랐습니다. 실패 사례 네 개를 다음
+조건에 반영하고 시도 한도를 늘려 같은 최종 코드에 도달했습니다. 두 프로그램,
+네 실행에서 관측한 결과입니다. 모델의 가중치와 원래 기대값은 그대로 사용했습니다.
+마지막 평가의 네 입력은 각 실행의 조립 입력과 겹치지 않았고, 큰 정수도 정확히
+비교했습니다. 입력이 다르다는 사실만으로 학습 자료와의 독립성을 주장하지 않습니다.
+
+[구현·사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/d214fb286da36242e6c4605ebdb53fafa26a831d)
+· [실행 시간·실패·원본과 재집계](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/d214fb286da36242e6c4605ebdb53fafa26a831d/publication/joint-feedback-20261008).
+
 [소스와 사용법](https://github.com/kimjooyoon/meta-ontology-go/tree/16bdd4cc5b9eb958d190eaec88067e5ab5c44ab1/examples/caller-guided-construction)
 · [고정 계획·원본 결과·Go 재집계](https://github.com/kimjooyoon/meta-ontology-go/tree/16bdd4cc5b9eb958d190eaec88067e5ab5c44ab1/docs/research/caller-guided-construction-20261008)
 · [처음 발견한 실패](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-obligation-gap-20261008/README.md)
