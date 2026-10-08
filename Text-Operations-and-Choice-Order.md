@@ -2,6 +2,8 @@
 
 2026-10-08. 문자열 길이와 부분 추출을 추가한
 [개발 PR #1371](https://github.com/kimjooyoon/meta-ontology-go/pull/1371)의 관측입니다.
+전체 CI와 검증 기록을 확인해 dev `463f3f7f`에 병합했습니다.
+main 반영 [PR #1372](https://github.com/kimjooyoon/meta-ontology-go/pull/1372)는 별도 검사 중이며,
 공개 0.6.8 바이너리에는 아직 이 변경이 들어 있지 않습니다.
 
 ## Gooo로 작성할 수 있게 된 것

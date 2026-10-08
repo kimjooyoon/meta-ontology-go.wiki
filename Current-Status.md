@@ -45,8 +45,12 @@ main `908201e1`에 병합했습니다. 사용 안내와 CI의 컴파일러 소�
 ## 후속 개발: 문자열 처리와 모델의 후보 배치 의존성
 
 [PR #1371](https://github.com/kimjooyoon/meta-ontology-go/pull/1371)에서 문자열 길이와 부분 추출을
-추가하고, 접두어·접미어·이름 분류를 Gooo 함수로 작성했습니다. 관련 코드 생성·실행 패키지의
-일반 검사, race 검사와 vet가 통과했습니다. 공개 PR의 전체 CI는 별도로 진행 중입니다.
+추가하고, 접두어·접미어·이름 분류를 Gooo 함수로 작성했습니다.
+[전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37731716028)의 필수 검사 여섯 개와
+검증 기록을 확인해 dev `463f3f7f`에 병합했습니다. 기존 숫자식 조립의 저장 재실행도
+유지합니다. 같은 파일 트리를 main에 반영하는 [PR #1372](https://github.com/kimjooyoon/meta-ontology-go/pull/1372)는
+별도 CI를 진행 중입니다. 공개 0.6.8 실행 파일에는 아직 문자열 변경이 포함되지 않았습니다.
+[병합과 검증 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/text-operations-integration-20261008/README.md).
 
 자체 소형 모델은 원래 배치에서 첫 후보로 실행 12/12를 얻었습니다. 같은 후보의 앞뒤를
 여덟 방식으로 바꾸자 첫 선택이 맞은 배치는 1/8이었고, 총 시도 수는 모델과 고정 순서 모두
