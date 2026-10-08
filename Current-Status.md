@@ -28,7 +28,7 @@ Go 빌드·실행을 포함한 명령은 0.34초·최고 RSS 87,621,632B였습�
 한 코어 기준 약 76.47%이며 자식 작업을 포함합니다. 호스트 CPU 증가량은 미측정입니다.
 캐시와 다른 작업을 통제하지 않은 단일 관측이고, 기존 모델 가중치를 사용했습니다.
 
-[원본·재집계 도구·재실행 명령](https://github.com/kimjooyoon/meta-ontology-go/wiki/observations/release-068-published-20261008/README)
+[원본·재집계 도구·재실행 명령](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-published-20261008/README.md)
 · [요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-published-20261008/summary.json)
 · [파일별 해시](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-published-20261008/sha256.json)
 · [0.6.8 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/86b182da4543efa24ea5bcb504e7b13ea1449c39/docs/releases/0.6.8-dev.md).
