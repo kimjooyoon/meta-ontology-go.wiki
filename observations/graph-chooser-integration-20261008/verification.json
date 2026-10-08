@@ -1,0 +1,17 @@
+{
+  "schema": "gooo/graph-chooser-integration/v1",
+  "tested_head": "cf66ac049e929af1efb3a57b0d70ae859ddf05c3",
+  "merged_main": "96eeafbb308c68c760d86a3a6677ced02e7a4958",
+  "trees_equal": true,
+  "pr": 26,
+  "pr_ci_run": 37753453807,
+  "push_ci_run": 37753448302,
+  "artifact_id": 11538896929,
+  "artifact_sha256": "7d50ca2960b71ca056aa6c94e0ec0a036adaaf1069995ae2661ad7e8db7e2359",
+  "metadata_files_byte_identical": 12,
+  "weight_files_byte_identical": 12,
+  "split_files_byte_identical": 4,
+  "all_train_evaluation_ablation_predictions_equal": true,
+  "complete_gooo_feature_audit_equal": true,
+  "comparison_scope": "Downloaded exact PR CI artifact, verified ZIP digest against GitHub metadata. Compared all 12 model metadata and weights and 4 splits with cmp; compared full training/evaluation/ablation scores including every prediction after canonical JSON encoding; compared complete feature-audit JSON. Timing and environment were not compared. Normal expected-head squash merge, followed by git diff of tested head versus fetched main."
+}

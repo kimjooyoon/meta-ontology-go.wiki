@@ -54,7 +54,8 @@ CI 원본을 내려받아 해시를 확인하고, 두 입력의 전체 배열 �
 
 첫 선택의 정답률, 시도 예산 안의 완성도, 필드별 결과, 요구를 바꿨을 때 선택도 바뀌는지를
 따로 측정합니다. 현재 문장들은 직접 작성한 세 가지 표현이므로 새로운 한글·영문 문구는
-추가로 관측할 과제입니다. 이 단계에서 그래프용 새 모델 가중치는 아직 학습하지 않았습니다.
+추가로 관측할 과제입니다. 이 입력 관측에 이어 [첫 그래프 모델 학습](First-Graph-Chooser-Training)을
+완료했습니다. 프로그램 제외 평가와 실제 조립의 부분 충족을 함께 공개합니다.
 
 [실험 PR](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/25)
 · [원본·재현 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ea45b6846ebb25dba05cda81e008860f75cea88c/publication/intent-contrasts-20261008)

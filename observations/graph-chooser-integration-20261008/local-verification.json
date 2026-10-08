@@ -1,0 +1,14 @@
+{
+  "schema": "gooo/graph-chooser-local-verification/v1",
+  "head": "cf66ac049e929af1efb3a57b0d70ae859ddf05c3",
+  "compiler": "6c4a2b14f6f70c8efca4e08df4ac5e6ce572f9ff",
+  "static_analysis": "go vet ./... passed",
+  "race": "Full go test -race ./... -count=1 passed with GOOO_COMPILER set to the installed public 0.6.9 arm64 binary",
+  "frozen_training_repeat": {
+    "artifacts": 12,
+    "metadata_files_identical": 12,
+    "weight_files_identical": 12,
+    "method": "cmp each repeated file against models/graph-chooser-20261008"
+  },
+  "native_regression_scope": "72 archived constructions, 72 saved replays, 288 budget observations; actual source cases and output values recounted. Three fresh held-out-model constructions, replays and twelve budget probes executed in full tests."
+}

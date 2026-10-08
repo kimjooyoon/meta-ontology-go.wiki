@@ -1,0 +1,10 @@
+{
+  "conflicting_groups": 0,
+  "conflicts": null,
+  "distinct_shared_inputs": 108,
+  "field_rows": 1728,
+  "maximum_compatible_fields": 1728,
+  "rows": 576,
+  "schema": "gooo/shared-field-posthoc-audit/v1",
+  "scope": "Post-hoc exact shared 256-float input grouping. Fieldwise upper bound does not assert network learnability or whole-program correctness."
+}
