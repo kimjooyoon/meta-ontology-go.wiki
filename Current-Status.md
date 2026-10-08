@@ -42,6 +42,17 @@ main 반영 [PR #1370](https://github.com/kimjooyoon/meta-ontology-go/pull/1370)
 [예제 전체 CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37729501474)를 통과해
 main `908201e1`에 병합했습니다. 사용 안내와 CI의 컴파일러 소스를 이번 0.6.8 배포에 맞췄습니다.
 
+## 후속 개발: 문자열 처리와 모델의 후보 배치 의존성
+
+[PR #1371](https://github.com/kimjooyoon/meta-ontology-go/pull/1371)에서 문자열 길이와 부분 추출을
+추가하고, 접두어·접미어·이름 분류를 Gooo 함수로 작성했습니다. 관련 코드 생성·실행 패키지의
+일반 검사, race 검사와 vet가 통과했습니다. 공개 PR의 전체 CI는 별도로 진행 중입니다.
+
+자체 소형 모델은 원래 배치에서 첫 후보로 실행 12/12를 얻었습니다. 같은 후보의 앞뒤를
+여덟 방식으로 바꾸자 첫 선택이 맞은 배치는 1/8이었고, 총 시도 수는 모델과 고정 순서 모두
+36회였습니다. 마지막 실행 결과는 두 방식 모두 각 배치에서 12/12였습니다.
+[구현·배치 실험·남은 과제와 원본](Text-Operations-and-Choice-Order).
+
 ## 0.6.7 개발판 공개와 설치 확인
 
 [0.6.7 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.7-dev)을 공개했습니다.

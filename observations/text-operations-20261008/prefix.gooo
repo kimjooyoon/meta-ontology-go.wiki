@@ -1,0 +1,5 @@
+package textops
+namespace textops
+entity Text id "gooo://textops/text"
+entity Boolean id "gooo://textops/boolean"
+activity HasPrefix(Text, Text) -> Boolean computes `return len(input0) >= len(input1) && input0[:len(input1)] == input1`
