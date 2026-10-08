@@ -17,8 +17,9 @@ main `5f89b6c3`에 병합했습니다.
 열 입력에 공통으로 쓸 식을 먼저 담자 같은 후보 한도에서 1/10 → 10/10이 됐고,
 선택 후 별도 평가 세 건도 통과했습니다. 후보 목록은 전체 108개 중 16개로 유지합니다.
 이 변경은 [CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37714258802)를 통과해
-dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)는
-별도 CI를 진행 중이며, 아래 0.6.6 배포 파일 이후의 소스입니다.
+dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)도
+[별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716278836)와 원본 검증 기록을 확인한 뒤
+main `98d3d3e0`에 병합했습니다. 아래 0.6.6 배포 파일 이후의 소스입니다.
 [설명과 원본](Gooo-in-a-Flowchart#입력이-늘어났을-때-공통으로-쓸-식-고르기).
 
 이 숫자식에 자체 모델의 레코드 조립을 연결한

@@ -185,8 +185,9 @@ main `5f89b6c3`에 병합했습니다. 재현할 때는 기록에 적힌 컴파�
 
 정수 해가 없는 제곱식과 3차식이 부분 결과로 남는 검사도 함께 있습니다.
 이 기능은 [개발 PR #1361](https://github.com/kimjooyoon/meta-ontology-go/pull/1361)의 CI를 통과해
-dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)는
-별도 CI를 진행 중입니다. 이번 실행은 모델 없이 문법과 Gooo 정책으로 진행했습니다.
+dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)도
+[별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716278836)를 통과해
+main `98d3d3e0`에 병합했습니다. 이번 실행은 모델 없이 문법과 Gooo 정책으로 진행했습니다.
 
 ## 입력이 늘어났을 때 공통으로 쓸 식 고르기
 
