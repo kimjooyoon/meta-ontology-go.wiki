@@ -1,0 +1,20 @@
+{
+  "id": 11576346430,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU3NjM0NjQzMA==",
+  "name": "gooo-release-eligibility-9c5c1e37bf22da1ab8f6046d5b35c82085563438",
+  "size_in_bytes": 1048,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11576346430",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11576346430/zip",
+  "expired": false,
+  "digest": "sha256:4ef5bc7d06bccabc8602bbe57b90f760b587707c8c7a60cadc39399d29b77c52",
+  "created_at": "2026-10-08T20:11:09Z",
+  "updated_at": "2026-10-08T20:11:09Z",
+  "expires_at": "2026-11-07T20:11:08Z",
+  "workflow_run": {
+    "id": 37836963879,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/release-0615-fill-rejection-20261009",
+    "head_sha": "9c5c1e37bf22da1ab8f6046d5b35c82085563438"
+  }
+}

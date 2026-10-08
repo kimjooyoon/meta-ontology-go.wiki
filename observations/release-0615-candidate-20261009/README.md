@@ -13,11 +13,15 @@ The same checks were separated into smaller functions using the existing named
 input type; original cases and compiler construction semantics are unchanged.
 Local release tests, 31 changed-evidence cases, race and vet passed again.
 
-The repair head is `9c5c1e37bf22da1ab8f6046d5b35c82085563438`. Its canonical CI
-37836963810, readiness 37836963879 and publication conformance 37836963706 are
-pending/running. The four-platform records in this directory describe the earlier
-candidate above. This is pre-release evidence; 0.6.15 has not been published or
-installed.
+The repair head is `9c5c1e37bf22da1ab8f6046d5b35c82085563438`. Readiness 37836963879
+and publication conformance 37836963706 passed. Canonical CI 37836963810 is still
+running; its semantic-conformance job now passes. Final eligibility artifact
+11576346430 (1,048 bytes) matched
+`sha256:4ef5bc7d06bccabc8602bbe57b90f760b587707c8c7a60cadc39399d29b77c52`.
+The exact source and 7/7 closed eligibility were checked. The compact raw
+four-platform comparison archive in this directory describes the earlier
+candidate above; the new aggregate was not downloaded. This is pre-release
+evidence; 0.6.15 has not been published or installed.
 
 The original aggregate ZIP artifact 11575961395 (160,949,145 bytes) matched
 `sha256:00df353d13928160b38174eb6c0c35d47beb8532a980fdbc2b47a3d4c5aad013`.
