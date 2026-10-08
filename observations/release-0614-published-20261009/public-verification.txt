@@ -1,0 +1,2 @@
+PASS: exact final values and selected sources match local runs; original counterexample retained; 4 rounds / 7 combinations; mixed 3 combinations / 1 initial model prediction; replay zero new inference
+PASS: both selected ordinary sources reproduce the same exact traces in the installed public 0.6.14 CLI, zero runtime model calls

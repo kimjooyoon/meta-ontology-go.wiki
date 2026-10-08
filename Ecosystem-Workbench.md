@@ -1,6 +1,6 @@
 # Gooo로 만드는 언어 생태계 도구
 
-업데이트: 2026-10-08 KST.
+업데이트: 2026-10-09 KST.
 
 [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench)를
 새 공개 저장소로 배포했습니다. Gooo로 표준 함수, 실행 결과의 진단 규칙,
@@ -8,6 +8,14 @@
 작은 공구를 언어 자체로 만들어 보는 단계입니다.
 
 ## 현재 연결과 재사용
+
+[PR 37](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/37)에서 공개 Gooo
+0.6.14와 같은 소스를 CI에 고정했습니다. 여러 빈칸을 호출 결과로 고르는 조립도
+Gooo 피드백 규칙으로 반복합니다. 원래 실패 사례 하나를 추가하고 네 회차·일곱 조합
+후 마지막 별도 평가 4/4를 확인했습니다. 공개 설치본에서도 같은 결과를 관측했습니다.
+[현재 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/9b636ab047b9b60272d0a79b2dfa417b028ea2f3/docs/usage.ko.md).
+
+아래는 각 기능을 처음 연결한 소스와 관측입니다.
 
 [PR 32](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/32)는 CI를 통과해
 main `47a09d0e`에 병합했습니다. 실패한 평가 사례를 Gooo 규칙으로 골라 다음 조립에

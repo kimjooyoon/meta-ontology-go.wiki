@@ -3,7 +3,34 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 여러 빈칸을 호출 결과로 조립하는 개발 경로
+## 공개 0.6.14: 여러 빈칸 조립과 자동 피드백
+
+[0.6.14 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.14-dev)을
+공개하고 실제 macOS arm64 파일을 설치했습니다. 배포 소스는 `2162809f`,
+Go 1.27.1과 decision runtime v0.2.26-experimental을 사용합니다.
+조건식·대입식의 빈칸 묶음을 실제 호출 결과로 다시 고르는 기능을 포함합니다.
+
+공개 실행 파일에 변경하지 않은 자체 모델을 연결했습니다. 같은 혼합 예제에서
+고정 순서 24번과 모델 순서 3번으로 같은 코드를 골랐고, 마지막 평가 4/4가 같았습니다.
+예산 2회에서는 부분 결과 1/4를 유지했습니다. 두 관련 프로그램, 새 조립 네 번과
+저장 재실행 두 번의 관측입니다. 저장 재실행과 선택된 일반 소스의 실행에서는
+새 모델 호출이 0회였습니다. 원래 기대값과 2^53을 넘는 정수도 그대로 비교했습니다.
+
+[PR 1392](https://github.com/kimjooyoon/meta-ontology-go/pull/1392)의 필수 CI 여섯 항목과
+원본 검증을 확인하고 병합했습니다. 후보와 병합 소스 모두 네 플랫폼 배포 검사를
+통과했고, 원본 기록의 조건식·대입식·실제 값이 같았습니다. 공개 파일 9개와 체크섬
+8개, 설치된 파일의 소스 정보를 확인했습니다.
+[PR 1393](https://github.com/kimjooyoon/meta-ontology-go/pull/1393)도 필수 CI와 승격 기록을
+확인하고 main `27f81c59`에 병합했습니다. main의 파일 트리는 배포 소스와 같습니다.
+
+작업장 [PR 37](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/37)은 같은
+배포 소스로 CI를 통과하고 main `9b636ab0`에 병합했습니다. 공개 설치본에서도
+Gooo 피드백 규칙이 원래 실패 사례 하나를 반영해 네 회차·일곱 조합 후 별도 평가
+4/4를 유지했습니다. 설치·소스 빌드 명령을 같은 버전으로 맞췄습니다.
+[사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.14-dev/docs/releases/0.6.14-dev.md)
+· [배포·설치·실제 출력·CI 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0614-published-20261009/README.md).
+
+## 0.6.14 배포 전 개발 관측
 
 컴파일러 [PR 1391](https://github.com/kimjooyoon/meta-ontology-go/pull/1391)과
 작업장 [PR 36](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/36)에
@@ -11,7 +38,7 @@
 로컬 race 검사와 실제 소형 모델 실행을 마쳤습니다. 컴파일러는 필수 CI 여섯 항목과
 원본 검증을 확인한 뒤 dev `e37a34cf`에 병합했습니다. 검사한 파일 트리와 같습니다.
 작업장 PR 36은 CI 후 main `e2706442`에 병합했고, 병합 후 CI도 통과했습니다.
-공개 0.6.13 바이너리 이후의 개발 기능입니다.
+당시 공개 0.6.13 바이너리 이후의 개발 기능이었으며, 위 0.6.14에 포함했습니다.
 
 예산 한도 2에서는 별도 평가 1/4인 부분 결과를 남겼고, 한도 3과 저장 재실행은
 4/4였습니다. 혼합 예제는 고정 순서 24개, 모델 순서 3개 조합을 시도해 같은 코드를
@@ -26,11 +53,11 @@ Gooo 피드백 규칙도 새 형식을 사용합니다. 실패 사례 하나를 
 · [원본·실패·시간·메모리](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c23d2c1d78eb74d7879ce37bfcbdd62d11f68202/publication/caller-source-fill-20261009).
 
 선택된 두 일반 Gooo 소스는 기존 공개 0.6.13 실행 파일에서도 같은 최종 결과를
-재현했습니다. 새 조립 자체에는 개발 소스가 필요하며, 설치된 공개 파일은 0.6.13을
-유지합니다. 컴파일러 main 반영과 다음 배포는 별도 단계입니다.
+재현했습니다. 이 관측 당시에는 개발 소스로 새 조립을 실행했고, 설치된 공개 파일은
+0.6.13이었습니다. 이후 main 반영과 0.6.14 배포를 위와 같이 완료했습니다.
 [CI·병합·기존 실행 파일 재사용 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-source-fill-20261009/README.md).
 
-## 공개 0.6.13과 자체 모델 직접 사용
+## 이전 배포: 0.6.13과 자체 모델 직접 사용
 
 [0.6.13 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.13-dev)을
 공개하고 macOS arm64 파일을 설치했습니다. 소스는 `772acf4a`, Go는 1.27.1,

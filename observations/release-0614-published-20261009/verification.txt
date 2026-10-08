@@ -1,0 +1,1 @@
+PASS: actual public archive and installed source identity checked; exact original values, complete assignments and separate holdouts match the candidate; saved replays make no new model calls.

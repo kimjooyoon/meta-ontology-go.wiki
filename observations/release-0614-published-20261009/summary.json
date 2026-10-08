@@ -1,0 +1,122 @@
+{
+  "compiler": {
+    "build_info_observed": true,
+    "compiler_source_sha": "2162809f3c49637f0db5d1003873db5e8189d16e",
+    "decision_runtime": {
+      "module_path": "github.com/kimjooyoon/gooo-decision-runtime",
+      "replaced": false,
+      "version": "v0.2.26-experimental"
+    },
+    "go_version": "go1.27.1",
+    "language": "gooo",
+    "module": {
+      "path": "github.com/kimjooyoon/meta-ontology-go",
+      "version": "v0.0.0-20261008182236-2162809f3c49"
+    },
+    "module_version": "v0.0.0-20261008182236-2162809f3c49",
+    "native_go_required": "go1.27.1",
+    "schema": "gooo/build-identity/v1",
+    "source_status": "CLEAN_VCS",
+    "status": "development",
+    "vcs_modified": "false",
+    "vcs_revision": "2162809f3c49637f0db5d1003873db5e8189d16e",
+    "version": "0.6.14-dev"
+  },
+  "fixed_model_selected_source_equal": true,
+  "host_cpu_utilization": "NOT_SAMPLED",
+  "prior_values_and_assignments_equal": true,
+  "rows": [
+    {
+      "attempts": 2,
+      "decision": "PARTIAL_FINITE",
+      "evaluation_passed": 1,
+      "evaluation_total": 4,
+      "fill_holdout_passed": 0,
+      "fill_holdout_total": 1,
+      "fresh_model_predictions": 0,
+      "historical_model_predictions": 0,
+      "local_passed": 1,
+      "local_total": 1,
+      "name": "budget-2",
+      "native_program_attempts": 2,
+      "replayed": false
+    },
+    {
+      "attempts": 3,
+      "decision": "COMPLETE_FINITE",
+      "evaluation_passed": 4,
+      "evaluation_total": 4,
+      "fill_holdout_passed": 1,
+      "fill_holdout_total": 1,
+      "fresh_model_predictions": 0,
+      "historical_model_predictions": 0,
+      "local_passed": 1,
+      "local_total": 1,
+      "name": "budget-3",
+      "native_program_attempts": 3,
+      "replayed": false
+    },
+    {
+      "attempts": 3,
+      "decision": "COMPLETE_FINITE",
+      "evaluation_passed": 4,
+      "evaluation_total": 4,
+      "fill_holdout_passed": 1,
+      "fill_holdout_total": 1,
+      "fresh_model_predictions": 0,
+      "historical_model_predictions": 0,
+      "local_passed": 1,
+      "local_total": 1,
+      "name": "budget-replay",
+      "native_program_attempts": 3,
+      "replayed": true
+    },
+    {
+      "attempts": 24,
+      "decision": "COMPLETE_FINITE",
+      "evaluation_passed": 4,
+      "evaluation_total": 4,
+      "fill_holdout_passed": 1,
+      "fill_holdout_total": 1,
+      "fresh_model_predictions": 0,
+      "historical_model_predictions": 0,
+      "local_passed": 2,
+      "local_total": 2,
+      "name": "mixed-fixed",
+      "native_program_attempts": 24,
+      "replayed": false
+    },
+    {
+      "attempts": 3,
+      "decision": "COMPLETE_FINITE",
+      "evaluation_passed": 4,
+      "evaluation_total": 4,
+      "fill_holdout_passed": 1,
+      "fill_holdout_total": 1,
+      "fresh_model_predictions": 1,
+      "historical_model_predictions": 1,
+      "local_passed": 2,
+      "local_total": 2,
+      "name": "mixed-model",
+      "native_program_attempts": 3,
+      "replayed": false
+    },
+    {
+      "attempts": 3,
+      "decision": "COMPLETE_FINITE",
+      "evaluation_passed": 4,
+      "evaluation_total": 4,
+      "fill_holdout_passed": 1,
+      "fill_holdout_total": 1,
+      "fresh_model_predictions": 0,
+      "historical_model_predictions": 1,
+      "local_passed": 2,
+      "local_total": 2,
+      "name": "mixed-replay",
+      "native_program_attempts": 3,
+      "replayed": true
+    }
+  ],
+  "schema": "gooo/release-0614-installed-regression/v1",
+  "scope": "Installed public release regression of two related frozen programs: four fresh constructions and two saved replays. Same own-model weights and original cases. The graph model orders record choices; source fill is deterministic. No new training, generalization or controlled performance claim."
+}

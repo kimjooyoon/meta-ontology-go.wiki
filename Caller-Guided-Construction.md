@@ -4,6 +4,8 @@
 필수 CI 확인 후 개발 브랜치에 병합했고, 공개 0.6.12 실행 파일에 포함했습니다.
 정수 계산식 탐색과 지역 거절 후 이어가기는
 [공개 0.6.13](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.13-dev)에 포함했습니다.
+조건식·대입식의 여러 빈칸을 함께 고르는 경로는
+[공개 0.6.14](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.14-dev)에서 사용할 수 있습니다.
 
 [0.6.12 후보 사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/releases/0.6.12-dev.md)과
 [로컬 배포 회귀 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/research/release-0612-20261008)도
@@ -77,9 +79,8 @@ go run ./cmd/gooo body-construct \
 선택이 끝난 일반 Gooo 소스와 생성된 Go 파일도 남깁니다.
 
 현재 범위는 한 구성 안의 조립 본문 최대 16개와 전체 조립 최대 64회입니다.
-공개 0.6.13에서는 레코드 선택과 정수 IR 탐색을
-함께 연결했습니다. 여러 홀의 `source_fill` 연결은 아래의 새 개발 경로에서
-사용합니다. 패키지를 가로지르는 동시 조립은 후속 범위입니다.
+공개 0.6.14에서 레코드 선택, 정수 IR 탐색과 여러 홀의 `source_fill`을
+함께 연결합니다. 패키지를 가로지르는 동시 조립은 후속 범위입니다.
 
 ## 조건식과 변수식을 한꺼번에 고르기
 
@@ -107,7 +108,7 @@ go run ./cmd/gooo body-construct \
 0.6.13의 `body-compose`로 실행해도 같은 네 결과가 나왔고, 모델 호출은 0회였습니다.
 다음 입력을 처리할 때는 이 소스를 가져다 쓸 수 있습니다.
 
-[실행 명령](https://github.com/kimjooyoon/meta-ontology-go/blob/e115bb775e6a8a418dbb85eba13c16c606836f8f/examples/caller-source-fill/README.md)
+[실행 명령](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.14-dev/examples/caller-source-fill/README.md)
 · [원본과 자체 모델 측정](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c23d2c1d78eb74d7879ce37bfcbdd62d11f68202/publication/caller-source-fill-20261009)
 · [개발·병합 상태](Current-Status).
 
