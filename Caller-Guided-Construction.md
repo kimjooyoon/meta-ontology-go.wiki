@@ -1,6 +1,6 @@
 # 부품은 맞는데 전체가 틀릴 때
 
-업데이트: 2026-10-08 KST. [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)를
+업데이트: 2026-10-09 KST. [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)를
 필수 CI 확인 후 개발 브랜치에 병합했고, 공개 0.6.12 실행 파일에 포함했습니다.
 
 [0.6.12 후보 사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/releases/0.6.12-dev.md)과
@@ -74,9 +74,57 @@ go run ./cmd/gooo body-construct \
 저장한 기록을 다시 실행하면 당시 시도한 조합도 모두 재검사합니다.
 선택이 끝난 일반 Gooo 소스와 생성된 Go 파일도 남깁니다.
 
-현재 범위는 한 구성 안의 레코드 선택 본문 최대 16개와 전체 조립 최대 64회입니다.
-패키지를 가로지르는 동시 조립, source-fill·IR 탐색과의 연결, 여러 함수의 조합을
-고르는 Gooo 정책은 다음 확장 범위입니다.
+현재 범위는 한 구성 안의 조립 본문 최대 16개와 전체 조립 최대 64회입니다.
+공개 0.6.12에서는 레코드 선택을 지원하고, 아래 개발 소스에서 정수 IR 탐색을
+함께 연결했습니다. 패키지를 가로지르는 동시 조립과 여러 홀의 `source_fill`
+연결은 다음 확장 범위입니다.
+
+## 빈 계산식과 레코드 선택을 함께 다시 고르기
+
+필수 CI 후 dev `934aed80`에 병합한 [PR 1387](https://github.com/kimjooyoon/meta-ontology-go/pull/1387)에서는
+함수 안에 남겨 둔 계산식도 전체 결과를 보고 다시 고릅니다. 예를 들어 함수의
+`0 → 0` 사례만 보면 `input`과 `0`이 모두 맞습니다. 호출자가 실행한 결과가
+틀리면 그 차이를 근거로 다른 계산식을 넣습니다. 함수에 적힌 기대값은 보존합니다.
+
+정수 계산식과 세 개의 레코드 선택을 섞은 예제에서 기본 순서는 16번, 기존 자체
+모델을 연결한 순서는 9번의 프로그램 시도가 필요했습니다. 두 결과의 Gooo 소스가
+같고, 별도 평가 4/4와 저장 재실행도 같았습니다. 모델은 레코드 순서를 한 번
+제안했고 계산식은 소스의 문법에서 정해진 순서로 살폈습니다. 가중치는 그대로입니다.
+
+작업장 [PR 33](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/33)에서는
+이 새 기록을 Gooo 진단과 자동 반례 반영에 연결했습니다. 같은 혼합 예제를 약한
+호출자 조건 하나로 시작하자 두 실패 사례가 자동으로 추가됐습니다. 6회차·25번의
+프로그램 시도 뒤 마지막 별도 평가 4/4를 맞혔습니다. 반복한 조합도 시도 수에 셉니다.
+
+이 기능은 공개 0.6.12 이후의 개발 소스를 사용합니다.
+[예제·실행 명령](https://github.com/kimjooyoon/meta-ontology-go/tree/736f723ab80d337b7f149d605391387166cd1159/examples/caller-ir-search)
+· [직접 조립과 원본 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/736f723ab80d337b7f149d605391387166cd1159/docs/research/caller-ir-search-20261009)
+· [자동 반복 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/dfa1b2711ace68fa5bf0db2cc623a45d15463314/publication/joint-search-20261009).
+
+## 잘못된 계산식을 기록하고 다음 후보로 넘어가기
+
+후보 중간에 `0으로 나누기`가 나오면 이전 구현은 전체 조립을 중단했습니다.
+필수 CI 후 dev `de253a03`에 병합한 개발 소스는 지역 계산식의 타입 검사나 순수 평가가 실패한 이유를 남기고
+다음 후보를 살펴봅니다. 거절된 조합도 시도 횟수에 포함합니다. 컴파일한 프로그램의
+실행 오류, 실행 도구 오류와 취소는 계속 중단 사유입니다.
+
+작은 예제는 `input`을 시도한 뒤 `0`을 거절하고, `-input`을 선택합니다. 세 번의
+조합 중 두 프로그램을 실제 실행해 마지막 평가 4/4를 맞혔습니다. 한도를 두 번으로
+줄이면 첫 프로그램과 부분 결과 1/4가 남습니다. 그 결과도 원본에 보존했습니다.
+
+레코드 선택을 섞은 예제는 기본 순서에서 24번, 기존 자체 모델 순서에서 17번의
+조합을 시도했습니다. 두 경로 모두 8번은 지역 검사에서 거절됐고, 실제 프로그램
+실행은 16번과 9번입니다. 최종 Gooo 소스와 마지막 평가 4/4가 같았습니다.
+한 프로그램의 두 순서 비교이며 모델 가중치는 바꾸지 않았습니다.
+
+거절을 포함한 기록은 `joint-construction/v3`입니다. 실행 전 거절에는 호출부 점수가
+없습니다. 저장 재실행에서 거절된 계산식과 이유를 다시 검사하고 새 추론 없이
+선택한 프로그램을 실행합니다. [컴파일러 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/fcd61b1922931c85cec4eb37daca8ed869158f0c/docs/research/caller-search-rejection-20261009).
+
+작업장 PR 34의 Gooo 피드백 반복에서도 이를 연결했습니다. 원래 기대값을 유지하고
+실패 사례 두 개를 다음 조립에 추가해, 7회차·49번의 전체 시도 후 별도 평가 4/4를
+맞혔습니다. CI에서도 새로 실행했고 로컬과 최종 코드가 같았습니다.
+[자동 반복 원본과 범위](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/dda67e4b80f87ed53627d391c36dbd18d04cfd6a/publication/joint-rejection-20261009).
 
 ## 다음 시도를 Gooo가 정하도록 연결하기
 

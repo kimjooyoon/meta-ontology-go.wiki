@@ -1,7 +1,37 @@
 # 현재 상태와 지원 범위
 
-최근 상태 확인: **2026-10-08 KST**. 배포 준비와 공개 완료를 구분하며,
+최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
+
+## 계산식도 전체 결과로 고르고, 잘못된 후보를 지나가기
+
+컴파일러 [PR 1387](https://github.com/kimjooyoon/meta-ontology-go/pull/1387)을
+필수 CI 여섯 개와 원본 검증 기록을 확인한 뒤 dev `934aed80`에 병합했습니다.
+레코드 선택과 정수 IR 계산식을 같은 조립에서 다시 고릅니다. 검사한 소스와
+병합 결과의 파일 트리가 같습니다.
+
+이어 중간 계산식이 `0으로 나누기`라서 전체 탐색이 멈추는 경우를 수정했습니다.
+거절 이유와 후보를 남기고 다음 조합을 시도하며, 기존 시도 한도를 사용합니다.
+실행한 프로그램과 지역 검사에서 거절된 조합을 별도로 셉니다.
+[수정 PR 1388](https://github.com/kimjooyoon/meta-ontology-go/pull/1388)
+· [원래 실패·고정 계획·수정 후 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/fcd61b1922931c85cec4eb37daca8ed869158f0c/docs/research/caller-search-rejection-20261009).
+이 수정도 필수 CI 여섯 개와 원본 검증 기록을 확인한 뒤 dev `de253a03`에 병합했습니다.
+검사한 소스와 병합 결과의 파일 트리가 같습니다.
+
+작업장 [PR 34](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/34)는
+CI 후 main `dda67e4b`에 병합했습니다. CI가 개발 컴파일러 `ae3890c2`와 기존 자체
+모델로 새 조립을 실행합니다. 한 조건으로 시작해 실패 사례 두 개를 자동 추가했고,
+7회차·49번의 조합 시도 후 별도 평가 4/4를 맞혔습니다. 마지막 회차는 17번 중
+8번을 거절하고 9개 프로그램을 실행했습니다. 저장 재실행의 새 추론은 0회였습니다.
+내려받은 CI 원본의 해시와 실제 값·반례 보존을 확인했고, 로컬과 최종 코드도 같았습니다.
+[CI와 병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-search-integration-20261009/README.md).
+
+현재 설치된 공개 파일은 0.6.12입니다. 새 계산식 경로는 그 이후 개발 소스이며,
+0.6.13 배포 후보에 실제 실행·거절·재실행 검사를 추가했습니다. 깨끗한 후보
+`141b38d6`의 로컬 macOS 검사와 두 번의 빌드·압축 결과 일치를 확인했고, 자체 모델을
+연결한 기존 예제의 실제 값과 거절 이력도 유지됐습니다. 네 플랫폼 CI와 공개 배포는
+별도로 진행합니다. [배포 후보 PR 1389](https://github.com/kimjooyoon/meta-ontology-go/pull/1389)
+· [후보 계획과 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/29394956c18dd03475350e62d3d1e634b6f62e84/docs/research/release-0613-20261009).
 
 ## 실패한 예제를 자동으로 다음 조립에 넣기
 

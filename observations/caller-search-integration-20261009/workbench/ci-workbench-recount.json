@@ -1,0 +1,49 @@
+{
+  "ci": {
+    "run": "ci-joint-rejection",
+    "rounds": 7,
+    "program_attempts": 49,
+    "construction_command_ns": 7392540304,
+    "initial_model_calls": 7,
+    "predict_ns": [
+      55314,
+      86491,
+      62988,
+      55464,
+      64400,
+      87724,
+      54993
+    ],
+    "added_rows": 2,
+    "holdout_passed": 4,
+    "holdout_total": 4,
+    "holdout_other_inputs": 4,
+    "holdout_new_model_calls": 0,
+    "selected_source_sha256": "0f5f625809fcf408b13c4527df1e836d37ac0fd26fe7fb8f0bdab0231521f7f2"
+  },
+  "local": {
+    "run": "joint-rejection-feedback-20261009",
+    "rounds": 7,
+    "program_attempts": 49,
+    "construction_command_ns": 16029843874,
+    "initial_model_calls": 7,
+    "predict_ns": [
+      26041,
+      48042,
+      27958,
+      30417,
+      26000,
+      29833,
+      26709
+    ],
+    "added_rows": 2,
+    "holdout_passed": 4,
+    "holdout_total": 4,
+    "holdout_other_inputs": 4,
+    "holdout_new_model_calls": 0,
+    "selected_source_sha256": "0f5f625809fcf408b13c4527df1e836d37ac0fd26fe7fb8f0bdab0231521f7f2"
+  },
+  "schema": "gooo/joint-rejection-ci-recount/v1",
+  "scope": "Recount of one previously observed program on two hosts with unchanged model weights; exact values and feedback are checked; timing is not a controlled comparison.",
+  "selected_source_equal": true
+}
