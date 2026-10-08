@@ -2,7 +2,26 @@
 
 업데이트: 2026-10-09. 작은 Gooo 도구를 조립하고, 저장한 프로그램에 새 입력을 넣어 봅니다.
 
-## 지금 시작하기
+## 지금 시작하기: Go 1.27.2
+
+현재 개발 소스는 Go 1.27.2를 요구합니다. 아래 리비전은 0.6.17 배포 후보이며,
+취약점 검사와 로컬 macOS ARM64 릴리스 검증을 통과했습니다. 전체 CI와 배포는 진행 중입니다.
+새 폴더에 소스를 준비할 때는 다음처럼 고정합니다.
+
+```sh
+git init gooo-compiler
+git -C gooo-compiler remote add origin https://github.com/kimjooyoon/meta-ontology-go.git
+git -C gooo-compiler fetch --depth 1 origin be4ef88cca4bc3df1e78ae91c8fe8388413f05c9
+git -C gooo-compiler switch --detach FETCH_HEAD
+GOTOOLCHAIN=go1.27.2 go -C gooo-compiler build -trimpath -o gooo ./cmd/gooo
+./gooo-compiler/gooo version --build --json
+```
+
+출력의 `go_version`과 `native_go_required`는 `go1.27.2`, `version`은 `0.6.17-dev`,
+`vcs_revision`은 위 소스와 같아야 합니다. [0.6.17 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/be4ef88cca4bc3df1e78ae91c8fe8388413f05c9/docs/releases/0.6.17-dev.md)의
+패키지 조립·저장 재실행 예제를 이어서 실행할 수 있습니다.
+
+## 이전 공개 실행 파일: 0.6.16
 
 [0.6.16 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.16-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.

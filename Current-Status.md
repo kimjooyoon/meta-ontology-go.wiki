@@ -3,6 +3,23 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## Go 1.27.2 전환과 0.6.17 준비
+
+현재 개발 소스의 모듈·CI·릴리스 빌드·생성 프로젝트·네이티브 실행 요구 버전을
+Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)의
+소스는 `be4ef88cca4bc3df1e78ae91c8fe8388413f05c9`입니다.
+[새 취약점 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37860983611)는
+발견 항목 0건으로 통과했고 SARIF 업로드도 완료했습니다.
+로컬 macOS ARM64의 깨끗한 빌드와 릴리스 실행·저장 재실행 검증도 통과했습니다.
+전체 회귀검사와 네 운영체제·아키텍처의 CI 결과를 확인하는 중이며,
+0.6.17 공개 배포와 설치는 아직 완료되지 않았습니다.
+
+판단 런타임의 [전환 PR](https://github.com/kimjooyoon/gooo-decision-runtime/pull/12)은
+CI 통과 후 병합했습니다. [작업장](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/43),
+[표준 라이브러리](https://github.com/kimjooyoon/gooo-standard-library/pull/2),
+[Policy Studio](https://github.com/kimjooyoon/gooo-policy-studio/pull/1)도 새 컴파일러 리비전과
+Go 1.27.2를 고정해 검사 중입니다. 이전 실험의 원본 버전 표기는 당시 기록으로 남깁니다.
+
 ## 개발 중인 패키지 조립
 
 [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)는 `package construct`를
@@ -10,7 +27,8 @@
 다른 조합을 시도합니다. 원래 패키지 식별 정보와 호출 사례, 실패 이력을 함께 저장하고
 새 추론 없이 모든 시도를 재실행합니다. 검사 소스는 `e6a22ba3`이며 필수 CI 여섯 항목과
 원본 검증 기록을 확인해 dev `138bd5ab`에 병합했습니다.
-메인 반영 [PR 1403](https://github.com/kimjooyoon/meta-ontology-go/pull/1403)은 진행 중입니다.
+메인 반영 [PR 1403](https://github.com/kimjooyoon/meta-ontology-go/pull/1403)도 필수 CI·검증 기록 확인 후
+`dc32776c`에 병합했습니다.
 
 깨끗한 소스 빌드로 두 패키지의 한도 5·6, 세 패키지의 기본 순서·자체 모델·저장 재실행을
 확인했습니다. 별도 평가는 한도 5에서 1/4, 한도 6에서 4/4였습니다. 세 패키지는

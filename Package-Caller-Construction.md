@@ -2,8 +2,9 @@
 
 업데이트: 2026-10-09 KST. [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)의
 필수 CI 여섯 항목과 원본 검증 기록을 확인해 개발 브랜치 `138bd5ab`에 병합했습니다.
-같은 소스를 메인에 반영하는 [PR 1403](https://github.com/kimjooyoon/meta-ontology-go/pull/1403)은 검사 중입니다.
-현재 공개 설치본은 0.6.16이며 새 명령은 해당 개발 소스에서 빌드해 사용합니다.
+같은 소스를 메인에 반영하는 [PR 1403](https://github.com/kimjooyoon/meta-ontology-go/pull/1403)도 병합했습니다.
+현재 공개 설치본은 0.6.16입니다. Go 1.27.2로 빌드하려면
+[현재 개발 소스와 빌드 안내](Getting-Started)를 사용합니다. 아래 원본 관측은 기존 리비전을 보존합니다.
 
 재시도 도구에서 ‘8번까지 사용했으면 더 늘리지 않는다’는 함수를 가져왔다고 해봅시다.
 그 함수의 예제가 `0번 사용 → 다음은 1번` 하나뿐이면, 경계에서 틀리는 구현도 통과합니다.
