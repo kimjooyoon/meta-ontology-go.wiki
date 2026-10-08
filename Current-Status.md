@@ -175,7 +175,9 @@ Windows 작업의 원본 파일을 내려받아 아카이브 해시와 실행 �
 조립·재실행이 같은 Go 코드를 선택했으며 새 모델 호출이 0회임을 대조했습니다.
 [관측 요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-windows-20261008/summary.json)과
 [파일 체크섬](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-windows-20261008/SHA256SUMS)을 공개합니다.
-전체 CI와 배포 결과 집계는 진행 중입니다. 0.6.8 공개 배포는 아직 완료하지 않았습니다.
+배포 준비의 최종 기록도 `EVIDENCE_CLOSED / EXACT`로 확인했습니다. 네 플랫폼의
+검증 기록과 배포 절차 사례 26/26을 집계한 결과입니다. 전체 코드 CI는 진행 중이며,
+병합한 소스의 배포 검사를 거쳐 0.6.8을 공개할 예정입니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
