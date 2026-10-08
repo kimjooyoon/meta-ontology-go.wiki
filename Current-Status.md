@@ -72,7 +72,9 @@ Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 공개 �
 dev `3579b869`에 병합했습니다. [후보 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37716375008)는
 Linux amd64, Windows amd64, macOS amd64·arm64에서 통과했습니다. 병합된 소스의
 [배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37718738019)도 통과했고,
-0.6.7 바이너리는 공개했습니다. [main 반영 #1365](https://github.com/kimjooyoon/meta-ontology-go/pull/1365)는 진행 중입니다.
+0.6.7 바이너리는 공개했습니다. [main 반영 #1365](https://github.com/kimjooyoon/meta-ontology-go/pull/1365)도
+[CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37718808167)와 원본 검증 기록을 확인해
+main `ff63a809`에 병합했습니다.
 
 - 중첩 보조 함수: 저장한 결과의 실행 사례 0/2 → 이어 조립한 결과 2/2 → 저장 재실행 2/2.
 - 진단 패키지: 자체 모델로 시작한 결과 2/4 → 이어 조립한 결과 4/4 → 저장 재실행 4/4.
@@ -121,9 +123,22 @@ Gooo 예제는 분모가 0이면 유효성 필드와 두 결과 값을 직접 �
 이 관측의 빌드는 `c203fdd6`이며, 본문 생성기·CLI 전체 race 검사와 추가 오류 검사를
 로컬에서 통과했습니다. 첫 [PR CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37717845256)도
 통과했습니다. 공개한 0.6.7의 소스를 정상 병합해 `ea1feb88`로 이어 붙였고,
-[새 소스의 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37719764419)를 진행 중입니다.
+[새 소스의 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37719764419)도 통과해
+dev `3d39dcde`에 병합했습니다. [main 반영 #1366](https://github.com/kimjooyoon/meta-ontology-go/pull/1366)은 진행 중입니다.
 이 변경은 공개 0.6.7 실행 파일에 포함되지 않은 후속 기능입니다. 작은 모델의 기존 연산 분류와
 탐색 문법의 후보 집합은 유지합니다.
+
+## 후보가 쓰지 않는 지역 변수도 유지하기
+
+계산할 값을 미리 준비하고 조립 후보가 필요한 값만 결과에 연결할 수 있도록 했습니다.
+초기화·대입·분기의 실행 순서는 유지하며, 타입 검사와 실행 오류도 계속 확인합니다.
+[공용 실행기 v0.2.25](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.25-experimental)는 공개했고,
+[컴파일러 PR #1367](https://github.com/kimjooyoon/meta-ontology-go/pull/1367)은 CI를 진행합니다.
+
+자체 모델로 재시도 정책을 조립한 로컬 실행은 첫 후보에서 조립 사례 5/5와 필드 15/15를
+만족했습니다. 고정 순서는 여덟 후보를 확인했습니다. 별도 실행은 두 방식 모두 12/12,
+저장 재실행도 12/12이며 새 모델 호출은 0회입니다. 기존 가중치를 사용한 한 예제의 관측입니다.
+[이유·사용법·원본 결과](Candidate-Locals)를 함께 공개했습니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 

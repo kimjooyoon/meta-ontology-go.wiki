@@ -1,0 +1,104 @@
+{
+  "schema": "gooo/candidate-local-observation/v1",
+  "compiler": {
+    "schema": "gooo/build-identity/v1",
+    "language": "gooo",
+    "version": "0.6.7-dev",
+    "status": "development",
+    "build_info_observed": true,
+    "go_version": "go1.27.1",
+    "module_version": "v0.6.4-dev.0.20261008031223-1ff42d3fe3eb",
+    "module": {
+      "path": "github.com/kimjooyoon/meta-ontology-go",
+      "version": "v0.6.4-dev.0.20261008031223-1ff42d3fe3eb"
+    },
+    "compiler_source_sha": "1ff42d3fe3eb7c114652e4c673ed543e4fd733b2",
+    "source_status": "CLEAN_VCS",
+    "vcs_revision": "1ff42d3fe3eb7c114652e4c673ed543e4fd733b2",
+    "vcs_modified": "false",
+    "decision_runtime": {
+      "module_path": "github.com/kimjooyoon/gooo-decision-runtime",
+      "version": "v0.2.25-experimental",
+      "replaced": false
+    },
+    "native_go_required": "go1.27.1"
+  },
+  "sdk_release": "v0.2.25-experimental",
+  "source_sha256": "sha256:26f87ae03e66cc5202131899a01ba799fdba7bfd80b2f0d1419963387d3b2dad",
+  "observations": {
+    "deterministic": {
+      "generated_now": true,
+      "observed_candidates": 8,
+      "construction_cases": [
+        5,
+        5
+      ],
+      "construction_fields": [
+        15,
+        15
+      ],
+      "historical_construction_model_calls": 0,
+      "native_cases": [
+        12,
+        12
+      ],
+      "new_runtime_model_calls": 0,
+      "selected_mask": 7,
+      "generated_sha256": "sha256:54397e2943710da73fceae357b9ea27e5940a245b95797ffdebf96fa20214af0"
+    },
+    "model": {
+      "generated_now": true,
+      "observed_candidates": 1,
+      "construction_cases": [
+        5,
+        5
+      ],
+      "construction_fields": [
+        15,
+        15
+      ],
+      "historical_construction_model_calls": 1,
+      "native_cases": [
+        12,
+        12
+      ],
+      "new_runtime_model_calls": 0,
+      "selected_mask": 7,
+      "generated_sha256": "sha256:54397e2943710da73fceae357b9ea27e5940a245b95797ffdebf96fa20214af0"
+    },
+    "replay": {
+      "generated_now": false,
+      "observed_candidates": 1,
+      "construction_cases": [
+        5,
+        5
+      ],
+      "construction_fields": [
+        15,
+        15
+      ],
+      "historical_construction_model_calls": 1,
+      "native_cases": [
+        12,
+        12
+      ],
+      "new_runtime_model_calls": 0,
+      "selected_mask": 7,
+      "generated_sha256": "sha256:54397e2943710da73fceae357b9ea27e5940a245b95797ffdebf96fa20214af0"
+    }
+  },
+  "model": {
+    "predict_ns": 33167,
+    "setup_ms": 0.653666,
+    "resident_tensor_bytes": 2096,
+    "weights_sha256": "049081cc6dc62f3c4230f72e601c1fd421c514fce9cfdf7bc1eb412ca4c5514b",
+    "training_performed": false
+  },
+  "scope": [
+    "Finite construction and native case sets; not all-input completeness.",
+    "Single sequential timing observation including native compilation; caches uncontrolled.",
+    "Whole-system and model-only CPU utilization were not measured.",
+    "Historical model counts are retained on replay; replay performs no new model call.",
+    "Model task-family training exposure is unmeasured."
+  ]
+}
