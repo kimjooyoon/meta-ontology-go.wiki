@@ -2,6 +2,8 @@
 
 업데이트: 2026-10-09 KST. [PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)를
 필수 CI 확인 후 개발 브랜치에 병합했고, 공개 0.6.12 실행 파일에 포함했습니다.
+정수 계산식 탐색과 지역 거절 후 이어가기는
+[공개 0.6.13](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.13-dev)에 포함했습니다.
 
 [0.6.12 후보 사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/releases/0.6.12-dev.md)과
 [로컬 배포 회귀 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/research/release-0612-20261008)도
@@ -75,7 +77,7 @@ go run ./cmd/gooo body-construct \
 선택이 끝난 일반 Gooo 소스와 생성된 Go 파일도 남깁니다.
 
 현재 범위는 한 구성 안의 조립 본문 최대 16개와 전체 조립 최대 64회입니다.
-공개 0.6.12에서는 레코드 선택을 지원하고, 아래 개발 소스에서 정수 IR 탐색을
+공개 0.6.13에서는 레코드 선택과 정수 IR 탐색을
 함께 연결했습니다. 패키지를 가로지르는 동시 조립과 여러 홀의 `source_fill`
 연결은 다음 확장 범위입니다.
 
@@ -96,7 +98,7 @@ go run ./cmd/gooo body-construct \
 호출자 조건 하나로 시작하자 두 실패 사례가 자동으로 추가됐습니다. 6회차·25번의
 프로그램 시도 뒤 마지막 별도 평가 4/4를 맞혔습니다. 반복한 조합도 시도 수에 셉니다.
 
-이 기능은 공개 0.6.12 이후의 개발 소스를 사용합니다.
+이 기능은 공개 0.6.13에 포함했습니다. 아래 링크는 처음 관측한 개발 소스입니다.
 [예제·실행 명령](https://github.com/kimjooyoon/meta-ontology-go/tree/736f723ab80d337b7f149d605391387166cd1159/examples/caller-ir-search)
 · [직접 조립과 원본 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/736f723ab80d337b7f149d605391387166cd1159/docs/research/caller-ir-search-20261009)
 · [자동 반복 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/dfa1b2711ace68fa5bf0db2cc623a45d15463314/publication/joint-search-20261009).

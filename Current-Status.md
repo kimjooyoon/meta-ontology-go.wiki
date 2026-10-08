@@ -3,6 +3,30 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 공개 0.6.13과 자체 모델 직접 사용
+
+[0.6.13 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.13-dev)을
+공개하고 macOS arm64 파일을 설치했습니다. 소스는 `772acf4a`, Go는 1.27.1,
+decision runtime은 v0.2.26-experimental입니다. PR 1389의 필수 CI 여섯 항목과
+원본 검증, 병합 소스의 네 플랫폼 실행, 공개 배포가 모두 통과했습니다.
+
+공개 실행 파일과 변경하지 않은 자체 모델로 정수식·레코드 혼합 조립을 다시
+실행했습니다. 고정 순서 24번과 모델 순서 17번 중 각각 8번은 실행 전 거절됐습니다.
+두 경로의 최종 코드와 별도 평가 4/4가 같고 저장 재실행의 새 추론은 0회였습니다.
+정수식 예제에서 한도를 줄인 부분 결과 1/4도 그대로 유지했습니다.
+
+이번 한 번의 로컬 혼합 실행에서 모델 추론은 약 0.030ms, 전체 모델 명령은
+2.99초였습니다. 전체 명령의 최대 RSS는 약 86.8MB이며 모델 tensor는 2,096바이트입니다.
+고정 순서 명령은 8.49초였습니다. 반복·캐시·부하를 통제한 비교가 아니며 호스트
+전체 CPU 사용률은 샘플링하지 않았습니다. 원본 CPU 시간과 메모리 기록을 함께 남겼습니다.
+
+작업장 PR 35도 새 배포 소스에서 CI를 통과하고 main `2b87f688`에 병합됐습니다.
+자동 조립은 7회차·49번의 조합 후 별도 평가 4/4를 유지했습니다. README와 설치
+안내의 오래된 소스 버전을 맞추고 같은 실행 명령을 추가했습니다.
+컴파일러 main 반영은 [PR 1390](https://github.com/kimjooyoon/meta-ontology-go/pull/1390)의
+별도 CI가 진행 중입니다.
+[배포·설치·실제 값·시간·CI 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0613-published-20261009/README.md).
+
 ## 계산식도 전체 결과로 고르고, 잘못된 후보를 지나가기
 
 컴파일러 [PR 1387](https://github.com/kimjooyoon/meta-ontology-go/pull/1387)을
@@ -26,11 +50,11 @@ CI 후 main `dda67e4b`에 병합했습니다. CI가 개발 컴파일러 `ae3890c
 내려받은 CI 원본의 해시와 실제 값·반례 보존을 확인했고, 로컬과 최종 코드도 같았습니다.
 [CI와 병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-search-integration-20261009/README.md).
 
-현재 설치된 공개 파일은 0.6.12입니다. 새 계산식 경로는 그 이후 개발 소스이며,
+개발 당시 설치된 공개 파일은 0.6.12였습니다. 새 계산식 경로를 묶은
 0.6.13 배포 후보에 실제 실행·거절·재실행 검사를 추가했습니다. 깨끗한 후보
 `141b38d6`의 로컬 macOS 검사와 두 번의 빌드·압축 결과 일치를 확인했고, 자체 모델을
-연결한 기존 예제의 실제 값과 거절 이력도 유지됐습니다. 네 플랫폼 CI와 공개 배포는
-별도로 진행합니다. [배포 후보 PR 1389](https://github.com/kimjooyoon/meta-ontology-go/pull/1389)
+연결한 기존 예제의 실제 값과 거절 이력도 유지됐습니다. 이후 네 플랫폼 CI와
+공개 배포·설치를 위 기록처럼 완료했습니다. [배포 후보 PR 1389](https://github.com/kimjooyoon/meta-ontology-go/pull/1389)
 · [후보 계획과 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/29394956c18dd03475350e62d3d1e634b6f62e84/docs/research/release-0613-20261009).
 
 ## 실패한 예제를 자동으로 다음 조립에 넣기

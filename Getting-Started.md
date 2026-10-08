@@ -1,17 +1,24 @@
 # 시작하기
 
-업데이트: 2026-10-08. 작은 Gooo 도구를 조립하고, 저장한 프로그램에 새 입력을 넣어 봅니다.
+업데이트: 2026-10-09. 작은 Gooo 도구를 조립하고, 저장한 프로그램에 새 입력을 넣어 봅니다.
 
 ## 지금 시작하기
 
-[0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)은
+[0.6.13 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.13-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
-`gooo init --template diagnostic`과 저장한 조립 이어가기가 포함되어 있습니다.
+`gooo init --template diagnostic`, 저장한 조립 이어가기, 호출 결과에 따른
+계산식·레코드 조립과 잘못된 계산식 거절 후 이어가기가 포함되어 있습니다.
 생성한 프로그램의 실제 실행에는 Go 1.27.1이 필요합니다.
 [진단 도구 따라 하기](Reusable-Diagnostic-Tools)에서 새 프로젝트를 만들고,
 기대 출력을 확인한 뒤 저장한 프로그램을 새 입력에 재사용합니다.
 Gooo 선언·실행 기록·작은 자체 모델의 역할을 같은 예제로 살펴봅니다.
 [현재 배포와 설치 관측](Current-Status)에서 버전별 결과를 읽을 수 있습니다.
+
+새 계산식 경로부터 시작하려면
+[0.6.13 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/772acf4abaa93c01e666909e1c8b9029406f003a/docs/releases/0.6.13-dev.md)를
+사용합니다. [생태계 도구의 실행 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/2b87f68849077a77ed3e9ca32e2fa95f843a2e16/docs/usage.ko.md)는
+같은 소스를 준비하고 Gooo 피드백 규칙과 자체 모델로 조립을 반복하는 명령을 제공합니다.
+아래 과거 예제들은 당시 고정 소스와 관측을 유지합니다.
 
 0.6.10 배포 후보로 새 진단 프로젝트를 만들고 고정 순서·자체 그래프 모델을
 직접 연결했습니다. 두 경로 모두 네 입력의 활동 출력 8/8을 맞혔고,
