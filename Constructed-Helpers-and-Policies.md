@@ -80,7 +80,9 @@ RSS는 macOS BSD time의 자원 계측값이며 동시 프로세스의 메모리
 
 ## 다음 언어 과제
 
-구현된 레코드 후속 조립을 패키지 실행에 연결해야 합니다.
+위의 0.6.6 관측 이후 레코드 후속 조립을 `package resume`에 연결했습니다.
+[저장한 패키지 이어 만들기](https://github.com/kimjooyoon/meta-ontology-go/blob/fd91a3f099f7c65f3fed19d6c7e11b87b8d9b300/examples/called-body-construction/README.md#continue-a-saved-package-checkpoint)에서
+실행 명령과 정책·예산·과거 기록의 보존 범위를 확인할 수 있습니다.
 다른 후보를 평가하는 동안 발생한 간접 호출 인자 이력도 추가로 관측해야 합니다.
 그 범위는 현재 `UNKNOWN`으로 남깁니다. 재귀 호출은 지원하지 않습니다.
 

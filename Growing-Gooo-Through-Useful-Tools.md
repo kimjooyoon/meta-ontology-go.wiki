@@ -29,13 +29,12 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 
 ## 지금 직접 확인할 수 있는 흐름
 
-[0.6.6 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.6-dev)으로
-[진단 도구](Reusable-Diagnostic-Tools)를 만들 수 있습니다. 조건, 변수 대입,
+공개 컴파일러로 [진단 도구](Reusable-Diagnostic-Tools)를 만들 수 있습니다. 조건, 변수 대입,
 필드 선택지와 검사 사례가 Gooo에 들어 있습니다. 모델 없이 시작하고,
 [자체 QAT 모델](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1)을
 연결해 같은 과제를 비교할 수 있습니다.
 
-공개 macOS arm64 파일로 실행한 진단 도구는 기대 출력 8/8, 보조 함수 호출 앱은
+0.6.6 공개 macOS arm64 파일로 관측한 진단 도구는 기대 출력 8/8, 보조 함수 호출 앱은
 4/4를 충족했습니다. 두 과제에서 결정론 순서는 네 후보, 모델 순서는 두 후보를
 시도해 같은 생성 코드와 출력을 얻었습니다. 일찍 멈춘 경우에는 부품 검사 3/5와
 앱 출력 2/4가 남고, 다른 Gooo 도구가 `CONTINUE_CANDIDATES`를 제안했습니다.
@@ -47,28 +46,45 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 
 ## 구현된 다음 단계와 이어갈 순서
 
-[보조 함수 후속 조립](Continuing-Constructed-Helpers)을 개발 소스에 구현했습니다.
+[보조 함수 후속 조립](Continuing-Constructed-Helpers)은 0.6.7 개발판부터 공개했습니다.
 중첩 함수 앱은 0/2에서 2/2, 진단 앱은 2/4에서 4/4로 이어졌습니다.
 모델의 과거 제안은 보존하고, 바뀐 함수에 의존하는 후보의 현재 점수를 다시 계산합니다.
-공개 0.6.6 배포 이후의 기능이며, 고정 소스와 원본 관측을 함께 제공합니다.
+`package resume`도 Gooo 정책과 저장한 조립 기록을 받아 남은 후보를 이어 만듭니다.
+최신 배포·설치 상태와 각 관측의 원본은 [현재 상태](Current-Status)에 있습니다.
 
-| 순서 | 만들 것 | 완료를 판단할 실제 사례 |
+| 구현한 부분 | 실제 사용 사례 | 이어서 확인할 범위 |
 | --- | --- | --- |
-| 1 | 구현된 레코드 후속 조립을 패키지 사용 흐름으로 연결 | 함수 변경 후 호출자를 재검사하는 현재 기능에 패키지 소스와 중첩 입력 이력을 연결 |
-| 2 | Gooo 진단의 제안을 소비하는 작은 개발 도구 | 부분 결과에서 허용된 다음 후보를 정해진 예산으로 조립하고 원래 검사로 평가하며, 예산 소진도 결과로 저장 |
-| 3 | 새로운 도메인의 재사용 패키지 | 공통 보고·호출 구조를 사용하면서 해당 도메인의 타입·조건·의무를 Gooo로 표현 |
-| 4 | 실제 작업에서 얻은 소형 모델 학습 자료 | 시도한 경로, 반례, 결과와 소스의 연결을 유지하고 과제 계열을 나눠 학습·평가 |
-| 5 | 독립 재현을 위한 짧은 사용 흐름 | 새 환경에서 설치·수정·실행·부분 결과 확인·저장 재실행까지 따라 한 기록 |
+| 패키지의 레코드 조립 이어가기 | 저장한 부분 결과 2/4에서 4/4로 진행하고 모델 없이 재실행 | 호출자의 실패 때문에 앞서 선택한 함수를 다시 고르는 흐름 |
+| Gooo 정책으로 계속할지 판단 | 실제 후보 점수와 남은 예산으로 계속·중단을 결정 | 다른 조립 프로필과 여러 함수의 선택을 함께 다루기 |
+| Gooo로 만든 재사용 도구 | 소스 조각 교체 도구, 숫자·논리·문자열 함수 17개 | 이 도구를 이용해 더 긴 프로그램을 구성하고 수정하기 |
+| 자체 소형 모델 학습 | 세 프로그램의 한영 의도·후보 576행, 프로그램 제외 평가 | 새 프로그램에서 고정 순서보다 더 시도했던 원인을 반영하고 별도 과제로 평가 |
+| 공개 사용 흐름 | 실행 파일, 짧은 명령, 실제 입력과 저장 재실행 | 외부 개발자가 자신의 과제로 재현한 결과 |
 
-첫 과제는 언어 의미와 직접 연결됩니다. 보조 함수의 동작이 바뀌면 이전에 맞았던
-호출자의 결과도 바뀔 수 있습니다. 과거 점수를 현재의 판단에 쓰기 전에 다시 검사하고,
-유지한 선택·다시 검사한 선택·새로 시도한 선택을 구분합니다.
-현재 `body-compose` 레코드 선택 경로에서 실행과 재현을 확인했습니다.
+[소스 수정 도구](Editing-Gooo-with-Gooo), [표준 함수](Standard-Library),
+[자체 모델의 낮은 전이 성능](First-Graph-Chooser-Training)에 각 결과를 공개했습니다.
+[소스에서 패키지 설정을 읽는 구성](Source-Owned-Workspace)은 개발 브랜치에 병합됐고
+0.6.11 배포 준비에 포함했습니다. 함수를 다른 도구로 가져갈 때 반복해 적을 내용을 줄입니다.
 
-두 번째 과제에서는 먼저 한정된 레코드 선택 흐름을 연결합니다. 시작 입력 이후에는
-Gooo 정책과 Go 실행기가 다음 조립과 검사를 진행하도록 만들고, 사람이 수정하거나
-다시 시작해야 했던 지점은 실행 결과에 남깁니다. 후보 공간에 답이 없는 사례도
-포함해 남은 의무를 설명합니다.
+## 다음 언어 과제: 부품은 맞는데 전체가 틀릴 때
+
+현재는 각 보조 함수를 그 함수의 예제로 먼저 고릅니다. 예제가 `입력 0 → 출력 0`이면
+`x`와 `x * 2`가 모두 통과합니다. 첫 번째를 고른 뒤 앱에서 `입력 3 → 출력 6`을
+기대하면 실제 값은 3입니다. 부품의 1/1과 전체의 0/1이 함께 남습니다.
+
+기존 회귀 예제를 깨끗한 0.6.11 후보로 직접 실행해 이 상태를 확인했습니다.
+[소스·입력·실제 결과](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-obligation-gap-20261008/README.md).
+현재 호출자의 실패가 앞선 함수 선택을 자동으로 다시 열지는 않습니다.
+이 실패를 받아 허용된 다른 조합을 시도하는 것이 다음 조립 기능의 구체적인 과제입니다.
+
+먼저 두 함수가 연결된 작은 예제로 시작합니다. Gooo에 적힌 후보와 전체 시도 한도
+안에서 다른 조합을 고르고, 기존 부품 검사와 전체 프로그램 검사를 함께 확인해야 합니다.
+해결에 사용한 실패 사례는 이후 조립 자료로 표시하고, 별도로 남긴 입력으로 결과를
+확인합니다. 제한 안에 답을 찾지 못한 실행도 부분 결과와 사용한 후보 수를 남깁니다.
+모델 연결 여부에 따른 차이는 같은 선택지·검사·예산에서 측정합니다.
+
+다른 남은 범위도 구분합니다. 후보를 검사하는 동안 중첩 호출에 전달했던 인자 이력은
+일부 경로에서 아직 미관측이며, source-fill·IR search의 후속 조립은 별도 확장입니다.
+새 프로그램에서도 도움이 되는 모델인지는 현재의 낮은 전이 결과부터 이어 평가합니다.
 
 언어 확장은 이런 도구에서 필요해진 표현을 기준으로 선택합니다. 모델 학습도
 실제 Gooo 후보와 한국어·영어 의도, 실패 기록을 중심으로 진행합니다.
@@ -104,11 +120,13 @@ permitted construction choices and verification obligations. An optional small
 model suggests a search order. The compiler constructs executable code, while
 receipts retain the selected path, observed behavior and remaining obligations.
 
-Record-choice helper continuation now rechecks dependent candidates and preserves
-their historical sources. The next steps connect this to package workspaces,
-a bounded follow-up operation driven by a Gooo diagnostic, and another
-domain package. Compare deterministic and model-guided runs on the same tasks,
-choices, budgets and checks. Grow the language and training data from reproducible
-failures and independent use.
+Record-choice continuation already works through package workspaces and Gooo
+policies. Source editing, reusable functions and a small independently trained
+graph model have executable public observations. The next construction problem
+is a caller failure after a helper has satisfied its own insufficient examples:
+retain both observations and reconsider permitted earlier choices within a
+declared joint budget. Cases consumed as construction feedback must remain
+distinct from subsequent evaluation. Grow language features and training data
+from such concrete failures and independent use.
 
 [진단 도구 시작하기](Reusable-Diagnostic-Tools) · [현재 상태](Current-Status) · [문서 홈](Home)
