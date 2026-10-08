@@ -1,0 +1,918 @@
+{
+  "schema": "gooo/body-composition-runtime/v1",
+  "stage": "COMPLETE",
+  "composition_sha256": "sha256:71e853f6f70548936563d950fb80f26cd0a8cb467b3bf66d1c4a4a641c7d3a93",
+  "original_source_sha256": "sha256:28ecdafca776c142a83460a097e3773338c20f1203ca3cc3539e16ff4c6bfc71",
+  "selected_source_sha256": "sha256:d55c0cc4d415f0f0df7450a23987e5198d11b49b6fd3a9eff55a1ba36e9441a1",
+  "typed_plan_sha256": "sha256:fd64eceb08db3d2b38b61a9514323419deb5405a9fda4a5dda6debbaed2f829b",
+  "generated_sha256": "sha256:9671959ba2d8c87ee5fbc2dd7b0cd96738d8c01b2c4dc3fe7440d67a82269294",
+  "driver_sha256": "sha256:e660ba24eee7d56125935f8d857c2bcdb22e757768dbd719c3a9f5aa2bbe2feb",
+  "runtime_suite_sha256": "sha256:649b4b9d0b69f97b42516b226e9d19dfa2df4adc8dcba5a4a7159d57547f73b3",
+  "executable_sha256": "sha256:b1ab91d119c492577ccb678c35158daf6207e55218c0b688318e7c2635ceae90",
+  "go_tool_sha256": "sha256:132b69336a1f809932a8a20b0201dbbb980e86e3a323ae32e893639d83d71598",
+  "go_tool_selection": "toolchain_cache",
+  "go_version": "go version go1.27.1 darwin/arm64",
+  "producer_source_sha": "86b182da4543efa24ea5bcb504e7b13ea1449c39",
+  "producer_module": {
+    "path": "github.com/kimjooyoon/meta-ontology-go",
+    "version": "v0.0.0-20261008043841-86b182da4543"
+  },
+  "toolchain": {
+    "started": true,
+    "completed": true,
+    "canceled": false,
+    "timed_out": false,
+    "diagnostics_bytes": 0,
+    "output_truncated": false,
+    "exit_code": 0,
+    "wall_ns": 6925833,
+    "user_ns": 3008000,
+    "system_ns": 2230000,
+    "peak_rss_bytes": 14417920,
+    "stdout_sha256": "sha256:c528ba02b39880f1357f51dee70e41c1ef03e3a70c7a03055c080532b9635f58",
+    "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build": {
+    "started": true,
+    "completed": true,
+    "canceled": false,
+    "timed_out": false,
+    "diagnostics_bytes": 0,
+    "output_truncated": false,
+    "exit_code": 0,
+    "wall_ns": 99476667,
+    "user_ns": 110684000,
+    "system_ns": 86075000,
+    "peak_rss_bytes": 85458944,
+    "stdout_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs": [
+    {
+      "started": true,
+      "completed": true,
+      "canceled": false,
+      "timed_out": false,
+      "diagnostics_bytes": 0,
+      "output_truncated": false,
+      "exit_code": 0,
+      "wall_ns": 358708458,
+      "user_ns": 3795000,
+      "system_ns": 6129000,
+      "peak_rss_bytes": 4816896,
+      "stdout_sha256": "sha256:c601599bffc3e8cb23797bbe11019664f8312708123bd05f1abc3fbfdf1481fc",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "started": true,
+      "completed": true,
+      "canceled": false,
+      "timed_out": false,
+      "diagnostics_bytes": 0,
+      "output_truncated": false,
+      "exit_code": 0,
+      "wall_ns": 8856042,
+      "user_ns": 2874000,
+      "system_ns": 3576000,
+      "peak_rss_bytes": 4997120,
+      "stdout_sha256": "sha256:c601599bffc3e8cb23797bbe11019664f8312708123bd05f1abc3fbfdf1481fc",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "traces": [
+    {
+      "case_index": 0,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 7
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 14,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 1,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 7
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 0,
+            "reason": "completed",
+            "retry": false
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 2,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 7
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 0,
+            "reason": "permanent-failure",
+            "retry": false
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 3,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 7
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 0,
+            "reason": "attempt-limit",
+            "retry": false
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 4,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": -2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 7
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 0,
+            "reason": "invalid-input",
+            "retry": false
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 5,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": -1
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 7
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 0,
+            "reason": "invalid-input",
+            "retry": false
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 6,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 0
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 100
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 1,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 7,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 0
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 0
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 0,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 8,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 11
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 21
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 21,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 9,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 10
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 21
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 20,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 10,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 9223372036854775807
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 9223372036854775807
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 9223372036854775807,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "case_index": 11,
+      "deliveries": [
+        {
+          "activity_id": "retry://activity/plan-retry",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "gooo://retry/boolean",
+              "value": false
+            },
+            {
+              "port": "input1",
+              "entity_id": "gooo://retry/boolean",
+              "value": true
+            },
+            {
+              "port": "input2",
+              "entity_id": "gooo://retry/integer",
+              "value": 2
+            },
+            {
+              "port": "input3",
+              "entity_id": "gooo://retry/integer",
+              "value": 4
+            },
+            {
+              "port": "input4",
+              "entity_id": "gooo://retry/integer",
+              "value": 4611686018427387903
+            },
+            {
+              "port": "input5",
+              "entity_id": "gooo://retry/integer",
+              "value": 9223372036854775807
+            }
+          ],
+          "actual": {
+            "delay_ms": 0,
+            "reason": "pending",
+            "retry": false
+          },
+          "actual_fields": [
+            {
+              "id": "gooo://retry/plan/retry",
+              "name": "retry",
+              "value": false
+            },
+            {
+              "id": "gooo://retry/plan/delay-ms",
+              "name": "delay_ms",
+              "value": 0
+            },
+            {
+              "id": "gooo://retry/plan/reason",
+              "name": "reason",
+              "value": "pending"
+            }
+          ],
+          "expected": {
+            "delay_ms": 9223372036854775806,
+            "reason": "retry",
+            "retry": true
+          },
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "projection_replayed": true,
+  "runtime_replayed": true,
+  "finite_passed": 0,
+  "finite_total": 12,
+  "input_separation": {
+    "status": "PROGRESS",
+    "reason": "DISJOINT_EXPECTATIONS_DIFFER",
+    "unique_inputs": 12,
+    "duplicate_rows": 0,
+    "overlapping_inputs": 0,
+    "disjoint_inputs": 12,
+    "disjoint_cases_passed": 0,
+    "unknown_inputs": 0,
+    "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown"
+  },
+  "model_calls": 0,
+  "elapsed_ns": 494965667,
+  "scope": "two fresh compiled value-graph executions; finite named expectations; explicit edges and ordered actual values; zero inference during replay/execution"
+}

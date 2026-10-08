@@ -1,0 +1,486 @@
+{
+  "schema": "gooo/body-composition-runtime/v1",
+  "stage": "COMPLETE",
+  "composition_sha256": "sha256:175de3013dde6dc7ad7e809915811513b4883a587064608c2c52855fe8dd85e8",
+  "original_source_sha256": "sha256:d1be3f6269553ad88a81f9dc3e2836dc3c1f30bc0c07e19f5c27b29c602f4794",
+  "selected_source_sha256": "sha256:45cff08fb93284a36c6749bc0a044a4316215e7f50748f150c69fe2b8e99d5a5",
+  "typed_plan_sha256": "sha256:50e4b2185586b1e3c704151d8d5a2a06d303ae2d727b3faf5fe94965338d07fb",
+  "generated_sha256": "sha256:bad40bf5048b80056c45b6f3c14f8b46b1fb9b04f04d00a6425c462b21a6b30c",
+  "driver_sha256": "sha256:70be25df9018e30b0b7327b15386fa35908dd7fd9959d95ce9bb1c322a667979",
+  "runtime_suite_sha256": "sha256:0eb7d4b521cfe9f415a73a93f6e55a01c196fbd7a35730ef324f2dd9c11b09fd",
+  "executable_sha256": "sha256:16a3dc89cb3c9ad872d57943951994fc37ec459066f41026cb9215189fe66fe4",
+  "go_tool_sha256": "sha256:132b69336a1f809932a8a20b0201dbbb980e86e3a323ae32e893639d83d71598",
+  "go_tool_selection": "toolchain_cache",
+  "go_version": "go version go1.27.1 darwin/arm64",
+  "producer_source_sha": "86b182da4543efa24ea5bcb504e7b13ea1449c39",
+  "producer_module": {
+    "path": "github.com/kimjooyoon/meta-ontology-go",
+    "version": "v0.0.0-20261008043841-86b182da4543"
+  },
+  "toolchain": {
+    "started": true,
+    "completed": true,
+    "canceled": false,
+    "timed_out": false,
+    "diagnostics_bytes": 0,
+    "output_truncated": false,
+    "exit_code": 0,
+    "wall_ns": 7849709,
+    "user_ns": 3430000,
+    "system_ns": 2559000,
+    "peak_rss_bytes": 14548992,
+    "stdout_sha256": "sha256:c528ba02b39880f1357f51dee70e41c1ef03e3a70c7a03055c080532b9635f58",
+    "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build": {
+    "started": true,
+    "completed": true,
+    "canceled": false,
+    "timed_out": false,
+    "diagnostics_bytes": 0,
+    "output_truncated": false,
+    "exit_code": 0,
+    "wall_ns": 96821416,
+    "user_ns": 110080000,
+    "system_ns": 86642000,
+    "peak_rss_bytes": 86523904,
+    "stdout_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs": [
+    {
+      "started": true,
+      "completed": true,
+      "canceled": false,
+      "timed_out": false,
+      "diagnostics_bytes": 0,
+      "output_truncated": false,
+      "exit_code": 0,
+      "wall_ns": 197348458,
+      "user_ns": 2988000,
+      "system_ns": 5604000,
+      "peak_rss_bytes": 4833280,
+      "stdout_sha256": "sha256:d4c14b1350c22c9287df7ef405b04a6614c5ce7a2085b505670cd702195cadcf",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "started": true,
+      "completed": true,
+      "canceled": false,
+      "timed_out": false,
+      "diagnostics_bytes": 0,
+      "output_truncated": false,
+      "exit_code": 0,
+      "wall_ns": 4700000,
+      "user_ns": 1559000,
+      "system_ns": 1791000,
+      "peak_rss_bytes": 5144576,
+      "stdout_sha256": "sha256:d4c14b1350c22c9287df7ef405b04a6614c5ce7a2085b505670cd702195cadcf",
+      "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "traces": [
+    {
+      "case_index": 0,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": 13
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": 5
+            }
+          ],
+          "actual": {
+            "quotient": 2,
+            "remainder": 3,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": 2
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": 3
+            }
+          ],
+          "expected": {
+            "quotient": 2,
+            "remainder": 3,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 1,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": -13
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": 5
+            }
+          ],
+          "actual": {
+            "quotient": -2,
+            "remainder": -3,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": -2
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": -3
+            }
+          ],
+          "expected": {
+            "quotient": -2,
+            "remainder": -3,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 2,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": 13
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": -5
+            }
+          ],
+          "actual": {
+            "quotient": -2,
+            "remainder": 3,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": -2
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": 3
+            }
+          ],
+          "expected": {
+            "quotient": -2,
+            "remainder": 3,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 3,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": -13
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": -5
+            }
+          ],
+          "actual": {
+            "quotient": 2,
+            "remainder": -3,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": 2
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": -3
+            }
+          ],
+          "expected": {
+            "quotient": 2,
+            "remainder": -3,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 4,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": -9223372036854775808
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": -1
+            }
+          ],
+          "actual": {
+            "quotient": -9223372036854775808,
+            "remainder": 0,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": -9223372036854775808
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": 0
+            }
+          ],
+          "expected": {
+            "quotient": -9223372036854775808,
+            "remainder": 0,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 5,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": 9223372036854775807
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": 2
+            }
+          ],
+          "actual": {
+            "quotient": 4611686018427387903,
+            "remainder": 1,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": 4611686018427387903
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": 1
+            }
+          ],
+          "expected": {
+            "quotient": 4611686018427387903,
+            "remainder": 1,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 6,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": 13
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": 0
+            }
+          ],
+          "actual": {
+            "quotient": 0,
+            "remainder": 0,
+            "valid": false
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": false
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": 0
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": 0
+            }
+          ],
+          "expected": {
+            "quotient": 0,
+            "remainder": 0,
+            "valid": false
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 7,
+      "deliveries": [
+        {
+          "activity_id": "division://activity/divide",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "division://integer",
+              "value": 0
+            },
+            {
+              "port": "input1",
+              "entity_id": "division://integer",
+              "value": -5
+            }
+          ],
+          "actual": {
+            "quotient": 0,
+            "remainder": 0,
+            "valid": true
+          },
+          "actual_fields": [
+            {
+              "id": "division://result/valid",
+              "name": "valid",
+              "value": true
+            },
+            {
+              "id": "division://result/quotient",
+              "name": "quotient",
+              "value": 0
+            },
+            {
+              "id": "division://result/remainder",
+              "name": "remainder",
+              "value": 0
+            }
+          ],
+          "expected": {
+            "quotient": 0,
+            "remainder": 0,
+            "valid": true
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "projection_replayed": true,
+  "runtime_replayed": true,
+  "finite_passed": 8,
+  "finite_total": 8,
+  "input_separation": {
+    "status": "PASS",
+    "reason": "DISJOINT_EXPECTATIONS_MATCHED",
+    "unique_inputs": 8,
+    "duplicate_rows": 0,
+    "overlapping_inputs": 0,
+    "disjoint_inputs": 8,
+    "disjoint_cases_passed": 8,
+    "unknown_inputs": 0,
+    "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown"
+  },
+  "model_calls": 0,
+  "elapsed_ns": 328002083,
+  "scope": "two fresh compiled value-graph executions; finite named expectations; explicit edges and ordered actual values; zero inference during replay/execution"
+}

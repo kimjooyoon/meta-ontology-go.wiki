@@ -1,0 +1,22 @@
+package division
+namespace division
+entity Integer id "division://integer"
+entity Result id "division://result" fields {
+    field valid id "division://result/valid" type boolean required one
+    field quotient id "division://result/quotient" type integer required one
+    field remainder id "division://result/remainder" type integer required one
+}
+activity Divide(Integer, Integer) -> Result computes "var valid = input1 != 0\nvar divisor = input1\nif !valid { divisor = 1 }\nvar quotient = input0 / divisor\nvar remainder = input0 % divisor\nif !valid { quotient = 0; remainder = 0 }\nreturn Result{valid: (valid), quotient: (quotient), remainder: (remainder)}" assembling {
+    baseline "let valid = input1 != 0\nlet divisor = input1\nif !valid { divisor = 1 }\nlet quotient = input0 / divisor\nlet remainder = input0 % divisor\nif !valid { quotient = 0; remainder = 0 }\nreturn Result{valid: !valid, quotient: -quotient, remainder: -remainder}"
+    picked "valid" -> "value_second"
+    picked "quotient" -> "value_second"
+    picked "remainder" -> "value_second"
+    choice "valid" field_value at "0" alternative "valid" intent "분모가 0이 아닌지 계산한 값을 보존한다. Preserve the computed valid variable."
+    choice "quotient" field_value at "1" alternative "quotient" intent "0 방향으로 자른 정수 몫을 보존한다. Keep the quotient variable."
+    choice "remainder" field_value at "2" alternative "remainder" intent "나눈 수의 부호를 따르는 나머지를 보존한다. Keep the remainder variable."
+    value_case "[7,3]" -> "{\"quotient\":2,\"remainder\":1,\"valid\":true}"
+    value_case "[-7,3]" -> "{\"quotient\":-2,\"remainder\":-1,\"valid\":true}"
+    value_case "[7,-3]" -> "{\"quotient\":-2,\"remainder\":1,\"valid\":true}"
+    value_case "[7,0]" -> "{\"quotient\":0,\"remainder\":0,\"valid\":false}"
+    attempts "8"
+}

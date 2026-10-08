@@ -3,6 +3,38 @@
 최근 배포 확인: **2026-10-08 KST**. 맨 위는 이번에 확인한 배포 상태이며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 0.6.8 개발판 공개와 설치 확인
+
+[0.6.8 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.8-dev)을 공개했습니다.
+정수 나눗셈·나머지와, 미리 계산한 지역 변수 중 필요한 값을 결과에 연결하는 조립을 담았습니다.
+소스는 `86b182da4543efa24ea5bcb504e7b13ea1449c39`이며,
+[네 플랫폼 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37728471461)와
+[공개 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37728873755)이 모두 통과했습니다.
+
+공개 파일 9개와 체크섬 8개, 매니페스트의 파일별 크기·해시와 태그를 확인했습니다.
+공개 macOS arm64 실행 파일을 직접 실행한 뒤 같은 바이트를 로컬 `gooo`로 설치했습니다.
+
+| 예제 | 고정 순서의 후보 수 | 자체 모델의 후보 수 | 별도 실행 사례 | 저장 재실행 |
+| --- | ---: | ---: | --- | --- |
+| 재시도 판단 | 8 | 1 | 두 방식 모두 12/12 | 12/12 |
+| 정수 나눗셈·나머지 | 8 | 1 | 두 방식 모두 8/8 | 8/8 |
+
+한 번만 시도한 재시도 조립은 사례 0/5·필드 8/15, 실제 실행 0/12를 부분 결과로
+남겼습니다. 저장 재실행에서도 같은 결과였습니다. 원본의 실제 값과 기대값을 다시 세어
+집계와 일치하는지 확인했고, 큰 정수도 값 그대로 비교했습니다. 모든 재실행의 새 모델 호출은 0회입니다.
+
+재시도 모델 판단은 46.708µs, 준비는 1.154208ms였고 텐서는 2,096B였습니다.
+Go 빌드·실행을 포함한 명령은 0.34초·최고 RSS 87,621,632B였습니다. CPU 시간/벽시간은
+한 코어 기준 약 76.47%이며 자식 작업을 포함합니다. 호스트 CPU 증가량은 미측정입니다.
+캐시와 다른 작업을 통제하지 않은 단일 관측이고, 기존 모델 가중치를 사용했습니다.
+
+[원본·재집계 도구·재실행 명령](https://github.com/kimjooyoon/meta-ontology-go/wiki/observations/release-068-published-20261008/README)
+· [요약](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-published-20261008/summary.json)
+· [파일별 해시](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-published-20261008/sha256.json)
+· [0.6.8 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/86b182da4543efa24ea5bcb504e7b13ea1449c39/docs/releases/0.6.8-dev.md).
+
+main 반영 [PR #1370](https://github.com/kimjooyoon/meta-ontology-go/pull/1370)은 별도 CI를 진행 중입니다.
+
 ## 0.6.7 개발판 공개와 설치 확인
 
 [0.6.7 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.7-dev)을 공개했습니다.
@@ -192,8 +224,8 @@ CI와 같은 Git 작업 경로 설정을 넣어 실패를 재현했습니다. �
 검사받은 `f9c1adc0`의 트리와 같습니다.
 [병합 기록과 검증 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-integration-20261008/dev.json).
 
-병합된 소스의 [네 플랫폼 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37728471461)를
-진행 중입니다. 이를 통과한 뒤 0.6.8 파일을 공개하고 실제 배포본으로 예제를 다시 실행합니다.
+병합된 소스의 [네 플랫폼 배포 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37728471461)가
+통과했고 0.6.8을 공개했습니다. 실제 배포 파일의 실행·설치 관측은 맨 위에 기록했습니다.
 같은 파일 트리의 [main 반영 PR #1370](https://github.com/kimjooyoon/meta-ontology-go/pull/1370)도
 열었습니다. main 반영은 별도 CI와 현재 dev·main의 연결을 확인한 뒤 진행합니다.
 

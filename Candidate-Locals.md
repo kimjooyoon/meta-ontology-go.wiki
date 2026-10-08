@@ -3,6 +3,8 @@
 2026-10-08. 컴파일러 [PR #1367](https://github.com/kimjooyoon/meta-ontology-go/pull/1367)의 개발 소스로 실행한 기록입니다.
 공용 실행기는 [v0.2.25-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.25-experimental)로
 공개했습니다. 기존 Gooo 0.6.7 실행 파일에는 이번 변경이 들어 있지 않습니다.
+이후 공개한 [0.6.8 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.8-dev)에
+포함했으며, [실제 배포 파일로 실행한 결과](Current-Status#068-개발판-공개와-설치-확인)도 남겼습니다.
 
 재시도 기능을 만들다 보면 다음 시도를 할지, 얼마나 기다릴지, 왜 멈추는지를 각각
 계산하게 됩니다. Gooo에서는 이 값들을 지역 변수로 준비하고, 조립 후보가 결과의 각
