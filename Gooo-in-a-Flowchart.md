@@ -85,9 +85,16 @@ flowchart TD
 
 실험은 같은 작은 워크스페이스의 실행 사례 2/4를 4/4로 이어 만든 범위입니다.
 선택지와 기대값을 새로 쓰는 작업은 아직 자동화하지 않았습니다.
-컴파일러의 `package resume`는 [dev에 병합](https://github.com/kimjooyoon/meta-ontology-go/pull/1353)됐고,
-[main 반영 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1354)의 CI가 진행 중입니다.
-실행하려면 위 기록에 표시된 컴파일러 커밋을 사용합니다.
+컴파일러의 `package resume`는 [main에 병합](https://github.com/kimjooyoon/meta-ontology-go/pull/1354)됐습니다.
+실행하려면 main의 `720689a216282ecbb7688750b797eeaea4d44df6` 또는
+위 기록에 표시된 컴파일러 커밋을 빌드합니다.
+
+이어서 후보 수와 시도 한도가 기록에서도 구분되도록 연결했습니다. 후보가 여덟 개여도
+이번에는 하나만 시도할 수 있습니다. 이 한도를 Gooo 진단 프로그램이 직접 읽으면
+남은 후보를 더 볼 수 있는지, 소스의 조립 조건을 보완해야 하는지 판단할 수 있습니다.
+[한도 네 가지를 모델·고정 순서로 실행한 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/11c8a29fb285e44259a5317d3a953f9d5280b435/publication/source-budget-20261008)을
+공개했으며, 이 추가 연결은 [컴파일러 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1355)과
+[도구 PR](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/12)에서 CI를 진행하고 있습니다.
 
 후보 탐색과 자동 수정은 여러 개발 도구와 프로그램 합성 연구에서도 다룹니다.
 Gooo에서는 선택지, 판단 규칙, 실행 기록을 `.gooo` 소스와 연결해
