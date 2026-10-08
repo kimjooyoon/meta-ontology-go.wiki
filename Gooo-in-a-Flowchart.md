@@ -95,7 +95,8 @@ flowchart TD
 [한도 네 가지를 모델·고정 순서로 실행한 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/11c8a29fb285e44259a5317d3a953f9d5280b435/publication/source-budget-20261008)을
 공개했습니다. [도구 변경](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/12)은
 CI를 통과해 main에 병합됐습니다. [컴파일러 변경](https://github.com/kimjooyoon/meta-ontology-go/pull/1355)은
-dev에 병합됐고, [main 반영](https://github.com/kimjooyoon/meta-ontology-go/pull/1356)의 CI가 진행 중입니다.
+dev에 병합됐고, [main 반영](https://github.com/kimjooyoon/meta-ontology-go/pull/1356)도 CI 검증 후 완료됐습니다.
+main 커밋은 `cbb24d119f8a8ce5fa291e3ab8c27904ec425006`입니다.
 도구의 CI는 해당 컴파일러 소스 커밋을 고정해 실행합니다.
 
 ## 진단이 소스 수정으로 이어지는 경우
