@@ -7,10 +7,11 @@
 
 현재 개발 소스의 모듈·CI·릴리스 빌드·생성 프로젝트·네이티브 실행 요구 버전을
 Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)의
-소스는 `be4ef88cca4bc3df1e78ae91c8fe8388413f05c9`입니다.
+현재 소스는 `1ce52fe1bdae9574e5c55fd595aee014f7e76224`입니다.
+생성된 정책의 소스 연결을 갱신했고, Go 요구사항이 바뀌면 이전 구현 호환성 증명서를 재사용하지 않습니다.
 [새 취약점 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37860983611)는
-발견 항목 0건으로 통과했고 SARIF 업로드도 완료했습니다.
-로컬 macOS ARM64의 깨끗한 빌드와 릴리스 실행·저장 재실행 검증도 통과했습니다.
+앞선 `be4ef88c` 소스에서 발견 항목 0건으로 통과했고 SARIF 업로드도 완료했습니다.
+마지막 `1ce52fe1` 소스도 로컬 macOS ARM64의 깨끗한 빌드와 릴리스 실행·저장 재실행 검증을 통과했습니다.
 전체 회귀검사와 네 운영체제·아키텍처의 CI 결과를 확인하는 중이며,
 0.6.17 공개 배포와 설치는 아직 완료되지 않았습니다.
 
@@ -18,7 +19,8 @@ Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontol
 CI 통과 후 병합했습니다. [작업장](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/43),
 [표준 라이브러리](https://github.com/kimjooyoon/gooo-standard-library/pull/2),
 [Policy Studio](https://github.com/kimjooyoon/gooo-policy-studio/pull/1)도 새 컴파일러 리비전과
-Go 1.27.2를 고정해 검사 중입니다. 이전 실험의 원본 버전 표기는 당시 기록으로 남깁니다.
+Go 1.27.2를 고정했고 각각 전체 CI 통과 후 병합했습니다. 이 세 도구는 검사를 마친
+컴파일러 `be4ef88c`를 고정합니다. 이전 실험의 원본 버전 표기는 당시 기록으로 남깁니다.
 
 ## 개발 중인 패키지 조립
 
