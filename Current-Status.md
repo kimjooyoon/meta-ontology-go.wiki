@@ -19,7 +19,8 @@
 컴파일러의 필수 CI 여섯 항목과 원본 검증을 확인하고 dev `815635e9`에 병합했습니다.
 작업장도 CI 원본의 입력·기대값·계산 실패·선택 코드가 로컬 기록과 같음을 확인한 뒤
 main `83ca2df6`에 병합했으며 병합 후 CI도 통과했습니다.
-컴파일러 main에 같은 파일 트리를 반영하는 [PR 1399](https://github.com/kimjooyoon/meta-ontology-go/pull/1399)는 검증 중입니다.
+컴파일러 main에 같은 파일 트리를 반영하는 [PR 1399](https://github.com/kimjooyoon/meta-ontology-go/pull/1399)도
+필수 CI와 원본 승격 기록, 현재 브랜치 연결을 확인한 뒤 main `2b35ae69`에 병합했습니다.
 
 별도 Windows 배포 검사 첫 실행에서는 기존 예제가 2초 제한에 걸렸습니다.
 소스와 제한을 그대로 두고 실패한 검사만 한 번 재실행했고 네 플랫폼 검사가 모두
