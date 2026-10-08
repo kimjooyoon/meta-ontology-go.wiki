@@ -99,6 +99,11 @@ v1 2개 → v2 4개 → v3 8개로 늘었습니다. 입력 추출의 모델 호�
 [쉬운 설명·원본과 재현 방법](Source-Graph-Model-Input).
 공개 Gooo 0.6.8 실행 파일에는 아직 포함되지 않았습니다.
 
+[작업장 PR #23](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/23)에서도
+새 그래프의 구분 수를 Gooo 평가 함수에 전달했습니다. `evaluate-chooser`를 다음 작업으로
+반환했고 모델 호출은 0회였습니다. 로컬 전체 race·정적 검사와 저장 재실행이 통과했으며,
+원본 관측을 공개하고 CI를 진행 중입니다.
+
 ## 0.6.7 개발판 공개와 설치 확인
 
 [0.6.7 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.7-dev)을 공개했습니다.

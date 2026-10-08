@@ -51,6 +51,18 @@ Gooo가 타입을 확인한 소스에서 그래프를 만들고, 명시적으로
 14개 활동 출력을 맞혔습니다. 저장 재실행 두 번도 같은 결과였고 새 추론은 0회였습니다.
 FP32·PTQ·QAT 형식의 연결 검사와 세 패키지의 race·정적 검사도 통과했습니다.
 
+## Gooo가 다음 작업을 판단하기
+
+[작업장 PR #23](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/23)은
+새 그래프 입력을 기존 `feature-audit` 명령에 연결합니다. Go가 실제 배열을 비교하고,
+Gooo 평가 함수가 `input-consistent`와 `evaluate-chooser`를 반환했습니다. 제공한 자료에서
+구분 충돌을 찾지 못했으므로 실제 후보 판단을 측정하라는 뜻입니다.
+
+작업장 전체 race 검사와 정적 검사, 새 그래프 경로 검사도 로컬에서 통과했습니다.
+평가 함수는 공개 Gooo 0.6.8로 실행했고 저장 재실행을 확인했습니다. 이 평가의 모델
+호출은 0회입니다. [공개 원본·소스와 체크섬](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/b222d2a0c479daf727b4ad4b8ae1d87d3bdba3df/publication/graph-feature-audit-20261008)을
+남겼고 CI는 진행 중입니다.
+
 ## 다음에 확인할 것
 
 아직 v3 전용으로 학습한 가중치는 없습니다. 기존 모델의 가중치는 기존 입력 형식에
