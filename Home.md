@@ -15,21 +15,18 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 
 ## 지금 어디까지 왔나
 
-[0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)을
+[0.6.11 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.11-dev)을
 공개했습니다. 정수 계산·재시도 판단·문자열 처리와 자체 모델의 후보 추천을
 실행하고, 저장한 조립을 새 모델 호출 없이 재사용합니다.
 
-패키지에서 문자열 길이를 계산하는 경로를 고쳐 소스 수정 도구를 배포 파일로
-실행할 수 있게 했습니다. 네 플랫폼의 실제 실행 검사와 전체 필수 CI를 통과했고,
-공개된 macOS 실행 파일을 설치해 Gooo 소스 수정과 재실행을 확인했습니다.
-기본 브랜치 반영도 [PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)으로
-완료했습니다. 공개 배포 소스와 main의 파일 트리가 같습니다.
+패키지 이름과 import를 Gooo 소스에서 읽어 작업공간의 반복 설정을 줄였습니다.
+네 플랫폼 배포 검사와 필수 CI를 통과했고, 공개 macOS 파일을 설치해 표준 라이브러리와
+자체 모델을 다시 사용했습니다. 저장 재실행에서도 같은 값과 생성 코드를 확인했습니다.
+기본 브랜치 반영은 [PR 1383](https://github.com/kimjooyoon/meta-ontology-go/pull/1383)에서 진행합니다.
 [버전·설치·지원 범위와 원본 기록](Current-Status)에서 완료 여부를 확인할 수 있습니다.
 
-개발 브랜치에는 [패키지 이름과 import를 소스에서 읽는 구성](Source-Owned-Workspace)을
-병합했습니다. 작업공간 설정에서 같은 내용을 반복할 필요가 줄었습니다.
-새 형식의 배포는 [0.6.11 준비 PR](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)에서
-진행 중이며, 현재 공개 실행 파일은 0.6.10입니다.
+[패키지 설정 예제](Source-Owned-Workspace)에서 새 형식을 볼 수 있습니다.
+표준 라이브러리와 생태계 작업장에도 이 배포 버전을 연결하고 있습니다.
 
 ## Gooo로 무엇을 만들고 있나
 

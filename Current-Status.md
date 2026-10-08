@@ -17,14 +17,30 @@ Gooo 파일의 패키지 이름과 import를 읽어 작업공간 설정의 생�
 [간단한 설정과 사용법](Source-Owned-Workspace) ·
 [CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-package-metadata-integration-20261008/README.md).
 
-공개·설치된 실행 파일은 아직 0.6.10입니다. 새 형식은 개발 소스에서 지원하며,
-[0.6.11 배포 준비 PR 1382](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)에
+[0.6.11 배포 준비 PR 1382](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)를
+dev `27594824`에 병합하고 공개·설치했습니다. 이 버전에
 새 설정의 실제 패키지 실행·재실행 검사를 추가했습니다. 로컬 macOS 후보에서 명시형과
 짧은 설정을 각각 조립·재실행해 네 입력의 여덟 결과를 대조했습니다. 두 구성의 생성
 프로그램이 같았고, 실행·재실행의 새 추론은 0회였습니다. 같은 후보로 공개 라이브러리와
 자체 모델도 실제 실행했습니다. 기존 열 입력이 유지됐고 두 방식 모두 여덟 후보가
 필요했습니다. [계획·원본·비교 코드](https://github.com/kimjooyoon/meta-ontology-go/tree/fd91a3f099f7c65f3fed19d6c7e11b87b8d9b300/docs/research/release-0611-20261008).
-이 PR의 전체 CI와 네 플랫폼 배포 준비는 진행 중입니다.
+이 PR의 필수 CI 여섯 개와 원본 검증 기록을 확인했습니다. 병합 소스의 네 플랫폼
+배포 검사와 [공개 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37776480077)도 통과했습니다.
+
+## 0.6.11 공개 파일을 실제 도구에서 사용하기
+
+[0.6.11 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.11-dev)의
+공개 macOS arm64 파일을 내려받아 해시·태그·정확한 소스를 확인하고 설치했습니다.
+표준 라이브러리의 함수별 입력 79건과 저장 재실행이 맞았고, 자체 모델을 연결한
+예제의 부분 결과까지 이전 후보와 대조했습니다. 25개 함수·모드·한도별 요약과
+원본 기록 52건의 실제 값·생성 코드·재실행 결과가 같았습니다.
+
+모델·고정 순서 모두 여덟 후보가 필요했습니다. 직접 입력한 한글 제목도 처리했고,
+다른 입력으로 저장 재실행할 때 새 모델 호출은 0회였습니다. 별도 생태계 작업장의
+기존 도구 검사와 자체 모델 실행도 통과했습니다.
+[공개 파일·설치·실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-published-20261008/README.md).
+기본 브랜치 반영은 [PR 1383](https://github.com/kimjooyoon/meta-ontology-go/pull/1383)의
+검사를 진행 중입니다. 표준 라이브러리와 작업장도 새 배포 버전을 사용하도록 연결하고 있습니다.
 
 ## 0.6.10 개발판 공개와 설치
 

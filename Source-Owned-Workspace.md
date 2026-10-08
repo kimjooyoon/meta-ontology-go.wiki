@@ -7,12 +7,14 @@ Gooo 소스에는 이미 `package app`, `import diagnostics "tools/diagnostics"`
 [PR 1381](https://github.com/kimjooyoon/meta-ontology-go/pull/1381)을 개발 브랜치
 `d3552fa2`에 병합했습니다. 작업공간의 `name`과 `imports`를 생략하면 Gooo 파일에서
 읽습니다. 실제 파일의 위치와 실행할
-함수는 작업공간에서 지정합니다. 공개 0.6.10 배포 파일은 앞선 명시형 구성을 사용하며,
-새 형식은 이 개발 소스로 빌드한 컴파일러가 필요합니다.
+함수는 작업공간에서 지정합니다. 새 형식은
+[공개 0.6.11 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.11-dev)에서 사용할 수 있습니다.
 필수 CI 여섯 개와 원본 검증 기록을 확인했고, 검사한 소스와 병합 결과의 파일 트리가 같습니다.
 [병합 근거와 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-package-metadata-integration-20261008/README.md).
-배포는 [0.6.11 준비 PR 1382](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)에서
-진행 중입니다. 로컬 후보의 패키지·자체 모델 회귀 관측을 공개했고 네 플랫폼 CI를 시작했습니다.
+[0.6.11 준비 PR 1382](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)를 병합하고
+네 플랫폼 배포 검사를 통과했습니다. 공개 macOS 파일을 설치해 표준 라이브러리와
+자체 모델의 기존 입력·부분 결과·재실행도 확인했습니다.
+[배포와 실제 사용 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0611-published-20261008/README.md).
 
 ## 작업공간에 남기는 내용
 
