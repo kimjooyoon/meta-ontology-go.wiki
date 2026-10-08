@@ -33,7 +33,14 @@ Go 빌드·실행을 포함한 명령은 0.34초·최고 RSS 87,621,632B였습�
 · [파일별 해시](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-published-20261008/sha256.json)
 · [0.6.8 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/86b182da4543efa24ea5bcb504e7b13ea1449c39/docs/releases/0.6.8-dev.md).
 
-main 반영 [PR #1370](https://github.com/kimjooyoon/meta-ontology-go/pull/1370)은 별도 CI를 진행 중입니다.
+main 반영 [PR #1370](https://github.com/kimjooyoon/meta-ontology-go/pull/1370)도
+[별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37728523834)의 필수 검사 여섯 개와
+원본 검증 기록을 확인한 뒤 main `38e72414`에 병합했습니다. 배포 소스와 main의 파일 트리가 같습니다.
+[병합 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-integration-20261008/main.json).
+
+[작업장 PR #20](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/20)도
+[예제 전체 CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37729501474)를 통과해
+main `908201e1`에 병합했습니다. 사용 안내와 CI의 컴파일러 소스를 이번 0.6.8 배포에 맞췄습니다.
 
 ## 0.6.7 개발판 공개와 설치 확인
 
