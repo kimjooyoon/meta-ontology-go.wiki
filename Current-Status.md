@@ -69,7 +69,10 @@ main `13c54fe6`에 병합했습니다. 재사용할 수 있는 검사 명령과 
 원본을 함께 보관했습니다.
 Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니다. 새 학습은 하지 않았습니다.
 
-후속 [PR #1373](https://github.com/kimjooyoon/meta-ontology-go/pull/1373)은 보조 함수의 인자와
+후속 [PR #1373](https://github.com/kimjooyoon/meta-ontology-go/pull/1373)은 필수 검사와
+원본 검증 기록을 확인해 dev `c278bb58`에 병합했습니다. 같은 파일 트리의
+[main PR #1374](https://github.com/kimjooyoon/meta-ontology-go/pull/1374)도 별도 CI와 검증을
+통과해 main `dd0f339e`에 병합했습니다. 보조 함수의 인자와
 조건별 반환값을 출처 그래프에 연결합니다. 파일 이름 예제의 네 함수가 115개 노드로
 해석됐고, 기존 v2 입력은 여덟 배치를 네 배열로 구분했습니다. `&&`와 `||`를 합치는 문제는
 남아 있습니다. [구현·검사·모델 경로의 구분](Helper-Value-Flow)에 원본 관측을 정리했습니다.
@@ -81,6 +84,20 @@ Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니
 브랜치 CI도 통과해 main `d7a628fa`에 병합했습니다. Linux 원본의 입력·그룹·Gooo 판단은
 로컬 관측과 같았습니다. [병합·실행 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/origin-feature-audit-integration-20261008/README.md).
 새 모델 학습은 하지 않았습니다.
+
+## 후속 개발: 연산자와 계산 순서를 모델 입력에 보존
+
+[Go SDK v0.2.26-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.26-experimental)을
+공개하고, 연결한 [컴파일러 PR #1375](https://github.com/kimjooyoon/meta-ontology-go/pull/1375)를 올렸습니다.
+로컬 코드 생성·실행·CLI의 race 검사와 정적 검사는 통과했고, 전체 CI는 진행 중입니다.
+모델용 입력에서 AND·OR, 피연산자 순서, 상수와 조건별 반환을 보존합니다.
+
+한 파일 이름 프로그램의 여덟 후보 배치를 비교했을 때 서로 다른 배열 수가
+v1 2개 → v2 4개 → v3 8개로 늘었습니다. 입력 추출의 모델 호출과 후보 실행은 0회입니다.
+별도 고정 순서 조립은 각 배치에서 사례 5/5·필드 15/15, 총 36회 시도였습니다.
+전용 모델은 아직 학습하지 않았고, 이 구분 수를 모델 정답률로 해석하지 않습니다.
+[쉬운 설명·원본과 재현 방법](Source-Graph-Model-Input).
+공개 Gooo 0.6.8 실행 파일에는 아직 포함되지 않았습니다.
 
 ## 0.6.7 개발판 공개와 설치 확인
 

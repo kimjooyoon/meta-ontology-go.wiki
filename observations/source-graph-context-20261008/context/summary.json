@@ -1,0 +1,274 @@
+[
+  {
+    "feature_version": "triple_record_field_context_v1_shared_v1",
+    "rows": 8,
+    "source_families": 1,
+    "groups": [
+      {
+        "feature_sha256": "e0de650a1328aa5a92f45236ceced6c733f7b52041bceca70fb92ef16c22ef5f",
+        "orders": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "9e562a934b71f454e02aac60c004aafac96934e252e02e944e677d8ae948989c",
+        "orders": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "accepted_mask_counts": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      }
+    ],
+    "maximum_compatible_rows": 2
+  },
+  {
+    "feature_version": "triple_record_field_flow_v2_shared_v1",
+    "rows": 8,
+    "source_families": 1,
+    "groups": [
+      {
+        "feature_sha256": "f7d076d5e38fb7dee1bce724388a66f472e083e2ed836882f4bec3c5b075e980",
+        "orders": [
+          0,
+          1
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "4a83e1d780d3076ea32985488fe8245f03350feec52f5c204b7b98718b54d347",
+        "orders": [
+          2,
+          3
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "7f7fb9c6be0d2357c7413288f64bb6c0ed25500d401e2dcfb3ba9ddd5a94425a",
+        "orders": [
+          4,
+          5
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "19ef78f3b8a0cd5d9ad7b1737b75235543a223b1e50bb510c3f72f0c0b8845be",
+        "orders": [
+          6,
+          7
+        ],
+        "accepted_mask_counts": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      }
+    ],
+    "maximum_compatible_rows": 4
+  },
+  {
+    "feature_version": "triple_record_value_graph_v3_shared_v1",
+    "rows": 8,
+    "source_families": 1,
+    "groups": [
+      {
+        "feature_sha256": "e6d10336c75917a00cb311c7fcc9f4a6d7b1021f0fbc7cc4c959bd8f74ebb9f0",
+        "orders": [
+          0
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "b32b48b171a96928f466761ff07564b19780acdcf947f3bb41dac4edc34c0712",
+        "orders": [
+          1
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "bcfb4936a3a3674271d1a6bb84e4bb5ad61a46fb18db2ac036d9257886ef2b5d",
+        "orders": [
+          2
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "ca0c333eeec9565783162339f05253822174b2f9603bf8cc0da048fd81f48cde",
+        "orders": [
+          3
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "fbd77d287d06c16c92e56fc341e1b1009a8721178c24bcc6ca75dd428b1b11d5",
+        "orders": [
+          4
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "990e7f777a0eb1b7d2fb663dec77f990a6d6e8466d5a5d6bbb77593b274957d4",
+        "orders": [
+          5
+        ],
+        "accepted_mask_counts": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "d5d5a619e3c3c61dd0fa68ab709370dd9c9648f4e50ba5710fb4ef4df86c1c41",
+        "orders": [
+          6
+        ],
+        "accepted_mask_counts": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      },
+      {
+        "feature_sha256": "0b2a9074d5c48d7b5ce2ddf956c89ad9dadd5ad56f7200c9df2d3cb039a50bb0",
+        "orders": [
+          7
+        ],
+        "accepted_mask_counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_compatible_rows": 1
+      }
+    ],
+    "maximum_compatible_rows": 8
+  }
+]

@@ -3,7 +3,10 @@
 2026-10-08. [PR #1373](https://github.com/kimjooyoon/meta-ontology-go/pull/1373)의 개발 관측입니다.
 아래 원본 관측의 소스는 `246fdf5b`입니다. 이후 CI에서 요구한 문자열 조립 방식으로
 수정한 `2a47da0e`의 [후속 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37735639126)가
-진행 중입니다. 코드 정리 검사는 통과했으며, 아래 관측 파일은 당시 소스로 보존합니다.
+모두 통과해 dev `c278bb58`에 병합했습니다. 같은 파일 트리의
+[main PR #1374](https://github.com/kimjooyoon/meta-ontology-go/pull/1374)도 별도 CI와 검증을
+통과해 main `dd0f339e`에 병합했습니다. 아래 관측 파일은 당시 소스로 보존합니다.
+[병합 검증 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/helper-value-flow-integration-20261008/README.md).
 
 파일 이름을 다루는 Gooo 함수들을 만들고 보니, 실행과 모델용 분석 사이에 빈틈이 있었습니다.
 `StripSuffix`를 실행하면 확장자를 뺀 이름이 나오지만, 값의 출처를 분석하는 쪽은
@@ -40,7 +43,8 @@
 
 위 최대치는 같은 배열에 붙은 정답들이 얼마나 함께 만족될 수 있는지 센 값입니다.
 한 프로그램의 후보 배치에 관한 결과이고, 모델 정답률을 측정한 수치는 아닙니다.
-v2 모델을 새로 학습하지 않았습니다.
+v2 모델을 새로 학습하지 않았습니다. 후속 [v3 입력 실험](Source-Graph-Model-Input)은
+연산자와 값의 순서를 보존해 같은 여덟 배치를 여덟 배열로 구분합니다.
 
 ## 이 결과를 Gooo 도구가 읽기
 

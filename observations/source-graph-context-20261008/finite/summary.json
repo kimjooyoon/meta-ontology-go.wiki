@@ -1,0 +1,66 @@
+[
+  {
+    "order": 0,
+    "selected_mask": 7,
+    "attempts": 8,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 1,
+    "selected_mask": 6,
+    "attempts": 7,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 2,
+    "selected_mask": 5,
+    "attempts": 6,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 3,
+    "selected_mask": 4,
+    "attempts": 5,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 4,
+    "selected_mask": 3,
+    "attempts": 4,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 5,
+    "selected_mask": 2,
+    "attempts": 3,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 6,
+    "selected_mask": 1,
+    "attempts": 2,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  },
+  {
+    "order": 7,
+    "selected_mask": 0,
+    "attempts": 1,
+    "passed_cases": 5,
+    "passed_fields": 15,
+    "model_calls": 0
+  }
+]
