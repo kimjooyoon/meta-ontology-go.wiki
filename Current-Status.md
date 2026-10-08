@@ -3,6 +3,23 @@
 최근 상태 확인: **2026-10-08 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 패키지 설정에서 반복 항목 줄이기
+
+[PR 1381](https://github.com/kimjooyoon/meta-ontology-go/pull/1381)을 dev `d3552fa2`에 병합했습니다.
+Gooo 파일의 패키지 이름과 import를 읽어 작업공간 설정의 생략된 항목을 채웁니다.
+라이브러리·진단 프로젝트 생성, 실행, 저장 재실행과 Gooo 정책을 통한 이어가기에
+같은 구성을 사용할 수 있습니다. 직접 적은 메타데이터는 기존대로 소스와 대조합니다.
+
+필수 CI 여섯 개와 최종 검증 기록을 확인했고, 검사한 소스와 병합 결과의 파일 트리가
+같습니다. 네 플랫폼의 기존 배포 준비 검사도 통과했습니다. 공개 라이브러리의 기존
+자체 모델을 연결한 회귀 관측에서는 같은 열 입력과 생성 프로그램이 유지됐습니다.
+모델·고정 순서 모두 여덟 후보를 사용했으며, 저장 재실행의 새 추론은 0회였습니다.
+[간단한 설정과 사용법](Source-Owned-Workspace) ·
+[CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-package-metadata-integration-20261008/README.md).
+
+공개·설치된 실행 파일은 아직 0.6.10입니다. 새 형식은 개발 소스에서 지원하며,
+0.6.11 배포에 새 설정의 실제 패키지 실행·재실행 검사를 추가하고 있습니다.
+
 ## 0.6.10 개발판 공개와 설치
 
 [0.6.10 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.10-dev)을

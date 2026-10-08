@@ -1,0 +1,128 @@
+{
+  "schema": "gooo/release-eligibility/v1",
+  "head_sha": "2183406562a9f1b9e093c2ec0ebe6c875ee90bfa",
+  "source_report_schema": "gooo/toolchain-cross-platform-release-report/v1",
+  "source_report_digest": "sha256:539ab3bd3bf59fb98804fabfa3e3213cd2e19793412542e451d7f2135f81a57c",
+  "concept_digest": "sha256:428ca0a6b8f705455f1300c637080114407b1b92a3898681dcf62da809a84c16",
+  "meta_operation": "assemble-exact-cross-platform-release",
+  "decision": "EVIDENCE_CLOSED",
+  "resolution": "EXACT",
+  "reason": "GOOO_RELEASE_CANDIDATE_EVIDENCE_CLOSED",
+  "next_operation": "MERGE_VALIDATED_CANDIDATE",
+  "mutation_allowed": false,
+  "cells": [
+    {
+      "id": "EXACT_HEAD_BOUND",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "FOUNDATION",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "id": "PLATFORM_RECEIPTS",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "FOUNDATION",
+      "numerator": 4,
+      "denominator": 4
+    },
+    {
+      "id": "AGGREGATE_REPORT",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "COHERENCE",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "id": "RELEASE_CASES",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "COHERENCE",
+      "numerator": 26,
+      "denominator": 26
+    },
+    {
+      "id": "META_INDICATORS",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "COHERENCE",
+      "numerator": 39,
+      "denominator": 39
+    },
+    {
+      "id": "MUNCHAUSEN_PROOFS",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "REGRESSION",
+      "numerator": 3,
+      "denominator": 3
+    },
+    {
+      "id": "REPOSITORY_ZERO_WRITE",
+      "state": "CLOSED",
+      "resolution": "EXACT",
+      "proof_choice": "REGRESSION",
+      "numerator": 1,
+      "denominator": 1
+    }
+  ],
+  "claim": {
+    "id": "release://gooo/experimental-candidate-evidence",
+    "entity": "GoooExperimentalReleaseCandidateEvidence",
+    "status": "DISCHARGED",
+    "state": "CLOSED"
+  },
+  "summary": {
+    "total_work": 7,
+    "closed": 7,
+    "unknown": 0,
+    "refuted": 0,
+    "repository_writes": 0
+  },
+  "indicators": [
+    {
+      "metric_id": "gooo.metric.release.exact-head.v1",
+      "value": 1,
+      "target": 1,
+      "satisfied": true
+    },
+    {
+      "metric_id": "gooo.metric.release.platform-receipts.v1",
+      "value": 4,
+      "target": 4,
+      "satisfied": true
+    },
+    {
+      "metric_id": "gooo.metric.release.aggregate-report.v1",
+      "value": 1,
+      "target": 1,
+      "satisfied": true
+    },
+    {
+      "metric_id": "gooo.metric.release.cases.v1",
+      "value": 26,
+      "target": 26,
+      "satisfied": true
+    },
+    {
+      "metric_id": "gooo.metric.release.meta-indicators.v1",
+      "value": 39,
+      "target": 39,
+      "satisfied": true
+    },
+    {
+      "metric_id": "gooo.metric.release.proof-choices.v1",
+      "value": 3,
+      "target": 3,
+      "satisfied": true
+    },
+    {
+      "metric_id": "gooo.metric.release.zero-write-run.v1",
+      "value": 1,
+      "target": 1,
+      "satisfied": true
+    }
+  ]
+}

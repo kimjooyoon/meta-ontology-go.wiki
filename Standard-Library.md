@@ -56,6 +56,10 @@ go run ./cmd/preview --title '' --budget 1 \
 그 여덟 조합의 순서를 추천하고 Gooo는 소스에 적힌 다섯 사례로 확인합니다.
 선언한 패키지와 import는 [작업공간 명세](https://github.com/kimjooyoon/gooo-standard-library/blob/main/gooo.workspace.json)에 연결됩니다.
 
+컴파일러 개발 소스에는 [패키지 이름과 import를 Gooo 파일에서 읽는 구성](Source-Owned-Workspace)도
+병합했습니다. 같은 라이브러리와 모델로 반복 설정을 뺀 구성을 실행해 결과를 대조했습니다.
+위의 공개 0.1.0 라이브러리와 0.6.10 컴파일러 조합은 기존 명시형 구성을 사용합니다.
+
 배포 단위는 버전을 고정한 Gooo 소스와 작업공간 명세입니다. 다른 앱에서도 사용할
 파일을 명세에 등록하고 같은 안정 타입 ID로 인수를 연결합니다. 전체 구성은
 [예제 원본](https://github.com/kimjooyoon/gooo-standard-library/blob/main/examples/preview.gooo)에서 볼 수 있습니다.

@@ -23,6 +23,7 @@
 - [Gooo로 만드는 생태계 도구](Ecosystem-Workbench)
 - [Gooo로 Gooo 소스 바꾸기](Editing-Gooo-with-Gooo)
 - [Gooo 함수 가져다 쓰기](Standard-Library)
+- [패키지 설정을 소스에서 읽기](Source-Owned-Workspace)
 
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)
 - [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
