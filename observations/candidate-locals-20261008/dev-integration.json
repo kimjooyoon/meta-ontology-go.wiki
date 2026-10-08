@@ -1,0 +1,31 @@
+{
+  "schema": "gooo/public-integration-observation/v1",
+  "pr": 1367,
+  "merge_commit": "459696c4eaaea6ae31823a88546ec3459a2cb11f",
+  "merged_at": "2026-10-08T03:54:53Z",
+  "candidate_sha": "24e5e96f4cec97a97a22b8ab8cebd8ab04a0800f",
+  "tree": "29f867cfcc3fe8c9b16d857ff740364014873fd3",
+  "ci_run_id": 37723386663,
+  "ci_attempt": 1,
+  "ci_event": "pull_request",
+  "ci_conclusion": "success",
+  "artifact_id": 11527058243,
+  "artifact_archive_sha256": "96d123884919ab5f8681c8458671c096c63c265fa71c1ecbb08ff7b7c6ff8fb7",
+  "proof_bundle_sha256": "12ad37913d4305b5139f1eda23e2c2583842a1ebc32d105e77ffb382be2ba64f",
+  "candidate_and_merged_trees_equal": true,
+  "additional_compatibility": {
+    "run_id": 37723386698,
+    "head_sha": "24e5e96f4cec97a97a22b8ab8cebd8ab04a0800f",
+    "conclusion": "success",
+    "note": "this additional run was live when the six-check dev integration completed and subsequently succeeded"
+  },
+  "workbench": {
+    "pr": 18,
+    "candidate_sha": "94bfc232ff4fb5049dd9b701431dc73ea9c4e9b0",
+    "ci_run_id": 37724399335,
+    "ci_conclusion": "success",
+    "merge_commit": "b59a9d33cfaafec60bf830f7c9ed89ed5b124cbe",
+    "merged_at": "2026-10-08T03:55:56Z",
+    "candidate_and_merged_trees_equal": true
+  }
+}

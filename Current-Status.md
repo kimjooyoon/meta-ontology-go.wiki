@@ -135,11 +135,12 @@ main `ba47c3a1`에 병합했습니다. 검사받은 dev 소스와 main의 파일
 계산할 값을 미리 준비하고 조립 후보가 필요한 값만 결과에 연결할 수 있도록 했습니다.
 초기화·대입·분기의 실행 순서는 유지하며, 타입 검사와 실행 오류도 계속 확인합니다.
 [공용 실행기 v0.2.25](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.25-experimental)는 공개했고,
-[컴파일러 PR #1367](https://github.com/kimjooyoon/meta-ontology-go/pull/1367)은 수정본으로 CI를 진행합니다.
+[컴파일러 PR #1367](https://github.com/kimjooyoon/meta-ontology-go/pull/1367)은 dev `459696c4`에 병합했습니다.
 첫 CI에서는 미사용 변수를 여전히 오류로 기대하던 관측 테스트 하나가 실패했습니다.
 이를 실제 사례 점수를 확인하도록 고치고, 타입 오류와 실제 0점을 구분하는 별도 검사를
-추가했습니다. 관련 실행·본문 생성 race 검사는 통과했고,
-[수정 소스 `24e5e96f`의 전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37723386663)를 기다립니다.
+추가했습니다. [수정 소스 `24e5e96f`의 전체 CI와 검증 기록](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37723386663)은
+통과했고, 별도 장기 호환성 실험도 성공했습니다.
+[main 반영 #1368](https://github.com/kimjooyoon/meta-ontology-go/pull/1368)은 별도 검사를 진행합니다.
 
 자체 모델로 재시도 정책을 조립한 로컬 실행은 첫 후보에서 조립 사례 5/5와 필드 15/15를
 만족했습니다. 고정 순서는 여덟 후보를 확인했습니다. 별도 실행은 두 방식 모두 12/12,
@@ -160,9 +161,10 @@ main `ba47c3a1`에 병합했습니다. 검사받은 dev 소스와 main의 파일
 [요약과 측정 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-local-20261008/summary.json)
 · [파일 체크섬](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-local-20261008/SHA256SUMS)
 · [후보 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6a8eb6fd07789dcae292bc5b39d41dfa1f1fce5e/docs/releases/0.6.8-dev.md).
-위 로컬 관측 뒤 테스트 수정을 병합한
-[현재 후보 `1be423d8`](https://github.com/kimjooyoon/meta-ontology-go/tree/1be423d83bde625b6d5e654da642802150997031)을 공개했습니다.
-0.6.8 공개 배포는 아직 완료하지 않았습니다. 기존 0.6.7 파일은 유지합니다.
+위 로컬 관측 뒤 테스트 수정과 dev 병합을 반영한
+[현재 후보 `771131f0`](https://github.com/kimjooyoon/meta-ontology-go/tree/771131f04b2d43ebf90f4ac6eaf2e288994cfdce)을
+[배포 준비 PR #1369](https://github.com/kimjooyoon/meta-ontology-go/pull/1369)에 공개했습니다.
+전체 CI와 네 플랫폼 실행 검사를 진행합니다. 0.6.8 공개 배포는 아직 완료하지 않았습니다. 기존 0.6.7 파일은 유지합니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 

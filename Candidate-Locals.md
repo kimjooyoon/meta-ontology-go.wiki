@@ -52,7 +52,8 @@
 조립 기록을 재현하는 검사까지 포함합니다. 컴파일러의 첫 CI에서는 미사용 변수를 오류로
 예상하던 관측 테스트 하나가 실패했습니다. 수정본 `24e5e96f`는 유효한 후보의 사례 점수를
 확인하고, 타입 오류와 실제 0점을 구분하는 검사를 유지합니다. 관련 실행·본문 생성 race
-검사는 통과했습니다. [수정본 전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37723386663)는 진행 중입니다.
+검사와 [수정본 전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37723386663)를 통과해
+dev `459696c4`에 병합했습니다. [main 반영 #1368](https://github.com/kimjooyoon/meta-ontology-go/pull/1368)은 진행 중입니다.
 
 이전 컴파일러에서 사용하지 않는 변수를 오류로 기록한 이력은 새 컴파일러에서 결과가
 달라질 수 있습니다. 과거 기록을 재현할 때는 당시 컴파일러를 사용하고, 새 소스의 조립은
@@ -70,5 +71,6 @@
 새 모델 호출은 0회였습니다. 이전 공개 컴파일러의 미사용 변수 오류도 함께 재현해 기록했습니다.
 
 [소스·기록·재현 방법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/94bfc232ff4fb5049dd9b701431dc73ea9c4e9b0/publication/retry-candidate-locals-20261008)은
-컴파일러 `24e5e96f`와 기존 자체 모델을 사용합니다. 로컬 전체 race 검사는 통과했으며,
-공개 PR의 CI와 병합은 진행 중입니다. 이 관측은 위의 최초 실행과 별도로 보존합니다.
+컴파일러 `24e5e96f`와 기존 자체 모델을 사용합니다. 로컬 전체 race 검사에 이어
+[공개 PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37724399335)도 통과해
+작업장 main `b59a9d33`에 병합했습니다. 이 관측은 위의 최초 실행과 별도로 보존합니다.
