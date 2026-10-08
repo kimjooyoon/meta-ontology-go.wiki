@@ -25,8 +25,12 @@ main `83ca2df6`에 병합했으며 병합 후 CI도 통과했습니다.
 소스와 제한을 그대로 두고 실패한 검사만 한 번 재실행했고 네 플랫폼 검사가 모두
 통과했습니다. 첫 시간 초과 원본도 남겼으며 원인이 확정됐다고 해석하지 않습니다.
 [CI·병합·실패 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/native-outcomes-20261009/README.md).
-공개 설치본은 아래 0.6.15입니다. 새 기능을 포함하는 0.6.16 후보는 실제 실행 파일로
-부분 조립·완료 조립·저장 재실행·독립 출력·의존 활동 중단을 검사하는 단계입니다.
+공개 설치본은 아래 0.6.15입니다. 새 기능을 포함하는 0.6.16 후보의
+[PR 1400](https://github.com/kimjooyoon/meta-ontology-go/pull/1400)은 네 플랫폼 실행과 배포 절차 검사를 통과했습니다.
+플랫폼별 부분 조립·완료 조립·저장 재실행·그래프 실행·그래프 재실행 결과 20개를
+로컬 원본과 대조했고, 원래 입력·기대값·실패 위치·의존 관계·큰 정수 값이 같았습니다.
+이 20개는 두 예제를 여러 환경에서 반복한 결과입니다. 전체 컴파일러 CI는 진행 중입니다.
+[배포 후보 원본과 대조 과정](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0616-candidate-20261009/README.md).
 
 ## 공개 0.6.15: 잘못된 빈칸 후보 이후에도 조립 계속하기
 
