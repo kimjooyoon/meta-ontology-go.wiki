@@ -27,3 +27,29 @@ two arguments. It imports the workbench reader and additionally compares origina
 cases and exact values using `json.Number`. `workbench-ci-verification.txt` records
 the result. Earlier compiler full CI and release state remain documented separately
 in Current-Status; this workbench evidence does not assert a new binary release.
+
+## Compiler merge
+
+Compiler PR 1394 passed the six canonical checks in
+https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37830530043
+at `a6eac63de3ee602faec8788f503a2b2975bbe17b`. The original proof artifact
+11574790663 (11,227 bytes) matched
+`sha256:4c631fb0ab78a9443929e87f4c44cf4e41e1ca96d9441d2c0c7b38f7c244567a`.
+The compiler's proof verifier accepted it, including all six exact-head jobs,
+the PR/base tuple and its provenance receipt. GitHub then normally squash-merged
+it to dev `c38201f2bebe401736ac1cb759c002480b7589c3`; the trees match.
+
+The first macOS arm64 platform job completed native verification but its artifact
+upload failed with ENOTFOUND. The original failure log is retained. Retrying failed
+jobs in readiness run 37830529881 succeeded at attempt 2, with four platform
+receipts and eligibility 7/7. The small eligibility artifact 11573808558 matched
+`sha256:531c4734284abde2cd3d1f8d54946662b05724cb691aec34a652f942fb98020c`.
+The 160 MB aggregate archive was not downloaded; this record relies on the retained
+eligibility and successful platform workflow for those existing release cases.
+
+Main promotion PR 1395 carries exactly dev tree
+`cd4b19921904eb69b591e4484bede9f8f4459014` and sole parent
+`27f81c5901cdbe0ce61263cfe5399eb112daf17d`. Its candidate is
+`3f1da68e6f3d4f97e08bb9be9c82974d63eb340e`. Promotion CI is still in progress.
+
+Workbench post-merge main CI 37831919695 also passed at `a4ee9369`.

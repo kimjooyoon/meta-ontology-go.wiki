@@ -1,0 +1,20 @@
+{
+  "id": 11574790663,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU3NDc5MDY2Mw==",
+  "name": "ci-proof-37830530043-1",
+  "size_in_bytes": 11227,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11574790663",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11574790663/zip",
+  "expired": false,
+  "digest": "sha256:4c631fb0ab78a9443929e87f4c44cf4e41e1ca96d9441d2c0c7b38f7c244567a",
+  "created_at": "2026-10-08T19:37:42Z",
+  "updated_at": "2026-10-08T19:37:42Z",
+  "expires_at": "2026-10-22T19:37:42Z",
+  "workflow_run": {
+    "id": 37830530043,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/fill-candidate-rejections-20261009",
+    "head_sha": "a6eac63de3ee602faec8788f503a2b2975bbe17b"
+  }
+}

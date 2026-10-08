@@ -1,0 +1,39 @@
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	﻿2026-10-08T19:18:12.8903140Z ##[group]Run actions/upload-artifact@v7
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8903620Z with:
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8904010Z   name: gooo-release-platform-darwin-arm64-a6eac63de3ee602faec8788f503a2b2975bbe17b
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8904560Z   path: /Users/runner/work/_temp/platform-darwin-arm64
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8904900Z   if-no-files-found: error
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8905210Z   retention-days: 30
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8905510Z   compression-level: 6
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8905810Z   overwrite: false
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8906130Z   include-hidden-files: false
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8906470Z   archive: true
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8906940Z env:
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8907370Z   EXACT_SHA: a6eac63de3ee602faec8788f503a2b2975bbe17b
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8907670Z   GOTOOLCHAIN: local
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:12.8907980Z ##[endgroup]
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:13.1345310Z With the provided path, there will be 23 files uploaded
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:13.1347440Z Artifact name is valid!
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:13.1348200Z Root directory input is valid!
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	2026-10-08T19:18:43.1935380Z ##[error]Failed to CreateArtifact: Unable to make request: ENOTFOUND
+Gooo release platform (darwin-arm64)	Upload exact platform receipt	If you are using self-hosted runners, please make sure your runner has access to all GitHub endpoints: https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners#communication-between-self-hosted-runners-and-github
+Gooo release eligibility	Enforce exact release eligibility	﻿2026-10-08T19:20:03.2875555Z ##[group]Run test "$PLATFORM_RESULT" = "success"
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2875959Z ^[[36;1mtest "$PLATFORM_RESULT" = "success"^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2876288Z ^[[36;1mtest "$AGGREGATE_RESULT" = "success"^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2876619Z ^[[36;1mjq -e --arg sha "$EXACT_SHA" '^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2876990Z ^[[36;1m  .schema == "gooo/release-eligibility/v1" and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2877324Z ^[[36;1m  .head_sha == $sha and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2877618Z ^[[36;1m  .decision == "EVIDENCE_CLOSED" and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2877924Z ^[[36;1m  .resolution == "EXACT" and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2878270Z ^[[36;1m  .summary.total_work == 7 and .summary.closed == 7 and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2878680Z ^[[36;1m  .summary.unknown == 0 and .summary.refuted == 0 and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2879049Z ^[[36;1m  .summary.repository_writes == 0 and^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2879417Z ^[[36;1m  ([.cells[] | select(.state == "CLOSED")] | length) == 7^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2879790Z ^[[36;1m' "$RUNNER_TEMP/final/eligibility.json"^[[0m
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2948680Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2949053Z env:
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2949314Z   EXACT_SHA: a6eac63de3ee602faec8788f503a2b2975bbe17b
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2949649Z   PLATFORM_RESULT: failure
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2950097Z   AGGREGATE_RESULT: skipped
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.2950354Z ##[endgroup]
+Gooo release eligibility	Enforce exact release eligibility	2026-10-08T19:20:03.3048767Z ##[error]Process completed with exit code 1.
