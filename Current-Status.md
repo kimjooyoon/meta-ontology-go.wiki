@@ -18,7 +18,13 @@ Gooo 파일의 패키지 이름과 import를 읽어 작업공간 설정의 생�
 [CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-package-metadata-integration-20261008/README.md).
 
 공개·설치된 실행 파일은 아직 0.6.10입니다. 새 형식은 개발 소스에서 지원하며,
-0.6.11 배포에 새 설정의 실제 패키지 실행·재실행 검사를 추가하고 있습니다.
+[0.6.11 배포 준비 PR 1382](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)에
+새 설정의 실제 패키지 실행·재실행 검사를 추가했습니다. 로컬 macOS 후보에서 명시형과
+짧은 설정을 각각 조립·재실행해 네 입력의 여덟 결과를 대조했습니다. 두 구성의 생성
+프로그램이 같았고, 실행·재실행의 새 추론은 0회였습니다. 같은 후보로 공개 라이브러리와
+자체 모델도 실제 실행했습니다. 기존 열 입력이 유지됐고 두 방식 모두 여덟 후보가
+필요했습니다. [계획·원본·비교 코드](https://github.com/kimjooyoon/meta-ontology-go/tree/fd91a3f099f7c65f3fed19d6c7e11b87b8d9b300/docs/research/release-0611-20261008).
+이 PR의 전체 CI와 네 플랫폼 배포 준비는 진행 중입니다.
 
 ## 0.6.10 개발판 공개와 설치
 

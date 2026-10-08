@@ -11,6 +11,8 @@ Gooo 소스에는 이미 `package app`, `import diagnostics "tools/diagnostics"`
 새 형식은 이 개발 소스로 빌드한 컴파일러가 필요합니다.
 필수 CI 여섯 개와 원본 검증 기록을 확인했고, 검사한 소스와 병합 결과의 파일 트리가 같습니다.
 [병합 근거와 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-package-metadata-integration-20261008/README.md).
+배포는 [0.6.11 준비 PR 1382](https://github.com/kimjooyoon/meta-ontology-go/pull/1382)에서
+진행 중입니다. 로컬 후보의 패키지·자체 모델 회귀 관측을 공개했고 네 플랫폼 CI를 시작했습니다.
 
 ## 작업공간에 남기는 내용
 
