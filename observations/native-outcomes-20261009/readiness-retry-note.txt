@@ -1,0 +1,1 @@
+Retried completed failed readiness jobs once; original Windows execution timed out after 2.067s with no stdout/stderr and 0 recorded CPU, selected legacy v5 code unchanged. Root cause not yet established.

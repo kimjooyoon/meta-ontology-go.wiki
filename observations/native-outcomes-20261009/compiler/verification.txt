@@ -1,0 +1,8 @@
+true
+true
+true
+false
+true
+true
+true
+PASS source unchanged, original proof, successful readiness retry, live base, expected-head merge and exact merged dev tree. Original timeout retained.

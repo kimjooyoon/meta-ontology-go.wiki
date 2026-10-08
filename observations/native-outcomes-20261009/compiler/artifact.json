@@ -1,0 +1,20 @@
+{
+  "id": 11581085344,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU4MTA4NTM0NA==",
+  "name": "ci-proof-37845861604-1",
+  "size_in_bytes": 11210,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11581085344",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11581085344/zip",
+  "expired": false,
+  "digest": "sha256:bfd47c841ce982d5330254a3b6614d2c5251bb4b0a18cc067ab8a78b8e136b9f",
+  "created_at": "2026-10-08T21:37:32Z",
+  "updated_at": "2026-10-08T21:37:32Z",
+  "expires_at": "2026-10-22T21:37:32Z",
+  "workflow_run": {
+    "id": 37845861604,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/native-arithmetic-outcomes-20261009",
+    "head_sha": "3b762198b42d9ab552421b19519d3d4834b34ab3"
+  }
+}

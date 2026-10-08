@@ -1,0 +1,30 @@
+{
+  "construction": {
+    "schema": "gooo/joint-construction/v5",
+    "stage": "COMPLETE",
+    "decision": "COMPLETE_FINITE"
+  },
+  "evaluation": {
+    "schema": "gooo/body-composition-runtime/v1",
+    "stage": "EXECUTE_1",
+    "failure": "bounded child failed (exit/timeout recorded)",
+    "runs": [
+      {
+        "started": true,
+        "completed": false,
+        "canceled": false,
+        "timed_out": true,
+        "diagnostics_bytes": 0,
+        "output_truncated": false,
+        "exit_code": 1,
+        "wall_ns": 2067282600,
+        "user_ns": 0,
+        "system_ns": 0,
+        "peak_rss_bytes": null,
+        "stdout_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "source": "3b762198b42d9ab552421b19519d3d4834b34ab3"
+  }
+}

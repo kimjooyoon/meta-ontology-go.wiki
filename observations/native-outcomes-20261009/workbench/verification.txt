@@ -1,0 +1,10 @@
+true
+true
+true
+true
+true
+PASS original artifact digest, compiler identity, independent recount, unchanged inputs and expectations, all five original/selected sources and construction cases, final semantic counts (raw result digest differs across fresh runs), and own-model selected source.
+PASS all five feedback rounds and own-model run: exact original construction/selection and every native trace, preserving JSON integers and arithmetic fault operands.
+true
+true
+PASS normal expected-head squash merge and exact tested tree.

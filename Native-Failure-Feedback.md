@@ -67,6 +67,7 @@ Go 코드는 결과를 정확한 정수로 읽고 명령과 파일을 연결합�
 - [작업장 PR 40](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/40)
 - [예제·원래 입력·압축 실행 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/d84fd7fab89152471e8ac445efeb23908dc0c943/examples/caller-native-failure)
 - [자동 반복·재집계·모델 실행 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/d84fd7fab89152471e8ac445efeb23908dc0c943/publication/native-outcomes-20261009)
+- [공개 CI·병합·원래 Windows 시간 초과](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/native-outcomes-20261009/README.md)
 
 개발 소스를 명시해 실행합니다. 공개 `v0.6.15-dev` 파일은 이전 소스 `dc75f59`이며,
 위 기능의 배포 완료 여부는 [현재 상태](Current-Status)에 따로 기록합니다.
