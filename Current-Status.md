@@ -140,6 +140,22 @@ dev `3d39dcde`에 병합했습니다. [main 반영 #1366](https://github.com/kim
 저장 재실행도 12/12이며 새 모델 호출은 0회입니다. 기존 가중치를 사용한 한 예제의 관측입니다.
 [이유·사용법·원본 결과](Candidate-Locals)를 함께 공개했습니다.
 
+## 0.6.8 배포 준비와 로컬 실행
+
+[후보 소스 `6a8eb6fd`](https://github.com/kimjooyoon/meta-ontology-go/tree/6a8eb6fd07789dcae292bc5b39d41dfa1f1fce5e)로
+0.6.8 배포 준비를 진행했습니다. 배포용 실행 파일 자체가 나눗셈과 재시도 예제를 조립하고,
+저장한 결과를 재실행하는 검사를 플랫폼 빌드 과정에 연결했습니다.
+
+로컬 macOS arm64에서 실행 파일과 압축 파일을 각각 두 번 만들었고 바이트가 일치했습니다.
+그 실행 파일로 나눗셈 8/8, 재시도 12/12를 확인했으며 저장 재실행도 같은 결과였습니다.
+새 실행 중 모델 호출은 0회입니다. 이번 관측은 로컬 결과이며 다른 플랫폼의 CI 관측은
+아직 남아 있습니다. 원본 기록의 `macos-15`는 대상 프로필 이름입니다.
+
+[요약과 측정 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-local-20261008/summary.json)
+· [파일 체크섬](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-068-local-20261008/SHA256SUMS)
+· [후보 사용 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6a8eb6fd07789dcae292bc5b39d41dfa1f1fce5e/docs/releases/0.6.8-dev.md).
+0.6.8 공개 배포는 아직 완료하지 않았습니다. 기존 0.6.7 파일은 유지합니다.
+
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 
 [PR #1351](https://github.com/kimjooyoon/meta-ontology-go/pull/1351)의 필수 CI 6개와 증빙을 확인하고

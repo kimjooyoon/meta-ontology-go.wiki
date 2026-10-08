@@ -1,0 +1,40 @@
+{
+  "schema": "gooo/local-release-candidate-observation/v1",
+  "environment": "local macOS arm64; not a GitHub Actions runner observation",
+  "target_profile_note": "The receipt runner label macos-15 is the declared target profile, not the observed execution service.",
+  "compiler_source_sha": "6a8eb6fd07789dcae292bc5b39d41dfa1f1fce5e",
+  "version": "0.6.8-dev",
+  "binary": {
+    "name": "gooo",
+    "digest": "sha256:9ca8eeda76ecf9995c5b1952093ac77aa2e479c963d50e455ee9b7361ee9c8ee",
+    "bytes": 22797970,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive": {
+    "name": "gooo-darwin-arm64.tar.gz",
+    "digest": "sha256:ab5c022f467a53de5147a2e4cc4b0a7bf4359056dee966f4f898dfd27279686d",
+    "bytes": 12688601,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "observations": {
+    "integer-division": {
+      "native_cases": "8/8",
+      "replay_cases": "8/8",
+      "new_runtime_model_calls": 0,
+      "same_generated_program": true
+    },
+    "candidate-locals": {
+      "native_cases": "12/12",
+      "replay_cases": "12/12",
+      "new_runtime_model_calls": 0,
+      "same_generated_program": true
+    }
+  },
+  "scope": [
+    "Candidate native build and archive byte replay on one local platform.",
+    "Not published release assets; other native CI platforms remain unobserved for this candidate.",
+    "Native case totals are separate from the 26 structural release cases."
+  ]
+}
