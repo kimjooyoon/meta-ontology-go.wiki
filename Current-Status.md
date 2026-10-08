@@ -89,7 +89,8 @@ Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니
 
 [Go SDK v0.2.26-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.26-experimental)을
 공개하고, 연결한 [컴파일러 PR #1375](https://github.com/kimjooyoon/meta-ontology-go/pull/1375)를 올렸습니다.
-로컬 코드 생성·실행·CLI의 race 검사와 정적 검사는 통과했고, 전체 CI는 진행 중입니다.
+로컬 코드 생성·실행·CLI의 race 검사와 정적 검사, 필수 CI 여섯 개와 원본 검증은
+통과했습니다. 별도 호환 검사를 진행 중이며 컴파일러 PR은 아직 열려 있습니다.
 모델용 입력에서 AND·OR, 피연산자 순서, 상수와 조건별 반환을 보존합니다.
 
 한 파일 이름 프로그램의 여덟 후보 배치를 비교했을 때 서로 다른 배열 수가
@@ -102,7 +103,8 @@ v1 2개 → v2 4개 → v3 8개로 늘었습니다. 입력 추출의 모델 호�
 [작업장 PR #23](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/23)에서도
 새 그래프의 구분 수를 Gooo 평가 함수에 전달했습니다. `evaluate-chooser`를 다음 작업으로
 반환했고 모델 호출은 0회였습니다. 로컬 전체 race·정적 검사와 저장 재실행이 통과했으며,
-원본 관측을 공개하고 CI를 진행 중입니다.
+PR·브랜치 CI도 통과해 main `bc3f50f3`에 병합했습니다. Linux 원본의 입력·배열·Gooo 판단은
+로컬과 같았습니다. [병합·실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-feature-audit-integration-20261008/README.md).
 
 ## 0.6.7 개발판 공개와 설치 확인
 

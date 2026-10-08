@@ -3,7 +3,9 @@
 2026-10-08. [컴파일러 PR #1375](https://github.com/kimjooyoon/meta-ontology-go/pull/1375)의
 개발 소스 `dea641f7`에서 확인한 내용입니다. Go 추론 SDK는
 [v0.2.26-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.26-experimental)로
-공개했고, 컴파일러 변경은 CI를 진행 중입니다. 공개 Gooo 0.6.8 실행 파일에는 아직 포함되지 않았습니다.
+공개했습니다. 컴파일러의 필수 CI 여섯 개와 원본 검증은 통과했고, 별도 호환 검사가
+진행 중입니다. [검증 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-graph-integration-20261008/README.md).
+공개 Gooo 0.6.8 실행 파일에는 아직 포함되지 않았습니다.
 
 파일 이름에서 확장자를 떼는 함수를 만들면서 문제가 드러났습니다. 실행할 때는
 `a && b`와 `a || b`가 다르게 동작하는데, 작은 모델에 전달하던 배열에서는 같았습니다.
@@ -61,7 +63,10 @@ Gooo 평가 함수가 `input-consistent`와 `evaluate-chooser`를 반환했습�
 작업장 전체 race 검사와 정적 검사, 새 그래프 경로 검사도 로컬에서 통과했습니다.
 평가 함수는 공개 Gooo 0.6.8로 실행했고 저장 재실행을 확인했습니다. 이 평가의 모델
 호출은 0회입니다. [공개 원본·소스와 체크섬](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/b222d2a0c479daf727b4ad4b8ae1d87d3bdba3df/publication/graph-feature-audit-20261008)을
-남겼고 CI는 진행 중입니다.
+남겼습니다. [PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37740588549)와
+브랜치 CI도 통과했습니다. Linux 원본의 입력·배열·Gooo 판단이 로컬과 같음을 확인한 뒤
+main `bc3f50f3`에 병합했습니다.
+[병합·Linux 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-feature-audit-integration-20261008/README.md).
 
 ## 다음에 확인할 것
 
