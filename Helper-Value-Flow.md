@@ -50,8 +50,10 @@ Gooo로 작성한 평가 함수가 그 결과를 읽어 다음 작업을 정합�
 두 입력 형식 모두 `preserve-distinguishing-source-facts`를 반환했습니다.
 다음 학습에 앞서, 사라지는 소스의 구분부터 보존하라는 뜻입니다.
 
-로컬 전체 동시 실행 검사와 정적 검사를 통과했고, 새 [CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37736273971)는
-같은 명령의 결과와 재실행 기록도 보관하도록 실행 중입니다.
+로컬 전체 동시 실행 검사와 정적 검사를 통과했고, [PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37736273971)와
+[브랜치 CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37736268445)도 통과했습니다.
+원본 결과의 해시와 로컬 관측의 일치를 확인한 뒤 main `d7a628fa`에 병합했습니다.
+[병합과 Linux 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/origin-feature-audit-integration-20261008/README.md)을 보관했습니다.
 기존 v1 모델은 여덟 번 판단해 제공된 선택을 1/8 만족했습니다.
 v2 검사는 모델 호출 없이 진행했습니다. 입력에서 구별되는 경우가 늘어난 것과
 실제 모델의 판단이 좋아진 것은 각각 측정합니다.

@@ -77,8 +77,10 @@ Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니
 작업장 [PR #22](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/22)는 이 출처 입력도
 검사 명령으로 받습니다. Gooo 평가 함수가 두 입력 형식에서 구분 부족을 찾아 다음 작업을
 정했고, 원본과 재실행을 공개했습니다. 로컬 전체 race 검사와 정적 검사를 통과했습니다.
-[후속 CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37736273971)는
-출처 입력의 명령 실행 결과도 보관하도록 진행 중입니다. 새 모델 학습은 하지 않았습니다.
+[후속 CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37736273971)와
+브랜치 CI도 통과해 main `d7a628fa`에 병합했습니다. Linux 원본의 입력·그룹·Gooo 판단은
+로컬 관측과 같았습니다. [병합·실행 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/origin-feature-audit-integration-20261008/README.md).
+새 모델 학습은 하지 않았습니다.
 
 ## 0.6.7 개발판 공개와 설치 확인
 
