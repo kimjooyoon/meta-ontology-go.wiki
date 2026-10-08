@@ -57,8 +57,11 @@ main `908201e1`에 병합했습니다. 사용 안내와 CI의 컴파일러 소�
 원래 이름과 접미어를 뺀 이름을 구분하지 않아 여덟 배치가 두 배열로 합쳐집니다.
 제공된 정답을 기준으로 이 배열만 읽는 결정론적 선택기의 최대치는 2/8입니다.
 학습 전에 필요한 구분을 입력에 보존해야 합니다.
-[작업장 PR #21](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/21)에 재사용할 수 있는
-검사 명령을 공개했고, 모델 사용·미사용 두 실행의 원본도 함께 보관했습니다.
+[작업장 PR #21](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/21)은
+[PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37732427923)와
+[브랜치 CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37732413969)를 통과해
+main `13c54fe6`에 병합했습니다. 재사용할 수 있는 검사 명령과 모델 사용·미사용 두 실행의
+원본을 함께 보관했습니다.
 Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니다. 새 학습은 하지 않았습니다.
 
 ## 0.6.7 개발판 공개와 설치 확인

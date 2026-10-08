@@ -82,7 +82,8 @@ Gooo의 사례 평가가 계속 작동해 두 방식 모두 여덟 배치에서 
 언어 전체의 정확도나 새 프로그램에 대한 성능을 측정한 값은 아닙니다.
 
 이 검사를 [작업장 PR #21](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/21)의
-`feature-audit` 명령으로 만들었습니다. Go가 모든 배열 비트를 비교하고, Gooo로 작성한
+`feature-audit` 명령으로 만들고 CI를 통과해 main `13c54fe6`에 병합했습니다.
+Go가 모든 배열 비트를 비교하고, Gooo로 작성한
 평가 함수가 `preserve-distinguishing-source-facts`를 다음 행동으로 반환합니다.
 모델을 켜고 끈 실제 실행에서 같은 문제를 찾았고, Gooo 평가 함수의 새 모델 호출은 0회였습니다.
 한 행에 여러 정답 후보가 있는 경우도 다룹니다.
