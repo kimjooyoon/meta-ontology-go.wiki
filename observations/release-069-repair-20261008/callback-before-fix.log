@@ -1,0 +1,17 @@
+--- FAIL: TestPaginationCallbackFactoryOriginalAndGeneratedCI (5.36s)
+    callback_factory_test.go:39: callback preview fixture suite candidate=false: exit status 1
+        # github.com/kimjooyoon/meta-ontology-go/cmd/language-readiness-witness/predecessor-selection
+        internal/meta/languagereadiness/toolchainrelease/platform_graph.go:10:2: missing go.sum entry for module providing package github.com/kimjooyoon/gooo-decision-runtime/jointdecision (imported by github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease); to add:
+        	go get github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease
+        FAIL	github.com/kimjooyoon/meta-ontology-go/cmd/language-readiness-witness/predecessor-selection [setup failed]
+        FAIL
+--- FAIL: TestPaginationCallbackPreviewCI (2.92s)
+    callback_preview_test.go:130: callback preview fixture suite candidate=false: exit status 1
+        # github.com/kimjooyoon/meta-ontology-go/cmd/language-readiness-witness/predecessor-selection
+        internal/meta/languagereadiness/toolchainrelease/platform_graph.go:10:2: missing go.sum entry for module providing package github.com/kimjooyoon/gooo-decision-runtime/jointdecision (imported by github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease); to add:
+        	go get github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease
+        FAIL	github.com/kimjooyoon/meta-ontology-go/cmd/language-readiness-witness/predecessor-selection [setup failed]
+        FAIL
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/meta/repositoryprojection/extractor	8.727s
+FAIL
