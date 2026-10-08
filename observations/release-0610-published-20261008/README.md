@@ -58,3 +58,6 @@ go run ./experiments/dependent-splice --compiler /path/to/installed/gooo --out o
 
 At this observation, main promotion PR 1380 remains under its own CI. Release,
 installation and main promotion are tracked as separate operations.
+
+Later update: main promotion and Workbench adoption completed. See
+[the subsequent completion record](../release-0610-completed-20261008/README.md).

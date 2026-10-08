@@ -26,3 +26,6 @@ in `main-snapshot.txt`. It requires its own PR-bound checks before merging.
 At this observation, promotion and publication remain pending; the installed
 public compiler is still 0.6.9-dev. Candidate platform tests and a dev merge are
 recorded separately from published downloads and local installation.
+
+Later update: publication, installation, main promotion and Workbench adoption
+completed. See [the subsequent completion record](../release-0610-completed-20261008/README.md).

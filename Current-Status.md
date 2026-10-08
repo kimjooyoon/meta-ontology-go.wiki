@@ -15,12 +15,33 @@ Go 1.27.1·SDK v0.2.26·깨끗한 소스 출처를 확인했습니다.
 모두 맞았습니다. 반환된 Gooo 함수를 컴파일해 세 입력의 두 배 값도 확인했습니다.
 기존 프로그램의 배포 회귀 검사이며 새 일반화 실험으로 세지 않습니다.
 [공개 파일·설치·실제 수정 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-published-20261008/README.md).
-기본 브랜치 반영 PR 1380은 별도의 CI를 진행 중입니다.
+기본 브랜치 반영 [PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)도
+필수 CI 여섯 개와 해당 PR의 원본 검사 기록을 확인한 뒤 main `c6bbdbe0`에 병합했습니다.
+배포 소스와 main의 파일 트리가 같습니다. 작업장도 [PR 28](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/28)로
+공개 컴파일러 소스를 고정했고, 병합 main `19485bb6`의 CI까지 통과했습니다.
+[완료 기록과 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-completed-20261008/README.md).
 
-### 공개 전 후보 확인
+## Gooo 함수 17개를 별도 패키지로 사용하기
+
+[gooo-standard-library 0.1.0 실험판](https://github.com/kimjooyoon/gooo-standard-library/releases/tag/v0.1.0-experimental)을 공개했습니다.
+숫자·논리·문자열의 세 패키지에 Gooo 함수 17개를 두고, 한 예제 앱에서 함께
+가져다 씁니다. 함수 간 호출, 뒤집힌 경계값, int64 경계와 한글·이모지 문자열을
+포함한 79개 함수별 입력을 실행·재실행했습니다. Linux CI와 로컬 결과가 같았습니다.
+
+예제 앱에는 기존 자체 그래프 모델도 연결했습니다. 고정 순서와 모델 모두 여덟
+후보에서 조립을 완료했고, 조립 예시와 겹치지 않는 열 입력의 10/10·30/30필드를
+충족했습니다. 모델을 써서 완료 시도 수가 줄어든 결과는 없었습니다. 적은 한도에서
+맞힌 입력과 필드 수는 서로 달랐고 모두 보관했습니다. 모델은 재학습하지 않았습니다.
+
+[사용법과 결과](Standard-Library)에서 짧은 실행 명령, 가져오기 구성, 실제 원본을
+볼 수 있습니다. 패키지 소스와 평가 입력은 모델 실행 전에 고정했습니다.
+직접 입력하는 Go 연결 명령과 다른 입력으로의 저장 재실행도 로컬과 후속 Linux CI에서
+확인했습니다. 소스 `27c0f6a`에 태그를 고정했고 계산과 조건은 Gooo 본문에서 실행합니다.
+
+## 0.6.10 공개 전 후보 확인
 
 [배포 준비 PR 1379](https://github.com/kimjooyoon/meta-ontology-go/pull/1379)에서 패키지
-문자열 연산 수정을 새 버전에 묶고 있습니다. 네 플랫폼의 배포 검사가 실제 입력
+문자열 연산 수정을 새 버전에 묶었습니다. 네 플랫폼의 배포 검사가 실제 입력
 세 건의 패키지 실행과 저장 재실행도 확인하도록 했습니다. 로컬 후보 실행 파일로
 기존 소형 모델의 소스 수정 실험을 다시 돌렸고, 완성된 두 경로의 542개 입력과
 저장 재실행 결과가 유지됐습니다. 이는 이미 관측한 프로그램의 배포 회귀 검사입니다.
@@ -31,9 +52,9 @@ Go 1.27.1·SDK v0.2.26·깨끗한 소스 출처를 확인했습니다.
 [플랫폼별 원본과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-platforms-20261008/README.md).
 이후 전체 필수 CI 여섯 개와 원본 검사 기록을 확인해 dev `eb0dc470`에 병합했습니다.
 검사한 소스와 병합 결과의 파일 트리가 같습니다. 병합된 소스로 배포 검사를 다시
-실행하고, [기본 브랜치 반영 PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)을
-진행합니다. [병합 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-integration-20261008/README.md).
-이후 위의 공개 배포와 설치를 완료했습니다.
+실행한 뒤 기본 브랜치 반영 PR 1380도 완료했습니다.
+[개발 브랜치 병합 당시의 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0610-integration-20261008/README.md).
+위의 공개 배포·설치·기본 브랜치 완료 기록이 이후 상태입니다.
 
 ## Gooo 소스 수정 도구와 새 프로그램 관측
 
@@ -50,9 +71,8 @@ Go 1.27.1·SDK v0.2.26·깨끗한 소스 출처를 확인했습니다.
 검증 기록을 확인했습니다. 도구의 PR·main CI도 통과했고, Linux와 macOS의 실제
 출력·후보 순서·부분 충족 결과를 대조했습니다.
 [통합 근거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/dependent-splice-integration-20261008/README.md).
-기존 설치 파일은 아직 0.6.9-dev입니다. 새 도구는 수정 소스 `e6150a23` 또는
-동일한 파일 트리의 dev 소스로 빌드한 컴파일러를 사용합니다. 다음 단계는 이 수정을
-배포 파일에 포함하는 것입니다.
+이 실험 당시에는 수정 소스 `e6150a23`로 컴파일러를 빌드했습니다. 이후 수정을
+0.6.10 개발판에 포함해 공개·설치했고, 위의 배포 회귀 검사로 다시 실행했습니다.
 
 ## 첫 자체 그래프 모델 학습과 실제 조립
 
@@ -66,6 +86,13 @@ Go 1.27.1·SDK v0.2.26·깨끗한 소스 출처를 확인했습니다.
 충족했습니다. 적은 한도에서의 부분 충족도 기록했습니다. Go 학습 코드·가중치·
 분할 명단·실제 출력과 Gooo의 다음 작업 판단을 함께 공개했습니다.
 새 그래프 모델의 Hugging Face 업로드는 아직 완료하지 않았습니다.
+
+## 이전 개발·배포 기록
+
+<details>
+<summary>이전 버전의 관측과 당시 진행 상태 펼치기</summary>
+
+아래는 각 버전과 실험 시점의 기록입니다. 현재 배포와 진행 상태는 위 절을 기준으로 읽습니다.
 
 ## 0.6.9 개발판 공개: 문자열 조립과 모델 입력 그래프
 
@@ -131,8 +158,8 @@ Gooo 평가 함수는 실제 선택기를 측정하라는 `evaluate-chooser`를 
 Linux 원본의 입력·72개 배열 그룹·Gooo 판단은 로컬과 같았습니다.
 [병합과 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-choice-corpus-integration-20261008/README.md).
 
-새 모델은 아직 학습하지 않았습니다. 다음 학습에서는 프로그램 하나 전체를 평가에 남겨
-같은 코드의 배치나 번역이 학습·평가 양쪽에 들어가지 않게 할 계획입니다.
+이 자료를 준비한 뒤 프로그램 하나 전체를 평가에 남기는 첫 그래프 모델 학습을
+수행했습니다. 같은 코드의 배치나 번역을 나눈 결과와 구분해 위의 학습 절에 기록했습니다.
 [자료의 범위와 다음 실험](Three-Family-Graph-Corpus).
 
 ## 같은 부품에 다른 요구를 주는 실험
@@ -1038,5 +1065,7 @@ dev·main과 로컬 설치본에 반영됐습니다.
 연속 조건식의 [main 검사 37094805930](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37094805930)도 전체 성공했습니다. 원본 증거 묶음과 실제 dev·main 연결을 다시 확인한 뒤 일반 PR 병합으로 반영했습니다. main `d51d6132`의 깨끗한 빌드를 설치하고 조건문·상수 함수를 모델 사용·미사용으로 생성했습니다. 네 번의 생성과 여덟 번의 컴파일된 실행에서 26/26 기대값이 일치했고, 각 함수의 양쪽 생성 코드가 같았습니다. 자체 모델 판단 2회, 학습 업데이트 0회입니다.
 
 소스 구조 추출의 [main 검사 37096927156](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37096927156)는 전체 성공했습니다. 원본 증거 묶음과 현재 소스 연결을 독립 확인한 뒤 일반 PR 병합으로 반영했습니다. main `322ab8d0`의 깨끗한 빌드를 설치해 구조 추출 48건을 재현했습니다. 순서 반전 24쌍을 구별했고, 이름 변경·교환 연산·한영 지시의 불변성도 유지했습니다. 기존 조건문·상수 함수의 모델 사용·미사용 경로는 같은 코드를 생성했으며, 네 번의 생성·여덟 번의 컴파일된 실행에서 26/26 기대값을 충족했습니다. 이 설치 확인의 모델 판단 2회는 기존 공유 판단기를 사용했습니다.
+
+</details>
 
 [이전 2026-09-13 상태](Archive-Status-2026-09-13-1427) · [전체 보관 기록](Archive) · [문서 홈](Home)

@@ -1,13 +1,25 @@
 # Gooo로 만드는 언어 생태계 도구
 
-업데이트: 2026-10-06 KST.
+업데이트: 2026-10-08 KST.
 
 [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench)를
 새 공개 저장소로 배포했습니다. Gooo로 표준 함수, 실행 결과의 진단 규칙,
 새 Gooo 소스를 만드는 프로그램을 작성했습니다. 언어를 사용하는 데 필요한
 작은 공구를 언어 자체로 만들어 보는 단계입니다.
 
-## 세 가지 구현
+## 현재 연결과 재사용
+
+[PR 28](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/28)을 병합해
+공개된 Gooo 0.6.10의 정확한 소스 `eb0dc470`를 CI와 실행 안내에 고정했습니다.
+작업장 main `19485bb6`의 CI도 통과했습니다. 아래 초기 관측은 각 링크의 소스를
+기준으로 읽고, 새 [소스 수정 도구](Editing-Gooo-with-Gooo)와
+[자체 그래프 모델 학습](First-Graph-Chooser-Training)은 별도 원본에 연결합니다.
+
+기본 함수는 [gooo-standard-library](https://github.com/kimjooyoon/gooo-standard-library)로
+분리·확장했습니다. 숫자·논리·문자열 패키지에 17개 함수를 두고 실제 Gooo import로
+가져다 씁니다. [작은 표준 라이브러리](Standard-Library)에서 직접 실행할 수 있습니다.
+
+## 구현한 도구
 
 | 도구 | Gooo가 구성하는 내용 | 실제 결과 |
 | --- | --- | --- |
@@ -44,7 +56,8 @@
 입력 범위는512바이트여서 긴 템플릿은 지역 변수에 두고 짧은 참조식과
 의도를 전달했습니다. 표준 함수는 작성한 Gooo 본문을 그대로 생성합니다.
 이번 저장소는 기존2,072개 매개변수·446바이트 삼진 가중치를 사용합니다.
-새 가중치 학습은 별도 후속 작업입니다.
+이 문단은 초기 공유 모델 관측입니다. 이후 자체 그래프 모델을 학습했으며,
+소스 수정 도구와 새 라이브러리 예제에서 재학습 없이 사용한 결과도 공개했습니다.
 
 ## Gooo로 CI 작업 계획 구성
 

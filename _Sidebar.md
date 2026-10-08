@@ -22,6 +22,7 @@
 - [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)
 - [Gooo로 만드는 생태계 도구](Ecosystem-Workbench)
 - [Gooo로 Gooo 소스 바꾸기](Editing-Gooo-with-Gooo)
+- [Gooo 함수 가져다 쓰기](Standard-Library)
 
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)
 - [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
@@ -69,6 +70,7 @@
 
 - [언어 저장소](https://github.com/kimjooyoon/meta-ontology-go)
 - [Gooo 생태계 도구](https://github.com/kimjooyoon/gooo-ecosystem-workbench)
+- [Gooo 표준 함수](https://github.com/kimjooyoon/gooo-standard-library)
 - [Go 추론 SDK](https://github.com/kimjooyoon/gooo-decision-runtime)
 - [학습·실험·원본 증거](https://github.com/kimjooyoon/gooo-neural-decision-experiments)
 - [Hugging Face 모델](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1)

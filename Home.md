@@ -22,7 +22,8 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 패키지에서 문자열 길이를 계산하는 경로를 고쳐 소스 수정 도구를 배포 파일로
 실행할 수 있게 했습니다. 네 플랫폼의 실제 실행 검사와 전체 필수 CI를 통과했고,
 공개된 macOS 실행 파일을 설치해 Gooo 소스 수정과 재실행을 확인했습니다.
-기본 브랜치 반영은 [PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)에서 진행합니다.
+기본 브랜치 반영도 [PR 1380](https://github.com/kimjooyoon/meta-ontology-go/pull/1380)으로
+완료했습니다. 공개 배포 소스와 main의 파일 트리가 같습니다.
 [버전·설치·지원 범위와 원본 기록](Current-Status)에서 완료 여부를 확인할 수 있습니다.
 
 ## Gooo로 무엇을 만들고 있나
@@ -31,6 +32,7 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 | --- | --- | --- |
 | 진단 도구 | 덜 맞은 결과와 관측 부족을 구분하고 다음 작업을 반환 | [프로젝트 생성과 재사용](Reusable-Diagnostic-Tools) |
 | 소스 수정 도구 | 원문 확인 → 조각 교체 → 바뀐 길이 계산 | [Gooo로 Gooo 소스 바꾸기](Editing-Gooo-with-Gooo) |
+| 가져다 쓰는 함수 | 숫자·논리·문자열의 Gooo 함수 17개와 세 패키지를 쓰는 예제 | [작은 표준 라이브러리](Standard-Library) |
 | 재시도 정책 | 실패 종류와 사용한 횟수에 따라 다음 시도와 대기 시간 결정 | [지역값과 후보 조립](Candidate-Locals) |
 | 개발 공구 | 기본 함수, 새 프로젝트, API 문서, 조립 결과 설명 | [생태계 작업장](Ecosystem-Workbench) |
 | 조립 정책 | 실제 검사 결과를 읽고 계속할지 멈출지 결정 | [보조 함수와 정책 연결](Constructed-Helpers-and-Policies) |
@@ -73,6 +75,7 @@ Gooo 소스와 중간 표현, 생성 코드와 실행 기록을 연결하는 이
 
 - [언어·컴파일러](https://github.com/kimjooyoon/meta-ontology-go): 선언, 의미 IR, 코드 생성과 실행
 - [생태계 작업장](https://github.com/kimjooyoon/gooo-ecosystem-workbench): Gooo 도구, 그래프 모델 학습과 실제 사용
+- [작은 표준 라이브러리](https://github.com/kimjooyoon/gooo-standard-library): 재사용하는 Gooo 함수와 패키지 호출 예제
 - [Go 추론 SDK](https://github.com/kimjooyoon/gooo-decision-runtime): 작은 모델의 실행 연결
 - [초기 학습·비교 실험](https://github.com/kimjooyoon/gooo-neural-decision-experiments): 이전 학습과 관측 원본
 - [공개 필드 모델](https://huggingface.co/asketeddy/gooo-record-shared-field-tiny-v1): 앞선 가중치와 측정 범위
