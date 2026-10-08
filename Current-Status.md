@@ -121,7 +121,7 @@ Gooo 예제는 분모가 0이면 유효성 필드와 두 결과 값을 직접 �
 이 관측의 빌드는 `c203fdd6`이며, 본문 생성기·CLI 전체 race 검사와 추가 오류 검사를
 로컬에서 통과했습니다. 첫 [PR CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37717845256)도
 통과했습니다. 공개한 0.6.7의 소스를 정상 병합해 `ea1feb88`로 이어 붙였고,
-[새 소스의 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37719738588)를 진행 중입니다.
+[새 소스의 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37719764419)를 진행 중입니다.
 이 변경은 공개 0.6.7 실행 파일에 포함되지 않은 후속 기능입니다. 작은 모델의 기존 연산 분류와
 탐색 문법의 후보 집합은 유지합니다.
 
