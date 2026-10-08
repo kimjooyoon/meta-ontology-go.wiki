@@ -1,0 +1,13 @@
+{
+  "schema": "gooo/portable-graph-replay/v1",
+  "archive": "gooo-ecosystem-workbench/publication/graph-chooser-20261008/native-held-out.tar.gz",
+  "case": "filenames-mixed-0-request7",
+  "method": "Extract only original.gooo, composition.json and cases.json to a new directory. Delete the original training/study/corpus/native-output directory, including the model paths used in the original construction. Execute the extracted saved composition without a model option. Compare every actual input/output with the originally published native result.",
+  "original_temporary_data_removed_kib": 204800,
+  "generated_now": false,
+  "runtime_model_calls": 0,
+  "native_passed": 5,
+  "native_total": 5,
+  "actual_inputs_outputs_equal": true,
+  "scope": "One downloaded-format archived composition replay after removal of its original model and execution paths; five filename inputs. Other families were covered by the earlier native and saved-replay tests."
+}
