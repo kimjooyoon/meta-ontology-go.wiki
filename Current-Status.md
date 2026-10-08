@@ -88,9 +88,11 @@ Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니
 ## 후속 개발: 연산자와 계산 순서를 모델 입력에 보존
 
 [Go SDK v0.2.26-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.26-experimental)을
-공개하고, 연결한 [컴파일러 PR #1375](https://github.com/kimjooyoon/meta-ontology-go/pull/1375)를 올렸습니다.
+공개하고, 연결한 [컴파일러 PR #1375](https://github.com/kimjooyoon/meta-ontology-go/pull/1375)를
+dev `a3ec8269`에 병합했습니다.
 로컬 코드 생성·실행·CLI의 race 검사와 정적 검사, 필수 CI 여섯 개와 원본 검증은
-통과했습니다. 별도 호환 검사를 진행 중이며 컴파일러 PR은 아직 열려 있습니다.
+통과했습니다. [별도 호환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37739248179)도
+통과했고, 병합된 파일 트리는 검사한 소스와 같습니다. main 반영과 0.6.9 배포는 준비 중입니다.
 모델용 입력에서 AND·OR, 피연산자 순서, 상수와 조건별 반환을 보존합니다.
 
 한 파일 이름 프로그램의 여덟 후보 배치를 비교했을 때 서로 다른 배열 수가

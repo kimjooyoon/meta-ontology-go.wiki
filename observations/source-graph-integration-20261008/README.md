@@ -11,7 +11,11 @@ The proof bundle digest is
 Verification with the clean exact source checkout, its governance matrix and
 the accompanying receipt returned exit 0 with `--require-pass`.
 
-At this publication the PR remains open. Separate compatibility run
-`37739248179` is executing predecessor/successor observations. This note records
-the completed canonical evidence and does not claim a dev/main merge or a new
-compiler release. The released executable remains Gooo 0.6.8-dev.
+Separate compatibility run `37739248179` completed successfully at
+2026-10-08T07:15:58Z. After rechecking the live PR and branch identity, PR #1375
+merged at 2026-10-08T07:17:08Z as dev
+`a3ec82699b9e03444f7fe0a41de19ea0a6635f8c`. Its tree matches the tested head.
+`dev-merge.json` and `compatibility.json` record those public observations.
+
+Main promotion and Gooo 0.6.9 publication remain pending. The released executable
+remains Gooo 0.6.8-dev; the graph input change is available from the dev source.
