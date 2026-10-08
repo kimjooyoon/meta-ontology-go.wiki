@@ -8,20 +8,45 @@
 Gooo 정책이 실제 실행 결과를 읽고 소스에 선언한 다음 탐색 방법을 고르는
 [PR #1359](https://github.com/kimjooyoon/meta-ontology-go/pull/1359)를 dev `af837c4e`에 병합했습니다.
 [원본 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37711893735)의 필수 검사 여섯 개와
-정확한 소스에 연결된 검증 기록을 확인했습니다. 같은 파일 트리를 main으로 옮기는
-[PR #1360](https://github.com/kimjooyoon/meta-ontology-go/pull/1360)은 CI를 진행 중입니다.
+정확한 소스에 연결된 검증 기록을 확인했습니다. 같은 파일 트리를 main으로 옮긴
+[PR #1360](https://github.com/kimjooyoon/meta-ontology-go/pull/1360)도
+[별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37714251443)를 통과해
+main `5f89b6c3`에 병합했습니다.
 
 이어서 [제곱식의 빈칸 조립 #1361](https://github.com/kimjooyoon/meta-ontology-go/pull/1361)을 공개했습니다.
 열 입력에 공통으로 쓸 식을 먼저 담자 같은 후보 한도에서 1/10 → 10/10이 됐고,
 선택 후 별도 평가 세 건도 통과했습니다. 후보 목록은 전체 108개 중 16개로 유지합니다.
-이 변경은 개발 PR의 CI 단계이며, 아래 0.6.6 배포 파일 이후의 소스입니다.
+이 변경은 [CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37714258802)를 통과해
+dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)는
+별도 CI를 진행 중이며, 아래 0.6.6 배포 파일 이후의 소스입니다.
 [설명과 원본](Gooo-in-a-Flowchart#입력이-늘어났을-때-공통으로-쓸-식-고르기).
 
 이 숫자식에 자체 모델의 레코드 조립을 연결한
 [작업장 PR #16](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/16)도 공개했습니다.
 고정 순서와 모델 사용은 활동 출력 20/20·별도 평가 6/6, 한 라운드 제한과 대안 제거는
-2/20·0/6이었습니다. 로컬 전체 race 검사를 통과했고 PR CI를 진행 중입니다.
+2/20·0/6이었습니다. 로컬 전체 race 검사와
+[PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37715059184)를 통과해
+작업장 main `30f65e46`에 병합했습니다. CI는 실험에 사용한 컴파일러 소스를 고정합니다.
 [모델 호출·원본·저장 재실행](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/18204f5894a68e5133276d6f20feeef701a6b584/publication/calibrated-report-20261008).
+
+## 0.6.7 후보 소스로 직접 실행한 결과
+
+공개한 [후보 소스 `99473378`](https://github.com/kimjooyoon/meta-ontology-go/tree/99473378b011dd61ab323daa96f94a5cfc2624a0)를
+Go 1.27.1로 빌드해 세 경로를 실행했습니다. 이 항목은 로컬 후보 관측이며, 공개 배포 파일은
+아래 0.6.6 항목에서 확인할 수 있습니다.
+
+- 중첩 보조 함수: 저장한 결과의 실행 사례 0/2 → 이어 조립한 결과 2/2 → 저장 재실행 2/2.
+- 진단 패키지: 자체 모델로 시작한 결과 2/4 → 이어 조립한 결과 4/4 → 저장 재실행 4/4.
+  최초 조립의 모델 호출은 1회이며, 두 이어가기 경로에서 추가한 모델 호출은 각각 0회입니다.
+- 센서 예제: 자체 모델로 조립하며 활동 출력 2/20 → 20/20, 별도 평가 6/6.
+  두 수정 라운드에서 모델을 2회 더 호출했고 최초 1회와 구분해 기록했습니다.
+
+[빌드 출처](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-candidate-20261008/build.json),
+[보조 함수 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-candidate-20261008/continued.json),
+[패키지 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-candidate-20261008/package-continued.json),
+[센서 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-067-candidate-20261008/calibrated-dispatch.json)을
+소스와 사례, 파일별 체크섬과 함께 보관했습니다. 수치는 각 예제에 제공한 사례의 결과이며,
+모델 학습 자료와의 중복 여부와 전체 입력에서의 성능은 별도로 확인할 과제입니다.
 
 ## 앞서 반영한 기능: 보조 함수 조립 이어가기
 

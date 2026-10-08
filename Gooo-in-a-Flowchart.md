@@ -168,8 +168,9 @@ CI와 해당 소스의 검증 기록을 확인한 뒤 완료했습니다.
 [컴파일러 기능](https://github.com/kimjooyoon/meta-ontology-go/pull/1359)과
 [도구·실험](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/15)을 공개했습니다.
 도구는 CI를 통과해 main에 병합됐고, 컴파일러도 CI와 원본 검증 기록을 확인한 뒤
-dev `af837c4e`에 병합했습니다. [main 반영 #1360](https://github.com/kimjooyoon/meta-ontology-go/pull/1360)은
-별도 CI를 진행 중입니다. 재현할 때는 기록에 적힌 컴파일러 커밋을 사용합니다.
+dev `af837c4e`에 병합했습니다. [main 반영 #1360](https://github.com/kimjooyoon/meta-ontology-go/pull/1360)도
+[별도 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37714251443)를 통과해
+main `5f89b6c3`에 병합했습니다. 재현할 때는 기록에 적힌 컴파일러 커밋을 사용합니다.
 
 ## 같은 빈칸의 값을 두 번 곱해서 쓰면
 
@@ -183,8 +184,9 @@ dev `af837c4e`에 병합했습니다. [main 반영 #1360](https://github.com/kim
 모델을 새로 부르지 않고 같은 결과로 다시 실행했습니다.
 
 정수 해가 없는 제곱식과 3차식이 부분 결과로 남는 검사도 함께 있습니다.
-이 기능은 [개발 PR #1361](https://github.com/kimjooyoon/meta-ontology-go/pull/1361)에서 CI를 진행 중입니다.
-공개 브랜치의 고정 커밋으로 재현할 수 있습니다. 이번 실행은 모델 없이 문법과 Gooo 정책으로 진행했습니다.
+이 기능은 [개발 PR #1361](https://github.com/kimjooyoon/meta-ontology-go/pull/1361)의 CI를 통과해
+dev `f1957797`에 병합했습니다. [main 반영 #1362](https://github.com/kimjooyoon/meta-ontology-go/pull/1362)는
+별도 CI를 진행 중입니다. 이번 실행은 모델 없이 문법과 Gooo 정책으로 진행했습니다.
 
 ## 입력이 늘어났을 때 공통으로 쓸 식 고르기
 
@@ -227,7 +229,9 @@ dev `af837c4e`에 병합했습니다. [main 반영 #1360](https://github.com/kim
 · [예제와 실행 명령](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/18204f5894a68e5133276d6f20feeef701a6b584/examples/calibrated-report)
 · [개발 PR #16](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/16).
 
-로컬 전체 race 검사와 네 저장 프로그램의 재실행을 확인했고, PR의 CI가 진행 중입니다.
+로컬 전체 race 검사와 네 저장 프로그램의 재실행을 확인했고,
+[PR CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37715059184)도 통과해
+작업장 main `30f65e46`에 병합했습니다.
 저장 재실행에서는 모델 호출이 0회였습니다. 예제를 쓰다가 컴파일러의 JSON 오류 설명이
 도구에서 사라지는 문제도 발견해, 소스 오류의 원인을 함께 표시하도록 고쳤습니다.
 

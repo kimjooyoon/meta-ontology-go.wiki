@@ -1,0 +1,20 @@
+{
+  "files": {
+    "build.json": "65d1cee447e19b61c55ea9e39832b48210a42ae4ad6cdcff94afb202f476513f",
+    "calibrated-dispatch.json": "1c237c48b3963c91d7d851132b799860192b1a6d53ea4adeba97677f1208d324",
+    "calibrated/evaluation-cases.json": "0d7ff0c10a85d126b48be5c7109d2ac9946055c2077cf08a026cd2db837164ae",
+    "calibrated/evaluation-result.json": "d6314738c17c7d783f19c41eec601aae5463a52d476233a2912297f852981361",
+    "calibrated/feedback-cases.json": "37a778da9efa1d46d4befc63ee7eb563020e307ca12b1e8456a71a49b6a81621",
+    "calibrated/policy.gooo": "9aeba1e7b3d12f1cae1586ade8a41c7edaab86dda60d22eead638f201c3dd4b3",
+    "calibrated/refinement-result.json": "20464282814fd67083b08dc8863ee03da7c0cddba8369711df59f87c97e64474",
+    "calibrated/source.gooo": "48eb11788fdd253a800bed102baa115f516b8b5642344eb4127104feb91b1f8b",
+    "checkpoint.json": "6a71a0c3aac1ff98c650a2d0ea261a07de97ce7383b516f56172ace506c550ee",
+    "continued.json": "3d23a8020c505af5a1247318f62d433dbf655fba5b2198d856cdc080246c62f3",
+    "package-checkpoint.json": "8e4b1b891317968049433ed61bd3913ff70301aea8d14ecd4f77fadf802df901",
+    "package-continued.json": "017e9200fd0dc73753aecb4eccc35a25eb643f0b478ce65d728c14ba8a2511b5",
+    "package-replay.json": "c346cea02cdb8523422df9476d1a2458064a626dd0ae8448500fd4dabdefbad7",
+    "replay.json": "38c89eb580ce2f5f2edefeec19646e8b62b54c6d974f111cb59a2177f603bec0"
+  },
+  "schema": "gooo/publication-file-hashes/v1",
+  "scope": "All retained files except this manifest"
+}
