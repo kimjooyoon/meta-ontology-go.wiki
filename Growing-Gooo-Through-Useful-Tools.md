@@ -65,22 +65,24 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 [소스에서 패키지 설정을 읽는 구성](Source-Owned-Workspace)은 0.6.11 개발판으로 공개했고
 표준 라이브러리 0.1.1에도 적용했습니다. 함수를 다른 도구로 가져갈 때 반복해 적을 내용을 줄입니다.
 
-## 다음 언어 과제: 부품은 맞는데 전체가 틀릴 때
+## 개발 중인 조립: 부품은 맞는데 전체가 틀릴 때
 
-현재는 각 보조 함수를 그 함수의 예제로 먼저 고릅니다. 예제가 `입력 0 → 출력 0`이면
+기존 경로는 각 보조 함수를 그 함수의 예제로 먼저 고릅니다. 예제가 `입력 0 → 출력 0`이면
 `x`와 `x * 2`가 모두 통과합니다. 첫 번째를 고른 뒤 앱에서 `입력 3 → 출력 6`을
 기대하면 실제 값은 3입니다. 부품의 1/1과 전체의 0/1이 함께 남습니다.
 
 기존 회귀 예제를 깨끗한 0.6.11 후보로 직접 실행해 이 상태를 확인했습니다.
 [소스·입력·실제 결과](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-obligation-gap-20261008/README.md).
-현재 호출자의 실패가 앞선 함수 선택을 자동으로 다시 열지는 않습니다.
-이 실패를 받아 허용된 다른 조합을 시도하는 것이 다음 조립 기능의 구체적인 과제입니다.
+이 실패를 받아 허용된 다른 조합을 시도하는 `body-construct`를
+[PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)에 구현했습니다.
+호출 결과를 이용한 탐색, 의존 관계에 따른 부품 재검사, 모순된 요구의 부분 결과와
+저장 재실행을 확인했습니다. CI와 배포는 아직 진행 중입니다.
 
-먼저 두 함수가 연결된 작은 예제로 시작합니다. Gooo에 적힌 후보와 전체 시도 한도
-안에서 다른 조합을 고르고, 기존 부품 검사와 전체 프로그램 검사를 함께 확인해야 합니다.
-해결에 사용한 실패 사례는 이후 조립 자료로 표시하고, 별도로 남긴 입력으로 결과를
-확인합니다. 제한 안에 답을 찾지 못한 실행도 부분 결과와 사용한 후보 수를 남깁니다.
-모델 연결 여부에 따른 차이는 같은 선택지·검사·예산에서 측정합니다.
+두 함수가 함께 바뀌어야 통과하는 경우와 중첩 함수도 검사했습니다. 자체 모델을
+붙인 한 프로그램에서는 모델 순서 한 번, 고정 순서 여덟 번으로 같은 코드에 도달했습니다.
+해결에 사용한 입력과 이후 평가 입력의 겹침을 기록하고, 적은 한도에서의 실패도 남겼습니다.
+[사용법과 관측 범위](Caller-Guided-Construction)에 원본을 연결했습니다.
+다음에는 패키지를 가로지르는 조립과 Gooo 정책으로 조합을 고르는 범위를 이어갑니다.
 
 다른 남은 범위도 구분합니다. 후보를 검사하는 동안 중첩 호출에 전달했던 인자 이력은
 일부 경로에서 아직 미관측이며, source-fill·IR search의 후속 조립은 별도 확장입니다.
@@ -122,10 +124,11 @@ receipts retain the selected path, observed behavior and remaining obligations.
 
 Record-choice continuation already works through package workspaces and Gooo
 policies. Source editing, reusable functions and a small independently trained
-graph model have executable public observations. The next construction problem
-is a caller failure after a helper has satisfied its own insufficient examples:
-retain both observations and reconsider permitted earlier choices within a
-declared joint budget. Cases consumed as construction feedback must remain
+graph model have executable public observations. PR 1384 implements bounded
+caller-guided construction after a helper satisfies insufficient local examples.
+Local and caller observations remain separate; dependent local examples are
+rechecked as earlier choices change. CI and release are still pending.
+Cases consumed as construction feedback remain
 distinct from subsequent evaluation. Grow language features and training data
 from such concrete failures and independent use.
 
