@@ -1,0 +1,5 @@
+--- FAIL: TestPackageConstructionReadsItsDeclaredReceiptSize (0.04s)
+    package_construct_test.go:149: a valid receipt within the 32 MiB boundary cannot be reopened input exceeds maximum size of 16777216 bytes
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	0.563s
+FAIL

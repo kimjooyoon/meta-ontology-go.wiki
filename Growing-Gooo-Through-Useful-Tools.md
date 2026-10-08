@@ -1,6 +1,6 @@
 # 작은 도구를 만들면서 Gooo를 발전시키기
 
-업데이트: 2026-10-08 KST.
+업데이트: 2026-10-09 KST.
 
 Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적고, 작은 모델의
 제안과 실제 검사 결과를 이용해 코드를 구성하는 메타프로그래밍 언어**로 발전시킵니다.
@@ -54,7 +54,7 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 
 | 구현한 부분 | 실제 사용 사례 | 이어서 확인할 범위 |
 | --- | --- | --- |
-| 패키지의 레코드 조립 이어가기 | 저장한 부분 결과 2/4에서 4/4로 진행하고 모델 없이 재실행 | 패키지를 가로지르는 호출 실패를 조합 선택에 반영하기 |
+| 패키지의 조립 이어가기 | 공개 경로는 부분 결과 2/4에서 4/4로 진행하며, PR 1402는 호출 실패를 패키지 조합 선택에 반영 | 새 명령의 CI와 배포, 패키지 기록을 Gooo 다음 작업 규칙에 연결하기 |
 | Gooo 정책으로 계속할지 판단 | 실제 후보 점수와 남은 예산으로 계속·중단을 결정 | 다른 조립 프로필과 여러 함수의 선택을 함께 다루기 |
 | Gooo로 만든 재사용 도구 | 소스 조각 교체 도구, 숫자·논리·문자열 함수 17개 | 이 도구를 이용해 더 긴 프로그램을 구성하고 수정하기 |
 | 자체 소형 모델 학습 | 세 프로그램의 한영 의도·후보 576행, 프로그램 제외 평가 | 새 프로그램에서 고정 순서보다 더 시도했던 원인을 반영하고 별도 과제로 평가 |
@@ -65,7 +65,7 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 [소스에서 패키지 설정을 읽는 구성](Source-Owned-Workspace)은 0.6.11 개발판으로 공개했고
 표준 라이브러리 0.1.1에도 적용했습니다. 함수를 다른 도구로 가져갈 때 반복해 적을 내용을 줄입니다.
 
-## 개발 중인 조립: 부품은 맞는데 전체가 틀릴 때
+## 구현한 조립과 패키지 확장
 
 기존 경로는 각 보조 함수를 그 함수의 예제로 먼저 고릅니다. 예제가 `입력 0 → 출력 0`이면
 `x`와 `x * 2`가 모두 통과합니다. 첫 번째를 고른 뒤 앱에서 `입력 3 → 출력 6`을
@@ -86,10 +86,15 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 이제 생태계 작업장의 `construct` 명령이 Gooo 규칙으로 다음 시도 한도를 계산하고
 상한 안에서 자동 재실행합니다. 처음 부품을 고른 기록, 전체 조합의 시도,
 후속 평가를 따로 읽습니다. 공개 바이너리와 기존 자체 모델로 이 흐름을 직접 사용했습니다.
-다음에는 패키지를 가로지르는 조립과 Gooo 정책으로 조합을 고르는 범위를 이어갑니다.
+패키지를 가로지르는 조립은 [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)로
+구현했고 CI와 병합을 진행합니다. 두 라이브러리를 가져오는 예제는 기존 모델 41번과
+고정 순서 48번으로 같은 코드에 도달했습니다. 별도 입력은 둘 다 4/4였고 원래 실패도 남겼습니다.
+[가져온 함수까지 함께 조립하기](Package-Caller-Construction)에 사용법과 원본이 있습니다.
+다음 연결은 이 패키지 기록을 Gooo 정책이 읽고 다음 조립에 쓸 사례와 한도를 고르게 하는 것입니다.
 
 다른 남은 범위도 구분합니다. 후보를 검사하는 동안 중첩 호출에 전달했던 인자 이력은
-일부 경로에서 아직 미관측이며, source-fill·IR search의 후속 조립은 별도 확장입니다.
+일부 경로에서 아직 미관측입니다. `body-construct`는 source-fill과 IR search를 함께
+탐색하며, 새 `package construct`가 이 경로를 가져온 함수까지 연결합니다.
 새 프로그램에서도 도움이 되는 모델인지는 현재의 낮은 전이 결과부터 이어 평가합니다.
 
 언어 확장은 이런 도구에서 필요해진 표현을 기준으로 선택합니다. 모델 학습도
@@ -135,7 +140,10 @@ rechecked as earlier choices change. The feature passed canonical CI and merged
 into dev; version 0.6.12 passed four native platforms and was published and
 installed. The workbench now executes a Gooo policy that proposes the next
 whole-program budget, then dispatches fresh construction within explicit limits.
-Cases consumed as construction feedback remain
+PR 1402 adds package caller construction, retaining original package identities
+and rechecking all saved attempts without a model. Its local observations pass;
+canonical CI and merging remain in progress. The next tool integration is a
+Gooo policy consuming these package construction records. Cases consumed as construction feedback remain
 distinct from subsequent evaluation. Grow language features and training data
 from such concrete failures and independent use.
 
