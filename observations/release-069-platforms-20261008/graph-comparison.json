@@ -1,0 +1,30 @@
+{
+  "exports": 4,
+  "source_digests": [
+    "sha256:c133ab85671e0d452167b6223f30d315f004b6e6684b0d1b048c15e5b7c7035c"
+  ],
+  "context_digests": [
+    "sha256:34c7ad387bd1649ffbbd32d04943d7bd5edecf4c3c6a984dc0bb87afeaaab490"
+  ],
+  "features": [
+    "triple_record_value_graph_v3_shared_v1"
+  ],
+  "model_predictions": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "candidate_tests": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "node_counts": [
+    115,
+    115,
+    115,
+    115
+  ]
+}

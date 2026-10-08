@@ -1,0 +1,46 @@
+{
+  "schema": "gooo/toolchain-release-platform-receipt/v1",
+  "decision": "PASS",
+  "reason": "TOOLCHAIN_RELEASE_PLATFORM_READY",
+  "resolution": "EXACT",
+  "head_sha": "e0d046503939883330eb37f998a2e0e8fc5154e5",
+  "toolchain": "go1.27.1",
+  "platform": {
+    "id": "linux-amd64",
+    "runner": "ubuntu-24.04",
+    "goos": "linux",
+    "goarch": "amd64",
+    "archive_format": "tar.gz"
+  },
+  "build": {
+    "vcs_revision": "e0d046503939883330eb37f998a2e0e8fc5154e5",
+    "vcs_modified": false,
+    "trimpath": true,
+    "build_vcs": true,
+    "cgo_enabled": false
+  },
+  "binary": {
+    "name": "gooo",
+    "digest": "sha256:def590e00117f12f3bc1de20cac2fa0a85a79a2c338623c3c9de326cfb810bd6",
+    "bytes": 24535130,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive": {
+    "name": "gooo-linux-amd64.tar.gz",
+    "digest": "sha256:0007bcb48498b91c9ec1ea9b803f888a5d61772abe354b46a912599d01adc8ba",
+    "bytes": 13292235,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive_format": "tar.gz",
+  "smoke": {
+    "schema_version": "gooo-version/v1",
+    "language": "gooo",
+    "version": "0.6.9-dev",
+    "status": "development"
+  },
+  "repository_writes": 0,
+  "mutation_authorities": 0,
+  "receipt_digest": "sha256:835af970a330c6398f6642a3d45dbbb2c2576da05328ca4c43ec31b32518c2ec"
+}

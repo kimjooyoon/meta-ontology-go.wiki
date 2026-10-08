@@ -1,0 +1,46 @@
+{
+  "schema": "gooo/toolchain-release-platform-receipt/v1",
+  "decision": "PASS",
+  "reason": "TOOLCHAIN_RELEASE_PLATFORM_READY",
+  "resolution": "EXACT",
+  "head_sha": "e0d046503939883330eb37f998a2e0e8fc5154e5",
+  "toolchain": "go1.27.1",
+  "platform": {
+    "id": "darwin-arm64",
+    "runner": "macos-15",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "archive_format": "tar.gz"
+  },
+  "build": {
+    "vcs_revision": "e0d046503939883330eb37f998a2e0e8fc5154e5",
+    "vcs_modified": false,
+    "trimpath": true,
+    "build_vcs": true,
+    "cgo_enabled": false
+  },
+  "binary": {
+    "name": "gooo",
+    "digest": "sha256:6f7719908895128966e9385cfad1527e0fb76c34bb285d8e656174251fbf2991",
+    "bytes": 22885346,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive": {
+    "name": "gooo-darwin-arm64.tar.gz",
+    "digest": "sha256:4d6c70b08aac6ae2eb982d9018998de11a791659d321f3e274ccc896e62644a5",
+    "bytes": 12741127,
+    "builds": 2,
+    "replay_equal": true
+  },
+  "archive_format": "tar.gz",
+  "smoke": {
+    "schema_version": "gooo-version/v1",
+    "language": "gooo",
+    "version": "0.6.9-dev",
+    "status": "development"
+  },
+  "repository_writes": 0,
+  "mutation_authorities": 0,
+  "receipt_digest": "sha256:c49d8930eac4f4b71f037dbf6c37561843b3a3f51f0e5a0fd59949f44b47420a"
+}

@@ -1,0 +1,33 @@
+{
+  "files": {
+    "README.md": "663dcfcdedbd4f81c7b37e52fc47716c91642e2d791c21d034383a3606414bf3",
+    "build.json": "37e3c7f87a2d923163157a9cf145c766d7c9713d6e00cf6f62d53ec5973c65ee",
+    "cases.json": "3b63febd884f5a227347d9dc08e789d978a19e79587391e2f585a1de7963396a",
+    "darwin-arm64-candidate-locals-construct.json": "36365342ce952b2518b84535598de844ced8cfe5a69ceb2cdc4036f371a25f7c",
+    "darwin-arm64-candidate-locals-replay.json": "90899693727784d07b22eae1ce11d00a15f99c2851cac299dce98315f8cc6bb0",
+    "darwin-arm64-integer-division-construct.json": "0947bb43a6bdf2e8a9fb9d65992c91486d028d9a65671108a906a8691bb26e8a",
+    "darwin-arm64-integer-division-replay.json": "13fa8c024e59bd6c101c18bbfa52a2c64cbbcc02e2c7908aadde0efb1e577d76",
+    "darwin-arm64-source-graph-context.json": "595e306ebaf75df951179fb05864a18256d7bbec9c894a9617e005198207e6ab",
+    "darwin-arm64-text-operations-construct.json": "d1e3a75314d9417199987ea87285490d102be3c891678465661353dc7fcdcdae",
+    "darwin-arm64-text-operations-replay.json": "c35aa75f648c65fa9dd5ad05f5e0f803aa4822781ac4a9da3827563c63ef9de5",
+    "darwin-arm64.receipt.json": "48664cf5f41fca537fc4e5342b6c6f53e02560221421fc1b727efbeb6336847b",
+    "darwin-arm64.receipt.json.sha256": "b96099337b68f0cd5a89315ce8a187fd986efea5c406267bb0b661ba77ef9589",
+    "filename-one-attempt.gooo": "790fadbd82a3440434b6dc6db2dfae55e8cdb5ae1a565f2c0458e84b7a64e2f2",
+    "filename.gooo": "c133ab85671e0d452167b6223f30d315f004b6e6684b0d1b048c15e5b7c7035c",
+    "fixed.json": "6792c1397f4db55c93057e45367cdb434f5b65334e683f85918e623e3f5ecf49",
+    "fixed.time": "d925e434471746ca49ffd3dac1ea4a26e0f8d6d12472bab30afacdc57d0dcbf8",
+    "model.json": "134fc87052a7bd281d40ef7a2241fa53375a584761c7ed5627ce30da8cfd9a24",
+    "model.time": "4d0c8d7cedbcfde03ff8c43f611ff63d25f1bb2d05ef3fb979b996ab72c960d4",
+    "observe-composition.go": "9e56f25d31d8d3527ac0fdb90ffb25ef640edc4d45f0de98dd760618c9a32c7a",
+    "partial-replay.json": "46e31343eaeca8d88b3fc4e52ebd1238b54c18298313ef10f7ea477a222d4a14",
+    "partial-replay.time": "9bcbb952d9b8aa86b08a978a0653bbb07f6f28a6976fadf22fb50d984441eb6f",
+    "partial.json": "3c347ba8aa8bb3682abf912f6f8b02f7e5b29b396e29b57d0f1cb51acf5935e7",
+    "partial.time": "0a7ae9868060cc5a054b41163b911e69b8c830d846e3a5f454475083959eab9a",
+    "recount.json": "360c9b2868ef3c232ac8ad2a3679829531d3178162383b1c6b71ea3a324f7f17",
+    "replay-comparison.json": "55c2ea28b315fb21b9d369713a76c66d9d007d32f846bc470c62afb5f829d09b",
+    "replay.json": "79338c1046e48d32c81c1cb0dd71582f85afa9121f9ef8aa8193f5a15a98a951",
+    "replay.time": "d2e30f217706ce8c93b9a7cb617b788300077a440b4fe875e62ef61c40f334a7"
+  },
+  "schema": "gooo/publication-file-hashes/v1",
+  "scope": "All retained files except this manifest"
+}
