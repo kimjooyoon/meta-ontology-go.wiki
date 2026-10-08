@@ -48,8 +48,9 @@ main `908201e1`에 병합했습니다. 사용 안내와 CI의 컴파일러 소�
 추가하고, 접두어·접미어·이름 분류를 Gooo 함수로 작성했습니다.
 [전체 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37731716028)의 필수 검사 여섯 개와
 검증 기록을 확인해 dev `463f3f7f`에 병합했습니다. 기존 숫자식 조립의 저장 재실행도
-유지합니다. 같은 파일 트리를 main에 반영하는 [PR #1372](https://github.com/kimjooyoon/meta-ontology-go/pull/1372)는
-별도 CI를 진행 중입니다. 공개 0.6.8 실행 파일에는 아직 문자열 변경이 포함되지 않았습니다.
+유지합니다. 같은 파일 트리를 main에 반영하는 [PR #1372](https://github.com/kimjooyoon/meta-ontology-go/pull/1372)도
+별도 CI와 병합 검증을 통과해 main `42edaf14`에 병합했습니다.
+공개 0.6.8 실행 파일에는 아직 문자열 변경이 포함되지 않았습니다.
 [병합과 검증 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/text-operations-integration-20261008/README.md).
 
 자체 소형 모델은 원래 배치에서 첫 후보로 실행 12/12를 얻었습니다. 같은 후보의 앞뒤를
@@ -67,6 +68,11 @@ main `908201e1`에 병합했습니다. 사용 안내와 CI의 컴파일러 소�
 main `13c54fe6`에 병합했습니다. 재사용할 수 있는 검사 명령과 모델 사용·미사용 두 실행의
 원본을 함께 보관했습니다.
 Go가 입력을 집계하고 Gooo 평가 함수가 다음 작업을 결정합니다. 새 학습은 하지 않았습니다.
+
+후속 [PR #1373](https://github.com/kimjooyoon/meta-ontology-go/pull/1373)은 보조 함수의 인자와
+조건별 반환값을 출처 그래프에 연결합니다. 파일 이름 예제의 네 함수가 115개 노드로
+해석됐고, 기존 v2 입력은 여덟 배치를 네 배열로 구분했습니다. `&&`와 `||`를 합치는 문제는
+남아 있습니다. [구현·검사·모델 경로의 구분](Helper-Value-Flow)에 원본 관측을 정리했습니다.
 
 ## 0.6.7 개발판 공개와 설치 확인
 

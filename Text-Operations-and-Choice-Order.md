@@ -3,7 +3,7 @@
 2026-10-08. 문자열 길이와 부분 추출을 추가한
 [개발 PR #1371](https://github.com/kimjooyoon/meta-ontology-go/pull/1371)의 관측입니다.
 전체 CI와 검증 기록을 확인해 dev `463f3f7f`에 병합했습니다.
-main 반영 [PR #1372](https://github.com/kimjooyoon/meta-ontology-go/pull/1372)는 별도 검사 중이며,
+main 반영 [PR #1372](https://github.com/kimjooyoon/meta-ontology-go/pull/1372)도 CI와 병합 검증을 통과했고,
 공개 0.6.8 바이너리에는 아직 이 변경이 들어 있지 않습니다.
 
 ## Gooo로 작성할 수 있게 된 것
@@ -99,6 +99,10 @@ Go가 모든 배열 비트를 비교하고, Gooo로 작성한
 못했습니다. 분석 결과는 `UNRESOLVED`, 모델 문맥은 `DECLINED_TO_DETERMINISTIC`이며,
 예측과 후보 평가는 각각 0회였습니다. 이 명령은 입력 분석만 수행합니다.
 [그대로 보관한 출력과 재현 방법](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-flow-gap-20261008/README.md).
+
+후속 개발 소스 `246fdf5b`에서는 이 함수 경계를 연결했습니다. 같은 v2 입력이 네 배열을
+만들어 제공된 정답 기준 최대치가 4/8로 바뀌었습니다. 연산자 구분 손실은 남아 있으며
+새 모델을 학습한 결과는 아닙니다. [보조 함수 연결과 새 관측](Helper-Value-Flow).
 
 ## 다음 모델 개선에서 확인할 것
 

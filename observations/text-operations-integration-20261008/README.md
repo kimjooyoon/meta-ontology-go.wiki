@@ -21,5 +21,14 @@ The subsequent main PR is #1372. Its snapshot
 `f33c07e5f0ad86e5fa86eea7ecde01733d5dbac4` has tree
 `1d926ba9f19280faa31773386626baf3825e0734`, equal to dev, and sole parent
 `38e72414108ef42893c3750300483028a407c6d0`, the main head at creation.
-Its own CI run is `37733345412`; promotion was pending when this record was
-written. The released 0.6.8 binary remains at its earlier source.
+Its own CI run `37733345412` passed. Artifact `11531003916` matched GitHub's ZIP
+SHA256 `7eb0c7d1728dfeabb8ff2fdba85965fc3c53d4c70c9deec3d6252b99a3bf0a7f`.
+Exact-snapshot governance, proof and receipt verification returned PASS, including
+promotion authorization with digest
+`539594bfda45bad311a80c2fff18c2888661bbd53dd1d6a2a81d6a7a7a32b00e`.
+Live dev/main refs, tree identity and ahead=1/behind=0 were checked again. Fresh
+PR state was OPEN, CLEAN and MERGEABLE with no failed or pending checks. The
+normal expected-head squash merge produced main
+`42edaf14f698b1697f55bf441bde3356a6774754` at 2026-10-08T05:57:10Z.
+`main-ci-proof.json`, `main-provenance-receipt.jsonl` and `main-merge.json` retain
+the corresponding records. The released 0.6.8 binary remains at its earlier source.
