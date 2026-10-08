@@ -5,8 +5,11 @@
 
 ## 전체 실행 결과로 함수 조합 다시 고르기
 
-[PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)에 `body-construct`를
-공개하고 CI를 진행 중입니다. 부품별 예제는 맞지만 호출자의 기대값은 틀리는 경우,
+[PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)의 `body-construct`를
+필수 CI 여섯 개와 원본 검증 기록을 확인한 뒤 dev `fe5fbab2`에 병합했습니다.
+검사한 소스와 병합 결과의 파일 트리가 같습니다.
+[CI·원본·병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-construction-integration-20261008/README.md).
+부품별 예제는 맞지만 호출자의 기대값은 틀리는 경우,
 소스에 허용한 다른 조합을 실제로 컴파일·실행합니다. 의존 함수가 바뀌면 부품별
 기대값도 다시 검사하고, 모순이나 한도 소진은 부분 결과로 남깁니다.
 
@@ -20,7 +23,11 @@
 큰 정수를 포함한 네 출력과 저장 재실행이 맞았습니다. 같은 후보에 기존 자체 모델을
 연결한 회귀 실행에서도 모델 한 번·고정 순서 여덟 번으로 같은 소스에 도달했습니다.
 [고정 계획·후보 출처·실제 값](https://github.com/kimjooyoon/meta-ontology-go/tree/c42ebae1eb15b4e2bbb9612f8ba9f413c6c12093/docs/research/release-0612-20261008).
-0.6.12의 네 플랫폼 검사와 병합·공개 배포는 후속 단계입니다.
+0.6.12 후보의 네 플랫폼 검사도 통과했습니다. 내려받은 원본의 해시를 확인하고,
+실행·재실행 기록 여덟 개의 실제 값, 조립 이력, 선택한 코드가 로컬 후보와 같은지
+대조했습니다. [플랫폼별 원본과 비교](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0612-candidate-platforms-20261008/README.md).
+배포 준비 [PR 1385](https://github.com/kimjooyoon/meta-ontology-go/pull/1385)의 CI를 진행 중이며,
+병합 후 배포 검사와 공개·설치는 후속 단계입니다.
 
 ## 패키지 설정에서 반복 항목 줄이기
 

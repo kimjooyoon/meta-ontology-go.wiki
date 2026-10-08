@@ -54,7 +54,7 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 
 | 구현한 부분 | 실제 사용 사례 | 이어서 확인할 범위 |
 | --- | --- | --- |
-| 패키지의 레코드 조립 이어가기 | 저장한 부분 결과 2/4에서 4/4로 진행하고 모델 없이 재실행 | 호출자의 실패 때문에 앞서 선택한 함수를 다시 고르는 흐름 |
+| 패키지의 레코드 조립 이어가기 | 저장한 부분 결과 2/4에서 4/4로 진행하고 모델 없이 재실행 | 패키지를 가로지르는 호출 실패를 조합 선택에 반영하기 |
 | Gooo 정책으로 계속할지 판단 | 실제 후보 점수와 남은 예산으로 계속·중단을 결정 | 다른 조립 프로필과 여러 함수의 선택을 함께 다루기 |
 | Gooo로 만든 재사용 도구 | 소스 조각 교체 도구, 숫자·논리·문자열 함수 17개 | 이 도구를 이용해 더 긴 프로그램을 구성하고 수정하기 |
 | 자체 소형 모델 학습 | 세 프로그램의 한영 의도·후보 576행, 프로그램 제외 평가 | 새 프로그램에서 고정 순서보다 더 시도했던 원인을 반영하고 별도 과제로 평가 |
@@ -74,9 +74,10 @@ Gooo는 **프로그램의 의미와 조립 가능한 선택지를 소스에 적�
 기존 회귀 예제를 깨끗한 0.6.11 후보로 직접 실행해 이 상태를 확인했습니다.
 [소스·입력·실제 결과](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/caller-obligation-gap-20261008/README.md).
 이 실패를 받아 허용된 다른 조합을 시도하는 `body-construct`를
-[PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)에 구현했습니다.
+[PR 1384](https://github.com/kimjooyoon/meta-ontology-go/pull/1384)로 개발 브랜치에 병합했습니다.
 호출 결과를 이용한 탐색, 의존 관계에 따른 부품 재검사, 모순된 요구의 부분 결과와
-저장 재실행을 확인했습니다. CI와 배포는 아직 진행 중입니다.
+저장 재실행을 확인했습니다. 필수 CI를 통과했고 0.6.12 후보의 네 플랫폼 검사도
+완료했습니다. 공개 배포는 PR 1385에서 준비합니다.
 
 두 함수가 함께 바뀌어야 통과하는 경우와 중첩 함수도 검사했습니다. 자체 모델을
 붙인 한 프로그램에서는 모델 순서 한 번, 고정 순서 여덟 번으로 같은 코드에 도달했습니다.
@@ -127,7 +128,9 @@ policies. Source editing, reusable functions and a small independently trained
 graph model have executable public observations. PR 1384 implements bounded
 caller-guided construction after a helper satisfies insufficient local examples.
 Local and caller observations remain separate; dependent local examples are
-rechecked as earlier choices change. CI and release are still pending.
+rechecked as earlier choices change. The feature passed canonical CI and merged
+into dev; its 0.6.12 candidate passed four native platforms. Release preparation
+continues in PR 1385.
 Cases consumed as construction feedback remain
 distinct from subsequent evaluation. Grow language features and training data
 from such concrete failures and independent use.

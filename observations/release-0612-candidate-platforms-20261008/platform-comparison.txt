@@ -1,0 +1,1 @@
+PASS: 8 CI command records across 4 platforms match the local candidate's selected source, two attempt histories, exact local/caller/evaluation values, input separation and zero new inference. Four evaluation inputs are repeated across platforms and execution modes.
