@@ -39,6 +39,7 @@ Go 1.27.2로 두 번 빌드한 실행 파일과 묶음이 같았고 저장소 �
 기대값이 생기기 전의 관측에 성공 점수가 붙거나 기록된 0회 값이 빠지면 검사가 실패합니다.
 
 [구현·회귀 관측](https://github.com/kimjooyoon/meta-ontology-go/tree/90bab730af14bef64e8378627450d3dd131967b3/internal/meta/languagereadiness/toolchainrelease/testdata)
+· [후보 실행의 원본 보고서](https://github.com/kimjooyoon/meta-ontology-go/wiki/observations/native-input-candidate-20261010/README.md)
 · [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/90bab730af14bef64e8378627450d3dd131967b3/docs/releases/0.6.23-dev.md)
 · [여러 본문의 피드백](Full-Graph-Assembly-Feedback)
 
