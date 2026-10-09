@@ -16,7 +16,11 @@
 [수정 후보 PR 1420](https://github.com/kimjooyoon/meta-ontology-go/pull/1420)은
 관측된 0ns를 보존하며, 실제 호출·예측·선택 순서를 확인하도록 수정했습니다.
 0ns 재생 회귀 검사, 잘못된 추론 기록 다섯 종류의 거절, 전체 코드 생성 동시 실행 검사와
-로컬 macOS ARM 배포 검사가 통과했습니다. 수정 후보의 네 플랫폼 검사는 진행 중입니다.
+로컬 macOS ARM 배포 검사가 통과했습니다. 수정 후보는 Windows를 포함한 네 플랫폼 실행과
+배포 근거 7/7을 통과했고, 원본 결과의 지문과 소스를 확인했습니다. Windows 실제 보고서에서도
+추론 0ns·호출 1회·필드 검사 12/12를 보존한 채 실행과 저장 재생이 4/4로 통과했습니다.
+필수 CI의 최종 결과는 아직 기다리는 중입니다.
+[수정 후보 원본 확인](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-corrected-20261009/README.md).
 
 함수를 한글로 적을 수 있어도 입력 타입을 꼭 `Integer`로 적어야 한다면 언어를
 사용하기 불편합니다. `정수`로 이름을 바꾸고 같은 타입 ID를 남겼는데, 의미 계획은

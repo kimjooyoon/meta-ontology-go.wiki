@@ -1,0 +1,5 @@
+--- FAIL: TestRecordPredictionReplayAcceptsZeroResolutionTiming (0.01s)
+    record_prediction_timing_test.go:36: zero-resolution timing rejected despite actual prediction: record model call observation differs
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/bodycodegen	0.540s
+FAIL

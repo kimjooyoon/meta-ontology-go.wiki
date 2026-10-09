@@ -1,0 +1,20 @@
+{
+  "id": 11606016184,
+  "node_id": "MDg6QXJ0aWZhY3QxMTYwNjAxNjE4NA==",
+  "name": "gooo-release-platform-windows-amd64-9870e644aa35f92bccdd5b5e6546a4dd39c8e0f3",
+  "size_in_bytes": 14278743,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11606016184",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11606016184/zip",
+  "expired": false,
+  "digest": "sha256:34d526e465e1d11c6a3da8cc20824eb09cd7278085fa355c77a568bd557c00ab",
+  "created_at": "2026-10-09T09:01:42Z",
+  "updated_at": "2026-10-09T09:01:42Z",
+  "expires_at": "2026-11-08T09:01:41Z",
+  "workflow_run": {
+    "id": 37908235016,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/release-0621-zero-duration",
+    "head_sha": "9870e644aa35f92bccdd5b5e6546a4dd39c8e0f3"
+  }
+}

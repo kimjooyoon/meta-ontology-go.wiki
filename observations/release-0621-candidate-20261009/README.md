@@ -24,7 +24,9 @@ retained `model_calls: 1`, a prediction/ranking and `fields_passed: 12` /
 that report with `record model call observation differs`. Its replay verifier
 required positive measured duration. The original failed report is retained here;
 zero-duration timing is being addressed separately from prediction identity and
-finite correctness. The initial canonical CI continues on this exact head.
+finite correctness. Original canonical CI 37906275575 completed successfully and
+its original PASS proof was verified. PR 1419 was then closed with the native
+failure retained; corrected PR 1420 carries the actual fix and new source-bound checks.
 
 All values describe finite examples. Model training exposure of these runtime
 cases is unknown. Candidate order and model timing do not establish general
