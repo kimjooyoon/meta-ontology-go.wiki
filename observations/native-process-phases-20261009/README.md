@@ -108,3 +108,11 @@ Text-operations saved replay now completed 12/12. Its two native process totals
 were 67,820,200 and 7,650,200 ns. The first Start took 61,471,600 ns and Wait took
 6,348,600 ns. This successful observation provides phase measurements. The older
 failed observations lacked those phases, so their cause remains unconfirmed.
+
+The original failed text-operations replay and this successful replay have equal,
+nonempty executable, generated-code, driver and input-suite digests. Both executed
+binary SHA-256 `21e12aef61580a336f0e86cf9aa238277244eaa51e4f1bea802676e9d643f2ea`.
+`failed-vs-completed-identity.json` and `identity-verification.txt` retain the
+comparison against the original failed JSON published in the previous observation.
+This narrows the investigation to execution conditions and deadline handling for
+the same program/input. It does not identify a specific host component as the cause.

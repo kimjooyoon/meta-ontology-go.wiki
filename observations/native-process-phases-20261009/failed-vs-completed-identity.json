@@ -1,0 +1,10 @@
+{
+  "before_stage": "EXECUTE_1",
+  "after_stage": "COMPLETE",
+  "same_executable": true,
+  "same_generated": true,
+  "same_driver": true,
+  "same_suite": true,
+  "before_executable": "sha256:21e12aef61580a336f0e86cf9aa238277244eaa51e4f1bea802676e9d643f2ea",
+  "after_executable": "sha256:21e12aef61580a336f0e86cf9aa238277244eaa51e4f1bea802676e9d643f2ea"
+}
