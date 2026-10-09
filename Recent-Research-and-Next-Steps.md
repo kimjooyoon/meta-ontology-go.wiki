@@ -26,6 +26,12 @@ GitHub 주간 목록의 [RAD Debugger](https://github.com/EpicGames/raddebugger)
 
 ## 공개 파일로 이어가는 첫 사용
 
+[PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433)에서는 분기·변수의 모델 입력을
+조립 전에 확인하도록 만들었습니다. 기존 자체 모델로 사전 확인·실제 조립·저장 재생을 이어
+실제 입력 원문·지문과 거절 이유가 같음을 확인했습니다. 새 모델 학습량을 늘리지 않았고,
+레코드1예측·분기0예측의 마지막 별도 입력은3/3이었습니다. 원본 CI는 진행 중입니다.
+[사용 예제와 관측](Typed-Model-Preflight).
+
 [Gooo 0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)을 공개·설치했습니다.
 계획을 읽고 입력을 넣은 뒤, 같은 프로그램에 테스트를 나중에 붙이는 흐름을 공개 파일로 진행합니다.
 설치본의 네 입력 흐름과 원본 보고서 20개를 확인했습니다. [사용 흐름](Native-Input-Planning).

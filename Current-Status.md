@@ -11,13 +11,14 @@
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
-| 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
+| 소스·모델 사전 확인 | 공개 0.6.23의 레코드 확인, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main8302cd7 병합·설치, 공개 Gooo0.6.23 연결과 개발판 typed 경로 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
+| 일반 분기·변수의 모델 사전 확인 | 공개 PR1433의 개발 기능, 원본 CI 진행 중 | [분기와 모델 확인](Typed-Model-Preflight) |
 
 공개 0.6.23의 소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
 원본 push 준비 검사 37968304797과 배포 37969978435가 성공했습니다.
