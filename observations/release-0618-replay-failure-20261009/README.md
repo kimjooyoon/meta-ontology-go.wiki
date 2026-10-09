@@ -26,8 +26,15 @@ Go 1.27.2, decision runtime v0.2.26-experimental입니다.
 
 이 후보의 [transformation-effect Windows 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37874062643)와
 [배포 준비 Windows 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37874062700)는
-각각 통과했습니다. 처음 실패의 원인은 아직 확인되지 않았습니다.
-나머지 검사와 별도 게시가 남아 있습니다.
+각각 통과했습니다. 준비 workflow는 네 플랫폼과 집계·eligibility까지 모두 성공했고,
+transformation-effect도 세 플랫폼을 포함해 성공했습니다. 처음 실패의 원인은 아직 확인되지 않았습니다.
+일반 CI와 별도 게시가 남아 있습니다.
+
+준비 실행 `37874062700`의 원본 eligibility artifact는 `11592115806`, 1,051바이트,
+SHA-256 `45822cca79d3d4f12d999f75a108a095b699848b1ed3ee2404a40818f1a1426e`입니다.
+소스 `63150826`, 준비 7/7과 다음 작업 `MERGE_VALIDATED_CANDIDATE`를 확인했습니다.
+`readiness-*`에 원본 ZIP과 대조 자료를 보존합니다. PR 검증이므로 병합 후 dev 실행과
+배포 절차가 따로 필요합니다.
 
 ## 기존 모델과 저장 이력의 대조
 

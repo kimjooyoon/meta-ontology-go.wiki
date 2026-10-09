@@ -9,8 +9,9 @@
 공개했습니다. 실제 입력 실행·저장 기록 재사용·후속 평가와 일반 출력까지 네 플랫폼 검사에
 추가했습니다. 초기 후보 `4d16df53`은 준비 검사 7/7을 통과했으나 별도의 Windows 실행이 실패했습니다.
 실패한 현재 시도와 원본 오류 출력이 빠지던 부분을 수정해 후보 `63150826`을 공개했습니다.
-이 후보는 로컬 native race 검사와 자체 모델 대조를 통과했고, 두 Windows 실행 검사도 통과했습니다.
-나머지 CI와 게시가 남아 있습니다. 처음 Windows 실패의 원인은 기존 자료로 확정하지 못했습니다.
+이 후보는 로컬 native race 검사와 자체 모델 대조, 네 플랫폼 준비 검사 7/7과 별도
+transformation-effect의 세 플랫폼 실행을 통과했습니다. 일반 CI와 게시가 남아 있습니다.
+처음 Windows 실패의 원인은 기존 자료로 확정하지 못했습니다.
 [수정과 실제 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-replay-failure-20261009/README.md).
 [원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).
 
