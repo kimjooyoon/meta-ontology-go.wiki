@@ -1,0 +1,3 @@
+true
+true
+PASS original archive digest equals artifact metadata

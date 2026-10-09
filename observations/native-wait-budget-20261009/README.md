@@ -90,3 +90,31 @@ model-only memory, or general accuracy. No model training/download was performed
 Fresh canonical run 37885825449 and readiness run 37885825537 are pending at
 publication. Package-interface PR 1410 will consume the correction after its
 validation. Original failed runs were not restarted or overwritten.
+
+## Subsequent platform completion
+
+Readiness run 37885825537 completed successfully at this exact source on all
+four platforms, followed by aggregate and eligibility. Original final artifact
+11596069104 (1,045 bytes), SHA-256
+`ea3710b8e42025178104f34f3e8918fb6149dc3b3791eb0380fc4c13d0d22293`, matches
+the downloaded archive. Its receipt reports EVIDENCE_CLOSED/EXACT, 7/7 closed,
+zero unknown/refuted cells and zero repository writes. `readiness/` retains
+the original ZIP, receipt, API metadata and verification.
+
+The separate ledger run 37885825468 completed its Linux, macOS Intel and Windows
+platform jobs successfully. Windows job 113675492048 produced original artifact
+11596506398 (14,152,654 bytes), SHA-256
+`77138dfefe6ce94a72463689e321f05e2f544c42e23ee223b239d45f93fd92bc`.
+The full downloaded archive matches its metadata and remains locally/in Actions.
+`windows-completed-original-json.tar.gz` preserves all its original JSON files;
+the binary archive is not duplicated here.
+
+These JSON files contain 198 native process-record appearances, including repeated
+history, rather than 198 independent executions. All are completed, all record
+the two-second post-start budget, and all phase sums match their total. Maximum
+observed Start was 86,215,700 ns with Wait 7,476,300 ns. This run did not reproduce
+a Start longer than two seconds; the deterministic regression covers that delay.
+The caller-fill-rejection executable/generated/driver/suite digests equal those
+of the earlier failure, including executable `4b77503b…`. The stored comparison
+retains the full digests. Canonical CI 37885825449 remains in progress; these
+platform observations are not a main-promotion or release authorization.

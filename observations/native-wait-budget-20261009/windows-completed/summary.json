@@ -1,0 +1,20 @@
+{
+  "record_appearances": 198,
+  "started_over_two_seconds": [],
+  "max_start": {
+    "file": "windows/extracted/windows-amd64-caller-fill-partial.json",
+    "completed": true,
+    "timed_out": false,
+    "wall_ns": 93692000,
+    "timing": {
+      "start_ns": 86215700,
+      "wait_ns": 7476300,
+      "wait_limit_ns": 2000000000,
+      "deadline_remaining_ns": 59490664300,
+      "context_at_start_return": "ACTIVE"
+    }
+  },
+  "all_completed": true,
+  "all_budgeted": true,
+  "phase_sums": true
+}
