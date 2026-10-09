@@ -86,3 +86,10 @@ artifact `11589135540`은 11,067바이트, ZIP SHA-256은
 `001d2434f066efa84361abdfaf363dc6adcd806cd95976db16b91dba036efde3`입니다.
 원본 검증기로 PASS를 확인하고, 소스 SHA·실행 ID·시도 1·여섯 검사 결과를 대조했습니다.
 `dev-ci/`에 원본 ZIP과 확인 기록을 보존했습니다.
+
+main 병합 리비전의 후속 CI `37867492320`도 전체 성공했습니다.
+artifact `11588539898`은 11,006바이트이며 SHA-256은
+`65dbe7bff8196f118d02fc3b190c8366c1ce36fc44d406051792a0b3740e78f0`입니다.
+원본 ZIP의 지문, proof·provenance PASS, 소스 리비전, 실행·시도와 여섯 검사 결과를
+확인했습니다. push 기록의 브랜치는 GitHub 실행 메타데이터의 `head_branch=main`으로
+대조했습니다. `post-main-ci-*`에 원본과 대조 결과를 보존했습니다.

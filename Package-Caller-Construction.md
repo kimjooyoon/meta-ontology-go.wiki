@@ -64,6 +64,12 @@ gooo package construct --json --receipt construction.json \
 [실제 입력 네 개와 자체 모델·고정 순서의 대조 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md)을
 공개했습니다. 큰 정수를 그대로 다루고, 추가 추론 없이 저장 기록을 재실행했습니다.
 
+작업장 [PR 44](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/44)는 이 기록을
+읽어 Gooo 규칙으로 다음 작업을 제안합니다. 조립 미완료, 비교할 정답이 없는 상태,
+실제 계산 오류를 구분하고 이전 조립의 점수는 따로 남깁니다. 공개 0.6.17로 진단
+규칙을 실행한 [네 관측과 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/agent/diagnose-construction-inputs/publication/package-input-diagnosis-20261009)을
+올렸으며 현재 CI를 진행 중입니다.
+
 ## 실패 사례를 넣고 이어 조립하기
 
 작업장 [PR 42](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/42)에서
