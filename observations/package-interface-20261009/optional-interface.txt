@@ -1,0 +1,8 @@
+package example/domain (domain)
+  activity Submit(example://domain/profile) -> example://domain/profile id=domain://activity/submit
+  record Profile id=example://domain/profile
+    note: urn:gooo:type:string optional one id=example://domain/profile/note
+    complete: urn:gooo:type:boolean optional one id=example://domain/profile/complete
+    count: urn:gooo:type:integer optional one id=example://domain/profile/count
+package example/app (app)
+  activity Main(example://domain/profile) -> example://domain/profile id=app://activity/main

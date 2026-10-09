@@ -1,0 +1,5 @@
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime	0.313s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime/artifactemit	(cached)
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime/packageexecution	(cached)
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime/workspaceexecution	50.607s
+ok  	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	93.638s

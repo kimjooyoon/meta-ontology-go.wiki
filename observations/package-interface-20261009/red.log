@@ -1,0 +1,8 @@
+--- FAIL: TestPackageInterfaceIncludesImportedRecordShape (0.00s)
+    package_interface_test.go:18: interface: code=2 stdout= stderr=usage: gooo package <resolve|execute|replay|resume|construct> ...
+--- FAIL: TestPackageInterfaceSingleFileAndFailure (0.00s)
+    package_interface_test.go:72: 2  usage: gooo package <resolve|execute|replay|resume|construct> ...
+        
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	0.561s
+FAIL
