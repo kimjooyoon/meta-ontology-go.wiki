@@ -41,5 +41,15 @@ remain separate original runs. The temporary local d69 candidate executable
 was deleted after all local consumers closed and its SHA matched the saved
 inventory; installed compilers and original observation bytes remain intact.
 
+Original readiness38001311790 also completed SUCCESS normally on all four
+native platforms plus aggregate/eligibility. Watch70141 closed exit0; terminal
+API/jobs/artifacts/watch were appended. The eligibility ZIP artifact11649327810
+was1,047bytes; API SHA256
+`01899210363875662b698669155a1d9fb7fac2c1cb205b3fa5ee89e3e4bf1296`
+matched before extraction. Its source d69 has EVIDENCE_CLOSED,7 closed/0 unknown/
+0 refuted and next MERGE_VALIDATED_CANDIDATE. Original ZIP and exact JSON are
+retained. No large platform/evidence ZIP was downloaded. Full CI is a separate
+original run still active when this result was appended.
+
 Every gzip -n file is a byte-compared copy of its original. FILES.sha256 binds
 the files. No binary, model weight, platform ZIP or credential is included.

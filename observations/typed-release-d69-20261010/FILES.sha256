@@ -1,4 +1,4 @@
-992d140c7fba02e57704b9a83245c72f73715d0f3bd927231f8b5c540453b3bc  ./README.md
+51dcd2ceb257e5058a47ceef2df13e91cfc38e1b2dd3c394e8f12c80c4827c16  ./README.md
 0636b1e31bd174517c23c94bc1d71e4a02ae9b58cec61aa6bdd79a4f2716eeb0  ./candidate-binary.sha256
 ba9d2d5fcd819620f7e10679ef98e4ee0515506eefc37913358081b43b41a91b  ./candidate-native.stdout.json.gz
 5319698b9a150d98e50b3a1a7ced4dea20b116da5b9682c1dcbe1628e2b61574  ./candidate-record.stdout.json.gz
@@ -6,6 +6,9 @@ ba9d2d5fcd819620f7e10679ef98e4ee0515506eefc37913358081b43b41a91b  ./candidate-na
 c15ca051696bbdec53ef57a5c9f25272b44c915096fb5f94cd90907936aced7a  ./candidate-summary.json.gz
 6a13b1cf6a915582ac500266617329ae93493a9455e536b6be0cc4f1fc676ff0  ./candidate-unary.stdout.json.gz
 f9a67e268ec1ea2db4b5b6fc79e7d0b09379dbccf4c18668cdafc2ff894c072a  ./cli-race.log.gz
+0ac215ef740d58ea64999f98a9ae82612c9839c83b9076a90fe842fb9156a144  ./eligibility-artifact.json.gz
+01899210363875662b698669155a1d9fb7fac2c1cb205b3fa5ee89e3e4bf1296  ./eligibility-original.zip
+74439397ca246eac3b6c830c19d10ca204ac5daf546ea40116c23854cfdc3837  ./eligibility.json.gz
 44faa24eac561bcff2b31b80c2a79a49dc15584909c13af3e1c348233fccbea1  ./extractor-final.json.gz
 93323064ff686dd38915874e0e8545e50f518e75b4b32bc773f896ff5f39e756  ./frozen-pr-body.sha256
 948486f7a80d6d9ec000aabd481b77929abd3c73558ffa7cf84e1bf22da871d5  ./original-runs.json.gz
@@ -16,6 +19,10 @@ d188ee4eb15072170d889227df0903c88c7acf3ddcf296fb5544023e1166b9ee  ./producer-bui
 01ad1efca63b55b26090fd6b62887b708da36fe1a8b2e6d2a2f47d42036185dc  ./publication-jobs.json.gz
 fc1e207aee3723f55ca1f2d2e457eff70a23ea5bac4563b81b9facdd2778f94e  ./publication-result.json.gz
 fbc6f56d1048a502d6b932b2bff3ad69b706c9309e22c4c71db2d4ca2c37d8bb  ./publication-watch.log.gz
+7bc1987606b71900ee8133a2442ae42c91cb63ed6cf32a54602a0c08e53fc57a  ./readiness-artifacts.json.gz
+65a7c585b68bed1d1a96756bfd412fff813d3ed297462894565b6d9f4d882584  ./readiness-jobs.json.gz
+8a2658c5eba4ed6bbc4e1dc9e945ad40243f1510037109a8dd003b078e54b66c  ./readiness-result.json.gz
+cc54c3e5515d4de028195046b76e4c66324740b752147e84b94a84762f46cd3b  ./readiness-watch.log.gz
 bd6b70e90863c242ea62e3f5f7c44bb7382a1bed1526c0b4e16ecf7857c0d7fd  ./typed-profile-native-corrected.log.gz
 67ffe3bffcdd138a49b0e29f101a360932d5e9102b8dc5462ac741601843a26d  ./typed-profile-native.log.gz
 89edd7cd5b871c31cf3a47a2e4ea11cd2a5eac60572984d8e34298273c14902d  ./typed-profile-red.log.gz

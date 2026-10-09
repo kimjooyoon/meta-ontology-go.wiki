@@ -1,6 +1,6 @@
 # 분기를 만들고, 실제 결과로 고르고, 그대로 다시 실행하기
 
-0.6.24 개발 후보를 [PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434)에 올렸습니다. 아직 공개 배포 파일은0.6.23이고, 로컬 개발판은 병합된426 소스입니다. 후보의 원본 배포 계약 검사는 통과했고, CI·네 플랫폼 실행 검사가 진행 중입니다.
+0.6.24 개발 후보를 [PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434)에 올렸습니다. 아직 공개 배포 파일은0.6.23이고, 로컬 개발판은 병합된426 소스입니다. 후보의 원본 배포 계약 검사와 네 플랫폼 실행 검사는 통과했고, 전체 CI가 진행 중입니다.
 
 이번에는 기능이 있는 곳들을 한 사용 흐름으로 연결했습니다. [실행 가이드](https://github.com/kimjooyoon/meta-ontology-go/blob/d69cfe415c2ac832a916e528022f88388e639921/docs/releases/0.6.24-dev.md)의 예제를 소스 폴더에서 따라갈 수 있습니다.
 
