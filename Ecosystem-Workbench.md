@@ -9,6 +9,8 @@
 
 ## 현재 연결과 재사용
 
+[PR48의 CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-assembly-merged-20261009/README.md).
+
 [PR48](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/48)에 `assemble`을
 공개했습니다. 소스·모델을 먼저 확인하고 Gooo 규칙이 경로를 고른 다음, 조립·호출·저장
 재생을 한 명령으로 이어갑니다. CLI는 선택 이유·사례 결과·생성 코드 위치를 먼저 보여줍니다.
@@ -17,7 +19,7 @@ Go 연결과 Gooo 규칙은 같은 공개 저장소에 있습니다.
 
 CI는 컴파일러 dev `e5be9871`, Go1.27.2와 SDKv0.2.26을 고정합니다.
 작업장 밖의 실제 네 경로에서 각각 호출4/4·필드12/12와 같은 저장 재생을 확인했습니다.
-전체 CI는 진행 중이며 작은 공개 예제의 결과와 독립적인 일반화 평가는 구분합니다.
+원본 전체 CI를 확인해 main `a03966f8`에 병합했습니다. 작은 공개 예제의 결과와 독립적인 일반화 평가는 구분합니다.
 [원본 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/9f60acf6605dbbfda7aaad83851389fdd30dac6e/publication/source-model-assembly-20261009).
 
 아래는 이전 연결의 소스와 관측입니다.

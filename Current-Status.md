@@ -31,7 +31,7 @@ Go 1.27.2·SDK v0.2.26으로 빌드됐으며 공개 파일·태그·manifest·�
 [CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-merged-20261009/README.md).
 [작업장 PR48](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/48)은 이 결과를
 Gooo 규칙의 경로 선택과 한 명령 조립·저장 재생에 연결합니다. 로컬 실제 실행과
-회귀 검사를 통과했고 전체 CI는 진행 중입니다.
+회귀 검사와 원본 전체 CI를 통과해 main `a03966f8`에 병합했습니다.
 첫 후보 PR 1422는 네 플랫폼과 준비 조건 7/7을 통과했습니다. 필수 CI에서 테스트 한 줄이
 Go 1.27의 자동 정리 규칙과 달라 실패했고, 수정 소스의 별도 CI를 통과해 병합했습니다.
 이전 PR1422는 원래 실행이 끝난 뒤 닫았습니다.

@@ -73,6 +73,6 @@ CI와 같은 차이를 로컬에서 재현하고 `855c0713`에서 수정했습�
 Gooo 경로 규칙은 정답 없는 입력0/0으로 실행했고 새 추론은0회입니다.
 원본의 긴 그래프는 파일에 남기며 짧은 보고서에는 지문과 원본 위치를 연결합니다.
 [네 경로의 원본과 시간·메모리 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/9f60acf6605dbbfda7aaad83851389fdd30dac6e/publication/source-model-assembly-20261009).
-PR48의 전체 CI는 진행 중입니다.
+PR48의 원본 전체 CI를 확인해 main `a03966f8`에 병합했습니다.
 
 [컴파일러 CI·네 플랫폼·dev 병합의 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-merged-20261009/README.md).
