@@ -1,0 +1,2 @@
+true
+PASS public installed binary, exact source module, Go 1.27.2, scanner v1.7.0, zero findings

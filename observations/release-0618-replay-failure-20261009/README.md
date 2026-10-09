@@ -3,7 +3,8 @@
 2026-10-09 KST. 후보 소스는 `63150826c184dd273bdc75d78fa43e2fbef7849b`,
 Go 1.27.2, decision runtime v0.2.26-experimental입니다.
 [PR 1408](https://github.com/kimjooyoon/meta-ontology-go/pull/1408)에 공개했습니다.
-공개 설치본은 아직 0.6.17입니다.
+아래는 배포 전 후보 관측입니다. 이후 같은 파일 구성의
+[0.6.18 공개·설치 관측](../release-0618-published-20261009/README.md)까지 완료했습니다.
 
 ## 발견한 누락과 수정
 
@@ -36,10 +37,10 @@ dev `13d576efb191cd74a03c2c19c1b48fe488db58e7`에 병합했습니다.
 검사 후보와 병합 결과의 파일 트리는 `2897cfdcc54bfe54a5512e4e128a78d1874e3b91`로 같습니다.
 `canonical-*`에 원본과 대조·병합 기록을 보존합니다.
 
-동일한 dev 트리의 메인 반영 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)와
-병합 소스의 배포 준비 실행 `37875891359`는 진행 중입니다. 메인 후보 `98613863`의
+동일한 dev 트리의 메인 반영 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)는
+진행 중입니다. 병합 소스의 배포 준비 실행 `37875891359`는 7/7로 완료했습니다. 메인 후보 `98613863`의
 유일한 부모는 당시 main `085169eb`입니다. `main-promotion-tuple.json`에 이 관계를 남겼습니다.
-0.6.18 공개 파일은 아직 게시하지 않았습니다.
+이어 게시 실행 `37876379589`가 성공했고 0.6.18 공개 파일을 설치했습니다.
 
 준비 실행 `37874062700`의 원본 eligibility artifact는 `11592115806`, 1,051바이트,
 SHA-256 `45822cca79d3d4f12d999f75a108a095b699848b1ed3ee2404a40818f1a1426e`입니다.

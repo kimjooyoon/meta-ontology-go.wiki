@@ -4,9 +4,10 @@
 
 ## 지금 시작하기: Go 1.27.2
 
-[0.6.17 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.17-dev)은
+[0.6.18 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.18-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 가져온 함수까지 함께 조립하는 `package construct`와 저장 재실행을 사용할 수 있습니다.
+`--inputs`로 정답 없는 실제 입력을 주고, 나온 값을 저장해 다음 입력이나 후속 평가에 재사용합니다.
 빌드와 생성된 프로그램의 네이티브 실행에는 Go 1.27.2가 필요합니다.
 공개 macOS ARM64 파일을 설치해 자체 모델 사용·미사용·저장 재실행을 확인했습니다.
 같은 배포 소스를 직접 빌드할 때는 새 폴더에서 다음처럼 고정합니다.
@@ -14,15 +15,15 @@ Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 ```sh
 git init gooo-compiler
 git -C gooo-compiler remote add origin https://github.com/kimjooyoon/meta-ontology-go.git
-git -C gooo-compiler fetch --depth 1 origin ae71176b0c180b1bf3a1d8244a10f5f947b03455
+git -C gooo-compiler fetch --depth 1 origin 13d576efb191cd74a03c2c19c1b48fe488db58e7
 git -C gooo-compiler switch --detach FETCH_HEAD
 GOTOOLCHAIN=go1.27.2 go -C gooo-compiler build -trimpath -o gooo ./cmd/gooo
 ./gooo-compiler/gooo version --build --json
 ```
 
-출력의 `go_version`과 `native_go_required`는 `go1.27.2`, `version`은 `0.6.17-dev`,
-`vcs_revision`은 위 소스와 같아야 합니다. [0.6.17 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.17-dev/docs/releases/0.6.17-dev.md)의
-패키지 조립·저장 재실행 예제를 이어서 실행할 수 있습니다.
+출력의 `go_version`과 `native_go_required`는 `go1.27.2`, `version`은 `0.6.18-dev`,
+`vcs_revision`은 위 소스와 같아야 합니다. [0.6.18 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.18-dev/docs/releases/0.6.18-dev.md)의
+패키지 조립·실제 입력·저장 재실행 예제를 이어서 실행할 수 있습니다.
 
 ## 이전 공개 실행 파일: 0.6.16
 

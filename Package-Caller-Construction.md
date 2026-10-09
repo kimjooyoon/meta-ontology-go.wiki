@@ -3,7 +3,7 @@
 업데이트: 2026-10-09 KST. [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)의
 필수 CI 여섯 항목과 원본 검증 기록을 확인해 개발 브랜치 `138bd5ab`에 병합했습니다.
 같은 소스를 메인에 반영하는 [PR 1403](https://github.com/kimjooyoon/meta-ontology-go/pull/1403)도 병합했습니다.
-현재 공개 설치본 0.6.17에 이 기능이 포함됩니다. Go 1.27.2를 사용하며,
+현재 공개 설치본 0.6.18에 이 기능이 포함됩니다. Go 1.27.2를 사용하며,
 [공개 실행 파일과 소스 빌드 안내](Getting-Started)에서 시작할 수 있습니다.
 아래 원본 관측은 기존 리비전을 보존합니다.
 
@@ -38,8 +38,8 @@
 
 ## 사용하기
 
-[예제와 명령 전체](https://github.com/kimjooyoon/meta-ontology-go/tree/v0.6.17-dev/examples/package-caller-construction)를
-내려받고 공개 0.6.17 컴파일러를 사용합니다. 예제 폴더에서는 다음처럼 실행합니다.
+[예제와 명령 전체](https://github.com/kimjooyoon/meta-ontology-go/tree/v0.6.18-dev/examples/package-caller-construction)를
+내려받고 공개 0.6.18 컴파일러를 사용합니다. 예제 폴더에서는 다음처럼 실행합니다.
 
 ```sh
 gooo package construct --json --construction-cases construction-cases.json \
@@ -55,14 +55,14 @@ gooo package construct --json --receipt construction.json \
 
 ## 실제 입력으로 쓰기
 
-실제 입력으로 쓰려면, 개발 브랜치와 메인에 병합한 [PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)의
+실제 입력으로 쓰려면, 공개 0.6.18에서
 `package construct --receipt construction.json --inputs inputs.json gooo.workspace.json`을
 사용할 수 있습니다. 정답 파일 없이 결과를 한 줄에 하나씩 출력합니다. `--json`을
 붙이면 `OBSERVED` 기록을 저장하고, 나중에 새 입력이나 정답이 있는 평가에 다시
 사용할 수 있습니다. 원래 조립의 완료·미완료 상태는 따로 남습니다.
-이 옵션은 공개 0.6.17 실행 파일에는 아직 포함되지 않습니다.
-메인 소스는 `085169eb`이며, [0.6.18 후보](https://github.com/kimjooyoon/meta-ontology-go/pull/1408)의
-네 플랫폼 실행 검사가 이 입력·재사용·후속 평가 경로까지 통과했습니다. 일반 CI와 별도 게시를 진행합니다.
+이 입력·재사용·후속 평가 경로는 네 플랫폼 검사를 통과했습니다.
+배포 소스는 `13d576ef`이며, [0.6.18 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.18-dev/docs/releases/0.6.18-dev.md)에
+입력 파일, 일반 출력과 나중에 정답을 붙이는 평가 명령을 모았습니다.
 [실제 입력 네 개와 자체 모델·고정 순서의 대조 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md)을
 공개했습니다. 큰 정수를 그대로 다루고, 추가 추론 없이 저장 기록을 재실행했습니다.
 

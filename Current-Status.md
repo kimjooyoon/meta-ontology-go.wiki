@@ -3,17 +3,33 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 개발 소스: 조립한 패키지에 실제 입력 넣기
+## 공개 0.6.18: 조립한 패키지에 실제 입력 넣기
 
-다음 배포를 준비하는 [0.6.18 후보 PR 1408](https://github.com/kimjooyoon/meta-ontology-go/pull/1408)을
-공개했습니다. 실제 입력 실행·저장 기록 재사용·후속 평가와 일반 출력까지 네 플랫폼 검사에
+[0.6.18 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.18-dev)을
+공개하고 macOS ARM64 파일을 설치했습니다. 소스는 `13d576ef`, Go는 1.27.2입니다.
+`package construct --inputs`로 정답 없는 실제 입력을 실행하고, 저장된 프로그램을
+새 입력이나 나중의 평가에 다시 사용할 수 있습니다. 공개 파일 9개·체크섬·태그·소스와
+설치된 바이트가 일치했고 설치본 취약점 검사는 finding 0개였습니다.
+
+설치본의 세 패키지 예제는 고정 순서 48회·기존 자체 모델 41회로 같은 프로그램을
+골랐습니다. 실제 출력 `15`, `-50`, `-45035996273704970`, `5`와 원래 이력을
+보존했고, 이전 0.6.17 기록·새 입력 기록의 재실행은 새 추론 0회였습니다. 후속 평가는 4/4입니다.
+Gooo 진단 도구도 정답 없는 출력과 평가 완료를 구분해 다음 작업을 반환했습니다.
+모델을 쓴 전체 명령은 한 번의 관측에서 8.22초, 최대 RSS 약 84.2 MiB였습니다.
+[공개 파일·설치·실행·진단 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-published-20261009/README.md)에
+비교 범위와 원본 기록을 모았습니다.
+
+### 배포까지 확인한 내용
+
+[0.6.18 후보 PR 1408](https://github.com/kimjooyoon/meta-ontology-go/pull/1408)에서
+실제 입력 실행·저장 기록 재사용·후속 평가와 일반 출력까지 네 플랫폼 검사에
 추가했습니다. 초기 후보 `4d16df53`은 준비 검사 7/7을 통과했으나 별도의 Windows 실행이 실패했습니다.
 실패한 현재 시도와 원본 오류 출력이 빠지던 부분을 수정해 후보 `63150826`을 공개했습니다.
 이 후보는 로컬 native race 검사와 자체 모델 대조, 네 플랫폼 준비 검사 7/7과 별도
 transformation-effect의 세 플랫폼 실행을 통과했습니다. 필수 CI 여섯 검사와 원본 검증
 기록을 대조한 뒤 dev `13d576ef`에 병합했고, 검사한 후보와 병합된 파일 트리는 같습니다.
-같은 구성을 메인에 옮기는 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)와
-병합 소스의 네 플랫폼 배포 준비 검사가 진행 중입니다. 0.6.18 공개 파일은 아직 게시하지 않았습니다.
+병합 소스의 네 플랫폼 검사와 준비 조건 7/7, 별도 게시 작업도 완료했습니다.
+같은 구성을 메인에 옮기는 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)는 CI가 진행 중입니다.
 처음 Windows 실패의 원인은 기존 자료로 확정하지 못했습니다.
 [수정과 실제 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-replay-failure-20261009/README.md).
 [원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).
@@ -26,7 +42,7 @@ transformation-effect의 세 플랫폼 실행을 통과했습니다. 필수 CI �
 검사 소스와 병합 결과의 파일 트리는 같습니다.
 작업장의 [Gooo 진단 연결 PR 44](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/44)도
 CI와 원본 관측을 확인한 뒤 메인 `a0152116`에 병합했습니다. 정답 없는 출력·조립 미완료·계산 오류를 구분합니다.
-새 입력 생성 옵션은 공개 0.6.17 실행 파일에는 아직 포함되지 않습니다.
+새 입력 옵션은 공개 0.6.18부터 사용할 수 있습니다.
 [입력·출력·검산·병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md).
 
 ## 공개 0.6.17: Go 1.27.2와 패키지 조립

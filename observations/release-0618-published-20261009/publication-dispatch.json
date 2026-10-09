@@ -1,0 +1,7 @@
+{
+  "workflow": "gooo-release-publish.yml",
+  "ref": "dev",
+  "validated_sha": "13d576efb191cd74a03c2c19c1b48fe488db58e7",
+  "readiness_run_id": 37875891359,
+  "tag": "v0.6.18-dev"
+}

@@ -1,0 +1,5 @@
+true
+true
+true
+true
+PASS original artifact digest, push-to-dev source, four native platforms, aggregate and seven eligibility cells

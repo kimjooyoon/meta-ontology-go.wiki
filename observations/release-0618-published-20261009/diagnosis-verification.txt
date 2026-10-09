@@ -1,0 +1,3 @@
+true
+true
+PASS original unscored/scored receipts preserved byte-for-byte and classified by Gooo rules with zero new inference

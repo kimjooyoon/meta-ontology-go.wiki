@@ -14,6 +14,21 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 
 ## 지금 어디까지 왔나
 
+[0.6.18 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.18-dev)을
+공개했습니다. 조립한 패키지 프로그램에 실제 입력을 넣고, 나온 값을 저장해 다시
+사용할 수 있습니다. 처음에는 계산기 조립용 예제로 동작을 고른 뒤, 완성한 계산기에
+새 숫자를 넣는 흐름입니다. 새 입력의 정답을 모르면 출력만 남기고, 나중에 정답이
+생겼을 때 같은 프로그램을 평가할 수 있습니다.
+
+`package construct --inputs`는 실제 값을 한 줄에 하나씩 출력하며, `--json`은
+원래 조립 이력까지 보관합니다. 모델을 연결하면 후보 순서를 제안하고, 생략하면
+소스 순서로 진행합니다. 저장 재실행에는 새 모델 호출이 없습니다.
+Go 1.27.2로 빌드했으며 네 플랫폼 실행·재실행을 확인했습니다.
+[사용 명령](Package-Caller-Construction#실제-입력으로-쓰기)과
+[현재 배포 상태](Current-Status)에서 시작할 수 있습니다.
+
+### 앞선 0.6.17에서 확인한 흐름
+
 [0.6.17 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.17-dev)은
 [가져온 함수까지 함께 조립](Package-Caller-Construction)하는
 `package construct`를 추가했습니다. 실제 호출에서 드러난 실패로 패키지의 후보 조합을
