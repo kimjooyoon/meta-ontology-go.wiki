@@ -1,0 +1,72 @@
+{
+  "schema": "gooo/process-next-context/v1",
+  "input_sha256": "6a68fd6aade54d98375199ee9d0890eedbd74aa5638eff8d579dc908b84abfc9",
+  "selected_program_sha256": "sha256:22dbcd50969b56b9a5e7960294788cdcc49df2052c5885033f6ec5e2bd19ebae",
+  "observation": {
+    "recipe": "process-next",
+    "mode": "model",
+    "compiler_source": "9d8bdd97979d19342d28c6cd99e9bd3786808213",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 6,
+    "selection_fields_total": 6,
+    "generation_model_calls": 1,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "3336f3680f7e8704909f976234e467b65e3ce05363c9a38f2572409411c860f6"
+  },
+  "processes": [
+    {
+      "original_json_pointer": "/construction/attempts/0/runtime/runs/0",
+      "reported_runtime_stage": "EXECUTE_1",
+      "policy_input": {
+        "started": true,
+        "completed": false,
+        "canceled": false,
+        "timed_out": true,
+        "truncated": false,
+        "has_exit": true,
+        "exit_code": 1,
+        "has_timing": true,
+        "context_at_start_return": "DEADLINE_EXCEEDED",
+        "has_wait_limit": false
+      },
+      "advice": {
+        "code": "deadline-during-start",
+        "message": "시작 호출이 돌아왔을 때 이미 제한이 만료됐습니다. 시작 지연과 당시 전체 제한을 확인하세요.",
+        "action": "inspect-start-and-parent-budget"
+      },
+      "observation_json_pointer": "/native_processes/0"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "observation.json",
+      "sha256": "sha256:6d202fe3b8b7cdc1b624a5d1a0720761a3b3cffdb758014590af23f5796ccd3e",
+      "bytes": 1908
+    },
+    {
+      "path": "process-next.gooo",
+      "sha256": "sha256:6dcf971771789b2d5666677ae43d8b0bf185eeeaacfe3108cd75adc1910ef841",
+      "bytes": 5044
+    },
+    {
+      "path": "execution.json",
+      "sha256": "sha256:106dc841e9c349e3d12510fe519e78d42ba326d1aa4a47f6d93aba7a874fdf6c",
+      "bytes": 91562
+    },
+    {
+      "path": "replay.json",
+      "sha256": "sha256:61b6652caed92e7bdbb0ab70caa3bf8e9383ddc1ee165a0b54597ad304dafce1",
+      "bytes": 91991
+    },
+    {
+      "path": "diagnostic.json",
+      "sha256": "sha256:fc77cd3ee8dd53d98d7b48a26ea515835cc6b71aa49af7f611680cb18f0d7fd5",
+      "bytes": 2407
+    }
+  ],
+  "scope": "Reported process state and Gooo-produced next actions; full evidence is in the referenced files. Advice is unscored on actual inputs. Authored selection checks are separate. References bind the saved bytes, not the truth of reported identities. No action is executed."
+}

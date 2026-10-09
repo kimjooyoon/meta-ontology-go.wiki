@@ -37,5 +37,19 @@ Fresh PR runs were started for this source:
 - four-platform release readiness: 37887540991;
 - secondary transformation ledger: 37887541207.
 
-Their outcomes are pending at publication. Earlier source checks are retained
-as history, and do not authorize merging the new source.
+At the first publication these outcomes were pending. All three runs have now
+completed successfully on source `8f4c9638`, attempt 1. `completion/` retains the
+original canonical proof ZIP, readiness ZIP, metadata and merge verification.
+The canonical artifact is 11597561932 (11,161 bytes), SHA-256
+`a05a14f2d7151520b66ac0d0d84a1ca8eb5a7cc337d0aaac592445101aa28087`.
+The readiness artifact is 11596708880 (1,049 bytes), SHA-256
+`1bf99c7df6985926929959397b7a6411ea479c2b243151dcf9f3ef9d714a9f8d`;
+all seven conditions are closed, unknown/refuted 0 and external writes 0.
+
+After verifying the exact head, base, frozen PR body, six canonical checks, proof,
+all live statuses and branch refs, normal expected-head squash merge produced
+dev `e8ccf425c93ed1499dd27a1e20e8ec574b36069b`. Its sole parent is `150dedc0`
+and its tree equals the tested candidate. The existing observations above retain
+their original source and timings. `completion/release-integration.json` records
+the subsequent normal merge into the 0.6.19 preparation with unchanged preflight
+tree; this is not a public-release claim.

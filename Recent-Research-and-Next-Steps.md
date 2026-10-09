@@ -1,5 +1,33 @@
 # 최근 연구와 다음 작은 언어 기능
 
+## 2026-10-09: 상태·선택·재생을 도구 사이에 연결하기
+
+오늘 Hacker News·GeekNews·GitHub Trending을 보고 원문까지 확인했습니다.
+[Jevman](https://github.com/opper-ai/jevman-benchmark)의 제한된 방향 선택과 게임 재생,
+[claude-mem](https://docs.claude-mem.ai/progressive-disclosure)의 작은 색인에서 원본 관측으로
+이어지는 구조가 현재 Gooo 작업에 잘 맞았습니다. GeekNews에서 찾은
+[Self-Harness](https://arxiv.org/abs/2606.09498v3)는 6월 제출·8월 수정 논문이며,
+실패 흔적을 작은 운영 정책 변경과 회귀 검사로 연결하는 참고 자료로 읽었습니다.
+
+이번에 적용한 것은 실패 진단의 `next-context.json`입니다. Gooo 규칙이 만든 다음
+작업과 타입이 있는 상태를 먼저 읽고, 필요하면 파일 경로·크기·지문·JSON 위치를 따라
+전체 근거를 볼 수 있습니다. 실제 Windows 실패 기록을 고정 순서와 기존 자체 모델로
+읽어 같은 진단을 얻었고, 저장 재생은 새 추론 0회였습니다. 11개 합성 상태 조합의
+진단과 context 연결 회귀 검사를 통과했습니다. 두 작성 사례의 선택 필드 검사 6/6과
+정답 없는 실제 입력 0/0을 각각 기록했습니다. 실패 예제에서 만든 사례이므로 별도
+일반화 성과로 계산하지 않습니다.
+
+[공개 작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은
+CI 진행 중입니다. 연결 코드는 Go이며, 새 모델 다운로드나 추가 학습 없이 기존 모델을
+사용했습니다. 진단 이후 작업을 자동으로 실행하는 연결은 다음 실험 범위입니다.
+[원문 출처·구현 범위·후속 아이디어](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/829a3411c9a3f107699c435011fa3ef9548e8302/docs/research-2026-10-09.md),
+[실제 실행과 근거 파일](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/process-next-context-20261009/README.md).
+
+패키지 인터페이스 기능은 필수 CI와 네 플랫폼 검사를 거쳐 개발 브랜치에 병합했습니다.
+[0.6.19 준비 PR 1413](https://github.com/kimjooyoon/meta-ontology-go/pull/1413)에서
+각 배포 플랫폼이 실제 인터페이스 명령을 반복 실행해 확인하도록 추가했습니다.
+현재 설치·공개판은 0.6.18이며, 새 배포의 검사는 진행 중입니다.
+
 ## 2026-10-08 후속 구현: 보조 함수를 바꾼 뒤 조립 이어가기
 
 [저장한 함수 조립을 이어가는 경로](Continuing-Constructed-Helpers)를 구현하고

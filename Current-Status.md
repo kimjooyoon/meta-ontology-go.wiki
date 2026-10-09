@@ -3,10 +3,10 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 개발 후보: 패키지 인터페이스에 필드 구조 담기
+## 개발 브랜치 병합: 패키지 인터페이스에 필드 구조 담기
 
 [PR 1410](https://github.com/kimjooyoon/meta-ontology-go/pull/1410)에
-`package interface` 명령을 추가했습니다. 현재 후보 `8f4c9638`은 여러 파일과 가져온
+`package interface` 명령을 추가했습니다. 검사한 소스 `8f4c9638`은 여러 파일과 가져온
 패키지의 타입·필드 ID, 필드 타입·필수 여부와 함수 입력 순서를 출력합니다.
 같은 ID 아래에서 필드가 달라져도 차이를 읽을 수 있어 문서·API 변경 도구에 사용할 수 있습니다.
 로컬 패키지/CLI/race 검사와 전체 빌드, 기존 공개판과의 해석 결과 대조를 통과했습니다.
@@ -18,10 +18,22 @@ Gooo 분류가 이전 결과와 같았습니다. 모델 조립 1회·저장 재�
 작성한 정책 검사 51/51과 정답을 붙이지 않은 실제 입력 0/0을 각각 보존했습니다.
 새 [필수 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887541022),
 [네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887540991),
-[별도 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887541207)는 진행 중입니다.
+[별도 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887541207)가 모두 통과했습니다.
+원본 CI 검증 기록과 준비 조건 7/7을 대조하고, 정상 병합으로 개발 브랜치 `e8ccf425`에
+반영했습니다. 병합 결과의 파일 트리는 검사한 후보와 같습니다.
 [통합 소스와 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-interface-integration-20261009/README.md).
 설치본은 공개 0.6.18입니다.
 [사용법과 관측 범위](Package-Interfaces).
+
+[0.6.19 준비 PR 1413](https://github.com/kimjooyoon/meta-ontology-go/pull/1413)을 공개했습니다.
+후보 `9d8bdd97`은 버전·배포 설정·설명서를 갱신하고, 네 플랫폼의 기존 검사에
+인터페이스 JSON 반복 실행과 사람이 읽는 출력을 추가합니다. 최종 로컬 후보의 실제
+명령 검사와 자체 모델 API 변경 분류·저장 재생을 통과했습니다. PR의 원격 검사는 진행 중입니다.
+
+[작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은 실패한
+네이티브 실행을 Gooo 규칙으로 진단하고, 다음 도구가 읽을 `next-context.json`을 만듭니다.
+실제 Windows 실패에서 고정 순서·자체 모델의 진단이 같았고, 원본 입력도 그대로 남았습니다.
+외부 사례에서 가져온 원리와 적용 범위는 [최근 연구](Recent-Research-and-Next-Steps)에 있습니다.
 
 이 구조를 받아 API 변경을 분류하는 [작업장 PR 46](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/46)도
 공개했습니다. Gooo 조건문이 입력 필수화·출력 선택화 등을 구분하고 다음 작업을 반환합니다.

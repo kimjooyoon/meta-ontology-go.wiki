@@ -65,8 +65,10 @@ go run ./cmd/workbench api-diff --compiler ./.gooo \
 추가한 최종 후보 `e14e5e67`도 PR·push 검사와 원본 아티팩트 검증을 마쳤고,
 PR 46을 main `fd53420e`에 병합했습니다. 검사 후보와 병합 결과의 파일 트리는 같습니다.
 [병합 후 main CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37882197317)도 완료됐습니다.
-컴파일러 후보는 필수 여섯 검사를 통과했지만 별도 Windows 배포 검사에서 시간 초과가
-남아 있어 PR 1410은 병합하지 않았습니다. 현재 공개 0.6.18에는 새 인터페이스 명령이
-포함되어 있지 않습니다.
+초기 컴파일러 후보의 별도 Windows 검사에서 시간 초과를 발견했습니다. 시작·대기
+예산 수정을 통합한 `8f4c9638`은 필수 CI와 네 플랫폼·별도 ledger 검사를 모두 통과했고,
+PR 1410을 dev `e8ccf425`에 병합했습니다. 기존 API 변경 분류도 그대로 확인했습니다.
+새 사용 환경은 `e8ccf425c93ed1499dd27a1e20e8ec574b36069b` 소스로 준비할 수 있습니다.
+현재 공개 0.6.18에는 인터페이스 명령이 아직 없으며 0.6.19 배포를 준비 중입니다.
 
 [실행·검사·Windows 실패 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/api-changes-20261009/README.md).

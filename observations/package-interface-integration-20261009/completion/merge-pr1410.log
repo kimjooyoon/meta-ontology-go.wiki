@@ -1,0 +1,49 @@
+true
+true
+true
+Switched to branch 'agent/package-interface-shapes'
+Your branch is up to date with 'origin/agent/package-interface-shapes'.
+{
+  "id": 11597561932,
+  "size_in_bytes": 11161,
+  "digest": "sha256:a05a14f2d7151520b66ac0d0d84a1ca8eb5a7cc337d0aaac592445101aa28087"
+}
+true
+true
+true
+true
+From https://github.com/kimjooyoon/meta-ontology-go
+ * branch              dev        -> FETCH_HEAD
+   150dedc0..e8ccf425  dev        -> origin/dev
+Switched to branch 'dev'
+Your branch is behind 'origin/dev' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+Updating 150dedc0..e8ccf425
+Fast-forward
+ README.md                                       |   5 +
+ cmd/gooo/package_interface.go                   |  90 +++++++++++++
+ cmd/gooo/package_interface_test.go              |  78 +++++++++++
+ cmd/gooo/package_resolve.go                     |   5 +-
+ cmd/gooo/usage_topics_3.go                      |   6 +
+ docs/language/package-interface.md              |  54 ++++++++
+ internal/packageruntime/build.go                |  25 +++-
+ internal/packageruntime/compile.go              |  10 +-
+ internal/packageruntime/interface.go            |  55 ++++++++
+ internal/packageruntime/interface_projection.go |  72 ++++++++++
+ internal/packageruntime/interface_test.go       | 166 ++++++++++++++++++++++++
+ 11 files changed, 556 insertions(+), 10 deletions(-)
+ create mode 100644 cmd/gooo/package_interface.go
+ create mode 100644 cmd/gooo/package_interface_test.go
+ create mode 100644 docs/language/package-interface.md
+ create mode 100644 internal/packageruntime/interface.go
+ create mode 100644 internal/packageruntime/interface_projection.go
+ create mode 100644 internal/packageruntime/interface_test.go
+Switched to branch 'agent/release-0619-interface'
+Auto-merging README.md
+Merge made by the 'ort' strategy.
+{"sha":"e8ccf425c93ed1499dd27a1e20e8ec574b36069b","merged":true,"message":"Pull Request successfully merged"}{
+  "preflight_head": "9ad6af77e2dc861c072519fce9d3da6c162ef341",
+  "integrated_head": "9d8bdd97979d19342d28c6cd99e9bd3786808213",
+  "unchanged_tree": "9bd975abb0777d42a53fe8e91cbc742c73436b34",
+  "merged_dev": "e8ccf425c93ed1499dd27a1e20e8ec574b36069b"
+}
