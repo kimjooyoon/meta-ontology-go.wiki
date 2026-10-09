@@ -4,7 +4,7 @@
 
 ## 공개 실행 파일 준비
 
-[0.6.22 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev)은
+[0.6.23 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 실제 생성 코드의 실행에는 Go 1.27.2가 필요합니다. 공개판을 설치한 뒤 확인합니다.
 
@@ -13,21 +13,21 @@ gooo version --build --json
 gooo help models
 ```
 
-버전은 `0.6.22-dev`, Go는 `go1.27.2`, 소스 리비전은
-`d3b44fc63a340d825108c97f61eeb18900219b28`입니다.
-[게시·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md)에는
+버전은 `0.6.23-dev`, Go는 `go1.27.2`, 소스 리비전은
+`2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
+[게시·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0623-published-20261010/README.md)에는
 공개 파일의 지문, 설치한 바이트와 실제 조립·호출·저장 재생이 있습니다.
 
 ## 소스와 모델을 확인하고 조립하기
 
-입력 키를 먼저 확인하려면 개발판의 `body-plan`을 사용합니다.
+입력 키를 먼저 확인하려면 공개 파일의 `body-plan`을 사용합니다.
 편집할 입력 양식과 활동 연결을 [계획 조회 안내](Composition-Plan-Inspection)에서
-확인할 수 있습니다. 최신 개발 소스는 a15b4134이며 공개 0.6.22와 구분합니다.
+확인할 수 있습니다. 여러 본문을 조립하는 작업장도 같은 공개 컴파일러를 사용합니다.
 
-기대값 없이 입력부터 실행해 보고 싶으면 개발 소스로 빌드한
-`gooo-dev body-compose --inputs ...`를 사용합니다. 실제 값을 본 뒤 같은 생성물에
+기대값 없이 입력부터 실행해 보고 싶으면
+`gooo body-compose --inputs ...`를 사용합니다. 실제 값을 본 뒤 같은 생성물에
 기대값을 넣는 [입력 전용 조립 안내](Input-Only-Composition)에 순서를 적었습니다.
-공개 0.6.22 실행 파일과 아래 한 활동 assemble 예제는 --cases를 사용합니다.
+아래 한 활동 assemble 예제는 --cases를 사용합니다.
 
 작업장 루트에서 `go run ./cmd/workbench --help`로 필요한 명령을 고릅니다.
 `go run ./cmd/workbench help assemble`은 조립 옵션을 보여주고 정상 종료합니다.

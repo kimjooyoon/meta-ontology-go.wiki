@@ -4,10 +4,10 @@ Gooo에서 코드를 조립하기 전에, 호출자가 넣어야 할 값부터 �
 여러 입력이 있거나 보조 함수를 부르는 코드도 컴파일러가 연결과 조립 순서를 알려줍니다.
 도구가 그 구조를 읽어 다음 작업을 이어갈 수 있습니다.
 
-이번 [0.6.23 후보 PR1429](https://github.com/kimjooyoon/meta-ontology-go/pull/1429)는
-이미 구현된 조회·입력 전용 실행을 공개 컴파일러에 배포하기 위한 작업입니다.
-현재 공개 버전은 [0.6.22](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev)이며,
-새 버전의 배포 결과는 해당 PR과 릴리스 페이지에서 구분해 확인할 수 있습니다.
+[PR1429](https://github.com/kimjooyoon/meta-ontology-go/pull/1429)를 정상 병합한 뒤
+[0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)을 공개했습니다.
+계획 조회·입력 실행·저장 재생을 같은 공개 파일로 이어갈 수 있습니다.
+소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
 
 ## 사용 흐름
 
@@ -22,6 +22,13 @@ Gooo에서 코드를 조립하기 전에, 호출자가 넣어야 할 값부터 �
 본문을 고를 때 사용한 소스 사례와 나중에 호출자가 확인한 사례는 각각 기록합니다.
 
 ## 확인한 범위
+
+공개 파일을 설치한 뒤 macOS arm64에서 같은 네 입력 흐름을 다시 실행했습니다.
+실제 설치 파일의 소스·체크섬이 공개 태그와 같고, 원본 보고서 20개가 검사를 통과했습니다.
+입력만 넣은 점수는 0/0·UNKNOWN이며 저장 재생의 새 추론은 0회입니다.
+[공개 설치본의 원본](https://github.com/kimjooyoon/meta-ontology-go/wiki/observations/release-0623-published-20261010/README.md).
+
+### 앞선 후보 검증
 
 깨끗한 후보 소스 `90bab730af14bef64e8378627450d3dd131967b3`의 macOS arm64
 실행 파일로 전체 네이티브 릴리스 검사가 `PASS/EXACT`를 반환했습니다.

@@ -7,7 +7,7 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.22-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev), Go 1.27.2 | [시작하기](Getting-Started) |
+| 공개 컴파일러 | [0.6.23-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev), Go 1.27.2 | [시작하기](Getting-Started) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -15,22 +15,30 @@
 | 한 명령 조립과 후속 제안 | workbench main 0d7d30a9에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
-| 입력만 넣는 native 조립 | 개발 기능 a15b4134·gooo-dev 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
+| 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 
-공개 0.6.22에 사용한 소스 리비전은 d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
-게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
-[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md).
-기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
+공개 0.6.23의 소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
+원본 push 준비 검사 37968304797과 배포 37969978435가 성공했습니다.
+게시 원본 9/9, 준비 조건 7/7과 실제 설치 파일의 소스·체크섬을 확인했습니다.
+설치한 macOS arm64 파일로 네 입력 흐름의 원본 보고서 20개를 다시 확인했습니다.
+[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0623-published-20261010/README.md).
+기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [컴파일러 PR1429](https://github.com/kimjooyoon/meta-ontology-go/pull/1429):
+  입력 계획·템플릿·입력 전용 실행·반복·저장 재생을 네 플랫폼 릴리스 검사에 연결했습니다.
+  원본 여섯 검사와 v5 증거를 확인해 dev 2b17c487에 정상 병합했고 0.6.23 공개·설치를 완료했습니다.
+  입력만 있을 때 0/0·UNKNOWN, 나중에 제공한 기대값은 각 프로그램에서 4·4·49·2개입니다.
+  main 승격은 [PR1430](https://github.com/kimjooyoon/meta-ontology-go/pull/1430)의 별도 원본 검사를 진행합니다.
 
 - [컴파일러 문서 PR1428](https://github.com/kimjooyoon/meta-ontology-go/pull/1428):
   한 본문만 지원한다던 오래된 작업장 설명을 현재 전체 그래프 사용법으로 맞췄습니다.
   원본 CI 37958745152의 12개 작업, 같은 커밋의 여섯 필수 검사와 v5 증거를 확인해
   dev e25959dc에 정상 병합했습니다. 코드·모델·실행 파일은 그대로입니다.
-  현재 설치한 네이티브 실행 소스는 a15이며 저장한 그래프의 출처 연결을 유지합니다.
+  당시 설치한 네이티브 실행 소스는 a15이며 저장한 그래프의 출처 연결을 유지합니다.
   [수정한 가이드](https://github.com/kimjooyoon/meta-ontology-go/blob/e25959dc54e913740fdbdf4656452341d2246fac/docs/composition-plan-inspection.md) ·
   [원본 CI·증거·병합](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-consumer-docs-merged-20261010/README.md).
 
@@ -40,7 +48,7 @@
   두 본문 예제의 고정·모델 실행은 반례 뒤 호출 3/3, 마지막 별도 호출 2/2였습니다.
   반복 시도 127·111, 예산 16의 실패, 입력만 넣은 0/0은 따로 남깁니다.
   설치본의 최초 모델 2회·고정 후속 0회, 보조 함수의 별도 호출 4/4를 확인했습니다.
-  typed_paths의 전체 프로그램 재조립과 공개 컴파일러 새 릴리스는 남은 범위입니다.
+  typed_paths의 전체 프로그램 재조립은 남은 범위입니다. 공개 컴파일러 연결은 위 0.6.23으로 이어졌습니다.
   [사용법](Full-Graph-Assembly-Feedback) ·
   [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-full-graph-merged-20261010/README.md).
 

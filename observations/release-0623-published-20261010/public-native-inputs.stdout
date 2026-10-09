@@ -1,0 +1,4 @@
+=== RUN   TestPlanInputsReleaseProfileOnPackagedCompiler
+--- PASS: TestPlanInputsReleaseProfileOnPackagedCompiler (5.93s)
+PASS
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease	6.396s

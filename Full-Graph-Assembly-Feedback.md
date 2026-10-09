@@ -7,7 +7,7 @@
 [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-full-graph-merged-20261010/README.md).
 컴파일러 가이드의 오래된 한 본문 설명도 [PR1428](https://github.com/kimjooyoon/meta-ontology-go/pull/1428)로
 갱신했습니다. 원본 전체 CI와 v5 증거를 확인해 dev e25959dc에 병합했습니다.
-실행 코드는 바뀌지 않았으며 이 페이지의 네이티브 실행 소스는 a15입니다.
+실행 코드는 바뀌지 않았으며 앞서 보관한 관측의 네이티브 실행 소스는 a15입니다.
 
 Gooo 소스에는 만들 수 있는 부품과 검사할 작은 예시가 들어 있습니다.
 각 부품의 예시를 만족해도, 연결한 프로그램의 결과가 원하는 값과 다를 수 있습니다.
@@ -18,15 +18,15 @@ Gooo 소스에는 만들 수 있는 부품과 검사할 작은 예시가 들어 
 ## 두 명령으로 시작하기
 
 [작업장](https://github.com/kimjooyoon/gooo-ecosystem-workbench)의 루트에서 실행합니다.
-컴파일러는 개발 소스 `a15b413412ad7b465a0567fb1db4de5706a8c2a8`로 빌드한
-`./.gooo`를 준비합니다. [준비 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/usage.ko.md).
-공개 0.6.22 실행 파일에는 필요한 `body-plan`이 아직 없습니다.
+컴파일러는 [공개 0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)의
+`gooo`를 준비합니다. [준비 안내](Getting-Started).
+아래 실행과 앞서 보관한 a15 관측의 생산자는 구분합니다.
 
 ```sh
-go run ./cmd/workbench assemble --graph --compiler ./.gooo \
+go run ./cmd/workbench assemble --graph \
   --source examples/full-graph-assembly/chain.gooo --entry Main \
   --cases examples/full-graph-assembly/chain-cases.json --out out/chain
-go run ./cmd/workbench construct --compiler ./.gooo --assembly out/chain \
+go run ./cmd/workbench construct --assembly out/chain \
   --holdout-cases examples/full-graph-assembly/chain-holdout.json \
   --max-program-budget 64 --max-rounds 8 --out out/chain-next
 ```

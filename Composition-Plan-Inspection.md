@@ -10,16 +10,16 @@
 `a15b413412ad7b465a0567fb1db4de5706a8c2a8`에 병합됐습니다. 2026-10-10 KST에
 같은 소스로 개발판을 설치하고 자체 모델 조립과 재생을 다시 확인했습니다.
 [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/composition-plan-merged-20261010/README.md).
-공개 v0.6.22-dev 실행 파일에는 이 명령이 아직 포함되지 않았습니다.
+이후 [공개 0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)에 포함했습니다.
+위 관측의 a15 생산자는 유지하고, 현재 실행은 공개 `gooo`로 진행합니다.
 
 ## 먼저 읽고 실행하기
 
-컴파일러 개발 소스로 빌드한 실행 파일을 사용합니다. 저장소 루트에서:
+공개 실행 파일을 설치한 뒤 컴파일러 저장소 루트에서:
 
 ```sh
-go build -trimpath -o .gooo ./cmd/gooo
-./.gooo body-plan --source examples/body-codegen/native-input-joins.gooo.fixture --entry Label
-./.gooo body-plan --source examples/body-codegen/native-input-joins.gooo.fixture \
+gooo body-plan --source examples/body-codegen/native-input-joins.gooo.fixture --entry Label
+gooo body-plan --source examples/body-codegen/native-input-joins.gooo.fixture \
   --entry Label --inputs-template > inputs.json
 ```
 

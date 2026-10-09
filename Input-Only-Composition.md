@@ -15,11 +15,11 @@ Gooo 프로그램과 입력이 있으면 먼저 실제 값을 볼 수 있습니�
 
 ## 실행해 보기
 
-컴파일러 소스의 이번 개발 리비전에서 빌드한 `gooo-dev`로 실행합니다.
-공개 v0.6.22-dev 실행 파일은 `body-compose --cases`를 사용합니다.
+현재 [공개 0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)의
+`gooo`로 실행합니다. 앞선 개발 관측은 원래 리비전으로 보관합니다.
 
 ```sh
-gooo-dev body-compose --source examples/scalar-identity/source.gooo.fixture \
+gooo body-compose --source examples/scalar-identity/source.gooo.fixture \
   --entry Describe --inputs examples/composition-inputs/record.json \
   --model examples/scalar-identity/model/model.json --out out/observed-record
 ```
@@ -29,7 +29,7 @@ gooo-dev body-compose --source examples/scalar-identity/source.gooo.fixture \
 조립합니다. 소스 안의 조립용 사례는 계속 확인합니다.
 
 ```sh
-gooo-dev body-compose --source out/observed-record/original.gooo \
+gooo body-compose --source out/observed-record/original.gooo \
   --cases examples/scalar-identity/cases.json \
   --composition out/observed-record/composition.json
 ```
@@ -63,7 +63,7 @@ joins.json 예제는 독립 입력, 합류, 분기, 일부만 연결한 여러 �
 현재 작업장의 `assemble` 명령은 `--cases`를 사용합니다. 여러 조립 본문과 추가 루트 입력을
 작업장 반례 루프로 옮기는 연결은 다음 범위입니다.
 
-입력 키나 연결을 먼저 확인하려면 개발판 [body-plan](Composition-Plan-Inspection)을
+입력 키나 연결을 먼저 확인하려면 [body-plan](Composition-Plan-Inspection)을
 사용합니다. native 생성과 같은 구조 계획에서 편집할 입력 양식까지 만들 수 있습니다.
 
 ## 참고한 사용 원리
