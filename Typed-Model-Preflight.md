@@ -118,7 +118,7 @@ GOWORK=off GOTOOLCHAIN=go1.27.2 go build -o /tmp/gooo-preflight-demo ./cmd/gooo
 
 이어 설치본426에서도 같은 경로를 새로 실행한 기록을 위 원본 묶음에 보관했습니다.
 병합 뒤 [원본 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37997779793)도
-네 플랫폼에서 통과했습니다. [원본 push CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37997779830)는 별도 실행으로 진행 중입니다.
+네 플랫폼에서 통과했습니다. [원본 push CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37997779830)도 원본 attempt1/suite102958674785에서 여섯 검사와 증거를 통과하며 완료했습니다. 원본 실행을 취소하거나 재실행하지 않았습니다.
 
 ## 이번에 가져온 아이디어
 

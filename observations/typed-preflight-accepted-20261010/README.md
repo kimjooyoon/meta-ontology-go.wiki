@@ -50,10 +50,13 @@ removed. The actual original records were unchanged.
 Accepted push readiness37997779793/attempt1/suite102958674669/source426
 completed SUCCESS normally across four platforms; its original watcher closed
 exit0 and terminal metadata/jobs/watch are retained. Accepted push CI37997779830
-is a separate original attempt1 run/source426 still active at publication.
-No later source push or new public release was performed. This bundle contains
-the completed candidate CI, installed observation and accepted readiness;
-the pending accepted push CI result remains unclaimed.
+also completed SUCCESS normally: attempt1/suite102958674785/source426.
+All six canonical checks and CI proof bundle passed in that exact suite; its
+original watcher closed exit0. Terminal API/jobs/check suite/watch were appended
+after the earlier publication. No original run was canceled or rerun.
+This bundle contains the completed candidate and accepted CI, installed
+observation and accepted readiness. Public v0.6.23/source2b remains unchanged;
+the next release identity is separate source work.
 
 Every gzip -n payload was decompressed and byte-compared with its original.
 The ZIP and Go verifier bytes were copied unchanged. FILES.sha256 binds the
