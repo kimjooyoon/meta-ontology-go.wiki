@@ -36,4 +36,6 @@ Gooo는 로컬 사례1/1, 호출자 사례1/1, 별도 입력3/3을 통과한 프
 
 [실행 명령과 가중치](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/397a42b6896795091433587b6311c03998649f50/models/per-choice-20261010) · [학습·추론·실행 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/397a42b6896795091433587b6311c03998649f50/publication/per-choice-decision-20261010)
 
+이후 병합된 컴파일러366의0.6.24 개발판을 설치했습니다. 같은 QAT 모델의 새 사전 확인도 단일 입력에 READY_FOR_RANKING이고 원래426 입력 지문과 일치했습니다. 위 실행3/3 기록은 최초426 생성물의 원본으로 유지합니다.
+
 다음 연구는 보지 않은 소스 구조, 여러 선택이 서로 영향을 주는 상황, 보류 기준을 다룹니다. 모델 크기를 늘리는 결정은 그 실험 결과를 보고 합니다. Hugging Face 로그인은 현재 없어 새 모델을 업로드했다고 표시하지 않았습니다.

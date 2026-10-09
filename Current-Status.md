@@ -36,7 +36,7 @@
   별도 `gooo-typed-dev`의 깨끗한 설치 소스로 사전 확인·자체 모델 조립·저장 재생을 새로 실행했습니다.
   처음 함수별 사례2/2·전체 호출0/1에서 프로그램11시도 뒤 마지막 별도 입력3/3·재생3/3을 얻었습니다.
   레코드1예측·분기0예측·새 재생 예측0이며 학습 노출은 UNKNOWN입니다.
-  공개0.6.23/source2b 파일은 유지합니다. 병합 뒤 원본 준비37997779793과 push CI37997779830은 완료·통과했습니다. [다음 공개판0.6.24 후보](Typed-Construction-Release-0.6.24)의 원본 네 플랫폼 실행과 배포 계약 검사는 통과했고, PR1434 전체 CI는 진행 중입니다.
+  공개0.6.23/source2b 파일은 유지합니다. [0.6.24 개발판](Typed-Construction-Release-0.6.24)은 PR1434의 원본 CI·네 플랫폼 실행·배포 계약 검사를 통과해 dev366ee6ef에 병합·로컬 설치했습니다. 병합 뒤 준비38003560817도 통과했고 push CI38003560790은 진행 중입니다.
   [검사·병합·설치·실제 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/typed-preflight-accepted-20261010/README.md).
 
 - [실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431):

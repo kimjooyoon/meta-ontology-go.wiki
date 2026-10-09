@@ -51,5 +51,31 @@ matched before extraction. Its source d69 has EVIDENCE_CLOSED,7 closed/0 unknown
 retained. No large platform/evidence ZIP was downloaded. Full CI is a separate
 original run still active when this result was appended.
 
+## Normal acceptance and current development installation
+
+Original CI38001311761 completed SUCCESS normally; watch67131 closed exit0.
+The exact suite102968124441 held all six canonical checks plus CI proof bundle.
+Original proof artifact11650350566 ZIP11,174bytes had API SHA256
+`6a7e454941225a913edc2a54ff5652ea588cb87a0ed3770bad9d300ed3bfbfc3`
+verified before extraction. Local v5 PASS proof verification and frozen-body
+byte comparison succeeded. PR1434 merged normally to dev
+`366ee6ef8f9d2b9b57331dfd26b6f908c0289851`, soleparent426 and exact d69 tree.
+The original body remained unchanged; pre/post merge tuple records are appended.
+
+Clean accepted366 was installed as gooo-typed-dev/version0.6.24-dev,
+Go1.27.2/public SDK0.2.26 without replacement. Actual binary SHA256:
+`ca834a148cbaa98404ce95b5b8dc7b1aaa500cb7fbd6b2e28c0f465597f1f331`.
+Accepted push readiness38003560817/attempt1/suite102974064832 succeeded on four
+platforms; its original watcher74429 closed exit0. Accepted push CI38003560790
+is a separate original run still active when this checkpoint was appended.
+No new public24 tag/release has been created; public23/source2b stays unchanged.
+
+Fresh installed366 preflight accepted the own per-choice QAT model at one site,
+0 predictions/tests, with input SHA equal to the original426 preflight. This
+is a fresh preflight only. The separate model study's actual native generation
+remains bound to historical compiler426; it was not rerun or relabeled.
+The temporary accepted-build duplicate was deleted after comparison to the
+installed binary and all consumers closed; actual installation/data remain.
+
 Every gzip -n file is a byte-compared copy of its original. FILES.sha256 binds
 the files. No binary, model weight, platform ZIP or credential is included.
