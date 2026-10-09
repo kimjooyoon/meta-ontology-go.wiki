@@ -1,6 +1,6 @@
 # 작은 모델과 메타프로그래밍
 
-업데이트: 2026-10-08.
+업데이트: 2026-10-09.
 
 **Gooo가 조립할 수 있는 범위를 표현하고, 작은 모델이 그 안에서 다음 시도를 고르는 구조**를 개발하고 있습니다. 모델 가중치는 [Hugging Face](https://huggingface.co/asketeddy/gooo-shared-judgment-tiny-v1), 실행 코드는 [Go SDK](https://github.com/kimjooyoon/gooo-decision-runtime), 비교 실험은 [연구 저장소](https://github.com/kimjooyoon/gooo-neural-decision-experiments)에 공개합니다.
 
@@ -8,6 +8,36 @@
 2,072개 매개변수 모델을 Go로 학습했습니다. 세 프로그램을 나눠 평가했고 새 프로그램으로의
 전이는 낮았습니다. Gooo의 사례 검사와 다음 후보 탐색을 연결해 첫 선택·부분 충족·최종
 실행 결과를 따로 공개했습니다. 이 그래프 모델의 가중치는 GitHub에 공개했습니다.
+
+## 지금 실행해 볼 흐름
+
+[공개 Gooo 0.6.22](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev)와
+[작업장](Ecosystem-Workbench)의 `assemble`로 소스·모델 사전 확인부터 본문 조립,
+실제 호출과 다음 작업까지 이어 쓸 수 있습니다. [첫 명령](Getting-Started)에
+기존 자체 그래프 QAT의 경로를 넣었습니다. 모델을 생략하면 소스 순서로 조립합니다.
+공개 컴파일러는 dev d3b44fc6이며 같은 파일 트리가 main 340982bb에도 반영됐습니다.
+
+현재 쓰는 전체 자료 시연용 그래프 QAT는 2,072개 매개변수와 446바이트 가중치
+파일을 가집니다. 실행 시 텐서 2,096바이트, 스케일 8바이트와 입력·메타데이터·프로세스
+공간은 따로 필요합니다. 행렬은 다섯 삼진 값을 한 바이트에 담아 원소당 1.6비트를 씁니다.
+
+| 관측 | 결과 | 읽을 범위 |
+| --- | --- | --- |
+| 전체 자료 모델의 첫 조합 | 297/576 | 학습에 사용한 세 프로그램 자료 내 결과 |
+| 프로그램을 제외한 QAT의 첫 조합 | 24/192, 10/192, 28/192 | 각각 파일명·나눗셈·재시도 프로그램을 학습에서 뺀 평가 |
+| 공개판의 작은 한글·영문 조립 | 호출 4/4·필드 12/12 | 같은 네 입력을 경로별로 확인한 관측 |
+| 기대 문자열 하나를 바꾼 합성 호출 | 3/4·필드 11/12 | 원본 기대값과 불일치 위치를 보존하는 진단 검사 |
+
+이 수치에서 다음 과제는 입력 표현과 프로그램별 전이를 개선하는 것입니다.
+처음 추천한 후보가 틀려도 Gooo는 선언한 조건으로 다음 후보를 검사합니다.
+공개판의 조립 모델 호출은 1회, 저장 재생과 결정론적 후속 규칙의 새 호출은 0회였습니다.
+후속 제안은 정답을 붙이지 않은 실제 입력 0/0으로 기록합니다.
+학습과 실행의 출처·분모는 [원래 그래프 연구](First-Graph-Chooser-Training)와
+[공개판 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md)에 남습니다.
+
+Hugging Face의 기존 공유 필드 모델과 위 그래프 모델은 가중치·입력 규격이 각각
+다릅니다. 그래프 모델은 현재 [GitHub의 고정 파일](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ece4da79ee27db30cbf5428ba63896f7d3deb99e/models/graph-chooser-20261008)에 공개합니다.
+새 그래프 가중치를 학습하거나 기존 HF 가중치를 교체한 성과로 세지 않습니다.
 
 앞선 [자체 필드 모델](Source-Aware-Field-Models)은 Gooo의 실제 후보식 전체와
 한영 의도로 세 레코드 필드를 조립합니다. 새로운 초기값에서 GPU480회 학습했고,

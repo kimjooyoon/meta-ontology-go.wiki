@@ -51,6 +51,22 @@ assembly-next.gooo는 실제 호출·필드·조립용 사례의 개수를 받�
 
 ## 줄인 단계와 보류한 연결
 
+GitHub의 작업 단위 명령 안내도 살펴봤습니다.
+[Addy Osmani의 agent-skills](https://github.com/addyosmani/agent-skills)는 사용자가 하려는
+일과 명령을 함께 보여줍니다. 작업장 [PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51)은
+12개 기존 명령을 시작·결과 읽기·반복 실험으로 안내하고, 도움말이 오류 종료하던
+경로를 고칩니다. 먼저 실패를 재현하고 새 CLI race 검사에서 정상 종료를 확인했습니다.
+원본 전체 CI는 진행 중이며 설치된 main에는 아직 이 도움말 변경을 포함하지 않습니다.
+[별도 사용성 연구](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/811b4be96c30d0e128db50558c7c93f276231ec2/docs/research-usability-2026-10-09.md).
+
+[Matt Pocock의 skills](https://github.com/mattpocock/skills)에서 공유 용어와 작은 테스트
+피드백을 참고했습니다. Gooo는 조립용 사례·실제 호출·저장 재생의 분모를 나눠 읽는
+기준을 유지합니다. [Whistle의 10월 2일 원문](https://cactuscompute.com/blog/whistle)은
+범위가 작은 모델을 하나의 CPU 엔진과 명시적인 입력으로 연결합니다. Gooo도 작은
+선택 모델의 입력 범위를 먼저 설명하는 원리로 참고합니다. 해당 음성 벤치마크의
+크기·속도를 Gooo 측정값으로 옮기지 않습니다. 추가 패키지나 모델을 설치하는 단계는
+이번 사용성 변경에 넣지 않았습니다.
+
 모델 입력 규격 문자열을 직접 고르는 단계와 짧은 보고서에 전체 그래프를 넣는
 단계를 줄였습니다. 경로·후속 상태처럼 이미 정해진 조건을 다루는 곳은 Gooo 규칙으로
 실행합니다. 작은 모델의 추론은 대상 본문의 후보 순서를 정하는 곳에 붙입니다.
