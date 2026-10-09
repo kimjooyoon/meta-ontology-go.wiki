@@ -3,7 +3,7 @@
 개발 브랜치에 병합한 [PR 1410](https://github.com/kimjooyoon/meta-ontology-go/pull/1410)에
 `gooo package interface` 명령을 추가했습니다. 아래 초기 관측의 소스는 `8951c5f8`이며,
 최종 통합 소스 `8f4c9638`은 필수 CI와 네 플랫폼 검사를 거쳐 dev `e8ccf425`에 병합했습니다.
-현재 사용할 dev 소스는 `16bb6537c8b92104b2ea7a5abf593c7b965fedd5`입니다.
+이번 배포의 고정 소스는 `16bb6537c8b92104b2ea7a5abf593c7b965fedd5`입니다.
 이 기능을 이어받은 [공개 0.6.20](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.20-dev)을
 배포하고 macOS ARM64 설치본으로 자체 모델 API 도구·저장 재생을 확인했습니다.
 

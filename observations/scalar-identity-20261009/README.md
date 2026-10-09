@@ -14,6 +14,13 @@ bodyexecution and workspaceexecution (36.561s, 166.426s, 63.164s), with affected
 Those logs cover the implementation before the final example/regression additions.
 The final typed predicate regression race and full repository build also passed.
 
+`readiness/` retains successful PR run `37901770176`, four platforms of the
+existing release profile plus aggregate/eligibility. Original artifact
+`11603100482` is 1,046 bytes, SHA256
+`e8a753a9eb0b53bf85a7e2305212bb8a8c10d4e8a4d9a8ca90f73d193c58d43f`;
+eligibility is exact/closed 7/7. The new scalar-name native examples below were
+observed locally; the release profile exercises its existing public examples.
+
 ## One field: a representation decline
 
 `one-field-declined/` retains clean source

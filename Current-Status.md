@@ -84,7 +84,9 @@ GitHub 네 플랫폼과 준비 조건 7/7은 원본 기록을 대조해 통과�
 같은 설치본을 자체 모델 API 도구에 연결해 이름·진입점 변경 두 건도 확인했습니다.
 작성한 정책 필드 51/51·정답 없는 실제 변경 0/0·새 호출 0/1·저장 재생 0입니다.
 [공개·설치 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-published-20261009/README.md).
-[main 반영 PR 1417](https://github.com/kimjooyoon/meta-ontology-go/pull/1417)의 필수 CI는 진행 중입니다.
+[main 반영 PR 1417](https://github.com/kimjooyoon/meta-ontology-go/pull/1417)은 필수 CI와
+원본 검증·승격 조건을 확인해 정상 병합했습니다. main `c22301e6`의 파일 트리는
+배포 dev 소스와 같습니다.
 [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6c84352871ec2121a005e4a7795a12ce080cfa93/docs/releases/0.6.20-dev.md)와
 [후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-candidate-20261009/README.md).
 

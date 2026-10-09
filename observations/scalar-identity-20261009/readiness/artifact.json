@@ -1,0 +1,20 @@
+{
+  "id": 11603100482,
+  "node_id": "MDg6QXJ0aWZhY3QxMTYwMzEwMDQ4Mg==",
+  "name": "gooo-release-final-28b84915a322b86a2ea0676c8b12c34f1ac1a947",
+  "size_in_bytes": 1046,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11603100482",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11603100482/zip",
+  "expired": false,
+  "digest": "sha256:e8a753a9eb0b53bf85a7e2305212bb8a8c10d4e8a4d9a8ca90f73d193c58d43f",
+  "created_at": "2026-10-09T07:59:59Z",
+  "updated_at": "2026-10-09T07:59:59Z",
+  "expires_at": "2026-11-08T07:59:58Z",
+  "workflow_run": {
+    "id": 37901770176,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/scalar-entity-identities",
+    "head_sha": "28b84915a322b86a2ea0676c8b12c34f1ac1a947"
+  }
+}

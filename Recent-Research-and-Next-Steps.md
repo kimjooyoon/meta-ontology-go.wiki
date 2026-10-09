@@ -2,6 +2,26 @@
 
 ## 2026-10-09: 상태·선택·재생을 도구 사이에 연결하기
 
+### 후속 확인: 조립 전에 지원하는 선택 공간 보여 주기
+
+Hacker News·GeekNews·GitHub Trending을 다시 확인하고, GeekNews에 올라온
+[tinyjs](https://github.com/tarwin/tinyjsapp/tree/8336e31d5d03329051b13284730d98f9ec2682ca)의
+원문을 읽었습니다. `capabilities()`는 실행 환경에서 쓸 수 있는 기능을,
+`requirements()`는 부족한 조건과 해결 정보를 돌려줍니다.
+
+이 원리는 이번 자체 모델 관측에서 드러난 사용성 문제와 맞습니다. 모델을 읽는 것과
+해당 프로그램의 선택 공간을 표현할 수 있는 것은 별도 조건입니다. 한 필드 예제는
+세 필드를 요구하는 모델 형식과 맞지 않아 호출 0회로 진행됐습니다. 세 종류의 값을
+조립하는 예제에서는 호출 1회와 첫 선택 7/12, 검사 후 12/12를 확인했습니다.
+
+다음 작은 기능은 생성 전에 소스가 요구하는 선택 수·값 타입과 모델이 지원하는
+형식을 비교해 출력하는 것입니다. Gooo 선언에서 요구사항을 읽고 모델 metadata와
+대조해, 사용할 경로와 선택 거절 이유를 보여 주는 흐름을 검토합니다.
+현재는 생성 보고서의 `model_context`에 이유가 남습니다. 별도의 사전 조회 명령은
+후속 구현 항목이며, 예제 형식에 맞추기 위해 모델 계약을 느슨하게 바꾸지 않았습니다.
+
+### 앞서 적용한 상태와 근거 연결
+
 오늘 Hacker News·GeekNews·GitHub Trending을 보고 원문까지 확인했습니다.
 [Jevman](https://github.com/opper-ai/jevman-benchmark)의 제한된 방향 선택과 게임 재생,
 [claude-mem](https://docs.claude-mem.ai/progressive-disclosure)의 작은 색인에서 원본 관측으로

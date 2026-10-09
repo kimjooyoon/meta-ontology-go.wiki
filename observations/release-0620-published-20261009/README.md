@@ -6,8 +6,15 @@ Go `go1.27.2`, optional decision SDK `v0.2.26-experimental`.
 
 PR1416 passed original canonical proof and was merged normally to dev. The merged
 tree equals validated candidate `6c84352871ec2121a005e4a7795a12ce080cfa93`.
-Main promotion PR1417 is pending, with the exact dev tree and a sole current-main
-parent. Publication remains bound to the validated dev commit.
+Main promotion PR1417 passed canonical CI `37900893847` and its original proof,
+then merged normally to `c22301e67e2db8949bbf490c28e7b40d8c429c85`. The result has
+the exact dev tree and sole previous-main parent. Publication remains bound to the
+validated dev commit. Post-merge CI is a separate observation.
+
+`main-final-proof/` retains original artifact `11601919929`, 11,807 bytes, SHA256
+`bc95844fed4d527500193bf45584518860a72062262b104063f731c8fc67e4d8`.
+The verified proof grants promotion; live source refs, frozen body, sole parent,
+ahead-one/behind-zero topology and post-merge tree were checked before/after merge.
 
 ## Original readiness and publication
 
