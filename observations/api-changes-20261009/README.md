@@ -92,3 +92,30 @@ SHA-256 `941f41baab930346978fa1199328bc2f9b54d30c6806de456761abf1f9eaae8d`.
 The original archive digest, push tuple, six checks and provenance passed the
 existing frozen proof verifier. This closes the previously pending post-merge
 check for public 0.6.18; it is separate from the new interface candidate.
+
+## Subsequent workbench CI and merge
+
+The initial b0dcc503 PR/push runs 37881317701/37881313997 both succeeded.
+After both ended, commit `e14e5e67100b701f51f4dcc9c27de29f95003028` added one
+artifact path, `out/ci-api-diff/`, so CI also preserves the new original outputs.
+No executable, recipe, model or example changed relative to the clean CLI sample.
+Neither initial run was canceled or restarted, and the PR body stayed unchanged.
+
+Final PR run 37881747837 and push run 37881743956 both succeeded at e14e5e67.
+The original 11,519,442-byte artifact 11594312641 had SHA-256
+`a656c11b2fa1ba38bff2323eb5c990c5d697c22151cde65c16990170622c5948`.
+The archive was downloaded and its digest checked. To limit duplicate storage,
+`workbench-pr46-ci/` publishes the original compiler/API output subset and
+artifact/run/job metadata; the complete archive remains in GitHub Actions and
+the local work record. The subset preserves original bytes.
+
+Compiler identity, three classifications, 51/51 selection fields, actual-input
+0/0, and saved zero-inference replay were verified from that original archive.
+With both runs successful, the live PR was clean and matched the expected head
+and main base. Normal expected-head squash merged PR 46 to
+`fd53420e3851c46870f846086bc152418f936d4b`; its tree equals the checked candidate,
+and its sole parent is the previously observed main 4f4fcf25. Local main was
+updated fast-forward only. `merge.json` and `merge-verification.txt` retain this.
+
+Post-merge main run 37882197317 was still in progress at this update. This does
+not change the unresolved Windows readiness status of compiler PR 1410.

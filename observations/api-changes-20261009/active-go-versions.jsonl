@@ -1,0 +1,20 @@
+{
+  "repository": "meta-ontology-go",
+  "go_version": "go1.27.2"
+}
+{
+  "repository": "gooo-decision-runtime",
+  "go_version": "go1.27.2"
+}
+{
+  "repository": "gooo-policy-studio",
+  "go_version": "go1.27.2"
+}
+{
+  "repository": "research/ecosystem/gooo-ecosystem-workbench",
+  "go_version": "go1.27.2"
+}
+{
+  "repository": "research/ecosystem/gooo-standard-library",
+  "go_version": "go1.27.2"
+}

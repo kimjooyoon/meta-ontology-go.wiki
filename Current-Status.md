@@ -18,7 +18,9 @@
 이 구조를 받아 API 변경을 분류하는 [작업장 PR 46](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/46)도
 공개했습니다. Gooo 조건문이 입력 필수화·출력 선택화 등을 구분하고 다음 작업을 반환합니다.
 실제 변경 3건은 모델 사용 여부와 관계없이 같은 분류를 얻었고, 저장 재실행은 새 추론 0회였습니다.
-로컬 전체 native race 검사와 최종 API 검사를 통과했고 PR CI가 진행 중입니다.
+로컬 전체 native race 검사와 최종 API 검사를 통과했습니다. 최종 후보 `e14e5e67`의
+PR·push CI와 원본 아티팩트의 소스·결과를 대조한 뒤 main `fd53420e`에 병합했습니다.
+검사한 파일 트리와 병합 결과는 같으며, 병합 후 main CI는 별도로 진행 중입니다.
 [사용법과 모델 역할](Gooo-API-Changes).
 
 ## 공개 0.6.18: 조립한 패키지에 실제 입력 넣기

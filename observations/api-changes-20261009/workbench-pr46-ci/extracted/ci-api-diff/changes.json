@@ -1,0 +1,43 @@
+[
+  {
+    "package": "example/api",
+    "declaration_id": "example://api/request",
+    "field_id": "example://api/request/count",
+    "kind": "field-presence",
+    "before": "optional",
+    "after": "required",
+    "input_used": true,
+    "output_used": false,
+    "before_required": false,
+    "after_required": true
+  },
+  {
+    "package": "example/api",
+    "declaration_id": "example://api/response",
+    "field_id": "example://api/response/count",
+    "kind": "field-presence",
+    "before": "required",
+    "after": "optional",
+    "input_used": false,
+    "output_used": true,
+    "before_required": true,
+    "after_required": false
+  },
+  {
+    "package": "example/api",
+    "declaration_id": "example://api/response",
+    "field_id": "example://api/response/note",
+    "kind": "field-added",
+    "after": {
+      "name": "note",
+      "id": "example://api/response/note",
+      "type_id": "urn:gooo:type:string",
+      "presence": "optional",
+      "cardinality": "one"
+    },
+    "input_used": false,
+    "output_used": true,
+    "before_required": false,
+    "after_required": false
+  }
+]

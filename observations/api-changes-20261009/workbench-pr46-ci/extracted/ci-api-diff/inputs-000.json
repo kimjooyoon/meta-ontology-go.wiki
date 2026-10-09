@@ -1,0 +1,32 @@
+{
+  "inputs": [
+    {
+      "apichanges:Assess": {
+        "after_required": true,
+        "before_required": false,
+        "input_used": true,
+        "kind": "field-presence",
+        "output_used": false
+      }
+    },
+    {
+      "apichanges:Assess": {
+        "after_required": false,
+        "before_required": true,
+        "input_used": false,
+        "kind": "field-presence",
+        "output_used": true
+      }
+    },
+    {
+      "apichanges:Assess": {
+        "after_required": false,
+        "before_required": false,
+        "input_used": false,
+        "kind": "field-added",
+        "output_used": true
+      }
+    }
+  ],
+  "schema": "gooo/body-composition-inputs/v1"
+}

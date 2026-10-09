@@ -1,0 +1,15 @@
+{
+  "entry": {
+    "activity": "Assess",
+    "package_path": "apichanges"
+  },
+  "packages": [
+    {
+      "path": "apichanges",
+      "sources": [
+        "api-changes.gooo"
+      ]
+    }
+  ],
+  "schema": "gooo/package-workspace-manifest/v1"
+}

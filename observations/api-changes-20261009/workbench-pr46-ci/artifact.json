@@ -1,0 +1,20 @@
+{
+  "id": 11594312641,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU5NDMxMjY0MQ==",
+  "name": "gooo-ecosystem-observations",
+  "size_in_bytes": 11519442,
+  "url": "https://api.github.com/repos/kimjooyoon/gooo-ecosystem-workbench/actions/artifacts/11594312641",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/gooo-ecosystem-workbench/actions/artifacts/11594312641/zip",
+  "expired": false,
+  "digest": "sha256:a656c11b2fa1ba38bff2323eb5c990c5d697c22151cde65c16990170622c5948",
+  "created_at": "2026-10-09T04:02:33Z",
+  "updated_at": "2026-10-09T04:02:33Z",
+  "expires_at": "2027-01-07T03:59:00Z",
+  "workflow_run": {
+    "id": 37881747837,
+    "repository_id": 1404918815,
+    "head_repository_id": 1404918815,
+    "head_branch": "agent/gooo-api-change-assessment",
+    "head_sha": "e14e5e67100b701f51f4dcc9c27de29f95003028"
+  }
+}
