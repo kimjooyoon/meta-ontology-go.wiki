@@ -29,9 +29,15 @@
 ## 최근 반영과 릴리스 준비
 
 - [실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431):
-  조건·변수·분기 본문을 호출자 결과로 다시 조립하는 v7 경로를 공개했습니다.
-  로컬 검사와 실제 자체 모델 혼합·저장 재생을 확인했고 원본 CI를 기다립니다.
+  조건·변수·분기 본문을 호출자 결과로 다시 조립하는 v7 경로를 dev `26c4e315`에 정상 병합했습니다.
+  수정본 원본 여섯 검사·v5 증거·네 플랫폼 준비 검사와 병합 뒤 원본 push CI37981912354가 성공했습니다.
   공개0.6.23 뒤 개발 소스입니다. [예제와 실제 점수](Typed-Path-Caller-Construction).
+
+- [표현 개선 PR1432](https://github.com/kimjooyoon/meta-ontology-go/pull/1432):
+  typed 조립에서도 변수 음수 `-input`을 사용할 수 있게 구현했습니다.
+  실제 작은 예제의 별도 입력은 고정 순서와 자체 모델 혼합 모두 3/3, 저장 재생의 새 추론은 0회였습니다.
+  관측 생산자는 깨끗한 개발 소스 `34dc675b`입니다. 원본 네 플랫폼 준비 검사는 성공했고 원본 CI는 진행 중입니다.
+  [소스와 원본 관측](https://github.com/kimjooyoon/meta-ontology-go/tree/ffc17deb0032b8325cc8a9e3bb064e8007276ac8/docs/research/unary-arithmetic-20261010).
 
 - [작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55):
   공개 Linux 컴파일러를 사용한 원본 PR CI37972542048과 feature push37972533634가 성공했습니다.
@@ -63,7 +69,8 @@
   두 본문 예제의 고정·모델 실행은 반례 뒤 호출 3/3, 마지막 별도 호출 2/2였습니다.
   반복 시도 127·111, 예산 16의 실패, 입력만 넣은 0/0은 따로 남깁니다.
   설치본의 최초 모델 2회·고정 후속 0회, 보조 함수의 별도 호출 4/4를 확인했습니다.
-  typed_paths의 전체 프로그램 재조립은 남은 범위입니다. 공개 컴파일러 연결은 위 0.6.23으로 이어졌습니다.
+  당시 typed_paths의 전체 프로그램 재조립은 남은 범위였습니다. 이후 컴파일러 PR1431에서 dev에 연결했습니다.
+  공개 컴파일러 연결은 위 0.6.23으로 이어졌습니다.
   [사용법](Full-Graph-Assembly-Feedback) ·
   [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-full-graph-merged-20261010/README.md).
 

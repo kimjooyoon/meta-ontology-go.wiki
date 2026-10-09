@@ -16,7 +16,8 @@ No original run was restarted, and no source history was rewritten.
 The finite runtime observations retain their actual clean producer ce430158.
 They are not relabeled as executions by the accepted source26c4e315.
 Public v0.6.23 keeps its immutable producer2b17c487. No new public release is
-claimed here. A fresh accepted-source push CI37981912354 and readiness37981912156
-are running separately from the completed pull-request tuple above.
+claimed here. Fresh accepted-source push CI37981912354 and readiness37981912156
+both completed SUCCESS at exact26c, attempt1. They remain separate from the
+completed pull-request tuple above. The CI's original metadata is appended here.
 
 Each gzip was compared byte-for-byte with its original. FILES.sha256 binds them.
