@@ -39,7 +39,8 @@ construct는 평가 단계를 짧게 보여주고 Gooo가 낸 다음 작업 문�
 
 [실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431)은 typed_paths 본문을
 전체 호출의 반례 조립에 연결했습니다. 후보 ID·타입·지역 사례·전체 호출과 저장 재생을
-함께 검사합니다. 첫 CI의 자동 분할 실패와 수정도 보존하고 새 원본 CI를 진행 중입니다.
+함께 검사합니다. 첫 CI의 자동 분할 실패를 보존하고, 수정본의 원본 여섯 검사·증거와
+네 플랫폼 준비 검사를 통과해 dev `26c4e315`에 정상 병합했습니다.
 [예제와 현재 관측](Typed-Path-Caller-Construction).
 
 ## 앞선 연결과 원본 관측
