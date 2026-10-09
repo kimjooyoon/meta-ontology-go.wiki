@@ -9,6 +9,18 @@
 
 ## 현재 연결과 재사용
 
+[PR49](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/49)은 원본 전체
+CI를 통과해 main `7c37f4b3`에 병합했습니다. `assemble`이 호출·필드·조립용 사례의
+결과를 Gooo 후속 규칙에 전달합니다. 기본 출력에 다음 작업을 표시하고 약 4KB의
+`next-context.json`에서 불일치 위치와 원본 파일·지문·크기를 읽을 수 있습니다.
+자체 모델을 쓴 원래 예제 4/4와 기대 문자열 하나를 바꾼 합성 관측 3/4를 구분했습니다.
+원래 입력·기대값과 정확한 큰 정수를 보존했고, 후속 규칙의 입력 점수는 0/0,
+모델 호출은 0회입니다. 저장 재생도 같은 제안을 유지했습니다.
+제안한 코드 변경과 다음 모델 호출은 별도 실행 단계입니다.
+[실제 실행과 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/07c273a829a0feb6439bff331df30329a6905d6f/publication/assembly-next-20261009).
+
+아래 PR48은 이 명령을 처음 연결한 소스와 관측입니다.
+
 [PR48의 CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-assembly-merged-20261009/README.md).
 
 [PR48](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/48)에 `assemble`을

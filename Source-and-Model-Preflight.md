@@ -75,4 +75,12 @@ Gooo 경로 규칙은 정답 없는 입력0/0으로 실행했고 새 추론은0�
 [네 경로의 원본과 시간·메모리 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/9f60acf6605dbbfda7aaad83851389fdd30dac6e/publication/source-model-assembly-20261009).
 PR48의 원본 전체 CI를 확인해 main `a03966f8`에 병합했습니다.
 
+후속 [PR49](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/49)도 원본
+전체 CI를 통과해 main `7c37f4b3`에 병합했습니다. 실제 호출 결과가 일부 다르면
+Gooo가 반례를 확인하는 작업을 제안합니다. 기본 출력의 후속 경로에서 작은
+`next-context.json`을 열어 원본 불일치 위치까지 찾아갈 수 있습니다.
+기대 문자열을 바꾼 3/4 관측과 원래 4/4 관측을 따로 남겼습니다. 조립용 필드와
+호출 결과도 따로 세며, 입력·기대값·큰 정수와 저장 재생을 유지했습니다.
+후속 제안은 새 추론 없이 실행하고, 코드 수정과 다음 모델 호출은 별도 단계입니다.
+
 [컴파일러 CI·네 플랫폼·dev 병합의 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-merged-20261009/README.md).

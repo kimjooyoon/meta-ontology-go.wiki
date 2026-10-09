@@ -9,17 +9,17 @@
 | --- | --- | --- |
 | 공개 컴파일러 | [0.6.21-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.21-dev), Go 1.27.2 | [시작하기](Getting-Started) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
-| 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Own-Model-and-Gooo) |
+| 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | dev e5be9871에 병합, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립 | workbench main a03966f8에 병합, 사전 확인부터 저장 재생까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main 7c37f4b3에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 
 공개 0.6.21의 소스는 dev d4d0966f, 같은 파일 트리의 main은 f675526d입니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
 [공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-published-20261009/README.md).
 사전 확인의 body-context --model은 위 표의 개발 소스로 사용합니다.
 
-## 진행 중인 변경
+## 최근 반영과 릴리스 준비
 
 - [컴파일러 PR1424](https://github.com/kimjooyoon/meta-ontology-go/pull/1424):
   0.6.22 공개 준비. 후보 513dc82f의 네 플랫폼 실행과 원본 준비 조건 7/7,
@@ -27,7 +27,9 @@
 - [작업장 PR49](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/49):
   실제 조립 결과를 Gooo 후속 규칙이 읽고 다음 작업을 제안합니다.
   next-context.json에서 불일치가 있는 원본 위치를 찾을 수 있습니다.
-  로컬 native/race 검사와 실제 자체 모델 호출을 확인하고 원본 CI를 진행합니다.
+  로컬 native/race 검사와 실제 자체 모델 호출을 확인했습니다. 원본 전체 CI
+  [37921811756](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37921811756)를
+  통과해 main 7c37f4b3에 정상 병합했습니다.
   [명령과 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/07c273a829a0feb6439bff331df30329a6905d6f/publication/assembly-next-20261009).
 
 PR49의 제안은 기록으로 남습니다. 후속 코드 변경과 다음 모델 호출은 별도 실행 단계입니다.
