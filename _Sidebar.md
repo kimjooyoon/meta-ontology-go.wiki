@@ -12,6 +12,7 @@
 - [언어 둘러보기](Language-Tour)
 - [사용 흐름](Working-with-Gooo)
 - [작은 모델과 메타프로그래밍](Models-and-Metaprogramming)
+- [우리 PC의 자체 경로 decision 모델](Per-Choice-Decision-Model)
 - [지표와 증거](Metrics-and-Evidence)
 - [참고하고 감사하는 연구](Research-Connections)
 - [최근 연구와 다음 작은 기능](Recent-Research-and-Next-Steps)
