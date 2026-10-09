@@ -63,5 +63,7 @@ dev26c에서는 `0 - input`으로 쓰고 dev035에서는 `-input`을 직접 씁�
 [실행 원리와 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/035e4447edaad2b24a180bbb1723a22d786458aa/docs/research/unary-arithmetic-usability-20261010.md).
 
 [작업장 PR56](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/56)은 저장한 typed 조립의
-호출 반례를 이 네이티브 경로로 넘기는 변경입니다. 원래 조립 파일을 보존하고 최신 Gooo 정책이
+호출 반례를 이 네이티브 경로로 넘기는 변경으로 원본 PR/push CI를 통과해 main8302cd7에 병합·설치했습니다.
+원래 조립 파일을 보존하고 최신 Gooo 정책이
 다음 반례를 고릅니다. 원본 공개 0.6.23의 실제 지원 범위도 따로 검사합니다.
+[현재 사용 흐름과 원본 설치 관측](Typed-Graph-Feedback).

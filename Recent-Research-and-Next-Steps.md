@@ -48,9 +48,12 @@ construct는 평가 단계를 짧게 보여주고 Gooo가 낸 다음 작업 문�
 정규화된 정수 연산의 의미와 원래 선택 위치를 검사합니다.
 [작업장 PR56](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/56)은 typed 본문을
 일괄 차단하던 규칙을 걷어내고 최신 컴파일러의 지원 범위를 읽습니다.
-원본 CI는 진행 중이고, 실제 고정·자체 모델 후속 실험의 별도 입력은 각각 3/3입니다.
+원본 PR/push CI를 통과해 작업장 main `8302cd7b`에 병합·설치했습니다.
+실제 고정·자체 모델 후속 실험의 별도 입력은 각각 3/3입니다.
 후속 시도 수는 25·26으로 작은 모델의 개선을 과장하지 않고 원본을 공개합니다.
 [이번 채택·보류와 연결 검사](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/094b4b5980f2dfba002248f7008252d72244f2bb/docs/research-typed-path-feedback-2026-10-10.md).
+[설치본으로 다시 쓴 과정](Typed-Graph-Feedback)에서는 자체 모델로 처음 조립하고
+실패 입력을 고정 후속 조립에 넘겨, 마지막 별도 입력 3/3을 다시 확인했습니다.
 
 ## 앞선 연결과 원본 관측
 

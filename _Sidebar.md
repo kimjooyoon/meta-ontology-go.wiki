@@ -22,6 +22,7 @@
 - [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)
 - [전체 실행 결과로 다시 조립하기](Caller-Guided-Construction)
 - [함수 분기를 호출 결과로 다시 고르기 · 실험](Typed-Path-Caller-Construction)
+- [저장한 분기 조립에서 다음 작업으로 이어가기](Typed-Graph-Feedback)
 - [저장한 조립 결과를 반례로 이어가기](Assembly-Feedback)
 - [조립 요약과 JSON 연동](Construction-Summary)
 - [연결한 활동의 실패로 다시 조립하기](Bound-Assembly-Feedback)

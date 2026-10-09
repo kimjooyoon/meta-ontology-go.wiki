@@ -12,7 +12,7 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main06445a4 병합·설치, 공개 Gooo0.6.23과 간단한 후속 출력 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main8302cd7 병합·설치, 공개 Gooo0.6.23 연결과 개발판 typed 경로 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
@@ -45,7 +45,10 @@
   typed 본문을 일괄 차단하던 오래된 Gooo 규칙을 제거하고 실제 컴파일러의 재조립에 연결했습니다.
   v7의 선택·타입 거절·정확한 정수·실행 실패를 읽고 지역·호출·별도 사례를 나눠 셉니다.
   자체 모델로 만든 원래 조립의 호출 0/1을 재사용한 뒤, 새 고정·모델 후속 조립 모두 마지막 별도 입력 3/3을 얻었습니다.
-  시도 25·26회로 이 예제의 모델 시도 횟수 개선은 관측하지 못했습니다. 원본 PR/push CI는 진행 중입니다.
+  시도 25·26회로 이 예제의 모델 시도 횟수 개선은 관측하지 못했습니다.
+  원본 PR37986200401과 push37986105459 CI가 성공했고 main `8302cd7b`에 정상 병합·설치했습니다.
+  설치한 작업장83·개발 컴파일러035의 새 자체 모델 최초 조립과 고정 후속에서도 별도 입력 3/3, 새 최종 추론 0회를 확인했습니다.
+  [사용법과 병합·설치 기록](Typed-Graph-Feedback).
   [직접 쓴 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/094b4b5980f2dfba002248f7008252d72244f2bb/publication/typed-graph-feedback-20261010).
 
 - [작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55):
