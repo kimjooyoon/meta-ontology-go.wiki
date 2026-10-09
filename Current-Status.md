@@ -9,13 +9,14 @@
 Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)의
 현재 소스는 `ef43238227eef652a04430fa7d2d154e06bae77e`입니다.
 생성된 정책의 소스 연결을 갱신했고, Go 요구사항이 바뀌면 이전 구현 호환성 증명서를 재사용하지 않습니다.
-[새 취약점 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37860983611)는
-앞선 `be4ef88c` 소스에서 발견 항목 0건으로 통과했고 SARIF 업로드도 완료했습니다.
+[새 취약점 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37863402780)는
+현재 `ef432382` 소스에서 발견 항목 0건으로 통과했고 SARIF 업로드도 완료했습니다.
 앞선 `1ce52fe1`은 로컬 macOS ARM64 릴리스 검증을 통과했습니다.
 이후 Windows 재검사에서 실행 실패가 발생해, 오류 경로에서 버려지던 실행 정보와
 원본 명령 출력을 남기도록 보완했습니다. 해당 실패의 정확한 원인은 기존 출력만으로
 구분할 수 없었습니다. 수정본 `ef432382`의 네 플랫폼 실행 검사는 모두 통과했습니다.
-필수 회귀검사와 릴리스 결과 묶음의 CI를 확인하는 중이며,
+[릴리스 결과 집계](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37863402530)도
+26개 사례·39개 지표, 준비 조건 7/7로 통과했습니다. 필수 회귀검사를 확인하는 중이며,
 0.6.17 공개 배포와 설치는 아직 완료되지 않았습니다.
 
 판단 런타임의 [전환 PR](https://github.com/kimjooyoon/gooo-decision-runtime/pull/12)은
@@ -29,6 +30,9 @@ Go 1.27.2를 고정했고 각각 전체 CI 통과 후 병합했습니다. 이 �
 실행했습니다. 41번의 시도 후 별도 입력 4/4를 맞혔고, 저장 재실행의 새 추론은
 0회였습니다. 전체 명령은 8.47초, user 4.10초·system 2.82초, 최대 RSS
 88,375,296바이트였습니다. 모델 단독 메모리나 호스트 전체 CPU 사용률을 뜻하지 않습니다.
+모델을 끈 실행은 48회·4/4였고 선택된 코드와 실제 출력도 같았습니다.
+두 실행의 원본과 숫자를 보존하는 비교 코드는
+[Go 1.27.2 후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/go1272-candidate-20261009/README.md)에 있습니다.
 
 ## 개발 중인 패키지 조립
 
