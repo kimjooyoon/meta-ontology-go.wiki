@@ -74,7 +74,8 @@ export에 같은 ID를 담습니다. 최종 실행 파일의 자체 모델 분�
 로컬 macOS ARM64 전체 배포 검사와 CLI·배포 검사 패키지의 race를 통과했습니다.
 새 예제의 API 변화를 자체 모델로 읽어도 같은 두 변경이 나왔고, 작성된 정책 검사
 51/51·정답 없는 실제 입력 0/0·새 호출 0/1·저장 재생 0을 보존했습니다.
-GitHub 네 플랫폼과 필수 CI를 진행 중입니다. 공개·설치본은 0.6.19입니다.
+GitHub 네 플랫폼과 준비 조건 7/7은 원본 기록을 대조해 통과를 확인했습니다.
+필수 CI를 진행 중이며 공개·설치본은 0.6.19입니다.
 [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6c84352871ec2121a005e4a7795a12ce080cfa93/docs/releases/0.6.20-dev.md)와
 [후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-candidate-20261009/README.md).
 
