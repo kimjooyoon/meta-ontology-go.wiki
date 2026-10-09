@@ -1,0 +1,224 @@
+{
+  "schema": "gooo/assembly-construction/v1",
+  "stop_reason": "observe-new-inputs",
+  "origin_context_sha256": "sha256:2cf8328bd9ef32c87a72345dc1012d9a165df48466cdaaaf3c9638d37010942d",
+  "origin_observation": {
+    "recipe": "source-model-assembly",
+    "mode": "model",
+    "compiler_source": "d3b44fc63a340d825108c97f61eeb18900219b28",
+    "named_passed": 1,
+    "named_total": 2,
+    "record_fields_passed": 4,
+    "record_fields_total": 6,
+    "selection_fields_passed": 3,
+    "selection_fields_total": 3,
+    "generation_model_calls": 1,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "039e777d9f2aa984a6f952c50c70d81069e05921f6f8d4dd439fb3120c9f09a2"
+  },
+  "origin_replay_verified": true,
+  "new_construction_model_requested": true,
+  "feedback": {
+    "prepared": true,
+    "consumed_by_next_round": true,
+    "originating_result_sha256": "039e777d9f2aa984a6f952c50c70d81069e05921f6f8d4dd439fb3120c9f09a2",
+    "evaluation_file_sha256": "437eb02f772b2b48aa893f92f57c83854282919291428dd1a6166d6d07afb5c5",
+    "previous_cases_sha256": "2316b3b1f27f3d125339735c82b21fb6b05ff3ac531c5d2e618ea10aea0ff540",
+    "next_cases_sha256": "9c4d032c4e12c73c2f97c2f0beba2d42b088bfa74864f4f9320d341ee55dc971",
+    "next_cases_file": "origin-feedback-cases.json",
+    "policy_result_sha256": "e2b595a9d28442494bcc5481b3ffca09d34cc8e10aef081be7595124464bb2ed",
+    "added_indices": [
+      0
+    ],
+    "selected_indices": [
+      0
+    ],
+    "rows": [
+      {
+        "evaluation_index": 0,
+        "matched": 0,
+        "total": 1,
+        "already_retained_or_duplicate": false,
+        "original_row_sha256": "1c1741aaade58ef0da17887f0ce64ecb2e859ecfa7294ee8089a0abbdc9fe2eb",
+        "canonical_row_sha256": "ca9b7697fe6ad417f391cf321ef8b46cddccdd021737f8729326285643c4eccf",
+        "include": true,
+        "reason": "counterexample"
+      },
+      {
+        "evaluation_index": 1,
+        "matched": 1,
+        "total": 1,
+        "already_retained_or_duplicate": false,
+        "original_row_sha256": "d0374142f6e5f60c2ad6f219db0d0db8720e460a93acdad79bf655cfb47cc090",
+        "canonical_row_sha256": "1231bd095fc952627d7b7fd3a2a6ceef58fc37132cafb58a5bcf3961e13c9a33",
+        "include": false,
+        "reason": "matched"
+      }
+    ]
+  },
+  "construction_loop": {
+    "initial_cases_consumed": true,
+    "schema": "gooo/joint-construction-loop/v2",
+    "stop_reason": "observe-new-inputs",
+    "rounds": [
+      {
+        "program_budget": 1,
+        "program_attempts": 1,
+        "evaluation_passed": 4,
+        "evaluation_total": 6,
+        "evaluation_unit": "record_fields",
+        "action": "rerun-with-larger-program-budget",
+        "proposed_program_budget": 2,
+        "construction_elapsed_ns": 692121250,
+        "result": "round-0.json",
+        "construction_cases_file": "construction-cases.json"
+      },
+      {
+        "program_budget": 2,
+        "program_attempts": 2,
+        "evaluation_passed": 4,
+        "evaluation_total": 6,
+        "evaluation_unit": "record_fields",
+        "action": "rerun-with-larger-program-budget",
+        "proposed_program_budget": 4,
+        "construction_elapsed_ns": 1200490459,
+        "result": "round-1.json",
+        "construction_cases_file": "construction-cases.json"
+      },
+      {
+        "program_budget": 4,
+        "program_attempts": 4,
+        "evaluation_passed": 4,
+        "evaluation_total": 6,
+        "evaluation_unit": "record_fields",
+        "action": "rerun-with-larger-program-budget",
+        "proposed_program_budget": 8,
+        "construction_elapsed_ns": 2041770625,
+        "result": "round-2.json",
+        "construction_cases_file": "construction-cases.json"
+      },
+      {
+        "program_budget": 8,
+        "program_attempts": 6,
+        "evaluation_passed": 6,
+        "evaluation_total": 6,
+        "evaluation_unit": "record_fields",
+        "action": "observe-new-inputs",
+        "proposed_program_budget": 0,
+        "construction_elapsed_ns": 2678382708,
+        "result": "round-3.json",
+        "construction_cases_file": "construction-cases.json"
+      }
+    ],
+    "final_directory": "round-3",
+    "scope": "bounded Gooo budget and counterexample proposals; adaptive evaluation influences selection and is not held out; original expectations are preserved; every round restarts and repeated attempts count separately; optional holdout runs only after selection stops, with zero new inference; input separation is not training independence; no source changes or model training",
+    "final_evaluation": {
+      "joint_construction": {
+        "initial_local_construction": [
+          {
+            "activity_id": "urn:gooo:assembly-feedback:describe",
+            "kind": "record_choices",
+            "matched": 1,
+            "total": 1,
+            "scored": 1,
+            "rejected": 0,
+            "ranked": 8,
+            "budget": 8,
+            "observed": true,
+            "budget_known": true,
+            "budget_source": "source_contract",
+            "consistent": true,
+            "omitted": 0,
+            "space_known": true
+          }
+        ],
+        "program_history": [
+          {
+            "local_passed": 1,
+            "local_total": 1,
+            "fill_holdout_passed": 0,
+            "fill_holdout_total": 0,
+            "caller_passed": 1,
+            "caller_total": 2
+          },
+          {
+            "local_passed": 1,
+            "local_total": 1,
+            "fill_holdout_passed": 0,
+            "fill_holdout_total": 0,
+            "caller_passed": 1,
+            "caller_total": 2
+          },
+          {
+            "local_passed": 1,
+            "local_total": 1,
+            "fill_holdout_passed": 0,
+            "fill_holdout_total": 0,
+            "caller_passed": 1,
+            "caller_total": 2
+          },
+          {
+            "local_passed": 1,
+            "local_total": 1,
+            "fill_holdout_passed": 0,
+            "fill_holdout_total": 0,
+            "caller_passed": 1,
+            "caller_total": 2
+          },
+          {
+            "local_passed": 1,
+            "local_total": 1,
+            "fill_holdout_passed": 0,
+            "fill_holdout_total": 0,
+            "caller_passed": 1,
+            "caller_total": 2
+          },
+          {
+            "local_passed": 1,
+            "local_total": 1,
+            "fill_holdout_passed": 0,
+            "fill_holdout_total": 0,
+            "caller_passed": 2,
+            "caller_total": 2
+          }
+        ],
+        "program_attempts": 6,
+        "rejected_attempts": 0,
+        "native_program_attempts": 6,
+        "native_fault_attempts": 0,
+        "selected_faulted_activities": 0,
+        "selected_blocked_activities": 0,
+        "program_budget": 8,
+        "candidate_space": "8",
+        "more_candidates": true,
+        "selected_attempt": 5,
+        "local_passed": 1,
+        "local_total": 1,
+        "fill_holdout_passed": 0,
+        "fill_holdout_total": 0,
+        "caller_passed": 2,
+        "caller_total": 2,
+        "decision": "COMPLETE_FINITE",
+        "stop_reason": "LOCAL_AND_CALLER_CASES_MATCHED",
+        "construction_replayed": true,
+        "new_model_calls": 0,
+        "reported_evaluation_inputs": {
+          "unique_inputs": 2,
+          "duplicate_rows": 0,
+          "construction_inputs": 0,
+          "other_inputs": 2,
+          "scope": "unique caller root-input tuples compared with consumed construction cases; local-example and model-training exposure are not established by this metric"
+        }
+      },
+      "unit": "record_fields",
+      "passed": 6,
+      "total": 6,
+      "rejected": 0,
+      "detail": "{\"gaps\":null,\"type_rejections\":null,\"unit\":\"record_fields\"}",
+      "input_sha256": "64d861b427de7bd41012b7b52439a453617fdaf32deca761deec81ceef0e86f8"
+    },
+    "holdout_elapsed_ns": 1984522000
+  },
+  "scope": "original assembly retained and replayed; source cases translated without changing expectations; Gooo selects original caller counterexamples; existing bounded joint construction restarts each round; model omission is deterministic and does not inherit the origin model; adaptive cases influence selection; optional holdout runs after selection; training exposure is unknown"
+}

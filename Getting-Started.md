@@ -63,6 +63,17 @@ CI와 사용 안내를 같은 공개 소스로 맞췄습니다. 원본 전체 CI
 
 ## 이어서 쓰기
 
+호출 기대값이 일부 다르면 저장한 폴더 하나로 다음 조립을 진행합니다.
+
+```sh
+go run ./cmd/workbench construct --assembly out/my-assembly --out out/my-assembly-next
+```
+
+모델을 생략하면 고정 순서로 진행합니다. 원래 실패 행을 그대로 선택 조건에 더하고
+반례 준비와 실제 사용을 기록합니다. 이미 충족한 결과는 새 조립을 시작하지 않습니다.
+main `83cbe449`에 병합·설치한 [새 예제와 평가 범위](Assembly-Feedback)에서
+별도 최종 입력과 자체 모델을 연결하는 방법을 볼 수 있습니다.
+
 - 패키지 전체를 호출 결과로 조립: [패키지 조립과 피드백](Package-Caller-Construction).
 - 이름을 바꿔도 같은 의미와 실제 값을 유지: [타입 이름과 조립](Scalar-Identity).
 - API 선언 구조를 읽고 변경을 분류: [패키지 인터페이스](Package-Interfaces).

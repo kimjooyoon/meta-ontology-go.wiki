@@ -12,7 +12,8 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main 38289940에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main 83cbe449에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 
 공개 0.6.22의 소스는 dev d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
@@ -20,6 +21,13 @@
 기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [작업장 PR52](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/52):
+  저장한 assemble 결과를 기존 반례 조립 반복에 연결했습니다. 소스 사례와 원래
+  기대값을 보존하고, 반례 준비·실제 사용을 나눠 기록합니다. 원본 전체 CI
+  37930939295를 통과해 main 83cbe449에 병합·설치했습니다. 한 프로그램에서
+  초기 호출 필드 2/6 또는 4/6이 후속 조립 뒤 6/6, 최종 별도 입력도 6/6이었습니다.
+  [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-assembly-feedback-merged-20261009/README.md).
 
 - [작업장 PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51):
   첫 도움말에서 12개 명령을 찾고, 명령별 도움말이 정상 종료하도록 고쳤습니다.
@@ -48,7 +56,8 @@
   통과해 main 7c37f4b3에 정상 병합했습니다.
   [명령과 기록](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/07c273a829a0feb6439bff331df30329a6905d6f/publication/assembly-next-20261009).
 
-PR49의 제안은 기록으로 남습니다. 후속 코드 변경과 다음 모델 호출은 별도 실행 단계입니다.
+PR49의 제안은 기록으로 남습니다. PR52는 그 기록을 `construct --assembly`로
+넘겨 후속 조립을 실행합니다. 모델 파일을 명시한 후속 실행에서만 새 모델 호출을 합니다.
 실제 입력과 기대값은 유지하며, 생성한 프로그램을 다시 실행한 기록도 함께 보관합니다.
 
 ## 결과를 읽는 기준

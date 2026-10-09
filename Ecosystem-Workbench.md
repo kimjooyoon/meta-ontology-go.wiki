@@ -9,6 +9,16 @@
 
 ## 현재 연결과 재사용
 
+[PR52](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/52)은 원본 전체
+CI를 통과해 main `83cbe449`에 병합·설치했습니다. `construct --assembly`로 이전
+폴더 하나를 넘기면 Gooo가 원래 실패 행을 고르고 기존 조립 반복에 넣습니다.
+반례 준비와 실제 사용, 각 회차의 시도, 선택 뒤 다른 입력의 결과를 따로 기록합니다.
+모델을 생략하면 고정 순서로 진행합니다. 같은 한 프로그램에서 후속 시도는 고정
+15번·모델 13번이었고 최종 필드 6/6을 확인했습니다.
+[사용 범위와 원본](Assembly-Feedback).
+
+아래는 앞선 도움말·조립 연결의 소스와 관측입니다.
+
 [PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51)은 원본 전체
 CI를 통과해 main `38289940`에 병합·설치했습니다. `--help`에서 소스 만들기·조립·
 결과 읽기 명령을 찾고 `help assemble`로 해당 옵션을 봅니다. 모든 12개 명령의
