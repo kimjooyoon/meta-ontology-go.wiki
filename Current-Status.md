@@ -12,7 +12,7 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main 0d7d30a9에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main06445a4 병합·설치, 공개 Gooo0.6.23과 간단한 후속 출력 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
@@ -27,6 +27,12 @@
 기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55):
+  공개 Linux 컴파일러를 사용한 원본 PR CI37972542048과 feature push37972533634가 성공했습니다.
+  정상 예상-head 병합 뒤 main06445a4와 설치 파일의 깨끗한 소스를 확인했습니다.
+  construct는 원래 관측·현재 조립·별도 평가를 요약하고 전체 JSON은 --json으로 출력합니다.
+  앞선433c 검사 환경 오류도 원본 실패로 남겼습니다. [출력·관측 읽기](Construction-Summary).
 
 - [컴파일러 PR1429](https://github.com/kimjooyoon/meta-ontology-go/pull/1429):
   입력 계획·템플릿·입력 전용 실행·반복·저장 재생을 네 플랫폼 릴리스 검사에 연결했습니다.

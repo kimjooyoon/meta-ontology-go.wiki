@@ -2,7 +2,25 @@
 
 확인: **2026-10-10 KST**. Hacker News·GeekNews·GitHub에서 사례를 찾아
 원문 문서와 구현을 읽었습니다. Gooo가 지금 쓸 수 있는 작은 연결을 골라 적용합니다.
-순위와 별 수는 사례를 찾는 단서로만 사용합니다.
+이번 Trending 조회에는 저장소 목록이 반환되지 않아 순위를 판단에 사용하지 않았습니다.
+
+## 공개 파일로 이어가는 첫 사용
+
+[Gooo 0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)을 공개·설치했습니다.
+계획을 읽고 입력을 넣은 뒤, 같은 프로그램에 테스트를 나중에 붙이는 흐름을 공개 파일로 진행합니다.
+설치본의 네 입력 흐름과 원본 보고서 20개를 확인했습니다. [사용 흐름](Native-Input-Planning).
+
+[작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55)도 정상 병합·설치했습니다.
+construct는 평가 단계를 짧게 보여주고 Gooo가 낸 다음 작업 문장을 이어줍니다.
+전체 JSON 연동은 --json을 사용합니다. [출력 읽기](Construction-Summary).
+[Michael Lynch의 10월 7일 글](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)에서
+독자가 처음부터 얻을 결과를 알게 하는 설명을 참고했습니다. 개발 소스 준비 단계도
+공개 설치 파일로 줄였습니다. [채택·보류 이유와 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/research-public-workbench-2026-10-10.md).
+
+다음 언어 확장은 typed_paths 본문을 전체 호출의 반례 조립에 포함하는 것입니다.
+후보 ID·타입·지역 사례와 전체 호출을 함께 확인하고 저장 재생에도 같은 검사를 적용합니다.
+
+## 앞선 연결과 원본 관측
 
 10월 9일에는 HN의 [Meadows](https://github.com/lorezzed/meadows)와 GeekNews의
 [Dan Cohen의 Zotero 회고](https://newsletter.dancohen.org/archive/the-slow-formation-of-durable-software/)를

@@ -13,7 +13,10 @@
 PR54의 원본 전체 CI 38단계와 별도 push 검사를 통과해 main 0d7d30a9에 병합·설치했습니다.
 저장한 폴더를 `construct --assembly`에 넘기면 Gooo가 원래 실패 행을 고르고
 같은 그래프의 다음 조립에 씁니다. 호출된 보조 함수와 추가 루트 입력도 보존합니다.
-컴파일러 개발 소스 a15b4134, Go1.27.2와 SDK0.2.26을 사용합니다.
+현재 [PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55)는 공개 Gooo0.6.23,
+Go1.27.2와 SDK0.2.26에 연결했고 main06445a4에 병합·설치됐습니다.
+원본 PR·feature push 검사와 실제 공개 Linux 파일 사용을 확인했습니다.
+construct의 간단한 출력과 --json은 [출력 안내](Construction-Summary)에서 읽습니다.
 [여러 본문의 두 명령과 결과 읽기](Full-Graph-Assembly-Feedback).
 
 아래는 이전 공개 연결의 소스와 당시 관측입니다.

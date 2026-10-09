@@ -1,0 +1,10 @@
+후속 조립
+원래 호출 기대값: 0/3 · 필드: 3/9
+원래 조립 추론: 2회 · 저장 재생: true
+이번 새 조립: 결정론적 (모델 생략)
+원래 실패 사례를 다음 조립에 반영: true
+조립: 1회차 · 프로그램 시도 1회 (회차 간 반복 포함)
+조립 중 마지막 평가: 필드 2/9
+멈춘 이유: program-budget-limit
+결과: /tmp/gooo-release-0623-20261010.hCOVqV/installed-workbench-budget1/assembly-construction.json
+점수는 제공한 기대값의 범위입니다. 전체 JSON 출력: --json

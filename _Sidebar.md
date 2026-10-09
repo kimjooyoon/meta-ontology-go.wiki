@@ -22,6 +22,7 @@
 - [보조 함수를 바꾸며 조립 이어가기](Continuing-Constructed-Helpers)
 - [전체 실행 결과로 다시 조립하기](Caller-Guided-Construction)
 - [저장한 조립 결과를 반례로 이어가기](Assembly-Feedback)
+- [조립 요약과 JSON 연동](Construction-Summary)
 - [연결한 활동의 실패로 다시 조립하기](Bound-Assembly-Feedback)
 - [여러 본문을 조립하고 실패로 이어가기](Full-Graph-Assembly-Feedback)
 - [입력부터 실행하고 같은 프로그램 다시 확인하기](Native-Input-Planning)
