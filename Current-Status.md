@@ -31,6 +31,7 @@
 - [작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55):
   공개 Linux 컴파일러를 사용한 원본 PR CI37972542048과 feature push37972533634가 성공했습니다.
   정상 예상-head 병합 뒤 main06445a4와 설치 파일의 깨끗한 소스를 확인했습니다.
+  병합 뒤 원본 main push37973606399도 attempt1, 동일 accepted source에서 성공했습니다.
   construct는 원래 관측·현재 조립·별도 평가를 요약하고 전체 JSON은 --json으로 출력합니다.
   앞선433c 검사 환경 오류도 원본 실패로 남겼습니다. [출력·관측 읽기](Construction-Summary).
 
@@ -41,6 +42,7 @@
   [PR1430](https://github.com/kimjooyoon/meta-ontology-go/pull/1430)의 원본 CI 37969441891에서
   여섯 검사와 v5 승격 증거를 확인해 main `ab4bb1b6`에도 정상 병합했습니다.
   main 파일 트리는 공개 소스 dev2b와 같습니다. [승격 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/compiler-main-0623-20261010/README.md).
+  병합 뒤 원본 main push37972198046도 attempt1, mainab4에서 성공했습니다.
 
 - [컴파일러 문서 PR1428](https://github.com/kimjooyoon/meta-ontology-go/pull/1428):
   한 본문만 지원한다던 오래된 작업장 설명을 현재 전체 그래프 사용법으로 맞췄습니다.

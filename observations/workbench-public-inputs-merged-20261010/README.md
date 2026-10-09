@@ -16,4 +16,6 @@ accepted main의 파일 트리가 후보와 같고 유일한 부모가 기존 ma
 
 원래 후보292의 실제 공개 컴파일러 관측과 앞선433c 환경 오류는
 [작업장 원본 폴더](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/main/publication/public-input-workbench-20261010)에 남습니다.
-병합 뒤 main push37973606399는 별도로 진행 중입니다. 원본 PR 검사와 구분합니다.
+병합 뒤 원본 main push [37973606399](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37973606399)도
+attempt1, source `06445a4ff7d3577f08810a312c5e6159e3515157`에서 SUCCESS로 완료했습니다.
+`accepted-push-original-ci.json`에 별도로 남겼습니다. 병합 전 원본 PR 검사와 구분합니다.

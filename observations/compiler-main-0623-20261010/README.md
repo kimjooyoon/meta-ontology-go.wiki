@@ -20,4 +20,6 @@ PR 본문은 생성 뒤 같은 바이트였고 병합 후에도 같았습니다.
 현재 공개 실행 파일의 생산자는 immutable tag가 가리키는 dev2b이며 mainab4로 바꿔 적지 않습니다.
 
 `ci-proof.json`, 압축한 `provenance-receipt.jsonl`, 원본 CI·check suite·병합 PR과 병합 명령 결과를 보관합니다.
-병합 후 main push 검사37972198046은 별도로 진행 중이며, 이 자료의 원본 PR CI와 구분합니다.
+병합 후 원본 main push 검사 [37972198046](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37972198046)도
+attempt1, source `ab4bb1b64d4b66342fd50e6966fa65beddecf132`에서 SUCCESS로 완료했습니다.
+`accepted-push-original-ci.json`에 그 결과를 별도로 보관하며, 승격을 승인한 원본 PR CI와 구분합니다.
