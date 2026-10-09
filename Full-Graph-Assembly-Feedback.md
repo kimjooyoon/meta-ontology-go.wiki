@@ -86,9 +86,11 @@ Gooo의 `graph-next` 규칙은 호출 결과와 본문의 사례, 지원하는 �
 
 기대값 없이 실행한 입력은 0/0 미측정으로 남고, Gooo가 기대값을 추가하도록
 안내합니다. 후속 반례 조립은 원래 기대값이 있는 경우에 진행합니다.
-`typed_paths`의 최초 조립·실행·저장 재생도 지원합니다. 현재 전체 프로그램 재조립은
-레코드 선택·source-search·source-fill을 다룹니다. 타입 경로의 실패에는
-`expand-joint-profile` 안내와 원래 결과를 남깁니다.
+`typed_paths`의 최초 조립·실행·저장 재생도 지원합니다. 공개 0.6.23/source2b의
+전체 재조립은 레코드 선택·source-search·source-fill을 다룹니다.
+이후 컴파일러 dev035와 작업장 main83은 typed 경로의 호출 반례도 전체 조립에 연결했습니다.
+오래된 일괄 차단 규칙을 제거하고 실제 컴파일러가 지원 범위를 확인합니다.
+[현재 분기 조립 사용법](Typed-Graph-Feedback)을 함께 읽습니다.
 
 언어가 연결 계획을 내보내는 [Meadows](https://github.com/lorezzed/meadows),
 기존 작업과 도구를 이어 쓰는 [Dan Cohen의 Zotero 회고](https://newsletter.dancohen.org/archive/the-slow-formation-of-durable-software/),
