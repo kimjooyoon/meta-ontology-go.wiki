@@ -5,10 +5,18 @@
 
 ## 개발 소스: 조립한 패키지에 실제 입력 넣기
 
+다음 배포를 준비하는 [0.6.18 후보 PR 1408](https://github.com/kimjooyoon/meta-ontology-go/pull/1408)을
+공개했습니다. 실제 입력 실행·저장 기록 재사용·후속 평가와 일반 출력까지 네 플랫폼 검사에
+추가했습니다. 후보 `4d16df53`의 로컬 native race 검사와 기존 자체 모델 직접 사용을 확인했고,
+네 플랫폼 실행·배포 준비 7/7과 게시 계약 검사는 통과했습니다. 일반 CI는 진행 중입니다.
+[원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).
+
 개발 브랜치에 [실제 입력 실행 PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)을 병합했습니다.
 조립한 패키지에 정답 없이 입력을 넣고, 나온 값을 저장해 다시 쓰는 경로를 추가했습니다.
 필수 CI 여섯 검사와 원본 검증 기록을 확인했고, 개발 리비전은 `86d565b4`입니다.
-같은 파일 구성을 메인에 옮기는 [PR 1407](https://github.com/kimjooyoon/meta-ontology-go/pull/1407)은 CI를 진행 중입니다.
+같은 파일 구성을 메인에 옮기는 [PR 1407](https://github.com/kimjooyoon/meta-ontology-go/pull/1407)도
+필수 여섯 검사·원본 검증 기록·실제 브랜치와 파일 구성을 대조한 뒤 main `085169eb`에 병합했습니다.
+검사 소스와 병합 결과의 파일 트리는 같습니다.
 작업장의 [Gooo 진단 연결 PR 44](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/44)도
 CI와 원본 관측을 확인한 뒤 메인 `a0152116`에 병합했습니다. 정답 없는 출력·조립 미완료·계산 오류를 구분합니다.
 새 입력 생성 옵션은 공개 0.6.17 실행 파일에는 아직 포함되지 않습니다.
