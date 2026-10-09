@@ -1,0 +1,139 @@
+{
+  "schema": "gooo/release-stable-activity-summary/v1",
+  "derived_from": "native CLI stdout",
+  "generated_now": true,
+  "generated_sha256": "sha256:2fd8196ab34289ef9ee1824bccfee9d2730a4d5ee143e8c2d4c1296d2eb9dc69",
+  "plan": {
+    "schema": "gooo/body-composition-plan/v1",
+    "entry_activity": "Total",
+    "typed_plan_sha256": "sha256:b2cf95db1ac3c32acad1897e7898e0843d2f590ebc0dfd871618bf7549aebea6",
+    "semantic_fingerprint": "02bebcf529bd120f1d6206792f5c7af75629eaab8a580246396c8f68f82be97e",
+    "activities": [
+      {
+        "name": "Total",
+        "id": "urn:gooo:example:total",
+        "input_type": "Integer",
+        "output_type": "Integer",
+        "input_entity_id": "urn:gooo:type:integer",
+        "output_entity_id": "urn:gooo:type:integer",
+        "go_function": "GoooComposedActivity0",
+        "input_from": -1,
+        "assembling": false,
+        "inputs": [
+          {
+            "port": "input0",
+            "type": "Integer",
+            "entity_id": "urn:gooo:type:integer",
+            "from": -1
+          },
+          {
+            "port": "input1",
+            "type": "Integer",
+            "entity_id": "urn:gooo:type:integer",
+            "from": -1
+          }
+        ]
+      }
+    ],
+    "edges": []
+  },
+  "traces": [
+    {
+      "case_index": 0,
+      "deliveries": [
+        {
+          "activity_id": "urn:gooo:example:total",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 2
+            },
+            {
+              "port": "input1",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 3
+            }
+          ],
+          "actual": 5,
+          "expected": 5,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 1,
+      "deliveries": [
+        {
+          "activity_id": "urn:gooo:example:total",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "urn:gooo:type:integer",
+              "value": -7
+            },
+            {
+              "port": "input1",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 2
+            }
+          ],
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 2,
+      "deliveries": [
+        {
+          "activity_id": "urn:gooo:example:total",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 0
+            },
+            {
+              "port": "input1",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 0
+            }
+          ],
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_index": 3,
+      "deliveries": [
+        {
+          "activity_id": "urn:gooo:example:total",
+          "inputs": [
+            {
+              "port": "input0",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 9007199254740993
+            },
+            {
+              "port": "input1",
+              "entity_id": "urn:gooo:type:integer",
+              "value": 7
+            }
+          ],
+          "actual": 9007199254741000,
+          "expected": 9007199254741000,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "finite_passed": 4,
+  "finite_total": 4,
+  "model_calls": 0,
+  "projection_replayed": true,
+  "runtime_replayed": true
+}

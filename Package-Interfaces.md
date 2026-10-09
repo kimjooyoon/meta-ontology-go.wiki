@@ -24,11 +24,13 @@ go run ./cmd/gooo package interface --json \
 함수가 같은 타입을 여러 번 받는 경우에도 인자의 순서와 반복을 보존합니다.
 
 타입과 필드의 명시적 ID가 같아도 이름·타입·필수 여부의 변화가 출력에 나타납니다.
-활동의 ID는 현재 컴파일러의 namespace/name 규칙으로 만들어지므로,
-활동의 이름을 바꾸면 활동 ID도 바뀝니다.
-이를 보완하는 [명시적 활동 ID 후보 PR 1415](https://github.com/kimjooyoon/meta-ontology-go/pull/1415)를
-작성했습니다. `activity Calculate(Integer) -> Integer id "urn:gooo:activity:sum"`처럼
-적어 이름을 바꿔도 인터페이스와 실행 기록의 활동 ID를 유지합니다. 아직 후보 단계입니다.
+공개 0.6.19에서 활동의 ID는 namespace/name 규칙으로 만들어져 이름 변경에 따라 바뀝니다.
+[명시적 활동 ID PR 1415](https://github.com/kimjooyoon/meta-ontology-go/pull/1415)는
+필수 CI와 원본 검사 기록을 확인한 뒤 dev `9858fdc2`에 병합했습니다.
+`activity Calculate(Integer) -> Integer id "urn:gooo:activity:sum"`처럼 적으면
+이름을 바꿔도 인터페이스와 실행 기록의 ID를 유지합니다. ID를 생략한 선언은 기존 규칙을
+사용합니다. 다음 0.6.20 배포를 준비하며 영어·한글 이름의 실행·재생 예제를
+[새 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6c84352871ec2121a005e4a7795a12ce080cfa93/docs/releases/0.6.20-dev.md)에 담았습니다.
 
 기존 워크스페이스 읽기·가져오기 해석·의미 검사를 재사용하며, 함수 본문은 실행하지 않습니다.
 하나의 파일부터 여러 패키지까지 같은 명령으로 읽습니다.

@@ -21,6 +21,11 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 고정 순서의 분류가 같고 저장 재생에 새 모델 호출이 없는지 확인했습니다.
 [패키지 인터페이스 사용법](Package-Interfaces)과 [API 변경 읽기](Gooo-API-Changes).
 
+개발 브랜치에는 이름을 바꿔도 같은 활동을 따라갈 명시적 ID 문법을 병합했습니다.
+`Total`과 `합계`가 같은 ID로 변수 계산과 조건문을 실행하는 공개 예제를 넣어
+[0.6.20 배포를 준비](https://github.com/kimjooyoon/meta-ontology-go/pull/1416)합니다.
+현재 사용할 공개판과 후보의 검사 상태는 [현재 상태](Current-Status)에 구분해 적습니다.
+
 ### 0.6.18에서 이어받은 실행 흐름
 
 [0.6.18 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.18-dev)을

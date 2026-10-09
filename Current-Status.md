@@ -33,7 +33,8 @@ Gooo 분류가 이전 결과와 같았습니다. 모델 조립 1회·저장 재�
 병합 뒤 새 dev 소스로 네 플랫폼과 준비 조건 7/7을 다시 확인했습니다.
 [main 반영 PR 1414](https://github.com/kimjooyoon/meta-ontology-go/pull/1414)는 필수 CI와
 원본 검증 기록·승격 조건을 확인한 뒤 정상 병합으로 main `79ea68b4`에 반영했습니다.
-병합 결과의 파일 트리는 검사한 dev 소스와 같습니다. 병합 후 CI는 별도로 확인 중입니다.
+병합 결과의 파일 트리는 검사한 dev 소스와 같습니다.
+[병합 후 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37895766097)도 통과했습니다.
 [0.6.19 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.19-dev)은
 검사한 dev 소스 `68a5de0e`로 공개했습니다. 게시 결과 원본의 9/9와 체크섬 8개,
 annotated tag·배포 manifest·실행 파일의 소스와 버전을 대조했습니다. 공개 macOS ARM64
@@ -41,7 +42,7 @@ annotated tag·배포 manifest·실행 파일의 소스와 버전을 대조했�
 작성한 정책 필드 51/51, 정답 없는 입력 0/0, 새 모델 호출 0/1, 저장 재생 0을 보존했습니다.
 [공개·설치 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0619-published-20261009/README.md).
 
-## 개발 후보: 이름을 바꿔도 같은 활동으로 이어 보기
+## 개발 브랜치 병합: 이름을 바꿔도 같은 활동으로 이어 보기
 
 [PR 1415](https://github.com/kimjooyoon/meta-ontology-go/pull/1415)는 함수 선언에 명시적인
 `id`를 적을 수 있게 합니다. 이름은 소스의 호출에 쓰고 ID는 의미 그래프·생성 코드·
@@ -54,13 +55,28 @@ annotated tag·배포 manifest·실행 파일의 소스와 버전을 대조했�
 Gooo 분류가 같았고 작성된 정책 검사 51/51, 정답 없는 실제 입력 0/0을 보존했습니다.
 모델 호출 1회·저장 재생의 새 호출 0회였습니다. 단일 전체 명령은 모델 0.76초,
 고정 순서 1.35초로 관측됐으며 실행 순서와 빌드 캐시의 영향이 있습니다.
-이 기능은 후보 CI를 진행 중이고 공개 0.6.19 범위에는 들어가지 않습니다.
+필수 CI와 원본 검증 기록을 확인한 뒤 dev `9858fdc2`에 정상 병합했습니다.
+검사한 후보와 병합 결과의 파일 트리가 같습니다. 공개 0.6.19는 기존 문법을 제공합니다.
 최종 후보의 네 플랫폼 검사와 준비 조건 7/7은 원본 ZIP을 대조해 통과를 확인했습니다.
 [사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/27ad7b61d709978154f30923dd18287db866dd77/docs/language/activity-identity.md)과
 [관측 자료](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/stable-activity-20261009/README.md).
 후속 점검에서 URI 대소문자 표기 차이로 같은 활동 선언을 두 번 받는 문제도 재현해
 수정했습니다. 최종 후보 `27ad7b61`은 활동 ID를 정규화해 중복을 거절하고, 인터페이스와
 export에 같은 ID를 담습니다. 최종 실행 파일의 자체 모델 분류·저장 재생도 다시 확인했습니다.
+
+### 0.6.20 배포 준비
+
+[PR 1416](https://github.com/kimjooyoon/meta-ontology-go/pull/1416)의 깨끗한 소스
+`6c843528`에 영어·한글 이름의 공개 실행 예제를 추가했습니다. 두 정수 입력과 변수
+할당·조건문을 실행하며, 각각 네 사례와 새로 저장한 재생을 확인합니다. 두 예제의 생성
+코드 지문과 활동 ID가 같습니다. 큰 정수 입력·출력도 정확한 숫자로 남습니다.
+
+로컬 macOS ARM64 전체 배포 검사와 CLI·배포 검사 패키지의 race를 통과했습니다.
+새 예제의 API 변화를 자체 모델로 읽어도 같은 두 변경이 나왔고, 작성된 정책 검사
+51/51·정답 없는 실제 입력 0/0·새 호출 0/1·저장 재생 0을 보존했습니다.
+GitHub 네 플랫폼과 필수 CI를 진행 중입니다. 공개·설치본은 0.6.19입니다.
+[실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6c84352871ec2121a005e4a7795a12ce080cfa93/docs/releases/0.6.20-dev.md)와
+[후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-candidate-20261009/README.md).
 
 [작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은 실패한
 네이티브 실행을 Gooo 규칙으로 진단하고, 다음 도구가 읽을 `next-context.json`을 만듭니다.

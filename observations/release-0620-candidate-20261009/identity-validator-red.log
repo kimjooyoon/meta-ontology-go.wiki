@@ -1,0 +1,107 @@
+--- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues (0.01s)
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/trace_order (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/port (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/rounded_input (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/result (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/expected (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/raw_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/input_order (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/pass_omitted (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/fault (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/name (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/marker (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/traces (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/delivery_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/input_type (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/entry (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/plan_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/Total/pass (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/entry (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/name (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/trace_order (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/port (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/input_type (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/result (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/expected (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/plan_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/raw_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/delivery_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/rounded_input (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/traces (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/pass_omitted (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/input_order (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/marker (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/pass (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/合計/fault (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/port (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/result (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/pass_omitted (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/traces (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/input_type (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/expected (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/name (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/raw_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/entry (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/input_order (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/marker (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/delivery_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/rounded_input (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/pass (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/fault (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/plan_ID (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    --- FAIL: TestStableActivitySmokeRequiresIdentityAndExactNativeValues/합계/trace_order (0.00s)
+        platform_stable_activity_test.go:54: changed identity or native observation accepted
+    platform_stable_activity_test.go:61: incomplete native observation accepted
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease	0.480s
+FAIL
