@@ -4,6 +4,19 @@
 원문 문서와 구현을 읽었습니다. Gooo가 지금 쓸 수 있는 작은 연결을 골라 적용합니다.
 순위와 별 수는 사례를 찾는 단서로만 사용합니다.
 
+이번 [컴파일러 PR1426](https://github.com/kimjooyoon/meta-ontology-go/pull/1426)은
+입력만으로 시작하고 저장한 생성물에 기대값 검사를 나중에 붙이는 경로를
+개발 소스 485ef8ed에 병합했습니다. 모델을 생략한 고정 순서, 실제 중간 값과
+0/0 미측정 표시는 같은 native 실행기를 사용합니다.
+[사용법과 원본 관측](Input-Only-Composition).
+
+HN에서 소개된 [Carson Gross의 2026-02-27 글](https://htmx.org/essays/yes-and/)은
+생성 코드의 이해와 복잡도 관리를 강조합니다. Gooo에는 소스와 중간 값을 함께
+읽는 경험으로 적용합니다. 긱뉴스의
+[Michael Lynch 2026-10-07 글](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)에서
+실행할 명령과 얻을 결과를 먼저 설명하는 문서 원리를 참고했습니다.
+[이번 조사·적용 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/b717091801d518e0a709966b32bba5bca3d35062/docs/research/usability-input-observation-20261009.md).
+
 [작업장 PR52](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/52)은 원본
 전체 CI를 통과해 main 83cbe449에 병합·설치했습니다. 작은 기능을 이어 쓰고 원본
 실패 자료를 다음 단계에서 읽는 원리를 `construct --assembly`에 적용했습니다.

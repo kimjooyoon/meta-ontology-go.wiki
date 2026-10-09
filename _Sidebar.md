@@ -32,6 +32,7 @@
 - [여러 줄 바디 작성](Writing-Multiline-Bodies)
 - [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
 - [조립한 활동 본문 연결·실행](Native-Body-Composition)
+- [입력부터 실행하고 기대값은 나중에 확인](Input-Only-Composition)
 - [여러 입력의 순서·합류·일부 연결](Native-Input-Joins)
 - [타입 이름과 실제 조립](Scalar-Identity)
 - [기록 전달과 필드별 완전성 읽기](Native-Record-Values)

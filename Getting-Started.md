@@ -20,6 +20,11 @@ gooo help models
 
 ## 소스와 모델을 확인하고 조립하기
 
+기대값 없이 입력부터 실행해 보고 싶으면 개발 소스 485ef8ed로 빌드한
+`gooo-dev body-compose --inputs ...`를 사용합니다. 실제 값을 본 뒤 같은 생성물에
+기대값을 넣는 [입력 전용 조립 안내](Input-Only-Composition)에 순서를 적었습니다.
+공개 0.6.22 실행 파일과 아래 작업장 assemble 예제는 --cases를 사용합니다.
+
 작업장 루트에서 `go run ./cmd/workbench --help`로 필요한 명령을 고릅니다.
 `go run ./cmd/workbench help assemble`은 조립 옵션을 보여주고 정상 종료합니다.
 [PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51)이 원본 전체 CI를

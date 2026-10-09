@@ -14,13 +14,22 @@
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main 83cbe449에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
+| 입력만 넣는 native 조립 | 개발 dev 485ef8ed에 병합·gooo-dev 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 
-공개 0.6.22의 소스는 dev d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
+공개 0.6.22에 사용한 소스 리비전은 d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
 [공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md).
 기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [컴파일러 PR1426](https://github.com/kimjooyoon/meta-ontology-go/pull/1426):
+  내부 입력 전용 실행을 `body-compose --inputs`로 연결했습니다. 정답을 준비하기
+  전에도 실행하고, 저장한 생성물에 기대값을 나중에 제공할 수 있습니다.
+  원본 전체 CI 37934706536의 필수 여섯 검사와 v5 증거, 준비 조건 7/7을 확인해
+  dev 485ef8ed에 병합했습니다. 설치한 개발판의 자체 모델 조립·재생·후속 4/4
+  검사와 실행 파일 재사용을 확인했습니다. 공개 0.6.22와 작업장 assemble은
+  기존 --cases 흐름을 사용합니다. [사용법과 관측 범위](Input-Only-Composition).
 
 - [작업장 PR52](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/52):
   저장한 assemble 결과를 기존 반례 조립 반복에 연결했습니다. 소스 사례와 원래
