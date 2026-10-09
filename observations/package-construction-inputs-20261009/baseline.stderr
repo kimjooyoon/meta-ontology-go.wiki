@@ -1,0 +1,1 @@
+usage: gooo package construct [--json] --cases <evaluation.json> (--construction-cases <feedback.json> --attempts <1..64> [--model <model.json>] [--fill-model <model.json>] | --receipt <construction.json>) [--go <go-binary>] <gooo.workspace.json>

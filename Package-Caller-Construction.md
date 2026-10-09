@@ -53,6 +53,17 @@ gooo package construct --json --receipt construction.json \
 새 모델 호출은 0회이며 모델 파일도 필요 없습니다. 폴더를 옮겨도 같은 패키지 소스라면
 이어 쓸 수 있습니다. 소스나 패키지 연결이 달라지면 새 조립 기록을 만듭니다.
 
+## 실제 입력으로 쓰기
+
+그 전에 실제 입력으로 쓰려면, 개발 중인 [PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)의
+`package construct --receipt construction.json --inputs inputs.json gooo.workspace.json`을
+사용할 수 있습니다. 정답 파일 없이 결과를 한 줄에 하나씩 출력합니다. `--json`을
+붙이면 `OBSERVED` 기록을 저장하고, 나중에 새 입력이나 정답이 있는 평가에 다시
+사용할 수 있습니다. 원래 조립의 완료·미완료 상태는 따로 남습니다.
+이 옵션은 공개 0.6.17 실행 파일에는 아직 포함되지 않습니다.
+[실제 입력 네 개와 자체 모델·고정 순서의 대조 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md)을
+공개했습니다. 큰 정수를 그대로 다루고, 추가 추론 없이 저장 기록을 재실행했습니다.
+
 ## 실패 사례를 넣고 이어 조립하기
 
 작업장 [PR 42](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/42)에서

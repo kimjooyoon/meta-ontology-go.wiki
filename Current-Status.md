@@ -3,6 +3,13 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 개발 중: 조립한 패키지에 실제 입력 넣기
+
+다음 개발 변경은 [실제 입력 실행 PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)입니다.
+조립한 패키지에 정답 없이 입력을 넣고, 나온 값을 저장해 다시 쓰는 경로를 추가했습니다.
+로컬 관련 테스트와 자체 모델 비교는 통과했고 공개 CI를 진행 중입니다. 공개 0.6.17에는
+아직 포함되지 않습니다. [입력·출력·검산 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md).
+
 ## 공개 0.6.17: Go 1.27.2와 패키지 조립
 
 [0.6.17 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.17-dev)을
