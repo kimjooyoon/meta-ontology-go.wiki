@@ -28,7 +28,8 @@ dev `ae71176b0c180b1bf3a1d8244a10f5f947b03455`에 병합했습니다. 병합한 
 [배포 검증](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37865623861)과
 [게시 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37866359333)도 완료했습니다.
 같은 dev 트리를 메인에 반영하는 [PR 1405](https://github.com/kimjooyoon/meta-ontology-go/pull/1405)는
-필수 CI를 진행 중입니다.
+필수 CI 여섯 항목과 검증 기록의 승인, 실제 브랜치·파일 트리를 확인한 뒤
+main `b3ed96738da0ad538abc4cba1f62f1801c382d5c`에 병합했습니다. 메인과 공개 배포 소스의 파일 트리는 같습니다.
 
 설치본의 세 패키지 예제는 고정 순서 48회·자체 모델 41회로 같은 코드와 별도 평가 4/4를
 얻었습니다. 저장 재실행의 새 추론은 0회였고, 큰 정수와 원래 조립 이력도 그대로였습니다.

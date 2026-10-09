@@ -13,7 +13,7 @@
 - [게시 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37866359333): 계약 확인, 파일 준비, 게시, 최종 기록이 모두 통과했습니다.
 
 개발판 게시 계약은 현재 dev SHA의 성공한 push 배포 검증을 요구합니다. 이 조건을 확인해
-게시했으며, 메인 반영 PR 1405의 필수 검사는 별도로 진행 중입니다.
+게시했으며, 병행하던 메인 반영 PR 1405도 이후 필수 검사와 검증 기록 확인을 마쳐 병합했습니다.
 
 최종 게시 artifact `11588108632`는 839바이트입니다. ZIP의 SHA-256은
 `8f80a086d03fd1e26e624f4d3f466b77de42859653c6fed710086b3da273848a`이며,
@@ -66,3 +66,23 @@ annotated tag의 실제 소스 연결을 확인했습니다. 이 컴퓨터에서
 비교하며, 결과는 `comparison.log`에 있습니다. 예제 소스와 사례는
 [동일한 후보 관측의 source 디렉터리](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/go1272-candidate-20261009/source/README.md)에 보존했고,
 [공개 태그의 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.17-dev/docs/releases/0.6.17-dev.md)에서 같은 명령을 확인할 수 있습니다.
+
+## 메인 반영과 병합 이후 CI
+
+[PR 1405](https://github.com/kimjooyoon/meta-ontology-go/pull/1405)는 2026-10-09 00:58:51 UTC에
+main `b3ed96738da0ad538abc4cba1f62f1801c382d5c`로 병합됐습니다.
+후보 `cdf3a31c3f82f6335aa55808e0cbbf699f701aa3`는 dev의 파일 트리
+`8f5e9aee31388df3c70bfaab5c45a9ed449c103c`를 그대로 가지며, 당시 main을 유일한 부모로 둡니다.
+
+실행 `37865685435`의 필수 검사 여섯 개와 원본 proof·provenance를 검증했습니다.
+artifact `11588766948`은 11,798바이트, ZIP SHA-256은
+`328e813c1ed41567558e2c76c551ede5f1030f665d32e02fe51bed43f029e92e`입니다.
+승인 `PASS`, 실제 dev·main 리비전, 트리, 단일 부모, 뒤처진 커밋 0개를 다시 확인하고
+일반 expected-head 병합을 실행했습니다. 병합 후에도 공개 배포 소스와 같은 파일 트리였습니다.
+원본은 `main-integration/`에 있습니다.
+
+dev의 병합 리비전 자체에 대한 실행 `37865623825`도 전체 CI를 통과했습니다.
+artifact `11589135540`은 11,067바이트, ZIP SHA-256은
+`001d2434f066efa84361abdfaf363dc6adcd806cd95976db16b91dba036efde3`입니다.
+원본 검증기로 PASS를 확인하고, 소스 SHA·실행 ID·시도 1·여섯 검사 결과를 대조했습니다.
+`dev-ci/`에 원본 ZIP과 확인 기록을 보존했습니다.
