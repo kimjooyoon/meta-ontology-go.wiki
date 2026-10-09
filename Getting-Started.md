@@ -54,7 +54,7 @@ Gooo 규칙이 사전 확인을 읽어 모델 또는 고정 순서로 이어갑�
 
 [예제 설명과 원본 결과 읽기](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/238dd046702b24a85cd059176e5d9b3488761122/examples/model-assembly).
 작업장의 [공개판 연결 PR50](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/50)은
-CI와 사용 안내를 같은 공개 소스로 맞춥니다. 원본 전체 CI를 확인하는 중입니다.
+CI와 사용 안내를 같은 공개 소스로 맞췄습니다. 원본 전체 CI를 통과해 main에 병합했습니다.
 
 ## 이어서 쓰기
 

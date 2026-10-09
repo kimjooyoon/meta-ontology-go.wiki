@@ -1,0 +1,9 @@
+true
+true
+true
+true
+true
+true
+true
+true
+PASS live refs, source tree, sole parent, topology, promotion authorization and merged tree

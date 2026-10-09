@@ -12,9 +12,9 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main 7c37f4b3에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main ece4da79에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 
-공개 0.6.22의 소스는 dev d3b44fc6입니다. 같은 파일 트리의 main 반영을 원본 CI로 확인합니다.
+공개 0.6.22의 소스는 dev d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
 [공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md).
 기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
@@ -27,10 +27,14 @@
   정상 병합했습니다. 같은 소스로 0.6.22 공개·설치를 완료했습니다.
   [준비·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-preparation-merged-20261009/README.md).
   같은 파일 트리의 [main PR1425](https://github.com/kimjooyoon/meta-ontology-go/pull/1425)는
-  별도 원본 CI와 승격 조건을 확인합니다.
+  원본 CI 37923423022와 승격 조건을 통과해 main 340982bb에 정상 병합했습니다.
+  [main 병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-main-merged-20261009/README.md).
 - [작업장 PR50](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/50):
   CI와 사용 안내를 공개 0.6.22 소스로 맞춥니다. 설치본의 새 native/race 검사와
-  기본 경로의 실제 조립·후속 제안을 확인하고 원본 전체 CI를 진행합니다.
+  기본 경로의 실제 조립·후속 제안을 확인했습니다. 원본 전체 CI
+  [37924656024](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37924656024)를
+  통과해 main ece4da79에 정상 병합했습니다.
+  [작업장 병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-public-0622-merged-20261009/README.md).
 - [작업장 PR49](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/49):
   실제 조립 결과를 Gooo 후속 규칙이 읽고 다음 작업을 제안합니다.
   next-context.json에서 불일치가 있는 원본 위치를 찾을 수 있습니다.

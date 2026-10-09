@@ -1,0 +1,91 @@
+{
+  "schema": "gooo/assembly-next-context/v1",
+  "source_sha256": "sha256:ac67b0d19cf49dec85c781bb28977c8238f43f008215f2fa2a7f250c925bffe3",
+  "activity_id": "urn:gooo:scalar-identity:describe",
+  "selected_program_sha256": "sha256:59e1e70fe13c8be8da4c0e35ac3eb07fa66fc10e820662a888921338f32967d4",
+  "observation": {
+    "recipe": "source-model-assembly",
+    "mode": "model",
+    "compiler_source": "d3b44fc63a340d825108c97f61eeb18900219b28",
+    "named_passed": 3,
+    "named_total": 4,
+    "record_fields_passed": 11,
+    "record_fields_total": 12,
+    "selection_fields_passed": 12,
+    "selection_fields_total": 12,
+    "generation_model_calls": 1,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "efd10a061ab9c898c77402616c283885a43f3abd71b7ec9a8d5a8b3a1ea09e26"
+  },
+  "next": {
+    "code": "partial",
+    "message": "기대값과 다른 호출 결과가 있습니다. 원래 입력과 기대값을 확인하고 필요한 반례를 조립 조건에 추가하세요.",
+    "action": "add-counterexamples-to-construction"
+  },
+  "mismatched_deliveries": 1,
+  "first_mismatches": [
+    {
+      "case_index": 0,
+      "original_json_pointer": "/runtime/traces/0/deliveries/0"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "source.gooo",
+      "sha256": "sha256:ac67b0d19cf49dec85c781bb28977c8238f43f008215f2fa2a7f250c925bffe3",
+      "bytes": 1615
+    },
+    {
+      "path": "cases.json",
+      "sha256": "sha256:e0cfc2be404c4311ba57e317f571c0b9d59001d98b4e5118162e70684d901eca",
+      "bytes": 759
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "sha256:3c8ccd0e85e6593b9078da169892e574f95b3dd2c86bd5bbcab9a61d4368a85d",
+      "bytes": 6573
+    },
+    {
+      "path": "assembly.json",
+      "sha256": "sha256:efd10a061ab9c898c77402616c283885a43f3abd71b7ec9a8d5a8b3a1ea09e26",
+      "bytes": 44457
+    },
+    {
+      "path": "replay.json",
+      "sha256": "sha256:5b16ff4b94f51af9a151692073956df9c0b65aeb19125125c617ae23ddddb5b5",
+      "bytes": 44460
+    },
+    {
+      "path": "composition/generated.go",
+      "sha256": "sha256:59e1e70fe13c8be8da4c0e35ac3eb07fa66fc10e820662a888921338f32967d4",
+      "bytes": 1285
+    },
+    {
+      "path": "composition/composition.json",
+      "sha256": "sha256:d2cf25524dca8e4f122fb6bc702e74b36b137de2d892240333d93f7fabcc590d",
+      "bytes": 53760
+    },
+    {
+      "path": "follow-up/assembly-next.gooo",
+      "sha256": "sha256:c6c900799f52c5794351618daa1eabd875d24a73d612e7bd2ce4ca7266b47a63",
+      "bytes": 2322
+    },
+    {
+      "path": "follow-up/inputs.json",
+      "sha256": "sha256:e9e18f0b028381a75d6aae080d4c13d67ededd2b898c861f00360de1a46787fb",
+      "bytes": 292
+    },
+    {
+      "path": "follow-up/execution.json",
+      "sha256": "sha256:5d5a2ff2d625275050907c554bf9c96196e5a3cf79eb4cb19721ba74a0fea9b5",
+      "bytes": 45984
+    },
+    {
+      "path": "follow-up/replay.json",
+      "sha256": "sha256:ff904a8df978efcb952e49fdd4be5a1a79770be1dadd6afd2b747794a15c3102",
+      "bytes": 46412
+    }
+  ],
+  "scope": "Finite caller and source selection observations remain separate. Gooo advice is unscored and replayed. References bind saved bytes; at most eight mismatch locations are shown. No next action or model call is executed."
+}

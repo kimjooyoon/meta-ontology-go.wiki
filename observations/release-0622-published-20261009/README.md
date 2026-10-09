@@ -34,3 +34,16 @@ exposure is unknown. No new model training or downloads were used.
 Main promotion PR1425 and workbench integration PR50 are separately checked.
 The source freeze remains active until main also closes; this publication record
 does not claim those PRs are merged. Original earlier21 observations remain intact.
+
+## Later closure, 2026-10-09T11:47:37Z
+
+PR50's original full CI succeeded and the expected-head merge produced workbench
+main ece4da79. The installed binary from that clean main used default public22
+with the existing own model: synthetic partial caller3/4, fields11/12, source
+selection12/12, target assembly call1 and unscored follow-up0/0 with calls0.
+PR1425's own original canonical CI37923423022 succeeded. Its original v5 proof
+and promotion authorization were verified before the normal expected-head merge
+to compiler main340982bb6ee7342d70984aa8ea4fb6387d562126. This has the exact
+public/dev d3 tree and sole parentf675526de5320136d9e1c35e048bb07c44783244.
+Both release-freeze conditions are now complete. Adjacent original main-merged
+and workbench-public-merged bundles retain the later evidence.
