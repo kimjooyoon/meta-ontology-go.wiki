@@ -11,8 +11,12 @@ Gooo 소스의 분기·변수 선택을 작은 모델이 받을 수 있는지 �
 추출·전체 race 검사는 통과했습니다. 모델 로드를0으로 표시하던 시간 항목도 로컬에서 수정했습니다.
 첫 원본 CI는 실패로 정상 종료했습니다. 실패한 의미 검사를 성공 증거로 사용할 수 없어
 증거·proof 단계도 실패했습니다. [당시 원본과 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/bff57e7ecb612272190504145d4b9384cfe87020/docs/research/typed-model-preflight-20261010/ci-4be)을
-보존한 뒤, 수정 소스의 [새 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667254)와
-[네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667634)를 시작했습니다.
+보존한 뒤, 수정 소스의 [새 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667254)를
+진행합니다. [네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667634)는
+통과했습니다. 그 원본의 Gooo 준비 판단은7개 조건 충족·미관측0·반박0이며,
+다음 작업을 `MERGE_VALIDATED_CANDIDATE`로 기록합니다.
+[준비 판단·원본·지문](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/typed-preflight-bff-readiness-20261010/README.md).
+전체 CI의 검증은 이어서 확인합니다.
 
 깨끗한 로컬 후속 소스 `3def7c5d`의 한 번의 사전 확인에서 실제 로드0.638167ms,
 전체1.294917ms를 기록했습니다. 예측·후보 검사0회, 도움말의 기존 출력과 바이트 동일을
@@ -59,6 +63,45 @@ go run ./cmd/gooo body-context --activity Choose --include-plan \
 사전 확인은 모델을 한 번 읽지만 예측은 하지 않습니다. `--include-plan`은 후보의 ID와
 내용을 더 보여주는 옵션입니다. 조립용 사례와 나중에 평가할 입력은 별도로 준비합니다.
 확인 명령의 정상 종료가 이후 프로그램의 완성을 뜻하지는 않습니다.
+
+## 모델과 고정 조립을 한 프로그램에서 쓰기
+
+같은 예제의 `Pick`은 값·확인 여부·문장의 세 필드를 조립합니다. 동봉 모델이 받는
+규격에 맞아 `READY_FOR_RANKING`을 확인할 수 있습니다. 위 PR의 소스 폴더에서
+개발 실행 파일을 별도 이름으로 빌드한 뒤 사용합니다.
+
+```sh
+GOWORK=off GOTOOLCHAIN=go1.27.2 go build -o /tmp/gooo-preflight-demo ./cmd/gooo
+
+/tmp/gooo-preflight-demo body-context --activity Pick \
+  --model examples/scalar-identity/model/model.json \
+  examples/caller-typed-paths/mixed-model.gooo.fixture
+
+/tmp/gooo-preflight-demo body-construct \
+  --source examples/caller-typed-paths/mixed-model.gooo.fixture --entry Main \
+  --construction-cases examples/caller-typed-paths/mixed-construction-cases.json \
+  --cases examples/caller-typed-paths/mixed-evaluation-cases.json \
+  --model examples/scalar-identity/model/model.json --attempts 16 \
+  --out /tmp/gooo-preflight-example
+
+/tmp/gooo-preflight-demo body-construct \
+  --source /tmp/gooo-preflight-example/original.gooo \
+  --construction /tmp/gooo-preflight-example/construction.json \
+  --cases examples/caller-typed-paths/mixed-evaluation-cases.json
+```
+
+출력 폴더는 새 경로를 사용합니다. 처음 두 함수의 역할은 다음과 같습니다.
+
+| 본문 | 조립에 쓰는 경로 |
+| --- | --- |
+| `Pick`의 레코드 세 필드 | 기존 자체 모델이 첫 조합을 추천하고 Gooo가 선언한 사례를 확인합니다. |
+| `Choose`의 분기 하나 | 모델 입력 수가 맞지 않은 이유를 남기고 고정 순서로 조립합니다. |
+| `Main`의 두 함수 호출 | 실제 호출의 기대값을 보고 제한된 조합을 다시 확인합니다. |
+
+저장 재생 명령은 새 후보를 고르지 않습니다. 생성 당시 조립용 입력 `3`과
+나중에 평가하는 `7`, `-5`, `9007199254740993`을 따로 남깁니다.
+위의3/3 관측은 첫 개발 생산자 `2ee8e0e1`에서 얻은 원본이며,
+현재 PR의 CI·후속 설치와는 별도의 관측입니다.
 
 ## 이번에 가져온 아이디어
 
