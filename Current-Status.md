@@ -7,27 +7,30 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.21-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.21-dev), Go 1.27.2 | [시작하기](Getting-Started) |
+| 공개 컴파일러 | [0.6.22-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev), Go 1.27.2 | [시작하기](Getting-Started) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
-| 소스·모델 사전 확인 | dev e5be9871에 병합, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
+| 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main 7c37f4b3에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 
-공개 0.6.21의 소스는 dev d4d0966f, 같은 파일 트리의 main은 f675526d입니다.
+공개 0.6.22의 소스는 dev d3b44fc6입니다. 같은 파일 트리의 main 반영을 원본 CI로 확인합니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
-[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-published-20261009/README.md).
-사전 확인의 body-context --model은 위 표의 개발 소스로 사용합니다.
+[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md).
+기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
 
 ## 최근 반영과 릴리스 준비
 
 - [컴파일러 PR1424](https://github.com/kimjooyoon/meta-ontology-go/pull/1424):
   0.6.22 공개 준비. 후보 513dc82f의 네 플랫폼 실행과 원본 준비 조건 7/7,
   로컬 실제 조회·조립·재생을 확인했습니다. 원본 필수 CI도 통과해 dev d3b44fc6에
-  정상 병합했습니다. 게시·main 반영은 이 소스를 고정해 이어갑니다.
+  정상 병합했습니다. 같은 소스로 0.6.22 공개·설치를 완료했습니다.
   [준비·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-preparation-merged-20261009/README.md).
   같은 파일 트리의 [main PR1425](https://github.com/kimjooyoon/meta-ontology-go/pull/1425)는
   별도 원본 CI와 승격 조건을 확인합니다.
+- [작업장 PR50](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/50):
+  CI와 사용 안내를 공개 0.6.22 소스로 맞춥니다. 설치본의 새 native/race 검사와
+  기본 경로의 실제 조립·후속 제안을 확인하고 원본 전체 CI를 진행합니다.
 - [작업장 PR49](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/49):
   실제 조립 결과를 Gooo 후속 규칙이 읽고 다음 작업을 제안합니다.
   next-context.json에서 불일치가 있는 원본 위치를 찾을 수 있습니다.

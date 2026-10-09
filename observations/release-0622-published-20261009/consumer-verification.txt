@@ -1,0 +1,2 @@
+true
+PASS public22 source, preflight raw-text digest, all eight identical selected programs, runnable help and default workbench own-model assembly

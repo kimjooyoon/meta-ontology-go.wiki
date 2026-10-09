@@ -10,7 +10,10 @@
 실제로 읽은 모델의 입력 규격을 연결합니다. 긴 입력 규격 이름을 직접 적는 대신,
 모델에 맞는 표현을 컴파일러가 고릅니다. 필수 CI와 네 플랫폼 원본을 확인한 뒤
 개발 브랜치 `e5be9871`로 병합했습니다. 병합 뒤 새 dev 소스의 준비 조건도 7/7입니다.
-현재 공개 설치본 0.6.21에는 포함되지 않았습니다.
+이 기능은 [공개 0.6.22](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev)에
+포함됐습니다. 같은 소스의 설치 파일로 두 사전 확인과 여덟 조립·재생 보고서의
+입력 지문·0회 카운터·실제 호출을 확인했습니다.
+[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-published-20261009/README.md).
 
 ```sh
 go run ./cmd/gooo body-context --activity Describe \
