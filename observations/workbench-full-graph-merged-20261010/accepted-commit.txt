@@ -1,0 +1,7 @@
+commit 0d7d30a9e89576b4963e18b0967a71836849c234
+Author:     kimjooyoon <115961382+kimjooyoon@users.noreply.github.com>
+AuthorDate: Sat Oct 10 01:17:24 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Oct 10 01:17:24 2026 +0900
+
+    Connect saved native graphs to caller-guided construction (#54)

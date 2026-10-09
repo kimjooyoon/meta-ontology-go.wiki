@@ -1,0 +1,56 @@
+{
+  "schema": "gooo/ecosystem-graph-assembly/v1",
+  "entry_activity": "Main",
+  "observation": {
+    "recipe": "source-graph-assembly",
+    "mode": "native-graph",
+    "compiler_source": "a15b413412ad7b465a0567fb1db4de5706a8c2a8",
+    "named_passed": 0,
+    "named_total": 1,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 0,
+    "selection_fields_total": 0,
+    "generation_model_calls": 0,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "56c44bc4287a6f01f43a31a3d79b1fec727eaaa20570bcef85e0016ac6642970"
+  },
+  "bodies": [
+    {
+      "activity_id": "typedgraph://activity/main",
+      "phase": "activity",
+      "kind": "typed_paths",
+      "input_source_sha256": "sha256:a06e08cccb8de6ae7b532640663b85f95f1c7696275442aa7bf2ad40e9bed086",
+      "source_cases_passed": 1,
+      "source_cases_total": 1,
+      "source_holdout_passed": 0,
+      "source_holdout_total": 0,
+      "model_calls": 0
+    }
+  ],
+  "next": {
+    "code": "joint-profile-pending",
+    "message": "typed_paths 본문은 실행·재생했습니다. 이 형태의 전체 프로그램 재조립은 추가 구현이 필요합니다.",
+    "action": "expand-joint-profile"
+  },
+  "follow_up_observation": {
+    "recipe": "graph-next",
+    "mode": "fixed",
+    "compiler_source": "a15b413412ad7b465a0567fb1db4de5706a8c2a8",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 0,
+    "selection_fields_total": 0,
+    "generation_model_calls": 0,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "fbafaf62781e0bc3888d58fa84e933214861dd81efad800dcca14743b5026bb5"
+  },
+  "generated_sha256": "sha256:2f760b871fec89f120247ac43220e385ac3aaa70e1c4e0d49bf8fef51687b82c",
+  "next_context": "next-context.json",
+  "replay_new_model_calls": 0,
+  "scope": "native graph plan, multiple bodies, called preparation and caller roots; source-local selection and caller expectations remain separate; optional record model contexts are checkpoint-specific; source-fill is deterministic; saved replay has zero fresh inference; finite observations do not establish general accuracy"
+}

@@ -27,7 +27,7 @@ gooo help models
 기대값 없이 입력부터 실행해 보고 싶으면 개발 소스로 빌드한
 `gooo-dev body-compose --inputs ...`를 사용합니다. 실제 값을 본 뒤 같은 생성물에
 기대값을 넣는 [입력 전용 조립 안내](Input-Only-Composition)에 순서를 적었습니다.
-공개 0.6.22 실행 파일과 아래 작업장 assemble 예제는 --cases를 사용합니다.
+공개 0.6.22 실행 파일과 아래 한 활동 assemble 예제는 --cases를 사용합니다.
 
 작업장 루트에서 `go run ./cmd/workbench --help`로 필요한 명령을 고릅니다.
 `go run ./cmd/workbench help assemble`은 조립 옵션을 보여주고 정상 종료합니다.
@@ -71,6 +71,11 @@ Gooo 규칙이 사전 확인을 읽어 모델 또는 고정 순서로 이어갑�
 CI와 사용 안내를 같은 공개 소스로 맞췄습니다. 원본 전체 CI를 통과해 main에 병합했습니다.
 
 ## 이어서 쓰기
+
+여러 본문과 보조 함수, 추가 루트 입력을 함께 다루려면
+`assemble --graph --compiler ./.gooo`로 시작합니다. 컴파일러 개발 소스 a15b4134가
+필요합니다. 출력 폴더를 그대로 `construct --assembly`에 넘겨 원래 실패 행을
+다음 조립에 넣습니다. [두 명령과 결과 읽기](Full-Graph-Assembly-Feedback).
 
 루트 조립 활동 뒤에 값을 받아 실행하는 활동이 있으면 마지막 이름을 --entry,
 루트 조립 이름을 --assembly-activity로 지정합니다.

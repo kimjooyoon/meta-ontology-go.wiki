@@ -1,0 +1,84 @@
+{
+  "schema": "gooo/assembly-construction/v2",
+  "stop_reason": "program-budget-limit",
+  "origin_context_sha256": "sha256:b11e4184b20b3d49928477a2cdc06c752b38ab2df674bc6c2f2a638d9f507080",
+  "origin_observation": {
+    "recipe": "source-graph-assembly",
+    "mode": "native-graph",
+    "compiler_source": "a15b413412ad7b465a0567fb1db4de5706a8c2a8",
+    "named_passed": 0,
+    "named_total": 3,
+    "record_fields_passed": 3,
+    "record_fields_total": 9,
+    "selection_fields_passed": 6,
+    "selection_fields_total": 6,
+    "generation_model_calls": 2,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "53ab76b9fb229a869948324f8801b6b5b8fe287dd49d42f1c0e24c88351010e9"
+  },
+  "origin_replay_verified": true,
+  "new_construction_model_requested": false,
+  "feedback": {
+    "prepared": true,
+    "consumed_by_next_round": true,
+    "originating_result_sha256": "53ab76b9fb229a869948324f8801b6b5b8fe287dd49d42f1c0e24c88351010e9",
+    "evaluation_file_sha256": "b9f02c592fa3c4090f482654cac048acbdf880c20a8a6f86a4018edb6fc252b1",
+    "previous_cases_sha256": "a4b11812d11ad8b505541db514d8b5e55dc071f0ab682346f92ea2d6a0612f9b",
+    "next_cases_sha256": "41adeaf3eb59eea2413985228239c7016322dc78badd28bfc85053190c817973",
+    "next_cases_file": "origin-feedback-cases.json",
+    "policy_result_sha256": "9b0533d623f5f08de274c0a2892b5a5b9ae80bb385bcf2769e3c191dd3c69776",
+    "added_indices": [
+      0,
+      1
+    ],
+    "selected_indices": [
+      0,
+      1
+    ],
+    "rows": [
+      {
+        "evaluation_index": 0,
+        "matched": 0,
+        "total": 2,
+        "already_retained_or_duplicate": false,
+        "original_row_sha256": "f1c0dbab5350fb0114d0a54ff0da96c0f0effbbd9377a75f08e155c296a9de76",
+        "canonical_row_sha256": "0a4fa8d2a5cafc42f3bdc2ffb6d7bea2aa2bf7d4f9070aa87f1af17360eb1d07",
+        "include": true,
+        "reason": "counterexample"
+      },
+      {
+        "evaluation_index": 1,
+        "matched": 0,
+        "total": 1,
+        "already_retained_or_duplicate": false,
+        "original_row_sha256": "c6197ccd59bc8dc21c5f122e61f4f04731a1635f8503e32f161c6e558feda58f",
+        "canonical_row_sha256": "f356ea5c5102945c5b7b413474b4709826c5f602a8a44c414820c178fc607634",
+        "include": true,
+        "reason": "counterexample"
+      }
+    ]
+  },
+  "construction_loop": {
+    "initial_cases_consumed": true,
+    "schema": "gooo/joint-construction-loop/v2",
+    "stop_reason": "program-budget-limit",
+    "rounds": [
+      {
+        "program_budget": 1,
+        "program_attempts": 1,
+        "evaluation_passed": 2,
+        "evaluation_total": 9,
+        "evaluation_unit": "record_fields",
+        "action": "rerun-with-larger-program-budget",
+        "proposed_program_budget": 2,
+        "construction_elapsed_ns": 972515458,
+        "result": "round-0.json",
+        "construction_cases_file": "construction-cases.json"
+      }
+    ],
+    "final_directory": "round-0",
+    "scope": "bounded Gooo budget and counterexample proposals; adaptive evaluation influences selection and is not held out; original expectations are preserved; every round restarts and repeated attempts count separately; optional holdout runs only after selection stops, with zero new inference; input separation is not training independence; no source changes or model training"
+  },
+  "scope": "saved native graph replayed before feedback; Gooo selects complete original failing caller rows; source-local examples stay in native contracts and are never inverted into caller inputs; model omission starts each construction deterministically and never inherits the origin model; bounded rounds count repeated attempts; optional final holdout is not fed back; training exposure is unknown"
+}

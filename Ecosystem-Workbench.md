@@ -1,6 +1,6 @@
 # Gooo로 만드는 언어 생태계 도구
 
-업데이트: 2026-10-09 KST.
+업데이트: 2026-10-10 KST.
 
 [gooo-ecosystem-workbench](https://github.com/kimjooyoon/gooo-ecosystem-workbench)를
 새 공개 저장소로 배포했습니다. Gooo로 표준 함수, 실행 결과의 진단 규칙,
@@ -8,6 +8,15 @@
 작은 공구를 언어 자체로 만들어 보는 단계입니다.
 
 ## 현재 연결과 재사용
+
+현재 작업장은 `assemble --graph`로 네이티브 계획을 읽고 여러 본문을 조립합니다.
+PR54의 원본 전체 CI 38단계와 별도 push 검사를 통과해 main 0d7d30a9에 병합·설치했습니다.
+저장한 폴더를 `construct --assembly`에 넘기면 Gooo가 원래 실패 행을 고르고
+같은 그래프의 다음 조립에 씁니다. 호출된 보조 함수와 추가 루트 입력도 보존합니다.
+컴파일러 개발 소스 a15b4134, Go1.27.2와 SDK0.2.26을 사용합니다.
+[여러 본문의 두 명령과 결과 읽기](Full-Graph-Assembly-Feedback).
+
+아래는 이전 공개 연결의 소스와 당시 관측입니다.
 
 [PR53](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/53)을 원본 전체
 CI 38단계와 push 검사 뒤 main `7d64f529`에 병합·설치했습니다. 루트 레코드를

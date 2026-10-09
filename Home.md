@@ -16,7 +16,10 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 
 개발판에는 조립 전에 값을 넣을 곳과 활동 연결을 읽는 `body-plan`이 있습니다.
 입력 양식을 만든 뒤 실제 값을 넣고, 같은 생성물에 기대값 검사를 이어 붙입니다.
-[입력과 계획 읽기](Composition-Plan-Inspection)에서 사용법과 남은 연결을 설명합니다.
+[입력과 계획 읽기](Composition-Plan-Inspection)에서 사용법을 설명합니다.
+작업장의 `assemble --graph`는 그 계획을 읽어 여러 본문과 보조 함수를 조립합니다.
+저장한 폴더를 넘기면 원래 실패 입력으로 다음 조립을 진행합니다.
+[여러 본문의 조립과 피드백](Full-Graph-Assembly-Feedback).
 
 [0.6.22 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.22-dev)을
 공개했습니다. 조립 전에 소스가 모델 입력에 맞는지 조회하고 이유를 읽을 수 있습니다.

@@ -12,11 +12,12 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main 7d64f529에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main 0d7d30a9에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 개발 dev a15b4134·gooo-dev 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
+| 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 
 공개 0.6.22에 사용한 소스 리비전은 d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
@@ -24,6 +25,16 @@
 기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [작업장 PR54](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/54):
+  네이티브 계획을 여러 본문·보조 함수·추가 루트의 저장 반례 반복에 연결했습니다.
+  원본 전체 CI 37956868551의 38단계와 push 검사 뒤 main 0d7d30a9에 정상 병합·설치했습니다.
+  두 본문 예제의 고정·모델 실행은 반례 뒤 호출 3/3, 마지막 별도 호출 2/2였습니다.
+  반복 시도 127·111, 예산 16의 실패, 입력만 넣은 0/0은 따로 남깁니다.
+  설치본의 최초 모델 2회·고정 후속 0회, 보조 함수의 별도 호출 4/4를 확인했습니다.
+  typed_paths의 전체 프로그램 재조립과 공개 컴파일러 새 릴리스는 남은 범위입니다.
+  [사용법](Full-Graph-Assembly-Feedback) ·
+  [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-full-graph-merged-20261010/README.md).
 
 - [컴파일러 PR1427](https://github.com/kimjooyoon/meta-ontology-go/pull/1427):
   실행 전에 호출 입력 키, bind 연결, 호출 본문의 조립 순서를 읽습니다.
