@@ -2,8 +2,14 @@
 
 Gooo 소스의 분기·변수 선택을 작은 모델이 받을 수 있는지 미리 읽는 기능을 만들었습니다.
 어떤 선택지가 있는지 보고, 모델 입력이 맞지 않으면 고정 순서로 이어갈 이유를 확인합니다.
-[공개 PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433)의 개발 기능이며
-수정 소스 `bff57e7e`의 새 원본 CI는 진행 중입니다. 공개 0.6.23/source2b의 사전 확인은 레코드용입니다.
+[PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433)의 원본 검사를 통과해
+dev `426caecb`에 정상 병합하고 별도 개발 실행 파일로 설치했습니다.
+공개 0.6.23/source2b의 사전 확인은 레코드용입니다.
+
+수정 후보 bff의 여섯 검사·v5 증거·네 플랫폼 준비 검사를 통과했습니다.
+증거 ZIP의 지문과 PR·소스 정보를 확인한 뒤 병합했고, 병합된 파일 구성은 후보와 같습니다.
+설치본426의 새 실험에서 모델 입력·지문과 실제 생성이 같고, 별도 입력3/3·저장 재생3/3을
+확인했습니다. [원본 검사·병합·설치·새 실행](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/typed-preflight-accepted-20261010/README.md).
 
 첫 후보의 네 플랫폼 준비 검사는 통과했고, 원본 CI의
 [의미 일관성 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37990072227/job/114021669927)는
@@ -11,12 +17,12 @@ Gooo 소스의 분기·변수 선택을 작은 모델이 받을 수 있는지 �
 추출·전체 race 검사는 통과했습니다. 모델 로드를0으로 표시하던 시간 항목도 로컬에서 수정했습니다.
 첫 원본 CI는 실패로 정상 종료했습니다. 실패한 의미 검사를 성공 증거로 사용할 수 없어
 증거·proof 단계도 실패했습니다. [당시 원본과 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/bff57e7ecb612272190504145d4b9384cfe87020/docs/research/typed-model-preflight-20261010/ci-4be)을
-보존한 뒤, 수정 소스의 [새 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667254)를
-진행합니다. [네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667634)는
+보존한 뒤, 수정 소스의 [새 원본 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667254)와
+[네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667634)는
 통과했습니다. 그 원본의 Gooo 준비 판단은7개 조건 충족·미관측0·반박0이며,
 다음 작업을 `MERGE_VALIDATED_CANDIDATE`로 기록합니다.
 [준비 판단·원본·지문](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/typed-preflight-bff-readiness-20261010/README.md).
-전체 CI의 검증은 이어서 확인합니다.
+전체 CI와 증거도 통과해 위의 정상 병합으로 이어졌습니다.
 
 깨끗한 로컬 후속 소스 `3def7c5d`의 한 번의 사전 확인에서 실제 로드0.638167ms,
 전체1.294917ms를 기록했습니다. 예측·후보 검사0회, 도움말의 기존 출력과 바이트 동일을
@@ -24,7 +30,7 @@ Gooo 소스의 분기·변수 선택을 작은 모델이 받을 수 있는지 �
 
 ## 한 명령으로 보기
 
-위 PR의 소스를 준비한 컴파일러 폴더에서 실행합니다.
+병합된 dev 소스를 준비한 컴파일러 폴더에서 실행합니다.
 
 ```sh
 go run ./cmd/gooo body-context --activity Choose --include-plan \
@@ -52,6 +58,13 @@ go run ./cmd/gooo body-context --activity Choose --include-plan \
 [실행 안내와 입력 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/bff57e7ecb612272190504145d4b9384cfe87020/docs/typed-model-preflight.md) ·
 [실제 실행·실패·검사 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/bff57e7ecb612272190504145d4b9384cfe87020/docs/research/typed-model-preflight-20261010).
 
+설치한 새 생산자 `426caecb`의 별도 실행에서도 레코드1예측·분기0예측,
+11시도/예산16, 마지막 별도 입력3/3·재생3/3을 확인했습니다. 처음 함수별 사례는2/2였지만
+처음 전체 호출은0/1이었습니다. 함수의 작은 사례만으로 전체 조합의 동작을 확정하기는 어렵습니다.
+기존 모델의 한 번의 예측은31,041ns, 생성 명령 전체는6.13s·최대RSS87,457,792바이트였습니다.
+분기 사전 확인의 모델 로드는0.412708ms·전체0.791ms였습니다. 각각 한 번의 관측이며
+속도·학습 품질의 개선 비교를 수행한 결과는 없습니다.
+
 ## 결과에 따라 이어가기
 
 | 결과 | 읽는 뜻과 다음 단계 |
@@ -67,7 +80,7 @@ go run ./cmd/gooo body-context --activity Choose --include-plan \
 ## 모델과 고정 조립을 한 프로그램에서 쓰기
 
 같은 예제의 `Pick`은 값·확인 여부·문장의 세 필드를 조립합니다. 동봉 모델이 받는
-규격에 맞아 `READY_FOR_RANKING`을 확인할 수 있습니다. 위 PR의 소스 폴더에서
+규격에 맞아 `READY_FOR_RANKING`을 확인할 수 있습니다. 병합된 dev 소스 폴더에서
 개발 실행 파일을 별도 이름으로 빌드한 뒤 사용합니다.
 
 ```sh
@@ -100,8 +113,12 @@ GOWORK=off GOTOOLCHAIN=go1.27.2 go build -o /tmp/gooo-preflight-demo ./cmd/gooo
 
 저장 재생 명령은 새 후보를 고르지 않습니다. 생성 당시 조립용 입력 `3`과
 나중에 평가하는 `7`, `-5`, `9007199254740993`을 따로 남깁니다.
-위의3/3 관측은 첫 개발 생산자 `2ee8e0e1`에서 얻은 원본이며,
-현재 PR의 CI·후속 설치와는 별도의 관측입니다.
+앞에서 소개한 첫 개발 생산자 `2ee8e0e1`의3/3 원본과,
+병합·설치한426의 새 실행은 각각의 생산자로 구분해 보관합니다.
+
+이어 설치본426에서도 같은 경로를 새로 실행한 기록을 위 원본 묶음에 보관했습니다.
+병합 뒤 [원본 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37997779793)도
+네 플랫폼에서 통과했습니다. [원본 push CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37997779830)는 별도 실행으로 진행 중입니다.
 
 ## 이번에 가져온 아이디어
 

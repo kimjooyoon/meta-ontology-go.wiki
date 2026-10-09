@@ -18,6 +18,10 @@ gooo help models
 [게시·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0623-published-20261010/README.md)에는
 공개 파일의 지문, 설치한 바이트와 실제 조립·호출·저장 재생이 있습니다.
 
+분기·변수의 모델 입력 사전 확인은 이후 dev `426caecb`에 반영했습니다.
+공개판과 별도 이름으로 빌드하는 방법은 [개발 기능 안내](Typed-Model-Preflight)에 있습니다.
+같은 버전 문구가 보여도 `version --build --json`의 소스 리비전으로 구분합니다.
+
 ## 소스와 모델을 확인하고 조립하기
 
 입력 키를 먼저 확인하려면 공개 파일의 `body-plan`을 사용합니다.

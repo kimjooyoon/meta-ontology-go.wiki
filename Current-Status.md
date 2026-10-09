@@ -18,7 +18,7 @@
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 일반 분기·변수의 모델 사전 확인 | 공개 PR1433, 첫 CI 실패 보존·로컬 수정의 전체 검사 통과; 수정 소스 bff의 새 CI 진행 중 | [분기와 모델 확인](Typed-Model-Preflight) |
+| 일반 분기·변수의 모델 사전 확인 | PR1433 원본 검사·증거 통과, dev426 병합·개발판 설치; 실제 별도 입력3/3·저장 재생3/3 | [분기와 모델 확인](Typed-Model-Preflight) |
 
 공개 0.6.23의 소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
 원본 push 준비 검사 37968304797과 배포 37969978435가 성공했습니다.
@@ -28,6 +28,16 @@
 기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [모델 입력 확인 PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433):
+  수정 후보 bff의 원본 CI37995667254·준비 검사37995667634를 통과했습니다.
+  같은 소스·check suite의 여섯 검사와 v5 증거, ZIP 지문, 소스·PR 정보와 고정한 본문을 확인해
+  dev `426caecb`에 정상 병합했습니다. 병합된 파일 구성은 검사한 후보와 같습니다.
+  별도 `gooo-typed-dev`의 깨끗한 설치 소스로 사전 확인·자체 모델 조립·저장 재생을 새로 실행했습니다.
+  처음 함수별 사례2/2·전체 호출0/1에서 프로그램11시도 뒤 마지막 별도 입력3/3·재생3/3을 얻었습니다.
+  레코드1예측·분기0예측·새 재생 예측0이며 학습 노출은 UNKNOWN입니다.
+  공개0.6.23/source2b 파일은 유지합니다. 병합 뒤 원본 준비37997779793도 네 플랫폼에서 통과했고 push CI37997779830은 진행 중입니다.
+  [검사·병합·설치·실제 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/typed-preflight-accepted-20261010/README.md).
 
 - [실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431):
   조건·변수·분기 본문을 호출자 결과로 다시 조립하는 v7 경로를 dev `26c4e315`에 정상 병합했습니다.

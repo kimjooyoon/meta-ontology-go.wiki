@@ -60,7 +60,8 @@ GitHub 주간 목록의 [RAD Debugger](https://github.com/EpicGames/raddebugger)
 조립 전에 확인하도록 만들었습니다. 기존 자체 모델로 사전 확인·실제 조립·저장 재생을 이어
 실제 입력 원문·지문과 거절 이유가 같음을 확인했습니다. 새 모델 학습량을 늘리지 않았고,
 레코드1예측·분기0예측의 마지막 별도 입력은3/3이었습니다. 첫 CI의 실패를 보존하고
-수정 소스 bff의 새 원본 CI를 진행 중입니다.
+수정 소스 bff의 원본 여섯 검사·증거·네 플랫폼 준비 검사를 통과해 dev426에 병합·설치했습니다.
+설치본의 새 실행에서도 처음 함수별 사례2/2·전체 호출0/1, 마지막 별도 입력3/3을 확인했습니다.
 [사용 예제와 관측](Typed-Model-Preflight).
 
 [Gooo 0.6.23](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)을 공개·설치했습니다.
