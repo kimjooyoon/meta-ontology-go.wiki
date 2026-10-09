@@ -28,6 +28,11 @@
 
 ## 최근 반영과 릴리스 준비
 
+- [실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431):
+  조건·변수·분기 본문을 호출자 결과로 다시 조립하는 v7 경로를 공개했습니다.
+  로컬 검사와 실제 자체 모델 혼합·저장 재생을 확인했고 원본 CI를 기다립니다.
+  공개0.6.23 뒤 개발 소스입니다. [예제와 실제 점수](Typed-Path-Caller-Construction).
+
 - [작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55):
   공개 Linux 컴파일러를 사용한 원본 PR CI37972542048과 feature push37972533634가 성공했습니다.
   정상 예상-head 병합 뒤 main06445a4와 설치 파일의 깨끗한 소스를 확인했습니다.
