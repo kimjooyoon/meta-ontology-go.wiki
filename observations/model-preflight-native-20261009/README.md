@@ -34,3 +34,13 @@ used by unit tests come from the prior integrated clean compiler 7e344de1;
 its source and context are unchanged. No model training/download was performed.
 The original source2392641d observations remain in the separate model-preflight-20261009 bundle.
 These finite examples verify compatibility and execution, with unknown training exposure.
+
+## Follow-up
+
+Original source936 native readiness37913109746 subsequently passed all four
+platforms and eligibility7/7; the original ZIP/API verification is retained in
+../model-preflight-corrected-20261009/original-native . Its canonical gofmt job
+failed the separate Go-modernizer fixed-point step on one test-helper line.
+The original source, PR1422body and observations remain unchanged. A normal
+corrected source855 and newPR1423 are documented in the follow-up bundle;
+that source requires its own CI and native evidence.

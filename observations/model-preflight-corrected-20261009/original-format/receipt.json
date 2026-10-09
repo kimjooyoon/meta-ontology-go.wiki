@@ -1,0 +1,16 @@
+{
+  "schema": "gooo/go-format-remediation/v1",
+  "head_sha": "936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad",
+  "toolchain": "go1.27.2",
+  "go_version": "go version go1.27.2 linux/amd64",
+  "go_env_goversion": "go1.27.2",
+  "sorted_paths": [],
+  "path_count": 0,
+  "patch_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "replay_patch_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_bytes": 0,
+  "replay_equal": true,
+  "fixed_point": true,
+  "source_repository_writes": 0,
+  "candidate_workspace_writes": 0
+}

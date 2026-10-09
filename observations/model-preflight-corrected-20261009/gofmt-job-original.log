@@ -1,0 +1,1473 @@
+﻿2026-10-09T09:46:20.5721502Z Current runner version: '2.337.0'
+2026-10-09T09:46:20.5742395Z ##[group]Runner Image Provisioner
+2026-10-09T09:46:20.5743093Z Hosted Compute Agent
+2026-10-09T09:46:20.5743803Z Version: 20261002.596
+2026-10-09T09:46:20.5744350Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-09T09:46:20.5744930Z Build Date: 2026-10-02T22:28:27Z
+2026-10-09T09:46:20.5745563Z Worker ID: {181fa1a8-60d3-4633-b4b7-4509f2085433}
+2026-10-09T09:46:20.5746151Z Region: westus3
+2026-10-09T09:46:20.5746680Z Cloud: Azure
+2026-10-09T09:46:20.5747149Z ##[endgroup]
+2026-10-09T09:46:20.5748191Z ##[group]Operating System
+2026-10-09T09:46:20.5748764Z Ubuntu
+2026-10-09T09:46:20.5749205Z 24.04.5
+2026-10-09T09:46:20.5749673Z LTS
+2026-10-09T09:46:20.5750158Z ##[endgroup]
+2026-10-09T09:46:20.5750619Z ##[group]Runner Image
+2026-10-09T09:46:20.5751167Z Image: ubuntu-24.04
+2026-10-09T09:46:20.5751638Z Version: 20261004.327.1
+2026-10-09T09:46:20.5752807Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261004.327/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-09T09:46:20.5754369Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261004.327
+2026-10-09T09:46:20.5755211Z ##[endgroup]
+2026-10-09T09:46:20.5756333Z ##[group]GITHUB_TOKEN Permissions
+2026-10-09T09:46:20.5757985Z Actions: read
+2026-10-09T09:46:20.5758471Z Checks: read
+2026-10-09T09:46:20.5758983Z Contents: read
+2026-10-09T09:46:20.5759456Z Metadata: read
+2026-10-09T09:46:20.5759919Z PullRequests: read
+2026-10-09T09:46:20.5760455Z ##[endgroup]
+2026-10-09T09:46:20.5762146Z Secret source: Actions
+2026-10-09T09:46:20.5762977Z Cache mode: write
+2026-10-09T09:46:20.5763542Z Prepare workflow directory
+2026-10-09T09:46:20.6025987Z Prepare all required actions
+2026-10-09T09:46:20.6064764Z Getting action download info
+2026-10-09T09:46:20.9206344Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-09T09:46:21.0935904Z Download action repository 'actions/setup-go@v7' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+2026-10-09T09:46:22.0685948Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-10-09T09:46:23.0426473Z Complete job name: gofmt
+2026-10-09T09:46:23.1271547Z ##[group]Run actions/checkout@v7
+2026-10-09T09:46:23.1272624Z with:
+2026-10-09T09:46:23.1273329Z   ref: 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:46:23.1274390Z   fetch-depth: 0
+2026-10-09T09:46:23.1275074Z   persist-credentials: false
+2026-10-09T09:46:23.1275888Z   repository: kimjooyoon/meta-ontology-go
+2026-10-09T09:46:23.1282374Z   token: ***
+2026-10-09T09:46:23.1283028Z   ssh-strict: true
+2026-10-09T09:46:23.1283791Z   ssh-user: git
+2026-10-09T09:46:23.1284427Z   clean: true
+2026-10-09T09:46:23.1285108Z   sparse-checkout-cone-mode: true
+2026-10-09T09:46:23.1285953Z   fetch-tags: false
+2026-10-09T09:46:23.1286647Z   show-progress: true
+2026-10-09T09:46:23.1287349Z   lfs: false
+2026-10-09T09:46:23.1287980Z   submodules: false
+2026-10-09T09:46:23.1288664Z   set-safe-directory: true
+2026-10-09T09:46:23.1289475Z   allow-unsafe-pr-checkout: false
+2026-10-09T09:46:23.1290502Z ##[endgroup]
+2026-10-09T09:46:23.2149183Z Syncing repository: kimjooyoon/meta-ontology-go
+2026-10-09T09:46:23.2152574Z ##[group]Getting Git version info
+2026-10-09T09:46:23.2154520Z Working directory is '/home/runner/work/meta-ontology-go/meta-ontology-go'
+2026-10-09T09:46:23.2157016Z [command]/usr/bin/git version
+2026-10-09T09:46:23.3846042Z git version 2.55.0
+2026-10-09T09:46:23.3861993Z ##[endgroup]
+2026-10-09T09:46:23.3871935Z Temporarily overriding HOME='/home/runner/work/_temp/8589c075-e62c-4de4-8e74-de4beb44320a' before making global git config changes
+2026-10-09T09:46:23.3875311Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-09T09:46:23.3878245Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:46:23.4271219Z Deleting the contents of '/home/runner/work/meta-ontology-go/meta-ontology-go'
+2026-10-09T09:46:23.4274732Z ##[group]Determining repository object format
+2026-10-09T09:46:23.4276769Z ##[endgroup]
+2026-10-09T09:46:23.4278299Z ##[group]Initializing the repository
+2026-10-09T09:46:23.4281039Z [command]/usr/bin/git init /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:46:23.4361050Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-09T09:46:23.4364255Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-09T09:46:23.4366531Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-09T09:46:23.4368264Z hint: call:
+2026-10-09T09:46:23.4369111Z hint:
+2026-10-09T09:46:23.4370182Z hint: 	git config --global init.defaultBranch <name>
+2026-10-09T09:46:23.4371613Z hint:
+2026-10-09T09:46:23.4372990Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-09T09:46:23.4375298Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-09T09:46:23.4377006Z hint:
+2026-10-09T09:46:23.4377887Z hint: 	git branch -m <name>
+2026-10-09T09:46:23.4378914Z hint:
+2026-10-09T09:46:23.4380277Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-09T09:46:23.4382495Z Initialized empty Git repository in /home/runner/work/meta-ontology-go/meta-ontology-go/.git/
+2026-10-09T09:46:23.4385481Z [command]/usr/bin/git remote add origin https://github.com/kimjooyoon/meta-ontology-go
+2026-10-09T09:46:23.4418419Z ##[endgroup]
+2026-10-09T09:46:23.4420080Z ##[group]Disabling automatic garbage collection
+2026-10-09T09:46:23.4421678Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-09T09:46:23.4454049Z ##[endgroup]
+2026-10-09T09:46:23.4455679Z ##[group]Setting up auth
+2026-10-09T09:46:23.4456825Z Removing SSH command configuration
+2026-10-09T09:46:23.4459065Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-09T09:46:23.4491938Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-09T09:46:23.4770696Z Removing HTTP extra header
+2026-10-09T09:46:23.4775576Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-09T09:46:23.4806706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-09T09:46:23.5001236Z Removing includeIf entries pointing to credentials config files
+2026-10-09T09:46:23.5005054Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-09T09:46:23.5044289Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-09T09:46:23.5239717Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-09T09:46:23.5275573Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git.path /home/runner/work/_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:23.5307803Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:23.5342074Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:23.5372511Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:23.5399854Z ##[endgroup]
+2026-10-09T09:46:23.5401335Z ##[group]Fetching the repository
+2026-10-09T09:46:23.5405325Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-10-09T09:46:26.5045995Z From https://github.com/kimjooyoon/meta-ontology-go
+2026-10-09T09:46:26.5047022Z  * [new branch]        agent/accepted-revision-counterexample-20260920 -> origin/agent/accepted-revision-counterexample-20260920
+2026-10-09T09:46:26.5048169Z  * [new branch]        agent/accepted-revision-next-run-staging-20260920 -> origin/agent/accepted-revision-next-run-staging-20260920
+2026-10-09T09:46:26.5049239Z  * [new branch]        agent/accepted-revision-provenance-20260920 -> origin/agent/accepted-revision-provenance-20260920
+2026-10-09T09:46:26.5050311Z  * [new branch]        agent/accepted-source-revision-execution-20260920 -> origin/agent/accepted-source-revision-execution-20260920
+2026-10-09T09:46:26.5051264Z  * [new branch]        agent/action-runtime-conformance -> origin/agent/action-runtime-conformance
+2026-10-09T09:46:26.5052177Z  * [new branch]        agent/activity-cardinality-resolution -> origin/agent/activity-cardinality-resolution
+2026-10-09T09:46:26.5052909Z  * [new branch]        agent/analyzer          -> origin/agent/analyzer
+2026-10-09T09:46:26.5053480Z  * [new branch]        agent/analyzer-contract -> origin/agent/analyzer-contract
+2026-10-09T09:46:26.5054422Z  * [new branch]        agent/artifact-feedback-resolution-ci-v23 -> origin/agent/artifact-feedback-resolution-ci-v23
+2026-10-09T09:46:26.5055428Z  * [new branch]        agent/artifact-feedback-resolution-cli-v23 -> origin/agent/artifact-feedback-resolution-cli-v23
+2026-10-09T09:46:26.5056506Z  * [new branch]        agent/artifact-feedback-resolution-executor-v23 -> origin/agent/artifact-feedback-resolution-executor-v23
+2026-10-09T09:46:26.5057588Z  * [new branch]        agent/authority-boundary-observation-20260924 -> origin/agent/authority-boundary-observation-20260924
+2026-10-09T09:46:26.5058574Z  * [new branch]        agent/base-repair-repository-projection -> origin/agent/base-repair-repository-projection
+2026-10-09T09:46:26.5059815Z  * [new branch]        agent/baseline-samples-stream-20260929 -> origin/agent/baseline-samples-stream-20260929
+2026-10-09T09:46:26.5060576Z  * [new branch]        agent/bidir             -> origin/agent/bidir
+2026-10-09T09:46:26.5061377Z  * [new branch]        agent/body-codegen-completeness-receipt-20260930 -> origin/agent/body-codegen-completeness-receipt-20260930
+2026-10-09T09:46:26.5062358Z  * [new branch]        agent/body-condition-equivalence-20260930 -> origin/agent/body-condition-equivalence-20260930
+2026-10-09T09:46:26.5063231Z  * [new branch]        agent/body-context-model-preflight -> origin/agent/body-context-model-preflight
+2026-10-09T09:46:26.5064276Z  * [new branch]        agent/body-path-files-20261003 -> origin/agent/body-path-files-20261003
+2026-10-09T09:46:26.5065067Z  * [new branch]        agent/body-path-stream-cli-20261003 -> origin/agent/body-path-stream-cli-20261003
+2026-10-09T09:46:26.5065768Z  * [new branch]        agent/body-wall-phases-20261003 -> origin/agent/body-wall-phases-20261003
+2026-10-09T09:46:26.5066357Z  * [new branch]        agent/bodycodegen-semantic-equivalence-20260930 -> origin/agent/bodycodegen-semantic-equivalence-20260930
+2026-10-09T09:46:26.5067000Z  * [new branch]        agent/boolean-body-compose-20261005 -> origin/agent/boolean-body-compose-20261005
+2026-10-09T09:46:26.5067686Z  * [new branch]        agent/boolean-record-fields-20261005 -> origin/agent/boolean-record-fields-20261005
+2026-10-09T09:46:26.5068525Z  * [new branch]        agent/boundary-unknown-records-20260908 -> origin/agent/boundary-unknown-records-20260908
+2026-10-09T09:46:26.5069484Z  * [new branch]        agent/bounded-grant-consumer-prior-artifact-query-fix-20260929 -> origin/agent/bounded-grant-consumer-prior-artifact-query-fix-20260929
+2026-10-09T09:46:26.5070294Z  * [new branch]        agent/bounded-grant-consumer-resolution-fix-20260929 -> origin/agent/bounded-grant-consumer-resolution-fix-20260929
+2026-10-09T09:46:26.5071134Z  * [new branch]        agent/bounded-grant-executor-v1-20260929 -> origin/agent/bounded-grant-executor-v1-20260929
+2026-10-09T09:46:26.5071838Z  * [new branch]        agent/build-identity-and-tool-hints-20261004 -> origin/agent/build-identity-and-tool-hints-20261004
+2026-10-09T09:46:26.5072619Z  * [new branch]        agent/cache             -> origin/agent/cache
+2026-10-09T09:46:26.5074327Z  * [new branch]        agent/cache-token-scope-20260906 -> origin/agent/cache-token-scope-20260906
+2026-10-09T09:46:26.5075314Z  * [new branch]        agent/callback-counterexample-retention-20260907 -> origin/agent/callback-counterexample-retention-20260907
+2026-10-09T09:46:26.5076084Z  * [new branch]        agent/callback-observer-cli-20260910 -> origin/agent/callback-observer-cli-20260910
+2026-10-09T09:46:26.5076794Z  * [new branch]        agent/caller-guided-construction-20261008 -> origin/agent/caller-guided-construction-20261008
+2026-10-09T09:46:26.5077555Z  * [new branch]        agent/candidate-leakage-activation -> origin/agent/candidate-leakage-activation
+2026-10-09T09:46:26.5088579Z  * [new branch]        agent/candidate-leakage-eligibility -> origin/agent/candidate-leakage-eligibility
+2026-10-09T09:46:26.5095129Z  * [new branch]        agent/candidate-source-run-binding-20260929 -> origin/agent/candidate-source-run-binding-20260929
+2026-10-09T09:46:26.5096317Z  * [new branch]        agent/cap-02-public-execution-claim-scope-20260911 -> origin/agent/cap-02-public-execution-claim-scope-20260911
+2026-10-09T09:46:26.5097563Z  * [new branch]        agent/cap-03-billing-user-transcript-20260911 -> origin/agent/cap-03-billing-user-transcript-20260911
+2026-10-09T09:46:26.5130822Z  * [new branch]        agent/capability-handle-provenance-20260924 -> origin/agent/capability-handle-provenance-20260924
+2026-10-09T09:46:26.5131917Z  * [new branch]        agent/capability-provenance-delta-20260924 -> origin/agent/capability-provenance-delta-20260924
+2026-10-09T09:46:26.5135356Z  * [new branch]        agent/capability-provenance-delta-composition-20260924 -> origin/agent/capability-provenance-delta-composition-20260924
+2026-10-09T09:46:26.5136725Z  * [new branch]        agent/capability-provenance-delta-series-20260924 -> origin/agent/capability-provenance-delta-series-20260924
+2026-10-09T09:46:26.5137933Z  * [new branch]        agent/capability-provenance-lifecycle-20260924 -> origin/agent/capability-provenance-lifecycle-20260924
+2026-10-09T09:46:26.5139162Z  * [new branch]        agent/capability-provenance-lineage-20260924 -> origin/agent/capability-provenance-lineage-20260924
+2026-10-09T09:46:26.5140238Z  * [new branch]        agent/changed-surface-receipt-activation -> origin/agent/changed-surface-receipt-activation
+2026-10-09T09:46:26.5141321Z  * [new branch]        agent/changed-surface-receipt-eligibility -> origin/agent/changed-surface-receipt-eligibility
+2026-10-09T09:46:26.5142272Z  * [new branch]        agent/changed-surface-receipt-shadow -> origin/agent/changed-surface-receipt-shadow
+2026-10-09T09:46:26.5142999Z  * [new branch]        agent/ci-alias-refresh  -> origin/agent/ci-alias-refresh
+2026-10-09T09:46:26.5143422Z  * [new branch]        agent/ci-artifact-lineage -> origin/agent/ci-artifact-lineage
+2026-10-09T09:46:26.5144171Z  * [new branch]        agent/ci-auto-promotion-20260929 -> origin/agent/ci-auto-promotion-20260929
+2026-10-09T09:46:26.5145073Z  * [new branch]        agent/ci-baseline-ref-resolution-20260929 -> origin/agent/ci-baseline-ref-resolution-20260929
+2026-10-09T09:46:26.5145961Z  * [new branch]        agent/ci-boundary-lifecycle-20260905 -> origin/agent/ci-boundary-lifecycle-20260905
+2026-10-09T09:46:26.5146758Z  * [new branch]        agent/ci-concurrency-lane -> origin/agent/ci-concurrency-lane
+2026-10-09T09:46:26.5147671Z  * [new branch]        agent/ci-effort-observation-fast-pending-20260905 -> origin/agent/ci-effort-observation-fast-pending-20260905
+2026-10-09T09:46:26.5148619Z  * [new branch]        agent/ci-effort-observation-v1 -> origin/agent/ci-effort-observation-v1
+2026-10-09T09:46:26.5149600Z  * [new branch]        agent/ci-evidence-contract -> origin/agent/ci-evidence-contract
+2026-10-09T09:46:26.5150309Z  * [new branch]        agent/ci-generator-current7 -> origin/agent/ci-generator-current7
+2026-10-09T09:46:26.5151144Z  * [new branch]        agent/ci-gofmt-baseline-repair-20260920 -> origin/agent/ci-gofmt-baseline-repair-20260920
+2026-10-09T09:46:26.5152226Z  * [new branch]        agent/ci-guardianless-bottleneck-metrics-20260928 -> origin/agent/ci-guardianless-bottleneck-metrics-20260928
+2026-10-09T09:46:26.5153408Z  * [new branch]        agent/ci-metrics-budget-20260906 -> origin/agent/ci-metrics-budget-20260906
+2026-10-09T09:46:26.5154234Z  * [new branch]        agent/ci-promotion-required-checks -> origin/agent/ci-promotion-required-checks
+2026-10-09T09:46:26.5154741Z  * [new branch]        agent/ci-read-retry-20260930 -> origin/agent/ci-read-retry-20260930
+2026-10-09T09:46:26.5155253Z  * [new branch]        agent/ci-scope-preflight-20260907 -> origin/agent/ci-scope-preflight-20260907
+2026-10-09T09:46:26.5155779Z  * [new branch]        agent/ci-scope-triage   -> origin/agent/ci-scope-triage
+2026-10-09T09:46:26.5156354Z  * [new branch]        agent/ci-tooling-observation-20260906 -> origin/agent/ci-tooling-observation-20260906
+2026-10-09T09:46:26.5156828Z  * [new branch]        agent/ci-workflow       -> origin/agent/ci-workflow
+2026-10-09T09:46:26.5157212Z  * [new branch]        agent/ci-workflow-stage -> origin/agent/ci-workflow-stage
+2026-10-09T09:46:26.5157593Z  * [new branch]        agent/cli               -> origin/agent/cli
+2026-10-09T09:46:26.5157992Z  * [new branch]        agent/cli-bootstrap-contract -> origin/agent/cli-bootstrap-contract
+2026-10-09T09:46:26.5158399Z  * [new branch]        agent/cli-check         -> origin/agent/cli-check
+2026-10-09T09:46:26.5158777Z  * [new branch]        agent/cli-check-current -> origin/agent/cli-check-current
+2026-10-09T09:46:26.5159178Z  * [new branch]        agent/cli-check-current2 -> origin/agent/cli-check-current2
+2026-10-09T09:46:26.5159810Z  * [new branch]        agent/coherence-boundary-probe-20260903 -> origin/agent/coherence-boundary-probe-20260903
+2026-10-09T09:46:26.5160441Z  * [new branch]        agent/coherence-boundary-probe-fix-20260830 -> origin/agent/coherence-boundary-probe-fix-20260830
+2026-10-09T09:46:26.5161016Z  * [new branch]        agent/collapse-executor-20260906 -> origin/agent/collapse-executor-20260906
+2026-10-09T09:46:26.5161662Z  * [new branch]        agent/compact-shared-judgment-runtime-20261003 -> origin/agent/compact-shared-judgment-runtime-20261003
+2026-10-09T09:46:26.5162365Z  * [new branch]        agent/compact-training-feedback-20260930 -> origin/agent/compact-training-feedback-20260930
+2026-10-09T09:46:26.5163040Z  * [new branch]        agent/compiler-conformance-evidence-upload-20260911 -> origin/agent/compiler-conformance-evidence-upload-20260911
+2026-10-09T09:46:26.5163978Z  * [new branch]        agent/compiler-envelope-self-improvement-20260903 -> origin/agent/compiler-envelope-self-improvement-20260903
+2026-10-09T09:46:26.5164778Z  * [new branch]        agent/compiler-envelope-self-improvement-iteration-20260904 -> origin/agent/compiler-envelope-self-improvement-iteration-20260904
+2026-10-09T09:46:26.5165531Z  * [new branch]        agent/compiler-observation-20260906 -> origin/agent/compiler-observation-20260906
+2026-10-09T09:46:26.5166481Z  * [new branch]        agent/compiler-self-improvement-20260903 -> origin/agent/compiler-self-improvement-20260903
+2026-10-09T09:46:26.5167751Z  * [new branch]        agent/compiler-self-improvement-compatibility-20260904-v18 -> origin/agent/compiler-self-improvement-compatibility-20260904-v18
+2026-10-09T09:46:26.5169191Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v10 -> origin/agent/compiler-self-improvement-iteration-20260904-v10
+2026-10-09T09:46:26.5170590Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v11 -> origin/agent/compiler-self-improvement-iteration-20260904-v11
+2026-10-09T09:46:26.5172160Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v5 -> origin/agent/compiler-self-improvement-iteration-20260904-v5
+2026-10-09T09:46:26.5173565Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v6 -> origin/agent/compiler-self-improvement-iteration-20260904-v6
+2026-10-09T09:46:26.5175267Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v7 -> origin/agent/compiler-self-improvement-iteration-20260904-v7
+2026-10-09T09:46:26.5176561Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v8 -> origin/agent/compiler-self-improvement-iteration-20260904-v8
+2026-10-09T09:46:26.5177819Z  * [new branch]        agent/compiler-self-improvement-iteration-20260904-v9 -> origin/agent/compiler-self-improvement-iteration-20260904-v9
+2026-10-09T09:46:26.5179184Z  * [new branch]        agent/compiler-self-improvement-orchestration-20260904-v14 -> origin/agent/compiler-self-improvement-orchestration-20260904-v14
+2026-10-09T09:46:26.5180620Z  * [new branch]        agent/compiler-self-improvement-partial-reuse-20260904-v15 -> origin/agent/compiler-self-improvement-partial-reuse-20260904-v15
+2026-10-09T09:46:26.5182227Z  * [new branch]        agent/compiler-self-improvement-resolution-repair-20260904-v16 -> origin/agent/compiler-self-improvement-resolution-repair-20260904-v16
+2026-10-09T09:46:26.5183056Z  * [new branch]        agent/compiler-self-improvement-utility-20260904-v12 -> origin/agent/compiler-self-improvement-utility-20260904-v12
+2026-10-09T09:46:26.5183987Z  * [new branch]        agent/compiler-self-improvement-utility-reuse-20260904-v13 -> origin/agent/compiler-self-improvement-utility-reuse-20260904-v13
+2026-10-09T09:46:26.5184837Z  * [new branch]        agent/compiler-self-improvement-workflow-lineage-20260904-v17 -> origin/agent/compiler-self-improvement-workflow-lineage-20260904-v17
+2026-10-09T09:46:26.5185627Z  * [new branch]        agent/compiler-self-observation-iteration-20260904 -> origin/agent/compiler-self-observation-iteration-20260904
+2026-10-09T09:46:26.5186529Z  * [new branch]        agent/completeness-observation-delta-20261003 -> origin/agent/completeness-observation-delta-20261003
+2026-10-09T09:46:26.5187162Z  * [new branch]        agent/concept-governed-refactoring-v29 -> origin/agent/concept-governed-refactoring-v29
+2026-10-09T09:46:26.5187802Z  * [new branch]        agent/concept-operation-binding-receipt-20260911 -> origin/agent/concept-operation-binding-receipt-20260911
+2026-10-09T09:46:26.5188470Z  * [new branch]        agent/condition-expression-assembly-20261004 -> origin/agent/condition-expression-assembly-20261004
+2026-10-09T09:46:26.5189081Z  * [new branch]        agent/condition-expression-main-20261004 -> origin/agent/condition-expression-main-20261004
+2026-10-09T09:46:26.5189821Z  * [new branch]        agent/conformance-fuzz  -> origin/agent/conformance-fuzz
+2026-10-09T09:46:26.5190737Z  * [new branch]        agent/continuation-transition-provenance-20260924 -> origin/agent/continuation-transition-provenance-20260924
+2026-10-09T09:46:26.5191751Z  * [new branch]        agent/continuation-transition-validation-20260924 -> origin/agent/continuation-transition-validation-20260924
+2026-10-09T09:46:26.5192404Z  * [new branch]        agent/continuity-previous-go-binding-785 -> origin/agent/continuity-previous-go-binding-785
+2026-10-09T09:46:26.5192993Z  * [new branch]        agent/core-conformance-registry-20260905 -> origin/agent/core-conformance-registry-20260905
+2026-10-09T09:46:26.5193563Z  * [new branch]        agent/core-evidence-integration-20260911 -> origin/agent/core-evidence-integration-20260911
+2026-10-09T09:46:26.5194258Z  * [new branch]        agent/core-rss-observability-v1 -> origin/agent/core-rss-observability-v1
+2026-10-09T09:46:26.5194838Z  * [new branch]        agent/current-input-model-usage-docs-20261004 -> origin/agent/current-input-model-usage-docs-20261004
+2026-10-09T09:46:26.5195482Z  * [new branch]        agent/current-language-model-docs-20261003 -> origin/agent/current-language-model-docs-20261003
+2026-10-09T09:46:26.5196288Z  * [new branch]        agent/current-package-type-reification-20260905 -> origin/agent/current-package-type-reification-20260905
+2026-10-09T09:46:26.5196876Z  * [new branch]        agent/dependency-cycle-detector -> origin/agent/dependency-cycle-detector
+2026-10-09T09:46:26.5197297Z  * [new branch]        agent/detection         -> origin/agent/detection
+2026-10-09T09:46:26.5197805Z  * [new branch]        agent/dev-main-promotion-integration-20260831 -> origin/agent/dev-main-promotion-integration-20260831
+2026-10-09T09:46:26.5198347Z  * [new branch]        agent/dev-main-sync-20260831 -> origin/agent/dev-main-sync-20260831
+2026-10-09T09:46:26.5198820Z  * [new branch]        agent/dev-main-sync-20260831-rerun -> origin/agent/dev-main-sync-20260831-rerun
+2026-10-09T09:46:26.5199394Z  * [new branch]        agent/dev-main-sync-20260902 -> origin/agent/dev-main-sync-20260902
+2026-10-09T09:46:26.5199921Z  * [new branch]        agent/dev-main-topology-repair-20260902 -> origin/agent/dev-main-topology-repair-20260902
+2026-10-09T09:46:26.5200563Z  * [new branch]        agent/diagnostic-observation-forwarding-20260905 -> origin/agent/diagnostic-observation-forwarding-20260905
+2026-10-09T09:46:26.5201377Z  * [new branch]        agent/diagnostic-subject-binding-20260906 -> origin/agent/diagnostic-subject-binding-20260906
+2026-10-09T09:46:26.5202279Z  * [new branch]        agent/direct-entry-resolution -> origin/agent/direct-entry-resolution
+2026-10-09T09:46:26.5203042Z  * [new branch]        agent/directory-kind-ci-v20 -> origin/agent/directory-kind-ci-v20
+2026-10-09T09:46:26.5204008Z  * [new branch]        agent/directory-kind-executor-v20 -> origin/agent/directory-kind-executor-v20
+2026-10-09T09:46:26.5204846Z  * [new branch]        agent/directory-kind-schema-v20 -> origin/agent/directory-kind-schema-v20
+2026-10-09T09:46:26.5205518Z  * [new branch]        agent/docs              -> origin/agent/docs
+2026-10-09T09:46:26.5206282Z  * [new branch]        agent/docs-arithmetic-results-20261003 -> origin/agent/docs-arithmetic-results-20261003
+2026-10-09T09:46:26.5207465Z  * [new branch]        agent/docs-language-model-progress-20261003 -> origin/agent/docs-language-model-progress-20261003
+2026-10-09T09:46:26.5208537Z  * [new branch]        agent/docs-observation-progress-20261003 -> origin/agent/docs-observation-progress-20261003
+2026-10-09T09:46:26.5209445Z  * [new branch]        agent/docs-sdk-status-20261003 -> origin/agent/docs-sdk-status-20261003
+2026-10-09T09:46:26.5210376Z  * [new branch]        agent/document-reference-provenance-20260924 -> origin/agent/document-reference-provenance-20260924
+2026-10-09T09:46:26.5211446Z  * [new branch]        agent/document-typed-plan-boundary-20260916 -> origin/agent/document-typed-plan-boundary-20260916
+2026-10-09T09:46:26.5212496Z  * [new branch]        agent/dogfood-candidate-selection-20260924 -> origin/agent/dogfood-candidate-selection-20260924
+2026-10-09T09:46:26.5213640Z  * [new branch]        agent/dogfood-counterexample-provenance-20260924 -> origin/agent/dogfood-counterexample-provenance-20260924
+2026-10-09T09:46:26.5214947Z  * [new branch]        agent/dogfood-execution-outcome-20260924 -> origin/agent/dogfood-execution-outcome-20260924
+2026-10-09T09:46:26.5216058Z  * [new branch]        agent/dogfood-promotion-execution-binding-20260924 -> origin/agent/dogfood-promotion-execution-binding-20260924
+2026-10-09T09:46:26.5217521Z  * [new branch]        agent/dogfood-regression-counterexample-20260924 -> origin/agent/dogfood-regression-counterexample-20260924
+2026-10-09T09:46:26.5218397Z  * [new branch]        agent/domain-completeness-receipt-20260929 -> origin/agent/domain-completeness-receipt-20260929
+2026-10-09T09:46:26.5219223Z  * [new branch]        agent/domain-completeness-receipt-dev-20260928 -> origin/agent/domain-completeness-receipt-dev-20260928
+2026-10-09T09:46:26.5220052Z  * [new branch]        agent/domain-completeness-schema-20261002 -> origin/agent/domain-completeness-schema-20261002
+2026-10-09T09:46:26.5220987Z  * [new branch]        agent/domain-observation-case-20260916 -> origin/agent/domain-observation-case-20260916
+2026-10-09T09:46:26.5221711Z  * [new branch]        agent/domain-runtime-dogfood-20260916 -> origin/agent/domain-runtime-dogfood-20260916
+2026-10-09T09:46:26.5222309Z  * [new branch]        agent/entity-fields-v1  -> origin/agent/entity-fields-v1
+2026-10-09T09:46:26.5222947Z  * [new branch]        agent/entity-graph-support-20260911 -> origin/agent/entity-graph-support-20260911
+2026-10-09T09:46:26.5223896Z  * [new branch]        agent/entityfields-support-projection-20260906 -> origin/agent/entityfields-support-projection-20260906
+2026-10-09T09:46:26.5224693Z  * [new branch]        agent/executable-guardian-scope-adoption-20260831 -> origin/agent/executable-guardian-scope-adoption-20260831
+2026-10-09T09:46:26.5225611Z  * [new branch]        agent/execution-plan-provenance-generation-dev-20260925-r1 -> origin/agent/execution-plan-provenance-generation-dev-20260925-r1
+2026-10-09T09:46:26.5226496Z  * [new branch]        agent/experience-memory-freshness-dev-20260925-r1 -> origin/agent/experience-memory-freshness-dev-20260925-r1
+2026-10-09T09:46:26.5227188Z  * [new branch]        agent/explicit-revision-contract-20260924 -> origin/agent/explicit-revision-contract-20260924
+2026-10-09T09:46:26.5227768Z  * [new branch]        agent/external-assurance-activation -> origin/agent/external-assurance-activation
+2026-10-09T09:46:26.5228306Z  * [new branch]        agent/external-assurance-eligibility -> origin/agent/external-assurance-eligibility
+2026-10-09T09:46:26.5228947Z  * [new branch]        agent/external-capability-execution -> origin/agent/external-capability-execution
+2026-10-09T09:46:26.5229835Z  * [new branch]        agent/external-ecosystem-conformance -> origin/agent/external-ecosystem-conformance
+2026-10-09T09:46:26.5230864Z  * [new branch]        agent/external-ecosystem-conformance-execution -> origin/agent/external-ecosystem-conformance-execution
+2026-10-09T09:46:26.5231571Z  * [new branch]        agent/extract-function-progress-20260906 -> origin/agent/extract-function-progress-20260906
+2026-10-09T09:46:26.5232337Z  * [new branch]        agent/failed-source-ci-observation-20260905 -> origin/agent/failed-source-ci-observation-20260905
+2026-10-09T09:46:26.5232933Z  * [new branch]        agent/feedback-payload-envelope-v27 -> origin/agent/feedback-payload-envelope-v27
+2026-10-09T09:46:26.5233466Z  * [new branch]        agent/feedback-predecessor-baseline -> origin/agent/feedback-predecessor-baseline
+2026-10-09T09:46:26.5234148Z  * [new branch]        agent/feedback-predecessor-ci-v24 -> origin/agent/feedback-predecessor-ci-v24
+2026-10-09T09:46:26.5234667Z  * [new branch]        agent/feedback-predecessor-cli-v24 -> origin/agent/feedback-predecessor-cli-v24
+2026-10-09T09:46:26.5235216Z  * [new branch]        agent/feedback-predecessor-selector-v24 -> origin/agent/feedback-predecessor-selector-v24
+2026-10-09T09:46:26.5235785Z  * [new branch]        agent/feedback-predecessor-usecases-v24 -> origin/agent/feedback-predecessor-usecases-v24
+2026-10-09T09:46:26.5236321Z  * [new branch]        agent/feedback-semantic-ci-v27 -> origin/agent/feedback-semantic-ci-v27
+2026-10-09T09:46:26.5236830Z  * [new branch]        agent/feedback-semantic-consumer-v27 -> origin/agent/feedback-semantic-consumer-v27
+2026-10-09T09:46:26.5237358Z  * [new branch]        agent/feedback-semantic-snapshot-v25 -> origin/agent/feedback-semantic-snapshot-v25
+2026-10-09T09:46:26.5237879Z  * [new branch]        agent/feedback-semantic-usecases-v27 -> origin/agent/feedback-semantic-usecases-v27
+2026-10-09T09:46:26.5238397Z  * [new branch]        agent/feedback-semantic-witness-v27 -> origin/agent/feedback-semantic-witness-v27
+2026-10-09T09:46:26.5238983Z  * [new branch]        agent/feedback-write-count-boundary-20260911 -> origin/agent/feedback-write-count-boundary-20260911
+2026-10-09T09:46:26.5239593Z  * [new branch]        agent/fill-candidate-rejections-20261009 -> origin/agent/fill-candidate-rejections-20261009
+2026-10-09T09:46:26.5240245Z  * [new branch]        agent/final-push-foundation-442 -> origin/agent/final-push-foundation-442
+2026-10-09T09:46:26.5240798Z  * [new branch]        agent/finite-expectation-display-20261004 -> origin/agent/finite-expectation-display-20261004
+2026-10-09T09:46:26.5241345Z  * [new branch]        agent/first-class-meta-policy-v20 -> origin/agent/first-class-meta-policy-v20
+2026-10-09T09:46:26.5241880Z  * [new branch]        agent/first-class-meta-policy-v20-1 -> origin/agent/first-class-meta-policy-v20-1
+2026-10-09T09:46:26.5242422Z  * [new branch]        agent/fix-body-fill-test-stage-20261006 -> origin/agent/fix-body-fill-test-stage-20261006
+2026-10-09T09:46:26.5242932Z  * [new branch]        agent/fix-compiler-metric-rss -> origin/agent/fix-compiler-metric-rss
+2026-10-09T09:46:26.5243442Z  * [new branch]        agent/fix-policy-revision-allocation -> origin/agent/fix-policy-revision-allocation
+2026-10-09T09:46:26.5244128Z  * [new branch]        agent/fix-promotion-self-block-20260930 -> origin/agent/fix-promotion-self-block-20260930
+2026-10-09T09:46:26.5244592Z  * [new branch]        agent/formatter         -> origin/agent/formatter
+2026-10-09T09:46:26.5245130Z  * [new branch]        agent/foundation-authorization-dev-sync-20260831 -> origin/agent/foundation-authorization-dev-sync-20260831
+2026-10-09T09:46:26.5245887Z  * [new branch]        agent/foundation-authorization-dispatch-adoption-20260831 -> origin/agent/foundation-authorization-dispatch-adoption-20260831
+2026-10-09T09:46:26.5246633Z  * [new branch]        agent/foundation-authorization-protocol-20260903 -> origin/agent/foundation-authorization-protocol-20260903
+2026-10-09T09:46:26.5247376Z  * [new branch]        agent/foundation-authorization-protocol-frontier-20260911 -> origin/agent/foundation-authorization-protocol-frontier-20260911
+2026-10-09T09:46:26.5248090Z  * [new branch]        agent/foundation-bootstrap-dev-sync-20260831 -> origin/agent/foundation-bootstrap-dev-sync-20260831
+2026-10-09T09:46:26.5248710Z  * [new branch]        agent/foundation-correction-child-20260831 -> origin/agent/foundation-correction-child-20260831
+2026-10-09T09:46:26.5249401Z  * [new branch]        agent/foundation-correction-dev-20260831 -> origin/agent/foundation-correction-dev-20260831
+2026-10-09T09:46:26.5250021Z  * [new branch]        agent/foundation-discovery-recovery-20260830 -> origin/agent/foundation-discovery-recovery-20260830
+2026-10-09T09:46:26.5250651Z  * [new branch]        agent/foundation-regression-repair-20260831 -> origin/agent/foundation-regression-repair-20260831
+2026-10-09T09:46:26.5251161Z  * [new branch]        agent/freshness-detection -> origin/agent/freshness-detection
+2026-10-09T09:46:26.5251609Z  * [new branch]        agent/full-input-native-20261003 -> origin/agent/full-input-native-20261003
+2026-10-09T09:46:26.5252164Z  * [new branch]        agent/function-extractor-diagnostic-20260905 -> origin/agent/function-extractor-diagnostic-20260905
+2026-10-09T09:46:26.5252668Z  * [new branch]        agent/fuzz-conformance  -> origin/agent/fuzz-conformance
+2026-10-09T09:46:26.5253195Z  * [new branch]        agent/generated-replay-closure-dev-20260929 -> origin/agent/generated-replay-closure-dev-20260929
+2026-10-09T09:46:26.5253963Z  * [new branch]        agent/generation-diagnostic-provenance-20260924 -> origin/agent/generation-diagnostic-provenance-20260924
+2026-10-09T09:46:26.5254677Z  * [new branch]        agent/generation-document-provenance-bridge-20260924 -> origin/agent/generation-document-provenance-bridge-20260924
+2026-10-09T09:46:26.5255241Z  * [new branch]        agent/generator         -> origin/agent/generator
+2026-10-09T09:46:26.5255710Z  * [new branch]        agent/gooo-artifact-attempt-binding -> origin/agent/gooo-artifact-attempt-binding
+2026-10-09T09:46:26.5256213Z  * [new branch]        agent/gooo-artifact-experiment -> origin/agent/gooo-artifact-experiment
+2026-10-09T09:46:26.5256729Z  * [new branch]        agent/gooo-artifact-lifecycle-receipt -> origin/agent/gooo-artifact-lifecycle-receipt
+2026-10-09T09:46:26.5257357Z  * [new branch]        agent/gooo-artifact-resolution -> origin/agent/gooo-artifact-resolution
+2026-10-09T09:46:26.5257858Z  * [new branch]        agent/gooo-assembly-policy-20261008 -> origin/agent/gooo-assembly-policy-20261008
+2026-10-09T09:46:26.5258363Z  * [new branch]        agent/gooo-assembly-resume-20261008 -> origin/agent/gooo-assembly-resume-20261008
+2026-10-09T09:46:26.5258915Z  * [new branch]        agent/gooo-body-search-execution-20261005 -> origin/agent/gooo-body-search-execution-20261005
+2026-10-09T09:46:26.5259487Z  * [new branch]        agent/gooo-bodycodegen-laya-20260929 -> origin/agent/gooo-bodycodegen-laya-20260929
+2026-10-09T09:46:26.5260064Z  * [new branch]        agent/gooo-called-body-construction-20261008 -> origin/agent/gooo-called-body-construction-20261008
+2026-10-09T09:46:26.5260679Z  * [new branch]        agent/gooo-called-input-observation-20261008 -> origin/agent/gooo-called-input-observation-20261008
+2026-10-09T09:46:26.5261229Z  * [new branch]        agent/gooo-candidate-lineage-fix -> origin/agent/gooo-candidate-lineage-fix
+2026-10-09T09:46:26.5261707Z  * [new branch]        agent/gooo-capability-boundary -> origin/agent/gooo-capability-boundary
+2026-10-09T09:46:26.5262122Z  * [new branch]        agent/gooo-ci-plan      -> origin/agent/gooo-ci-plan
+2026-10-09T09:46:26.5262574Z  * [new branch]        agent/gooo-closed-generation-example -> origin/agent/gooo-closed-generation-example
+2026-10-09T09:46:26.5263029Z  * [new branch]        agent/gooo-closed-value -> origin/agent/gooo-closed-value
+2026-10-09T09:46:26.5263534Z  * [new branch]        agent/gooo-compiler-context-export-20261001 -> origin/agent/gooo-compiler-context-export-20261001
+2026-10-09T09:46:26.5264311Z  * [new branch]        agent/gooo-completeness-observed-zero-20261007 -> origin/agent/gooo-completeness-observed-zero-20261007
+2026-10-09T09:46:26.5264950Z  * [new branch]        agent/gooo-composition-disjoint-cases-20261007 -> origin/agent/gooo-composition-disjoint-cases-20261007
+2026-10-09T09:46:26.5265586Z  * [new branch]        agent/gooo-declaration-provenance-20260924 -> origin/agent/gooo-declaration-provenance-20260924
+2026-10-09T09:46:26.5266317Z  * [new branch]        agent/gooo-dependent-continuation-20261008 -> origin/agent/gooo-dependent-continuation-20261008
+2026-10-09T09:46:26.5266928Z  * [new branch]        agent/gooo-diagnostic-starter-20261008 -> origin/agent/gooo-diagnostic-starter-20261008
+2026-10-09T09:46:26.5267566Z  * [new branch]        agent/gooo-discovery-generation-evidence-20261007 -> origin/agent/gooo-discovery-generation-evidence-20261007
+2026-10-09T09:46:26.5268248Z  * [new branch]        agent/gooo-discovery-runtime-observation-20261007 -> origin/agent/gooo-discovery-runtime-observation-20261007
+2026-10-09T09:46:26.5268886Z  * [new branch]        agent/gooo-docs-current-direction-20261006 -> origin/agent/gooo-docs-current-direction-20261006
+2026-10-09T09:46:26.5269537Z  * [new branch]        agent/gooo-domain-completeness-classifier-20261007 -> origin/agent/gooo-domain-completeness-classifier-20261007
+2026-10-09T09:46:26.5270292Z  * [new branch]        agent/gooo-domain-completeness-outcome-priority-20261007 -> origin/agent/gooo-domain-completeness-outcome-priority-20261007
+2026-10-09T09:46:26.5270935Z  * [new branch]        agent/gooo-domain-tools-20261007 -> origin/agent/gooo-domain-tools-20261007
+2026-10-09T09:46:26.5271433Z  * [new branch]        agent/gooo-exact-subject-transport -> origin/agent/gooo-exact-subject-transport
+2026-10-09T09:46:26.5271922Z  * [new branch]        agent/gooo-experimental-release -> origin/agent/gooo-experimental-release
+2026-10-09T09:46:26.5272413Z  * [new branch]        agent/gooo-experimental-release-v2 -> origin/agent/gooo-experimental-release-v2
+2026-10-09T09:46:26.5272908Z  * [new branch]        agent/gooo-experimental-release-v3 -> origin/agent/gooo-experimental-release-v3
+2026-10-09T09:46:26.5273436Z  * [new branch]        agent/gooo-feedback-refinement-20261007 -> origin/agent/gooo-feedback-refinement-20261007
+2026-10-09T09:46:26.5274153Z  * [new branch]        agent/gooo-generation-v1 -> origin/agent/gooo-generation-v1
+2026-10-09T09:46:26.5274618Z  * [new branch]        agent/gooo-growth-next-20261008 -> origin/agent/gooo-growth-next-20261008
+2026-10-09T09:46:26.5275117Z  * [new branch]        agent/gooo-helper-value-flow-20261008 -> origin/agent/gooo-helper-value-flow-20261008
+2026-10-09T09:46:26.5275662Z  * [new branch]        agent/gooo-hole-context-search-20261007 -> origin/agent/gooo-hole-context-search-20261007
+2026-10-09T09:46:26.5276255Z  * [new branch]        agent/gooo-hole-expression-grammars-20261006 -> origin/agent/gooo-hole-expression-grammars-20261006
+2026-10-09T09:46:26.5276848Z  * [new branch]        agent/gooo-independent-artifact-oracle -> origin/agent/gooo-independent-artifact-oracle
+2026-10-09T09:46:26.5277390Z  * [new branch]        agent/gooo-integer-division-20261008 -> origin/agent/gooo-integer-division-20261008
+2026-10-09T09:46:26.5277960Z  * [new branch]        agent/gooo-language-docs-current-20261006 -> origin/agent/gooo-language-docs-current-20261006
+2026-10-09T09:46:26.5278453Z  * [new branch]        agent/gooo-language-test -> origin/agent/gooo-language-test
+2026-10-09T09:46:26.5278870Z  * [new branch]        agent/gooo-language-test-v3 -> origin/agent/gooo-language-test-v3
+2026-10-09T09:46:26.5279417Z  * [new branch]        agent/gooo-library-multihole-starter-20261006 -> origin/agent/gooo-library-multihole-starter-20261006
+2026-10-09T09:46:26.5280046Z  * [new branch]        agent/gooo-logical-predicate-grammar-20261006 -> origin/agent/gooo-logical-predicate-grammar-20261006
+2026-10-09T09:46:26.5280711Z  * [new branch]        agent/gooo-meta-hole-candidate-generation-20261006 -> origin/agent/gooo-meta-hole-candidate-generation-20261006
+2026-10-09T09:46:26.5281350Z  * [new branch]        agent/gooo-module-build-origin-20261008 -> origin/agent/gooo-module-build-origin-20261008
+2026-10-09T09:46:26.5281880Z  * [new branch]        agent/gooo-nonexecuting-candidate -> origin/agent/gooo-nonexecuting-candidate
+2026-10-09T09:46:26.5282358Z  * [new branch]        agent/gooo-observation-input -> origin/agent/gooo-observation-input
+2026-10-09T09:46:26.5282961Z  * [new branch]        agent/gooo-operation-catalog-extension -> origin/agent/gooo-operation-catalog-extension
+2026-10-09T09:46:26.5283509Z  * [new branch]        agent/gooo-operation-catalog-kernel -> origin/agent/gooo-operation-catalog-kernel
+2026-10-09T09:46:26.5284162Z  * [new branch]        agent/gooo-operation-claim-causality -> origin/agent/gooo-operation-claim-causality
+2026-10-09T09:46:26.5284707Z  * [new branch]        agent/gooo-operation-claim-transitions -> origin/agent/gooo-operation-claim-transitions
+2026-10-09T09:46:26.5285209Z  * [new branch]        agent/gooo-operation-spec-ir -> origin/agent/gooo-operation-spec-ir
+2026-10-09T09:46:26.5285785Z  * [new branch]        agent/gooo-optional-record-body-transport-20261007 -> origin/agent/gooo-optional-record-body-transport-20261007
+2026-10-09T09:46:26.5286432Z  * [new branch]        agent/gooo-optional-scalar-fields-20261007 -> origin/agent/gooo-optional-scalar-fields-20261007
+2026-10-09T09:46:26.5287041Z  * [new branch]        agent/gooo-ordered-activity-inputs-20261007 -> origin/agent/gooo-ordered-activity-inputs-20261007
+2026-10-09T09:46:26.5287648Z  * [new branch]        agent/gooo-own-model-source-context-20261001 -> origin/agent/gooo-own-model-source-context-20261001
+2026-10-09T09:46:26.5288229Z  * [new branch]        agent/gooo-package-body-calls-20261008 -> origin/agent/gooo-package-body-calls-20261008
+2026-10-09T09:46:26.5288807Z  * [new branch]        agent/gooo-package-exec-tiny-model-20261005 -> origin/agent/gooo-package-exec-tiny-model-20261005
+2026-10-09T09:46:26.5289433Z  * [new branch]        agent/gooo-package-record-namespaces-20261007 -> origin/agent/gooo-package-record-namespaces-20261007
+2026-10-09T09:46:26.5289973Z  * [new branch]        agent/gooo-peak-rss-evidence -> origin/agent/gooo-peak-rss-evidence
+2026-10-09T09:46:26.5290398Z  * [new branch]        agent/gooo-peak-rss-runtime -> origin/agent/gooo-peak-rss-runtime
+2026-10-09T09:46:26.5290997Z  * [new branch]        agent/gooo-plan-observation-20261008 -> origin/agent/gooo-plan-observation-20261008
+2026-10-09T09:46:26.5291529Z  * [new branch]        agent/gooo-policy-foundation-binding -> origin/agent/gooo-policy-foundation-binding
+2026-10-09T09:46:26.5292026Z  * [new branch]        agent/gooo-profile-conformance -> origin/agent/gooo-profile-conformance
+2026-10-09T09:46:26.5292608Z  * [new branch]        agent/gooo-profile-driven-completeness-20261007 -> origin/agent/gooo-profile-driven-completeness-20261007
+2026-10-09T09:46:26.5293217Z  * [new branch]        agent/gooo-pure-activity-calls-20261008 -> origin/agent/gooo-pure-activity-calls-20261008
+2026-10-09T09:46:26.5293912Z  * [new branch]        agent/gooo-quadratic-hole-search-20261008 -> origin/agent/gooo-quadratic-hole-search-20261008
+2026-10-09T09:46:26.5294481Z  * [new branch]        agent/gooo-range-slices-sort-20261007 -> origin/agent/gooo-range-slices-sort-20261007
+2026-10-09T09:46:26.5295045Z  * [new branch]        agent/gooo-reader-resolution-projection -> origin/agent/gooo-reader-resolution-projection
+2026-10-09T09:46:26.5295629Z  * [new branch]        agent/gooo-record-fill-derivation-20261006 -> origin/agent/gooo-record-fill-derivation-20261006
+2026-10-09T09:46:26.5296215Z  * [new branch]        agent/gooo-record-graph-context-20261008 -> origin/agent/gooo-record-graph-context-20261008
+2026-10-09T09:46:26.5296793Z  * [new branch]        agent/gooo-record-holdout-cases-20261006 -> origin/agent/gooo-record-holdout-cases-20261006
+2026-10-09T09:46:26.5297340Z  * [new branch]        agent/gooo-record-model-fill-20261006 -> origin/agent/gooo-record-model-fill-20261006
+2026-10-09T09:46:26.5297956Z  * [new branch]        agent/gooo-record-predicate-composition-20261006 -> origin/agent/gooo-record-predicate-composition-20261006
+2026-10-09T09:46:26.5298583Z  * [new branch]        agent/gooo-record-relation-quads-20261007 -> origin/agent/gooo-record-relation-quads-20261007
+2026-10-09T09:46:26.5299108Z  * [new branch]        agent/gooo-release-0610-20261008 -> origin/agent/gooo-release-0610-20261008
+2026-10-09T09:46:26.5299674Z  * [new branch]        agent/gooo-release-0611-20261008 -> origin/agent/gooo-release-0611-20261008
+2026-10-09T09:46:26.5300144Z  * [new branch]        agent/gooo-release-0612-20261008 -> origin/agent/gooo-release-0612-20261008
+2026-10-09T09:46:26.5300594Z  * [new branch]        agent/gooo-release-0613-20261009 -> origin/agent/gooo-release-0613-20261009
+2026-10-09T09:46:26.5301045Z  * [new branch]        agent/gooo-release-0614-20261009 -> origin/agent/gooo-release-0614-20261009
+2026-10-09T09:46:26.5301496Z  * [new branch]        agent/gooo-release-065-20261008 -> origin/agent/gooo-release-065-20261008
+2026-10-09T09:46:26.5301941Z  * [new branch]        agent/gooo-release-066-20261008 -> origin/agent/gooo-release-066-20261008
+2026-10-09T09:46:26.5302379Z  * [new branch]        agent/gooo-release-067-20261008 -> origin/agent/gooo-release-067-20261008
+2026-10-09T09:46:26.5302825Z  * [new branch]        agent/gooo-release-068-20261008 -> origin/agent/gooo-release-068-20261008
+2026-10-09T09:46:26.5303278Z  * [new branch]        agent/gooo-release-069-20261008 -> origin/agent/gooo-release-069-20261008
+2026-10-09T09:46:26.5303852Z  * [new branch]        agent/gooo-release-asset-set -> origin/agent/gooo-release-asset-set
+2026-10-09T09:46:26.5304382Z  * [new branch]        agent/gooo-search-alternatives-20261008 -> origin/agent/gooo-search-alternatives-20261008
+2026-10-09T09:46:26.5304946Z  * [new branch]        agent/gooo-semantic-context-v3-20261002 -> origin/agent/gooo-semantic-context-v3-20261002
+2026-10-09T09:46:26.5305515Z  * [new branch]        agent/gooo-source-attempt-budget-20261008 -> origin/agent/gooo-source-attempt-budget-20261008
+2026-10-09T09:46:26.5306066Z  * [new branch]        agent/gooo-source-binding-promotion -> origin/agent/gooo-source-binding-promotion
+2026-10-09T09:46:26.5306598Z  * [new branch]        agent/gooo-source-body-fill-v2-20261006 -> origin/agent/gooo-source-body-fill-v2-20261006
+2026-10-09T09:46:26.5307315Z  * [new branch]        agent/gooo-source-fill-composition-20261007 -> origin/agent/gooo-source-fill-composition-20261007
+2026-10-09T09:46:26.5307963Z  * [new branch]        agent/gooo-source-fill-holdout-metrics-20261006 -> origin/agent/gooo-source-fill-holdout-metrics-20261006
+2026-10-09T09:46:26.5308594Z  * [new branch]        agent/gooo-source-owned-comparison-20261007 -> origin/agent/gooo-source-owned-comparison-20261007
+2026-10-09T09:46:26.5309251Z  * [new branch]        agent/gooo-source-owned-workspace-bodyfill-20261006 -> origin/agent/gooo-source-owned-workspace-bodyfill-20261006
+2026-10-09T09:46:26.5309903Z  * [new branch]        agent/gooo-source-package-metadata-20261008 -> origin/agent/gooo-source-package-metadata-20261008
+2026-10-09T09:46:26.5310456Z  * [new branch]        agent/gooo-source-program-20260929 -> origin/agent/gooo-source-program-20260929
+2026-10-09T09:46:26.5311035Z  * [new branch]        agent/gooo-source-search-composition-20261007 -> origin/agent/gooo-source-search-composition-20261007
+2026-10-09T09:46:26.5311648Z  * [new branch]        agent/gooo-source-search-context-20261008 -> origin/agent/gooo-source-search-context-20261008
+2026-10-09T09:46:26.5312292Z  * [new branch]        agent/gooo-source-search-native-execution-20261007 -> origin/agent/gooo-source-search-native-execution-20261007
+2026-10-09T09:46:26.5312864Z  * [new branch]        agent/gooo-stage-claim-ledger -> origin/agent/gooo-stage-claim-ledger
+2026-10-09T09:46:26.5313398Z  * [new branch]        agent/gooo-standalone-package-tools-20261007 -> origin/agent/gooo-standalone-package-tools-20261007
+2026-10-09T09:46:26.5314104Z  * [new branch]        agent/gooo-text-operations-20261008 -> origin/agent/gooo-text-operations-20261008
+2026-10-09T09:46:26.5314676Z  * [new branch]        agent/gooo-tinygo-record-body-fill-20261007 -> origin/agent/gooo-tinygo-record-body-fill-20261007
+2026-10-09T09:46:26.5315174Z  * [new branch]        agent/gooo-trace-debugger -> origin/agent/gooo-trace-debugger
+2026-10-09T09:46:26.5315739Z  * [new branch]        agent/gooo-unused-locals-20261008 -> origin/agent/gooo-unused-locals-20261008
+2026-10-09T09:46:26.5316174Z  * [new branch]        agent/gooo-v020-release -> origin/agent/gooo-v020-release
+2026-10-09T09:46:26.5316636Z  * [new branch]        agent/gooo-v061-dev-prerelease-20261006 -> origin/agent/gooo-v061-dev-prerelease-20261006
+2026-10-09T09:46:26.5317109Z  * [new branch]        agent/gooo-value-witness -> origin/agent/gooo-value-witness
+2026-10-09T09:46:26.5317627Z  * [new branch]        agent/gooo-workspace-assembly-policy-20261008 -> origin/agent/gooo-workspace-assembly-policy-20261008
+2026-10-09T09:46:26.5318258Z  * [new branch]        agent/gooo-workspace-continuation-20261008 -> origin/agent/gooo-workspace-continuation-20261008
+2026-10-09T09:46:26.5318814Z  * [new branch]        agent/gooo-workspace-inputs-20261008 -> origin/agent/gooo-workspace-inputs-20261008
+2026-10-09T09:46:26.5319342Z  * [new branch]        agent/gooo-workspace-replay-20261007 -> origin/agent/gooo-workspace-replay-20261007
+2026-10-09T09:46:26.5319930Z  * [new branch]        agent/gooo-workspace-text-primitives-20261008 -> origin/agent/gooo-workspace-text-primitives-20261008
+2026-10-09T09:46:26.5320524Z  * [new branch]        agent/graph-observer-coverage-20260911 -> origin/agent/graph-observer-coverage-20260911
+2026-10-09T09:46:26.5321130Z  * [new branch]        agent/guardian-kernel-digest-alignment-20260903 -> origin/agent/guardian-kernel-digest-alignment-20260903
+2026-10-09T09:46:26.5321831Z  * [new branch]        agent/guardian-preserve-promotion-observers-20260903 -> origin/agent/guardian-preserve-promotion-observers-20260903
+2026-10-09T09:46:26.5322568Z  * [new branch]        agent/guardian-proof-check-suite-authority-20260903 -> origin/agent/guardian-proof-check-suite-authority-20260903
+2026-10-09T09:46:26.5323326Z  * [new branch]        agent/guardian-successor-artifact-validation-fix-20260903 -> origin/agent/guardian-successor-artifact-validation-fix-20260903
+2026-10-09T09:46:26.5324346Z  * [new branch]        agent/guardian-successor-fail-closed-observers-20260903 -> origin/agent/guardian-successor-fail-closed-observers-20260903
+2026-10-09T09:46:26.5325087Z  * [new branch]        agent/guardian-successor-protocol-adoption-20260903 -> origin/agent/guardian-successor-protocol-adoption-20260903
+2026-10-09T09:46:26.5325789Z  * [new branch]        agent/guardian-trusted-observer-recovery-20260903 -> origin/agent/guardian-trusted-observer-recovery-20260903
+2026-10-09T09:46:26.5326518Z  * [new branch]        agent/guardian-trusted-observer-recovery-20260903-rerun -> origin/agent/guardian-trusted-observer-recovery-20260903-rerun
+2026-10-09T09:46:26.5327277Z  * [new branch]        agent/guardian-validate-preserved-observers-20260903 -> origin/agent/guardian-validate-preserved-observers-20260903
+2026-10-09T09:46:26.5327908Z  * [new branch]        agent/helper-only-rendering-20260906 -> origin/agent/helper-only-rendering-20260906
+2026-10-09T09:46:26.5328545Z  * [new branch]        agent/implementation-claim-dependency-causality-v1 -> origin/agent/implementation-claim-dependency-causality-v1
+2026-10-09T09:46:26.5329334Z  * [new branch]        agent/implementation-claim-dependency-corpus-registration-v1 -> origin/agent/implementation-claim-dependency-corpus-registration-v1
+2026-10-09T09:46:26.5330030Z  * [new branch]        agent/import-alias-shadowing-20260905 -> origin/agent/import-alias-shadowing-20260905
+2026-10-09T09:46:26.5330572Z  * [new branch]        agent/import-header-followup-20260905 -> origin/agent/import-header-followup-20260905
+2026-10-09T09:46:26.5331119Z  * [new branch]        agent/incremental-typed-paths-20261001 -> origin/agent/incremental-typed-paths-20261001
+2026-10-09T09:46:26.5331775Z  * [new branch]        agent/independent-policy-execution-observer-20260920 -> origin/agent/independent-policy-execution-observer-20260920
+2026-10-09T09:46:26.5332391Z  * [new branch]        agent/integer-local-typing-20260930 -> origin/agent/integer-local-typing-20260930
+2026-10-09T09:46:26.5333137Z  * [new branch]        agent/interrupted-operation-observation-20260924 -> origin/agent/interrupted-operation-observation-20260924
+2026-10-09T09:46:26.5333861Z  * [new branch]        agent/invocation-boundary-20260905 -> origin/agent/invocation-boundary-20260905
+2026-10-09T09:46:26.5334380Z  * [new branch]        agent/ir-body-fill-semantics-20260930 -> origin/agent/ir-body-fill-semantics-20260930
+2026-10-09T09:46:26.5334962Z  * [new branch]        agent/ir-search-provider-telemetry-20260930 -> origin/agent/ir-search-provider-telemetry-20260930
+2026-10-09T09:46:26.5335494Z  * [new branch]        agent/joint-ir-search-20261008 -> origin/agent/joint-ir-search-20261008
+2026-10-09T09:46:26.5335965Z  * [new branch]        agent/joint-path-model-v1-20261002 -> origin/agent/joint-path-model-v1-20261002
+2026-10-09T09:46:26.5336469Z  * [new branch]        agent/joint-search-rejection-20261009 -> origin/agent/joint-search-rejection-20261009
+2026-10-09T09:46:26.5336974Z  * [new branch]        agent/joint-source-fill-20261009 -> origin/agent/joint-source-fill-20261009
+2026-10-09T09:46:26.5337521Z  * [new branch]        agent/journal-process-interruption-20260908 -> origin/agent/journal-process-interruption-20260908
+2026-10-09T09:46:26.5338076Z  * [new branch]        agent/language-assurance-kernel -> origin/agent/language-assurance-kernel
+2026-10-09T09:46:26.5338622Z  * [new branch]        agent/language-assurance-raw-reconstruction -> origin/agent/language-assurance-raw-reconstruction
+2026-10-09T09:46:26.5339221Z  * [new branch]        agent/language-comparison-metric-20260929 -> origin/agent/language-comparison-metric-20260929
+2026-10-09T09:46:26.5339789Z  * [new branch]        agent/language-concept-artifact-ci-v28 -> origin/agent/language-concept-artifact-ci-v28
+2026-10-09T09:46:26.5340323Z  * [new branch]        agent/language-concept-artifact-v27 -> origin/agent/language-concept-artifact-v27
+2026-10-09T09:46:26.5340833Z  * [new branch]        agent/language-concept-catalog-v26 -> origin/agent/language-concept-catalog-v26
+2026-10-09T09:46:26.5341468Z  * [new branch]        agent/language-delivery-scorecard -> origin/agent/language-delivery-scorecard
+2026-10-09T09:46:26.5341975Z  * [new branch]        agent/language-deterministic-query -> origin/agent/language-deterministic-query
+2026-10-09T09:46:26.5342510Z  * [new branch]        agent/language-diagnostic-provenance -> origin/agent/language-diagnostic-provenance
+2026-10-09T09:46:26.5343022Z  * [new branch]        agent/language-go-interoperation -> origin/agent/language-go-interoperation
+2026-10-09T09:46:26.5343521Z  * [new branch]        agent/language-multi-file-execution -> origin/agent/language-multi-file-execution
+2026-10-09T09:46:26.5344171Z  * [new branch]        agent/language-package-runtime -> origin/agent/language-package-runtime
+2026-10-09T09:46:26.5344712Z  * [new branch]        agent/language-readiness-foundation-seed -> origin/agent/language-readiness-foundation-seed
+2026-10-09T09:46:26.5345240Z  * [new branch]        agent/language-semantic-model -> origin/agent/language-semantic-model
+2026-10-09T09:46:26.5345821Z  * [new branch]        agent/language-semantic-upstream-contract-20260911 -> origin/agent/language-semantic-upstream-contract-20260911
+2026-10-09T09:46:26.5346402Z  * [new branch]        agent/language-source-execution -> origin/agent/language-source-execution
+2026-10-09T09:46:26.5346930Z  * [new branch]        agent/language-syntax-provenance-20260924 -> origin/agent/language-syntax-provenance-20260924
+2026-10-09T09:46:26.5347589Z  * [new branch]        agent/language-syntax-readiness-composition-20260924 -> origin/agent/language-syntax-readiness-composition-20260924
+2026-10-09T09:46:26.5348180Z  * [new branch]        agent/language-syntax-roundtrip -> origin/agent/language-syntax-roundtrip
+2026-10-09T09:46:26.5348779Z  * [new branch]        agent/language-syntax-unknown-corpus-digest-20260920 -> origin/agent/language-syntax-unknown-corpus-digest-20260920
+2026-10-09T09:46:26.5349369Z  * [new branch]        agent/language-utility-evidence -> origin/agent/language-utility-evidence
+2026-10-09T09:46:26.5349942Z  * [new branch]        agent/laya-ir-body-fill-20260930 -> origin/agent/laya-ir-body-fill-20260930
+2026-10-09T09:46:26.5350439Z  * [new branch]        agent/laya-tdd-body-search-20260930 -> origin/agent/laya-tdd-body-search-20260930
+2026-10-09T09:46:26.5350995Z  * [new branch]        agent/legacy-model-loader-adoption-20261004 -> origin/agent/legacy-model-loader-adoption-20261004
+2026-10-09T09:46:26.5351472Z  * [new branch]        agent/linecaps          -> origin/agent/linecaps
+2026-10-09T09:46:26.5351869Z  * [new branch]        agent/linecaps-refactor-metric -> origin/agent/linecaps-refactor-metric
+2026-10-09T09:46:26.5352354Z  * [new branch]        agent/live-governance-snapshot-v1 -> origin/agent/live-governance-snapshot-v1
+2026-10-09T09:46:26.5352852Z  * [new branch]        agent/logical-root-schema-binding -> origin/agent/logical-root-schema-binding
+2026-10-09T09:46:26.5353261Z  * [new branch]        agent/lsp               -> origin/agent/lsp
+2026-10-09T09:46:26.5353840Z  * [new branch]        agent/lsp-completion-provenance-20260924 -> origin/agent/lsp-completion-provenance-20260924
+2026-10-09T09:46:26.5354446Z  * [new branch]        agent/lsp-cycle-result-provenance-20260924 -> origin/agent/lsp-cycle-result-provenance-20260924
+2026-10-09T09:46:26.5355085Z  * [new branch]        agent/lsp-cycle-result-provenance-dev-20260924-r1 -> origin/agent/lsp-cycle-result-provenance-dev-20260924-r1
+2026-10-09T09:46:26.5355786Z  * [new branch]        agent/lsp-declaration-completion-guard-20260924 -> origin/agent/lsp-declaration-completion-guard-20260924
+2026-10-09T09:46:26.5356489Z  * [new branch]        agent/lsp-declaration-completion-provenance-20260924 -> origin/agent/lsp-declaration-completion-provenance-20260924
+2026-10-09T09:46:26.5357194Z  * [new branch]        agent/lsp-diagnostic-declaration-origin-20260924 -> origin/agent/lsp-diagnostic-declaration-origin-20260924
+2026-10-09T09:46:26.5357950Z  * [new branch]        agent/lsp-diagnostic-provenance-20260924 -> origin/agent/lsp-diagnostic-provenance-20260924
+2026-10-09T09:46:26.5358571Z  * [new branch]        agent/lsp-execution-receipt-completion-20260924 -> origin/agent/lsp-execution-receipt-completion-20260924
+2026-10-09T09:46:26.5359292Z  * [new branch]        agent/lsp-generated-replay-identity-closure-dev-20260929 -> origin/agent/lsp-generated-replay-identity-closure-dev-20260929
+2026-10-09T09:46:26.5360011Z  * [new branch]        agent/lsp-hover-evidence-prefix-dev-20260925-r1 -> origin/agent/lsp-hover-evidence-prefix-dev-20260925-r1
+2026-10-09T09:46:26.5360585Z  * [new branch]        agent/lsp-hover-provenance-20260924 -> origin/agent/lsp-hover-provenance-20260924
+2026-10-09T09:46:26.5361088Z  * [new branch]        agent/lsp-prepare-rename-20260924 -> origin/agent/lsp-prepare-rename-20260924
+2026-10-09T09:46:26.5361634Z  * [new branch]        agent/lsp-provenance-recovery-dev-20260925 -> origin/agent/lsp-provenance-recovery-dev-20260925
+2026-10-09T09:46:26.5362215Z  * [new branch]        agent/lsp-references-provenance-20260924 -> origin/agent/lsp-references-provenance-20260924
+2026-10-09T09:46:26.5362818Z  * [new branch]        agent/lsp-refresh-observation-dev-20260925-r1 -> origin/agent/lsp-refresh-observation-dev-20260925-r1
+2026-10-09T09:46:26.5363378Z  * [new branch]        agent/lsp-story-provenance-20260924 -> origin/agent/lsp-story-provenance-20260924
+2026-10-09T09:46:26.5364026Z  * [new branch]        agent/lsp-symbol-provenance-20260924 -> origin/agent/lsp-symbol-provenance-20260924
+2026-10-09T09:46:26.5364602Z  * [new branch]        agent/luna-meta-01-claim-lifecycle-calculus -> origin/agent/luna-meta-01-claim-lifecycle-calculus
+2026-10-09T09:46:26.5365228Z  * [new branch]        agent/luna-meta-02-resolution-descent-lattice -> origin/agent/luna-meta-02-resolution-descent-lattice
+2026-10-09T09:46:26.5365852Z  * [new branch]        agent/luna-meta-03-meta-operation-provenance -> origin/agent/luna-meta-03-meta-operation-provenance
+2026-10-09T09:46:26.5366501Z  * [new branch]        agent/luna-meta-04-capability-scoped-expansion -> origin/agent/luna-meta-04-capability-scoped-expansion
+2026-10-09T09:46:26.5367235Z  * [new branch]        agent/luna-meta-05-phase-separation-witness -> origin/agent/luna-meta-05-phase-separation-witness
+2026-10-09T09:46:26.5367853Z  * [new branch]        agent/luna-meta-06-hygienic-origin-identity -> origin/agent/luna-meta-06-hygienic-origin-identity
+2026-10-09T09:46:26.5368433Z  * [new branch]        agent/luna-meta-07-proof-choice-algebra -> origin/agent/luna-meta-07-proof-choice-algebra
+2026-10-09T09:46:26.5369051Z  * [new branch]        agent/luna-meta-08-counterexample-first-compiler -> origin/agent/luna-meta-08-counterexample-first-compiler
+2026-10-09T09:46:26.5369655Z  * [new branch]        agent/luna-meta-09-causal-ci-selection -> origin/agent/luna-meta-09-causal-ci-selection
+2026-10-09T09:46:26.5370178Z  * [new branch]        agent/luna-meta-10-ambiguity-budget -> origin/agent/luna-meta-10-ambiguity-budget
+2026-10-09T09:46:26.5370712Z  * [new branch]        agent/luna-meta-11-evidence-freshness -> origin/agent/luna-meta-11-evidence-freshness
+2026-10-09T09:46:26.5371296Z  * [new branch]        agent/luna-meta-12-reproducibility-semantics -> origin/agent/luna-meta-12-reproducibility-semantics
+2026-10-09T09:46:26.5371898Z  * [new branch]        agent/luna-meta-13-observer-effect-ledger -> origin/agent/luna-meta-13-observer-effect-ledger
+2026-10-09T09:46:26.5372524Z  * [new branch]        agent/luna-meta-14-partial-knowledge-composition -> origin/agent/luna-meta-14-partial-knowledge-composition
+2026-10-09T09:46:26.5373156Z  * [new branch]        agent/luna-meta-15-proof-carrying-artifact -> origin/agent/luna-meta-15-proof-carrying-artifact
+2026-10-09T09:46:26.5373861Z  * [new branch]        agent/luna-meta-16-meta-circular-boundary -> origin/agent/luna-meta-16-meta-circular-boundary
+2026-10-09T09:46:26.5374456Z  * [new branch]        agent/luna-meta-17-reflective-query-sandbox -> origin/agent/luna-meta-17-reflective-query-sandbox
+2026-10-09T09:46:26.5375153Z  * [new branch]        agent/luna-meta-18-policy-compilation -> origin/agent/luna-meta-18-policy-compilation
+2026-10-09T09:46:26.5375724Z  * [new branch]        agent/luna-meta-18-policy-compilation-v2 -> origin/agent/luna-meta-18-policy-compilation-v2
+2026-10-09T09:46:26.5376315Z  * [new branch]        agent/luna-meta-19-invariant-transformation -> origin/agent/luna-meta-19-invariant-transformation
+2026-10-09T09:46:26.5376907Z  * [new branch]        agent/luna-meta-20-semantic-delta-receipt -> origin/agent/luna-meta-20-semantic-delta-receipt
+2026-10-09T09:46:26.5377463Z  * [new branch]        agent/luna-meta-21-audience-resolution -> origin/agent/luna-meta-21-audience-resolution
+2026-10-09T09:46:26.5378055Z  * [new branch]        agent/luna-meta-22-claim-dependency-causality -> origin/agent/luna-meta-22-claim-dependency-causality
+2026-10-09T09:46:26.5378671Z  * [new branch]        agent/luna-meta-23-nonmonotonic-refutation -> origin/agent/luna-meta-23-nonmonotonic-refutation
+2026-10-09T09:46:26.5379261Z  * [new branch]        agent/luna-meta-24-denominator-evolution -> origin/agent/luna-meta-24-denominator-evolution
+2026-10-09T09:46:26.5379851Z  * [new branch]        agent/luna-meta-25-external-oracle-humility -> origin/agent/luna-meta-25-external-oracle-humility
+2026-10-09T09:46:26.5380444Z  * [new branch]        agent/luna-meta-26-fixed-point-termination -> origin/agent/luna-meta-26-fixed-point-termination
+2026-10-09T09:46:26.5381011Z  * [new branch]        agent/luna-meta-27-meta-resource-budget -> origin/agent/luna-meta-27-meta-resource-budget
+2026-10-09T09:46:26.5381534Z  * [new branch]        agent/luna-meta-28-evidence-quorum -> origin/agent/luna-meta-28-evidence-quorum
+2026-10-09T09:46:26.5382100Z  * [new branch]        agent/luna-meta-29-minimal-causal-explanation -> origin/agent/luna-meta-29-minimal-causal-explanation
+2026-10-09T09:46:26.5382696Z  * [new branch]        agent/luna-meta-30-experiment-portfolio -> origin/agent/luna-meta-30-experiment-portfolio
+2026-10-09T09:46:26.5383346Z  * [new branch]        agent/luna-meta-31-conflict-free-registry-projection -> origin/agent/luna-meta-31-conflict-free-registry-projection
+2026-10-09T09:46:26.5384224Z  * [new branch]        agent/main-dev-ancestry-sync-20260928 -> origin/agent/main-dev-ancestry-sync-20260928
+2026-10-09T09:46:26.5384940Z  * [new branch]        agent/main-history-reconciliation-owner-authorization-20260903 -> origin/agent/main-history-reconciliation-owner-authorization-20260903
+2026-10-09T09:46:26.5385758Z  * [new branch]        agent/main-history-reconciliation-policy-route-20260903 -> origin/agent/main-history-reconciliation-policy-route-20260903
+2026-10-09T09:46:26.5386507Z  * [new branch]        agent/main-history-reconciliation-promotion-20260903 -> origin/agent/main-history-reconciliation-promotion-20260903
+2026-10-09T09:46:26.5387235Z  * [new branch]        agent/main-history-reconciliation-protocol-20260903 -> origin/agent/main-history-reconciliation-protocol-20260903
+2026-10-09T09:46:26.5387861Z  * [new branch]        agent/main-language-preview-20260906 -> origin/agent/main-language-preview-20260906
+2026-10-09T09:46:26.5388612Z  * [new branch]        agent/main-promotion-snapshot-06f83131687d123fe46586d2fb8df3fa4e40bf34 -> origin/agent/main-promotion-snapshot-06f83131687d123fe46586d2fb8df3fa4e40bf34
+2026-10-09T09:46:26.5389556Z  * [new branch]        agent/main-promotion-snapshot-06fef74576c47efcc1eeae6b8a32457da58c4649 -> origin/agent/main-promotion-snapshot-06fef74576c47efcc1eeae6b8a32457da58c4649
+2026-10-09T09:46:26.5390496Z  * [new branch]        agent/main-promotion-snapshot-09ab91a1d25fe24fefb3270381e2fdbf3b4842d5 -> origin/agent/main-promotion-snapshot-09ab91a1d25fe24fefb3270381e2fdbf3b4842d5
+2026-10-09T09:46:26.5391434Z  * [new branch]        agent/main-promotion-snapshot-09e63fa7ca11d797b0e2cb5f74178e56a2c4b669 -> origin/agent/main-promotion-snapshot-09e63fa7ca11d797b0e2cb5f74178e56a2c4b669
+2026-10-09T09:46:26.5392385Z  * [new branch]        agent/main-promotion-snapshot-0ec9eaed55cefb43d18feb54488a2bc2625d82af -> origin/agent/main-promotion-snapshot-0ec9eaed55cefb43d18feb54488a2bc2625d82af
+2026-10-09T09:46:26.5393497Z  * [new branch]        agent/main-promotion-snapshot-13187af6f3593ae7ae6bccfda8cc9dc2919fa057 -> origin/agent/main-promotion-snapshot-13187af6f3593ae7ae6bccfda8cc9dc2919fa057
+2026-10-09T09:46:26.5394611Z  * [new branch]        agent/main-promotion-snapshot-138bd5abab7963508d0d841673819ba54c9b3b86 -> origin/agent/main-promotion-snapshot-138bd5abab7963508d0d841673819ba54c9b3b86
+2026-10-09T09:46:26.5395561Z  * [new branch]        agent/main-promotion-snapshot-13d576efb191cd74a03c2c19c1b48fe488db58e7 -> origin/agent/main-promotion-snapshot-13d576efb191cd74a03c2c19c1b48fe488db58e7
+2026-10-09T09:46:26.5396491Z  * [new branch]        agent/main-promotion-snapshot-146a5085427972f3a50c38b33384e3911c9019eb -> origin/agent/main-promotion-snapshot-146a5085427972f3a50c38b33384e3911c9019eb
+2026-10-09T09:46:26.5397423Z  * [new branch]        agent/main-promotion-snapshot-1662e4cdc2f5b5ff15fee90fb866b4f83b043b79 -> origin/agent/main-promotion-snapshot-1662e4cdc2f5b5ff15fee90fb866b4f83b043b79
+2026-10-09T09:46:26.5398375Z  * [new branch]        agent/main-promotion-snapshot-16bb6537c8b92104b2ea7a5abf593c7b965fedd5 -> origin/agent/main-promotion-snapshot-16bb6537c8b92104b2ea7a5abf593c7b965fedd5
+2026-10-09T09:46:26.5399310Z  * [new branch]        agent/main-promotion-snapshot-1ee5a528c0543c15e2af28a7af1b152919762145 -> origin/agent/main-promotion-snapshot-1ee5a528c0543c15e2af28a7af1b152919762145
+2026-10-09T09:46:26.5400236Z  * [new branch]        agent/main-promotion-snapshot-2126d17dc5462db31eb2c0426cf662a80b32a0bd -> origin/agent/main-promotion-snapshot-2126d17dc5462db31eb2c0426cf662a80b32a0bd
+2026-10-09T09:46:26.5401164Z  * [new branch]        agent/main-promotion-snapshot-2162809f3c49637f0db5d1003873db5e8189d16e -> origin/agent/main-promotion-snapshot-2162809f3c49637f0db5d1003873db5e8189d16e
+2026-10-09T09:46:26.5402095Z  * [new branch]        agent/main-promotion-snapshot-22305abdfc61dec8735db6e1fa6d3b294a544fe8 -> origin/agent/main-promotion-snapshot-22305abdfc61dec8735db6e1fa6d3b294a544fe8
+2026-10-09T09:46:26.5403150Z  * [new branch]        agent/main-promotion-snapshot-26daac53e9835a6300200a64f9b3ae9fe3469f83 -> origin/agent/main-promotion-snapshot-26daac53e9835a6300200a64f9b3ae9fe3469f83
+2026-10-09T09:46:26.5404232Z  * [new branch]        agent/main-promotion-snapshot-27594824ad628ef0e8362bbc1e0e034aee88e07c -> origin/agent/main-promotion-snapshot-27594824ad628ef0e8362bbc1e0e034aee88e07c
+2026-10-09T09:46:26.5405182Z  * [new branch]        agent/main-promotion-snapshot-29df2aeac27f3f673eb49442ca43ed4bf06e1e19 -> origin/agent/main-promotion-snapshot-29df2aeac27f3f673eb49442ca43ed4bf06e1e19
+2026-10-09T09:46:26.5406128Z  * [new branch]        agent/main-promotion-snapshot-322381429d275ffb36660a16ce63fd3621a972da -> origin/agent/main-promotion-snapshot-322381429d275ffb36660a16ce63fd3621a972da
+2026-10-09T09:46:26.5407060Z  * [new branch]        agent/main-promotion-snapshot-3579b869b6025e34db87d9a283b6aabf54c39eb3 -> origin/agent/main-promotion-snapshot-3579b869b6025e34db87d9a283b6aabf54c39eb3
+2026-10-09T09:46:26.5408002Z  * [new branch]        agent/main-promotion-snapshot-36d9f5b01e5dbdff5fc216f4599a01e461e40ee2 -> origin/agent/main-promotion-snapshot-36d9f5b01e5dbdff5fc216f4599a01e461e40ee2
+2026-10-09T09:46:26.5408935Z  * [new branch]        agent/main-promotion-snapshot-384df90b742091844aa8bd30ad3a67f284dbc800 -> origin/agent/main-promotion-snapshot-384df90b742091844aa8bd30ad3a67f284dbc800
+2026-10-09T09:46:26.5409854Z  * [new branch]        agent/main-promotion-snapshot-38881035965f1ec025857719a38dd2f67680f0bf -> origin/agent/main-promotion-snapshot-38881035965f1ec025857719a38dd2f67680f0bf
+2026-10-09T09:46:26.5410797Z  * [new branch]        agent/main-promotion-snapshot-3d39dcdefe63e8f90cf9bd3d9ed51668834962d4 -> origin/agent/main-promotion-snapshot-3d39dcdefe63e8f90cf9bd3d9ed51668834962d4
+2026-10-09T09:46:26.5411750Z  * [new branch]        agent/main-promotion-snapshot-3def939ccbe120ead17ec6606dbca684c7138b3a -> origin/agent/main-promotion-snapshot-3def939ccbe120ead17ec6606dbca684c7138b3a
+2026-10-09T09:46:26.5412826Z  * [new branch]        agent/main-promotion-snapshot-3f90889a9ebed8cb09e38092815f1d73db53c94e -> origin/agent/main-promotion-snapshot-3f90889a9ebed8cb09e38092815f1d73db53c94e
+2026-10-09T09:46:26.5413918Z  * [new branch]        agent/main-promotion-snapshot-40e1795ba2b804f8c0a7d9a870f1bb530244a017 -> origin/agent/main-promotion-snapshot-40e1795ba2b804f8c0a7d9a870f1bb530244a017
+2026-10-09T09:46:26.5414862Z  * [new branch]        agent/main-promotion-snapshot-41f1fcf6f9f31fa2061fd4a0f79ee17306e4d5cd -> origin/agent/main-promotion-snapshot-41f1fcf6f9f31fa2061fd4a0f79ee17306e4d5cd
+2026-10-09T09:46:26.5415802Z  * [new branch]        agent/main-promotion-snapshot-425583e8a6c250be6b949c4d4be0817f2fe88b15 -> origin/agent/main-promotion-snapshot-425583e8a6c250be6b949c4d4be0817f2fe88b15
+2026-10-09T09:46:26.5416744Z  * [new branch]        agent/main-promotion-snapshot-453c7c8a27cd1a5fcb80e1383ade3829477b8a2c -> origin/agent/main-promotion-snapshot-453c7c8a27cd1a5fcb80e1383ade3829477b8a2c
+2026-10-09T09:46:26.5417689Z  * [new branch]        agent/main-promotion-snapshot-454eb21185740b7a76d47c34d840b8bd56199de2 -> origin/agent/main-promotion-snapshot-454eb21185740b7a76d47c34d840b8bd56199de2
+2026-10-09T09:46:26.5418617Z  * [new branch]        agent/main-promotion-snapshot-459696c4eaaea6ae31823a88546ec3459a2cb11f -> origin/agent/main-promotion-snapshot-459696c4eaaea6ae31823a88546ec3459a2cb11f
+2026-10-09T09:46:26.5419547Z  * [new branch]        agent/main-promotion-snapshot-463f3f7f9a9d79252b75a11978e884e71e1ea760 -> origin/agent/main-promotion-snapshot-463f3f7f9a9d79252b75a11978e884e71e1ea760
+2026-10-09T09:46:26.5420489Z  * [new branch]        agent/main-promotion-snapshot-46e4f23bdd13722f1d6d42111ae3ad0bad306020 -> origin/agent/main-promotion-snapshot-46e4f23bdd13722f1d6d42111ae3ad0bad306020
+2026-10-09T09:46:26.5421418Z  * [new branch]        agent/main-promotion-snapshot-49233b665be649425260c1085055e4fe9fcf9d3a -> origin/agent/main-promotion-snapshot-49233b665be649425260c1085055e4fe9fcf9d3a
+2026-10-09T09:46:26.5422491Z  * [new branch]        agent/main-promotion-snapshot-4a0cfdd8b23f8ace5f1ad1e0d29bc35c6e61c32c -> origin/agent/main-promotion-snapshot-4a0cfdd8b23f8ace5f1ad1e0d29bc35c6e61c32c
+2026-10-09T09:46:26.5423458Z  * [new branch]        agent/main-promotion-snapshot-4da2c3f91fa55de3dc48119ce74e36fe7b00ce71 -> origin/agent/main-promotion-snapshot-4da2c3f91fa55de3dc48119ce74e36fe7b00ce71
+2026-10-09T09:46:26.5424545Z  * [new branch]        agent/main-promotion-snapshot-4e4384ef7e90a42c420bcf7c782f78d4d875ec7a -> origin/agent/main-promotion-snapshot-4e4384ef7e90a42c420bcf7c782f78d4d875ec7a
+2026-10-09T09:46:26.5425503Z  * [new branch]        agent/main-promotion-snapshot-5089d8c9ca7388dfbb968ceceaf03377dc86f475 -> origin/agent/main-promotion-snapshot-5089d8c9ca7388dfbb968ceceaf03377dc86f475
+2026-10-09T09:46:26.5426433Z  * [new branch]        agent/main-promotion-snapshot-514328226d48d90587237baca594d1f9cf5f3d62 -> origin/agent/main-promotion-snapshot-514328226d48d90587237baca594d1f9cf5f3d62
+2026-10-09T09:46:26.5427369Z  * [new branch]        agent/main-promotion-snapshot-59c2c57cd1e505807c9b676fde6c2ea9f5d61fa9 -> origin/agent/main-promotion-snapshot-59c2c57cd1e505807c9b676fde6c2ea9f5d61fa9
+2026-10-09T09:46:26.5428305Z  * [new branch]        agent/main-promotion-snapshot-5c02f784d67db4645baa0ed39e4aea9ee8ee5b3f -> origin/agent/main-promotion-snapshot-5c02f784d67db4645baa0ed39e4aea9ee8ee5b3f
+2026-10-09T09:46:26.5429247Z  * [new branch]        agent/main-promotion-snapshot-5eaea0f5bf5d96de29c63bf1726acb6c65b155fc -> origin/agent/main-promotion-snapshot-5eaea0f5bf5d96de29c63bf1726acb6c65b155fc
+2026-10-09T09:46:26.5430195Z  * [new branch]        agent/main-promotion-snapshot-6406392d97aeee4e20d6ff6abb74197d42b710c2 -> origin/agent/main-promotion-snapshot-6406392d97aeee4e20d6ff6abb74197d42b710c2
+2026-10-09T09:46:26.5431143Z  * [new branch]        agent/main-promotion-snapshot-66ac5da55bed6988add22e914013c8d21c078c86 -> origin/agent/main-promotion-snapshot-66ac5da55bed6988add22e914013c8d21c078c86
+2026-10-09T09:46:26.5432193Z  * [new branch]        agent/main-promotion-snapshot-674f4429b8050d19a6f13c1492ea7cf28510b21e -> origin/agent/main-promotion-snapshot-674f4429b8050d19a6f13c1492ea7cf28510b21e
+2026-10-09T09:46:26.5433128Z  * [new branch]        agent/main-promotion-snapshot-68a5de0ea15f3a19b6fea182712f7a71cb442852 -> origin/agent/main-promotion-snapshot-68a5de0ea15f3a19b6fea182712f7a71cb442852
+2026-10-09T09:46:26.5434198Z  * [new branch]        agent/main-promotion-snapshot-69aebdb5c87f1be02d5bd59c9b0e8b961dd51d56 -> origin/agent/main-promotion-snapshot-69aebdb5c87f1be02d5bd59c9b0e8b961dd51d56
+2026-10-09T09:46:26.5435158Z  * [new branch]        agent/main-promotion-snapshot-6c4a2b14f6f70c8efca4e08df4ac5e6ce572f9ff -> origin/agent/main-promotion-snapshot-6c4a2b14f6f70c8efca4e08df4ac5e6ce572f9ff
+2026-10-09T09:46:26.5436103Z  * [new branch]        agent/main-promotion-snapshot-6c637f8b164e129a7aab1f24ef608d8c54cb4e75 -> origin/agent/main-promotion-snapshot-6c637f8b164e129a7aab1f24ef608d8c54cb4e75
+2026-10-09T09:46:26.5437041Z  * [new branch]        agent/main-promotion-snapshot-6cf73a8b33592c2d59f5cb3b49517289f94b9c15 -> origin/agent/main-promotion-snapshot-6cf73a8b33592c2d59f5cb3b49517289f94b9c15
+2026-10-09T09:46:26.5437969Z  * [new branch]        agent/main-promotion-snapshot-6d39283010e9c5f8009d8230f8e30d6f3bf3e7c6 -> origin/agent/main-promotion-snapshot-6d39283010e9c5f8009d8230f8e30d6f3bf3e7c6
+2026-10-09T09:46:26.5438895Z  * [new branch]        agent/main-promotion-snapshot-736d697afa4946ffd2415458d628c2a00190d0fb -> origin/agent/main-promotion-snapshot-736d697afa4946ffd2415458d628c2a00190d0fb
+2026-10-09T09:46:26.5439826Z  * [new branch]        agent/main-promotion-snapshot-7501a4e608c2dda306fc1dd098365106d012b6ec -> origin/agent/main-promotion-snapshot-7501a4e608c2dda306fc1dd098365106d012b6ec
+2026-10-09T09:46:26.5440754Z  * [new branch]        agent/main-promotion-snapshot-75b2b7d91d601d694f858e347c36eac6e34cde6f -> origin/agent/main-promotion-snapshot-75b2b7d91d601d694f858e347c36eac6e34cde6f
+2026-10-09T09:46:26.5441806Z  * [new branch]        agent/main-promotion-snapshot-772acf4abaa93c01e666909e1c8b9029406f003a -> origin/agent/main-promotion-snapshot-772acf4abaa93c01e666909e1c8b9029406f003a
+2026-10-09T09:46:26.5442742Z  * [new branch]        agent/main-promotion-snapshot-79e7e20cb348d6e3e0858c6d44798acd4a40f3ba -> origin/agent/main-promotion-snapshot-79e7e20cb348d6e3e0858c6d44798acd4a40f3ba
+2026-10-09T09:46:26.5443839Z  * [new branch]        agent/main-promotion-snapshot-7f7c34254bba34ed3a70e3179de5c25458b59346 -> origin/agent/main-promotion-snapshot-7f7c34254bba34ed3a70e3179de5c25458b59346
+2026-10-09T09:46:26.5444779Z  * [new branch]        agent/main-promotion-snapshot-815635e985489617bffe16612d9a4dd554d747a4 -> origin/agent/main-promotion-snapshot-815635e985489617bffe16612d9a4dd554d747a4
+2026-10-09T09:46:26.5445703Z  * [new branch]        agent/main-promotion-snapshot-82fee7098626069bda52f80b4254f08948f82aac -> origin/agent/main-promotion-snapshot-82fee7098626069bda52f80b4254f08948f82aac
+2026-10-09T09:46:26.5446641Z  * [new branch]        agent/main-promotion-snapshot-84a4f09f400b2b4f271ceec3998d088bbc3415d0 -> origin/agent/main-promotion-snapshot-84a4f09f400b2b4f271ceec3998d088bbc3415d0
+2026-10-09T09:46:26.5447572Z  * [new branch]        agent/main-promotion-snapshot-84a911a4c58554249cdff7a0e243400b50a635c4 -> origin/agent/main-promotion-snapshot-84a911a4c58554249cdff7a0e243400b50a635c4
+2026-10-09T09:46:26.5448796Z  * [new branch]        agent/main-promotion-snapshot-84fc75f073034c0c4f10fc9c7e52f019256fcf4c -> origin/agent/main-promotion-snapshot-84fc75f073034c0c4f10fc9c7e52f019256fcf4c
+2026-10-09T09:46:26.5450072Z  * [new branch]        agent/main-promotion-snapshot-857f4f7d08f0d857ee45367c7f61dfd596d2e272 -> origin/agent/main-promotion-snapshot-857f4f7d08f0d857ee45367c7f61dfd596d2e272
+2026-10-09T09:46:26.5451007Z  * [new branch]        agent/main-promotion-snapshot-86b182da4543efa24ea5bcb504e7b13ea1449c39 -> origin/agent/main-promotion-snapshot-86b182da4543efa24ea5bcb504e7b13ea1449c39
+2026-10-09T09:46:26.5452082Z  * [new branch]        agent/main-promotion-snapshot-86d218f05d1b6a48ad295ac8eea7c58165386292 -> origin/agent/main-promotion-snapshot-86d218f05d1b6a48ad295ac8eea7c58165386292
+2026-10-09T09:46:26.5453010Z  * [new branch]        agent/main-promotion-snapshot-86d565b43f7a9ae6f94add74475c280fb57f19a5 -> origin/agent/main-promotion-snapshot-86d565b43f7a9ae6f94add74475c280fb57f19a5
+2026-10-09T09:46:26.5454105Z  * [new branch]        agent/main-promotion-snapshot-8845cbc662257e4d4a8a01f9de5b9181842a41cf -> origin/agent/main-promotion-snapshot-8845cbc662257e4d4a8a01f9de5b9181842a41cf
+2026-10-09T09:46:26.5455052Z  * [new branch]        agent/main-promotion-snapshot-8ad28b38fe253a3319393e055a5b7f4f3d1274fc -> origin/agent/main-promotion-snapshot-8ad28b38fe253a3319393e055a5b7f4f3d1274fc
+2026-10-09T09:46:26.5456011Z  * [new branch]        agent/main-promotion-snapshot-8b369dee7e4d4d1e2a5bcf5895297b066f63254a -> origin/agent/main-promotion-snapshot-8b369dee7e4d4d1e2a5bcf5895297b066f63254a
+2026-10-09T09:46:26.5456950Z  * [new branch]        agent/main-promotion-snapshot-8cf75b67c8100e36d6e2b3c2eb318a453397f25b -> origin/agent/main-promotion-snapshot-8cf75b67c8100e36d6e2b3c2eb318a453397f25b
+2026-10-09T09:46:26.5457873Z  * [new branch]        agent/main-promotion-snapshot-8d00fef404291904e5dc5427ac686213904c21e9 -> origin/agent/main-promotion-snapshot-8d00fef404291904e5dc5427ac686213904c21e9
+2026-10-09T09:46:26.5458803Z  * [new branch]        agent/main-promotion-snapshot-8ed17500efb42f6f84da52a2dde409d06d559c3e -> origin/agent/main-promotion-snapshot-8ed17500efb42f6f84da52a2dde409d06d559c3e
+2026-10-09T09:46:26.5459741Z  * [new branch]        agent/main-promotion-snapshot-8f3589cd103684015e480f16e363269d69c885a3 -> origin/agent/main-promotion-snapshot-8f3589cd103684015e480f16e363269d69c885a3
+2026-10-09T09:46:26.5460665Z  * [new branch]        agent/main-promotion-snapshot-9126f2398e7778cb964c139b4365d6dfd2663b7e -> origin/agent/main-promotion-snapshot-9126f2398e7778cb964c139b4365d6dfd2663b7e
+2026-10-09T09:46:26.5461716Z  * [new branch]        agent/main-promotion-snapshot-915ce3dc43f670fde8c876250332d23e9c6e40a1 -> origin/agent/main-promotion-snapshot-915ce3dc43f670fde8c876250332d23e9c6e40a1
+2026-10-09T09:46:26.5462655Z  * [new branch]        agent/main-promotion-snapshot-91a02c77618d156010f7e7efadf20df4d210ee14 -> origin/agent/main-promotion-snapshot-91a02c77618d156010f7e7efadf20df4d210ee14
+2026-10-09T09:46:26.5463585Z  * [new branch]        agent/main-promotion-snapshot-91e86c28fe88af0603b62649371d4ba13e6e307c -> origin/agent/main-promotion-snapshot-91e86c28fe88af0603b62649371d4ba13e6e307c
+2026-10-09T09:46:26.5464725Z  * [new branch]        agent/main-promotion-snapshot-92e2c017cba1d73c1961f4f06bd454b2e4f1a5a3 -> origin/agent/main-promotion-snapshot-92e2c017cba1d73c1961f4f06bd454b2e4f1a5a3
+2026-10-09T09:46:26.5465659Z  * [new branch]        agent/main-promotion-snapshot-94e9813c5a5d9de590e2293b26791c25a74cf6e4 -> origin/agent/main-promotion-snapshot-94e9813c5a5d9de590e2293b26791c25a74cf6e4
+2026-10-09T09:46:26.5466593Z  * [new branch]        agent/main-promotion-snapshot-952e0b4ba534ce3733a645f4dc5660077d878531 -> origin/agent/main-promotion-snapshot-952e0b4ba534ce3733a645f4dc5660077d878531
+2026-10-09T09:46:26.5467523Z  * [new branch]        agent/main-promotion-snapshot-95829ca590900e1d0e4edb7df122ebc03a83565e -> origin/agent/main-promotion-snapshot-95829ca590900e1d0e4edb7df122ebc03a83565e
+2026-10-09T09:46:26.5468447Z  * [new branch]        agent/main-promotion-snapshot-95de277c5f173179e31a1cdab86558b0a16d7c71 -> origin/agent/main-promotion-snapshot-95de277c5f173179e31a1cdab86558b0a16d7c71
+2026-10-09T09:46:26.5469374Z  * [new branch]        agent/main-promotion-snapshot-96820915ba5dd00308326e85cb5132626b3081e7 -> origin/agent/main-promotion-snapshot-96820915ba5dd00308326e85cb5132626b3081e7
+2026-10-09T09:46:26.5470307Z  * [new branch]        agent/main-promotion-snapshot-9c23fe9640bfa3847b4f3dfa370c50bd2c64a7c9 -> origin/agent/main-promotion-snapshot-9c23fe9640bfa3847b4f3dfa370c50bd2c64a7c9
+2026-10-09T09:46:26.5471389Z  * [new branch]        agent/main-promotion-snapshot-9c2e16b1eb1ce5069f8a7836f79d8562078eb067 -> origin/agent/main-promotion-snapshot-9c2e16b1eb1ce5069f8a7836f79d8562078eb067
+2026-10-09T09:46:26.5472324Z  * [new branch]        agent/main-promotion-snapshot-9fc2634720f0a43ca7d72bac46aacba5c77822ce -> origin/agent/main-promotion-snapshot-9fc2634720f0a43ca7d72bac46aacba5c77822ce
+2026-10-09T09:46:26.5473294Z  * [new branch]        agent/main-promotion-snapshot-a0f23f0b796afde1ab9f2ed692cfb46ce81f6ecd -> origin/agent/main-promotion-snapshot-a0f23f0b796afde1ab9f2ed692cfb46ce81f6ecd
+2026-10-09T09:46:26.5474394Z  * [new branch]        agent/main-promotion-snapshot-a11a3f08f75abaebe335e29b5bf016cb9bef8c8f -> origin/agent/main-promotion-snapshot-a11a3f08f75abaebe335e29b5bf016cb9bef8c8f
+2026-10-09T09:46:26.5475326Z  * [new branch]        agent/main-promotion-snapshot-a5816357161bb48e9097563e5e9b3ab0d70c0a2c -> origin/agent/main-promotion-snapshot-a5816357161bb48e9097563e5e9b3ab0d70c0a2c
+2026-10-09T09:46:26.5476259Z  * [new branch]        agent/main-promotion-snapshot-a5b2516ba3ad449c9369535c973507611b637ee8 -> origin/agent/main-promotion-snapshot-a5b2516ba3ad449c9369535c973507611b637ee8
+2026-10-09T09:46:26.5477179Z  * [new branch]        agent/main-promotion-snapshot-abf00ec83418767186673714f08443fd1956ac53 -> origin/agent/main-promotion-snapshot-abf00ec83418767186673714f08443fd1956ac53
+2026-10-09T09:46:26.5478104Z  * [new branch]        agent/main-promotion-snapshot-ae71176b0c180b1bf3a1d8244a10f5f947b03455 -> origin/agent/main-promotion-snapshot-ae71176b0c180b1bf3a1d8244a10f5f947b03455
+2026-10-09T09:46:26.5479047Z  * [new branch]        agent/main-promotion-snapshot-af837c4e14dd58d4b4512e83d20bb6de447eae44 -> origin/agent/main-promotion-snapshot-af837c4e14dd58d4b4512e83d20bb6de447eae44
+2026-10-09T09:46:26.5480006Z  * [new branch]        agent/main-promotion-snapshot-b1e7902bc3f035dfcac44d5b6e4df8b3cc093459 -> origin/agent/main-promotion-snapshot-b1e7902bc3f035dfcac44d5b6e4df8b3cc093459
+2026-10-09T09:46:26.5481073Z  * [new branch]        agent/main-promotion-snapshot-b46e25a8485cd0c219a2be3d93478e83b696da9b -> origin/agent/main-promotion-snapshot-b46e25a8485cd0c219a2be3d93478e83b696da9b
+2026-10-09T09:46:26.5482025Z  * [new branch]        agent/main-promotion-snapshot-b7cdbf18ac9e9e3e34ac2e9657e9c6e91cfce721 -> origin/agent/main-promotion-snapshot-b7cdbf18ac9e9e3e34ac2e9657e9c6e91cfce721
+2026-10-09T09:46:26.5482972Z  * [new branch]        agent/main-promotion-snapshot-b8efc520cf0890e4c73cb19fb2873c7eb05d5199 -> origin/agent/main-promotion-snapshot-b8efc520cf0890e4c73cb19fb2873c7eb05d5199
+2026-10-09T09:46:26.5483998Z  * [new branch]        agent/main-promotion-snapshot-b9d42bc6048d79bc672be6788726ed446b49d3db -> origin/agent/main-promotion-snapshot-b9d42bc6048d79bc672be6788726ed446b49d3db
+2026-10-09T09:46:26.5484953Z  * [new branch]        agent/main-promotion-snapshot-bb733e9bfb1900875bc7820aa8bd46639895ce70 -> origin/agent/main-promotion-snapshot-bb733e9bfb1900875bc7820aa8bd46639895ce70
+2026-10-09T09:46:26.5485900Z  * [new branch]        agent/main-promotion-snapshot-bcbe03428d3e91938b566db27dae319b79b9fabe -> origin/agent/main-promotion-snapshot-bcbe03428d3e91938b566db27dae319b79b9fabe
+2026-10-09T09:46:26.5486832Z  * [new branch]        agent/main-promotion-snapshot-beaa20350485356205530e1fb950c9b383d6bf4f -> origin/agent/main-promotion-snapshot-beaa20350485356205530e1fb950c9b383d6bf4f
+2026-10-09T09:46:26.5487778Z  * [new branch]        agent/main-promotion-snapshot-bf602f46a7dadeda9fcbd1e6fa389522ce76db5f -> origin/agent/main-promotion-snapshot-bf602f46a7dadeda9fcbd1e6fa389522ce76db5f
+2026-10-09T09:46:26.5488728Z  * [new branch]        agent/main-promotion-snapshot-bfdbe86f2022a12c606ea4f3d804a3b6606809c6 -> origin/agent/main-promotion-snapshot-bfdbe86f2022a12c606ea4f3d804a3b6606809c6
+2026-10-09T09:46:26.5489664Z  * [new branch]        agent/main-promotion-snapshot-c06d2528c04dbb5f3fc0743840177dbae1ece2c8 -> origin/agent/main-promotion-snapshot-c06d2528c04dbb5f3fc0743840177dbae1ece2c8
+2026-10-09T09:46:26.5490530Z  * [new branch]        agent/main-promotion-snapshot-c15c9a66 -> origin/agent/main-promotion-snapshot-c15c9a66
+2026-10-09T09:46:26.5491302Z  * [new branch]        agent/main-promotion-snapshot-c15c9a66e7eadc25b21b56ff6129d141308e22fe -> origin/agent/main-promotion-snapshot-c15c9a66e7eadc25b21b56ff6129d141308e22fe
+2026-10-09T09:46:26.5492236Z  * [new branch]        agent/main-promotion-snapshot-c278bb58f730cfb2a8179836b87633665ce01578 -> origin/agent/main-promotion-snapshot-c278bb58f730cfb2a8179836b87633665ce01578
+2026-10-09T09:46:26.5493171Z  * [new branch]        agent/main-promotion-snapshot-c38201f2bebe401736ac1cb759c002480b7589c3 -> origin/agent/main-promotion-snapshot-c38201f2bebe401736ac1cb759c002480b7589c3
+2026-10-09T09:46:26.5494290Z  * [new branch]        agent/main-promotion-snapshot-c47baae4afcf6300911bf6439e389bffe39c82d3 -> origin/agent/main-promotion-snapshot-c47baae4afcf6300911bf6439e389bffe39c82d3
+2026-10-09T09:46:26.5495258Z  * [new branch]        agent/main-promotion-snapshot-c4c42b08fb41e5b631524732e7fff4625ad6ec4b -> origin/agent/main-promotion-snapshot-c4c42b08fb41e5b631524732e7fff4625ad6ec4b
+2026-10-09T09:46:26.5496204Z  * [new branch]        agent/main-promotion-snapshot-c9cb4d7e2501749b356fd3c5d9c1dab955745f3b -> origin/agent/main-promotion-snapshot-c9cb4d7e2501749b356fd3c5d9c1dab955745f3b
+2026-10-09T09:46:26.5497149Z  * [new branch]        agent/main-promotion-snapshot-ca8f3a4df239daf3445ca68dcb4db6df8fc8adda -> origin/agent/main-promotion-snapshot-ca8f3a4df239daf3445ca68dcb4db6df8fc8adda
+2026-10-09T09:46:26.5498104Z  * [new branch]        agent/main-promotion-snapshot-caa8ad8bfe8b3c7e302782c3d84d3187574de306 -> origin/agent/main-promotion-snapshot-caa8ad8bfe8b3c7e302782c3d84d3187574de306
+2026-10-09T09:46:26.5499039Z  * [new branch]        agent/main-promotion-snapshot-cdffd3191ff0911568a4a0c87f29119e2ecdea9f -> origin/agent/main-promotion-snapshot-cdffd3191ff0911568a4a0c87f29119e2ecdea9f
+2026-10-09T09:46:26.5499983Z  * [new branch]        agent/main-promotion-snapshot-ce9541730dcf5406beeb0a07a2bce8cfc6971ad5 -> origin/agent/main-promotion-snapshot-ce9541730dcf5406beeb0a07a2bce8cfc6971ad5
+2026-10-09T09:46:26.5501033Z  * [new branch]        agent/main-promotion-snapshot-cf30d322ccd1849fbf6d14b16fca3784f63862ed -> origin/agent/main-promotion-snapshot-cf30d322ccd1849fbf6d14b16fca3784f63862ed
+2026-10-09T09:46:26.5501981Z  * [new branch]        agent/main-promotion-snapshot-d4d0966f3c463d64119d9b6a6c689da4af2cef4f -> origin/agent/main-promotion-snapshot-d4d0966f3c463d64119d9b6a6c689da4af2cef4f
+2026-10-09T09:46:26.5502929Z  * [new branch]        agent/main-promotion-snapshot-d84e73dd24ffaf7505022bea3f6f85fff83b4515 -> origin/agent/main-promotion-snapshot-d84e73dd24ffaf7505022bea3f6f85fff83b4515
+2026-10-09T09:46:26.5504048Z  * [new branch]        agent/main-promotion-snapshot-d8d7ffb40d684617d257e22bd0b8b9079b14274c -> origin/agent/main-promotion-snapshot-d8d7ffb40d684617d257e22bd0b8b9079b14274c
+2026-10-09T09:46:26.5505008Z  * [new branch]        agent/main-promotion-snapshot-da54fcb975dab1c48dbe7ed74d7aa0cf6450453b -> origin/agent/main-promotion-snapshot-da54fcb975dab1c48dbe7ed74d7aa0cf6450453b
+2026-10-09T09:46:26.5505976Z  * [new branch]        agent/main-promotion-snapshot-dc75f59fbee16e776dca13288efe1036d1bb5fab -> origin/agent/main-promotion-snapshot-dc75f59fbee16e776dca13288efe1036d1bb5fab
+2026-10-09T09:46:26.5506919Z  * [new branch]        agent/main-promotion-snapshot-dca8ef484d32508cd6b14821148237f8d319cdcb -> origin/agent/main-promotion-snapshot-dca8ef484d32508cd6b14821148237f8d319cdcb
+2026-10-09T09:46:26.5507869Z  * [new branch]        agent/main-promotion-snapshot-e55ff73ce5c78c0ebe935ed757e802b62ebafce2 -> origin/agent/main-promotion-snapshot-e55ff73ce5c78c0ebe935ed757e802b62ebafce2
+2026-10-09T09:46:26.5508811Z  * [new branch]        agent/main-promotion-snapshot-e5bd2edfbfed2ea48192566c5cb615deec7f20cf -> origin/agent/main-promotion-snapshot-e5bd2edfbfed2ea48192566c5cb615deec7f20cf
+2026-10-09T09:46:26.5509871Z  * [new branch]        agent/main-promotion-snapshot-e68e511e391859bda5212a30a0ff9b4fd10bb7fd -> origin/agent/main-promotion-snapshot-e68e511e391859bda5212a30a0ff9b4fd10bb7fd
+2026-10-09T09:46:26.5510810Z  * [new branch]        agent/main-promotion-snapshot-e6c2b96fd796e1c3ad7220b6fb021f004b5b5946 -> origin/agent/main-promotion-snapshot-e6c2b96fd796e1c3ad7220b6fb021f004b5b5946
+2026-10-09T09:46:26.5511734Z  * [new branch]        agent/main-promotion-snapshot-e89815d8d45439765230b00505c9ad0d4fdf1af5 -> origin/agent/main-promotion-snapshot-e89815d8d45439765230b00505c9ad0d4fdf1af5
+2026-10-09T09:46:26.5512660Z  * [new branch]        agent/main-promotion-snapshot-e9d1fd0f87fc1aa95756fd55293421051f6f3650 -> origin/agent/main-promotion-snapshot-e9d1fd0f87fc1aa95756fd55293421051f6f3650
+2026-10-09T09:46:26.5513593Z  * [new branch]        agent/main-promotion-snapshot-eb0dc4704705147f9ba944db3df2ba5e3225cbff -> origin/agent/main-promotion-snapshot-eb0dc4704705147f9ba944db3df2ba5e3225cbff
+2026-10-09T09:46:26.5514630Z  * [new branch]        agent/main-promotion-snapshot-ecadcecc37daf493a543aa71580430a7a34c4c51 -> origin/agent/main-promotion-snapshot-ecadcecc37daf493a543aa71580430a7a34c4c51
+2026-10-09T09:46:26.5515575Z  * [new branch]        agent/main-promotion-snapshot-eeb1105d3baf1b12e832e5ee0b4f658065d6abb0 -> origin/agent/main-promotion-snapshot-eeb1105d3baf1b12e832e5ee0b4f658065d6abb0
+2026-10-09T09:46:26.5516511Z  * [new branch]        agent/main-promotion-snapshot-f1957797617724f17c9de54aaa3f976649e127dc -> origin/agent/main-promotion-snapshot-f1957797617724f17c9de54aaa3f976649e127dc
+2026-10-09T09:46:26.5517453Z  * [new branch]        agent/main-promotion-snapshot-f3fb64910eb181bf3cfb9cceb8ea1331ae008703 -> origin/agent/main-promotion-snapshot-f3fb64910eb181bf3cfb9cceb8ea1331ae008703
+2026-10-09T09:46:26.5518389Z  * [new branch]        agent/main-promotion-snapshot-f53e6618efeb6e726d8301a496d9e167080425a2 -> origin/agent/main-promotion-snapshot-f53e6618efeb6e726d8301a496d9e167080425a2
+2026-10-09T09:46:26.5519317Z  * [new branch]        agent/main-promotion-snapshot-faa06007a99321e4c0ee580726e8a51f9af835fd -> origin/agent/main-promotion-snapshot-faa06007a99321e4c0ee580726e8a51f9af835fd
+2026-10-09T09:46:26.5520346Z  * [new branch]        agent/main-promotion-snapshot-fc0564cb8fb8457a5a3b2dd183fa2e0169856c63 -> origin/agent/main-promotion-snapshot-fc0564cb8fb8457a5a3b2dd183fa2e0169856c63
+2026-10-09T09:46:26.5521284Z  * [new branch]        agent/main-promotion-snapshot-fd359bb2979bc1066833e5d18bf11e40a25eb552 -> origin/agent/main-promotion-snapshot-fd359bb2979bc1066833e5d18bf11e40a25eb552
+2026-10-09T09:46:26.5522220Z  * [new branch]        agent/main-promotion-snapshot-fecd62f56445a67b6042ca9180948620784de4ff -> origin/agent/main-promotion-snapshot-fecd62f56445a67b6042ca9180948620784de4ff
+2026-10-09T09:46:26.5522957Z  * [new branch]        agent/main-snapshot-promotion-policy -> origin/agent/main-snapshot-promotion-policy
+2026-10-09T09:46:26.5523537Z  * [new branch]        agent/main-typed-record-execution-20261005 -> origin/agent/main-typed-record-execution-20261005
+2026-10-09T09:46:26.5524250Z  * [new branch]        agent/manifest-observation-ownership-20260907 -> origin/agent/manifest-observation-ownership-20260907
+2026-10-09T09:46:26.5524786Z  * [new branch]        agent/meta-action-outcomes -> origin/agent/meta-action-outcomes
+2026-10-09T09:46:26.5525237Z  * [new branch]        agent/meta-actionability-ci-v18 -> origin/agent/meta-actionability-ci-v18
+2026-10-09T09:46:26.5525702Z  * [new branch]        agent/meta-actionability-v18 -> origin/agent/meta-actionability-v18
+2026-10-09T09:46:26.5526168Z  * [new branch]        agent/meta-applicability-binding -> origin/agent/meta-applicability-binding
+2026-10-09T09:46:26.5526649Z  * [new branch]        agent/meta-binding-coverage-v17 -> origin/agent/meta-binding-coverage-v17
+2026-10-09T09:46:26.5527151Z  * [new branch]        agent/meta-cost-publication-20260907 -> origin/agent/meta-cost-publication-20260907
+2026-10-09T09:46:26.5527642Z  * [new branch]        agent/meta-cost-report-20260907 -> origin/agent/meta-cost-report-20260907
+2026-10-09T09:46:26.5528194Z  * [new branch]        agent/meta-decision-summary -> origin/agent/meta-decision-summary
+2026-10-09T09:46:26.5528679Z  * [new branch]        agent/meta-execution-cost-20260907 -> origin/agent/meta-execution-cost-20260907
+2026-10-09T09:46:26.5529304Z  * [new branch]        agent/meta-execution-driver-observation-20260905 -> origin/agent/meta-execution-driver-observation-20260905
+2026-10-09T09:46:26.5529874Z  * [new branch]        agent/meta-execution-manifest -> origin/agent/meta-execution-manifest
+2026-10-09T09:46:26.5530332Z  * [new branch]        agent/meta-indicator-decisions -> origin/agent/meta-indicator-decisions
+2026-10-09T09:46:26.5530769Z  * [new branch]        agent/meta-indicator-ledger -> origin/agent/meta-indicator-ledger
+2026-10-09T09:46:26.5531214Z  * [new branch]        agent/meta-indicator-membership -> origin/agent/meta-indicator-membership
+2026-10-09T09:46:26.5531652Z  * [new branch]        agent/meta-ledger-artifact -> origin/agent/meta-ledger-artifact
+2026-10-09T09:46:26.5532059Z  * [new branch]        agent/meta-ledger-evidence -> origin/agent/meta-ledger-evidence
+2026-10-09T09:46:26.5532471Z  * [new branch]        agent/meta-ledger-receipts -> origin/agent/meta-ledger-receipts
+2026-10-09T09:46:26.5532906Z  * [new branch]        agent/meta-operation-receipts -> origin/agent/meta-operation-receipts
+2026-10-09T09:46:26.5533545Z  * [new branch]        agent/meta-policy-compilation-semantic-authority-20260901 -> origin/agent/meta-policy-compilation-semantic-authority-20260901
+2026-10-09T09:46:26.5534423Z  * [new branch]        agent/meta-policy-native-binding-20260912 -> origin/agent/meta-policy-native-binding-20260912
+2026-10-09T09:46:26.5535018Z  * [new branch]        agent/meta-policy-public-profile-20260911 -> origin/agent/meta-policy-public-profile-20260911
+2026-10-09T09:46:26.5535662Z  * [new branch]        agent/meta-policy-receipt-reconstruction-20260912 -> origin/agent/meta-policy-receipt-reconstruction-20260912
+2026-10-09T09:46:26.5536241Z  * [new branch]        agent/meta-provenance-proof -> origin/agent/meta-provenance-proof
+2026-10-09T09:46:26.5536764Z  * [new branch]        agent/meta-receipt-artifact -> origin/agent/meta-receipt-artifact
+2026-10-09T09:46:26.5537182Z  * [new branch]        agent/meta-receipt-verifier -> origin/agent/meta-receipt-verifier
+2026-10-09T09:46:26.5537616Z  * [new branch]        agent/meta-root-applicability -> origin/agent/meta-root-applicability
+2026-10-09T09:46:26.5538038Z  * [new branch]        agent/meta-summary-budget -> origin/agent/meta-summary-budget
+2026-10-09T09:46:26.5538475Z  * [new branch]        agent/metric-counterfactual-v7 -> origin/agent/metric-counterfactual-v7
+2026-10-09T09:46:26.5538923Z  * [new branch]        agent/metric-intervention-v8 -> origin/agent/metric-intervention-v8
+2026-10-09T09:46:26.5539386Z  * [new branch]        agent/metric-meta-program-ci-v12 -> origin/agent/metric-meta-program-ci-v12
+2026-10-09T09:46:26.5539912Z  * [new branch]        agent/metric-meta-program-closure-v13 -> origin/agent/metric-meta-program-closure-v13
+2026-10-09T09:46:26.5540460Z  * [new branch]        agent/metric-meta-program-closure-v14 -> origin/agent/metric-meta-program-closure-v14
+2026-10-09T09:46:26.5540941Z  * [new branch]        agent/metric-meta-program-v11 -> origin/agent/metric-meta-program-v11
+2026-10-09T09:46:26.5541360Z  * [new branch]        agent/metric-strategy-v10 -> origin/agent/metric-strategy-v10
+2026-10-09T09:46:26.5541765Z  * [new branch]        agent/metric-transition-v6 -> origin/agent/metric-transition-v6
+2026-10-09T09:46:26.5542265Z  * [new branch]        agent/minimal-claim-resolution-contract -> origin/agent/minimal-claim-resolution-contract
+2026-10-09T09:46:26.5542788Z  * [new branch]        agent/mixed-outcome-terminal-v1 -> origin/agent/mixed-outcome-terminal-v1
+2026-10-09T09:46:26.5543388Z  * [new branch]        agent/module-identity-provenance-followup-20260925 -> origin/agent/module-identity-provenance-followup-20260925
+2026-10-09T09:46:26.5544310Z  * [new branch]        agent/native-arithmetic-outcomes-20261009 -> origin/agent/native-arithmetic-outcomes-20261009
+2026-10-09T09:46:26.5544897Z  * [new branch]        agent/native-body-composition-20261004 -> origin/agent/native-body-composition-20261004
+2026-10-09T09:46:26.5545445Z  * [new branch]        agent/native-body-input-joins-20261004 -> origin/agent/native-body-input-joins-20261004
+2026-10-09T09:46:26.5546028Z  * [new branch]        agent/native-journal-reconstruction-20260911 -> origin/agent/native-journal-reconstruction-20260911
+2026-10-09T09:46:26.5546626Z  * [new branch]        agent/native-operation-progress-20260905 -> origin/agent/native-operation-progress-20260905
+2026-10-09T09:46:26.5547181Z  * [new branch]        agent/native-process-phase-evidence -> origin/agent/native-process-phase-evidence
+2026-10-09T09:46:26.5547699Z  * [new branch]        agent/native-record-bodies-20261004 -> origin/agent/native-record-bodies-20261004
+2026-10-09T09:46:26.5548175Z  * [new branch]        agent/native-start-wait-budget -> origin/agent/native-start-wait-budget
+2026-10-09T09:46:26.5548681Z  * [new branch]        agent/native-test-cost-trace-20260911 -> origin/agent/native-test-cost-trace-20260911
+2026-10-09T09:46:26.5549207Z  * [new branch]        agent/native-tool-selection-20261004 -> origin/agent/native-tool-selection-20261004
+2026-10-09T09:46:26.5549736Z  * [new branch]        agent/nonblocking-file-input-20261004 -> origin/agent/nonblocking-file-input-20261004
+2026-10-09T09:46:26.5550256Z  * [new branch]        agent/nonregular-tool-read-20261004 -> origin/agent/nonregular-tool-read-20261004
+2026-10-09T09:46:26.5550828Z  * [new branch]        agent/observation-boundary-journal-20260907 -> origin/agent/observation-boundary-journal-20260907
+2026-10-09T09:46:26.5551435Z  * [new branch]        agent/observation-journal-artifact-20260908 -> origin/agent/observation-journal-artifact-20260908
+2026-10-09T09:46:26.5552015Z  * [new branch]        agent/observation-stale-output-20260907 -> origin/agent/observation-stale-output-20260907
+2026-10-09T09:46:26.5552485Z  * [new branch]        agent/ontology-visuals  -> origin/agent/ontology-visuals
+2026-10-09T09:46:26.5553000Z  * [new branch]        agent/opentofu-exact-reuse-v1 -> origin/agent/opentofu-exact-reuse-v1
+2026-10-09T09:46:26.5553531Z  * [new branch]        agent/opentofu-main-observation-20260929 -> origin/agent/opentofu-main-observation-20260929
+2026-10-09T09:46:26.5554160Z  * [new branch]        agent/operation-artifact-ci-v21 -> origin/agent/operation-artifact-ci-v21
+2026-10-09T09:46:26.5554649Z  * [new branch]        agent/operation-artifact-cli-v21 -> origin/agent/operation-artifact-cli-v21
+2026-10-09T09:46:26.5555164Z  * [new branch]        agent/operation-artifact-executor-v21 -> origin/agent/operation-artifact-executor-v21
+2026-10-09T09:46:26.5555787Z  * [new branch]        agent/operation-artifact-feedback-executor-v22 -> origin/agent/operation-artifact-feedback-executor-v22
+2026-10-09T09:46:26.5556425Z  * [new branch]        agent/operation-artifact-feedback-schema-v22 -> origin/agent/operation-artifact-feedback-schema-v22
+2026-10-09T09:46:26.5557003Z  * [new branch]        agent/operation-artifact-schema-v21 -> origin/agent/operation-artifact-schema-v21
+2026-10-09T09:46:26.5557580Z  * [new branch]        agent/operation-contract-parse-reuse-20260908 -> origin/agent/operation-contract-parse-reuse-20260908
+2026-10-09T09:46:26.5558213Z  * [new branch]        agent/operation-input-contract-cache-20260905 -> origin/agent/operation-input-contract-cache-20260905
+2026-10-09T09:46:26.5558755Z  * [new branch]        agent/owned-hash-buffer-20261004 -> origin/agent/owned-hash-buffer-20261004
+2026-10-09T09:46:26.5559251Z  * [new branch]        agent/owned-toolchain-reuse-20261003 -> origin/agent/owned-toolchain-reuse-20261003
+2026-10-09T09:46:26.5559767Z  * [new branch]        agent/package-caller-construction -> origin/agent/package-caller-construction
+2026-10-09T09:46:26.5560262Z  * [new branch]        agent/package-construction-inputs -> origin/agent/package-construction-inputs
+2026-10-09T09:46:26.5560902Z  * [new branch]        agent/package-construction-platforms -> origin/agent/package-construction-platforms
+2026-10-09T09:46:26.5561531Z  * [new branch]        agent/package-execution-entityfields-v4-20261007 -> origin/agent/package-execution-entityfields-v4-20261007
+2026-10-09T09:46:26.5562096Z  * [new branch]        agent/package-interface-shapes -> origin/agent/package-interface-shapes
+2026-10-09T09:46:26.5562601Z  * [new branch]        agent/partial-reuse-evidence-20260911 -> origin/agent/partial-reuse-evidence-20260911
+2026-10-09T09:46:26.5563109Z  * [new branch]        agent/partition-directory-ci-v19 -> origin/agent/partition-directory-ci-v19
+2026-10-09T09:46:26.5563627Z  * [new branch]        agent/partition-directory-executor-v19 -> origin/agent/partition-directory-executor-v19
+2026-10-09T09:46:26.5564212Z  * [new branch]        agent/partition-directory-v19 -> origin/agent/partition-directory-v19
+2026-10-09T09:46:26.5564725Z  * [new branch]        agent/path-ambiguity-diagnosis-20261001 -> origin/agent/path-ambiguity-diagnosis-20261001
+2026-10-09T09:46:26.5565289Z  * [new branch]        agent/path-observation-loop-20261003 -> origin/agent/path-observation-loop-20261003
+2026-10-09T09:46:26.5565835Z  * [new branch]        agent/path-observation-resolve-20261003 -> origin/agent/path-observation-resolve-20261003
+2026-10-09T09:46:26.5566374Z  * [new branch]        agent/path-observation-reuse-20261003 -> origin/agent/path-observation-reuse-20261003
+2026-10-09T09:46:26.5566812Z  * [new branch]        agent/performance       -> origin/agent/performance
+2026-10-09T09:46:26.5567276Z  * [new branch]        agent/pr-authoritative-contract-20260911 -> origin/agent/pr-authoritative-contract-20260911
+2026-10-09T09:46:26.5567857Z  * [new branch]        agent/pr-authoritative-promotion-20261001 -> origin/agent/pr-authoritative-promotion-20261001
+2026-10-09T09:46:26.5568417Z  * [new branch]        agent/prepared-order-codegen-20261003 -> origin/agent/prepared-order-codegen-20261003
+2026-10-09T09:46:26.5568951Z  * [new branch]        agent/prepared-typed-paths-20261001 -> origin/agent/prepared-typed-paths-20261001
+2026-10-09T09:46:26.5569672Z  * [new branch]        agent/preserve-runtime-binding-projection-20260923 -> origin/agent/preserve-runtime-binding-projection-20260923
+2026-10-09T09:46:26.5570347Z  * [new branch]        agent/problem-solving-continuation-20260920 -> origin/agent/problem-solving-continuation-20260920
+2026-10-09T09:46:26.5570980Z  * [new branch]        agent/problem-solving-scope-boundary-20260920 -> origin/agent/problem-solving-scope-boundary-20260920
+2026-10-09T09:46:26.5571540Z  * [new branch]        agent/progress-evidence-metrics -> origin/agent/progress-evidence-metrics
+2026-10-09T09:46:26.5572061Z  * [new branch]        agent/promotion-authorized-continuity -> origin/agent/promotion-authorized-continuity
+2026-10-09T09:46:26.5572624Z  * [new branch]        agent/promotion-continuity-recovery-v1 -> origin/agent/promotion-continuity-recovery-v1
+2026-10-09T09:46:26.5573132Z  * [new branch]        agent/promotion-continuity-v1 -> origin/agent/promotion-continuity-v1
+2026-10-09T09:46:26.5573613Z  * [new branch]        agent/promotion-foundation-genesis -> origin/agent/promotion-foundation-genesis
+2026-10-09T09:46:26.5574342Z  * [new branch]        agent/promotion-ledger-binding-20260924 -> origin/agent/promotion-ledger-binding-20260924
+2026-10-09T09:46:26.5574934Z  * [new branch]        agent/promotion-owned-continuation-20260930 -> origin/agent/promotion-owned-continuation-20260930
+2026-10-09T09:46:26.5575518Z  * [new branch]        agent/promotion-pr-ci-contract-20260930 -> origin/agent/promotion-pr-ci-contract-20260930
+2026-10-09T09:46:26.5576049Z  * [new branch]        agent/promotion-pr-template-route -> origin/agent/promotion-pr-template-route
+2026-10-09T09:46:26.5576495Z  * [new branch]        agent/proof-route-v9    -> origin/agent/proof-route-v9
+2026-10-09T09:46:26.5576990Z  * [new branch]        agent/proposal-pending-observation-20260907 -> origin/agent/proposal-pending-observation-20260907
+2026-10-09T09:46:26.5577782Z  * [new branch]        agent/proposal-predecessor-route-identity-20260903 -> origin/agent/proposal-predecessor-route-identity-20260903
+2026-10-09T09:46:26.5578331Z  * [new branch]        agent/protected-regions -> origin/agent/protected-regions
+2026-10-09T09:46:26.5578739Z  * [new branch]        agent/prototype-conformance -> origin/agent/prototype-conformance
+2026-10-09T09:46:26.5579156Z  * [new branch]        agent/prototype-detection -> origin/agent/prototype-detection
+2026-10-09T09:46:26.5579546Z  * [new branch]        agent/prototype-query   -> origin/agent/prototype-query
+2026-10-09T09:46:26.5591354Z  * [new branch]        agent/provenance-evidence -> origin/agent/provenance-evidence
+2026-10-09T09:46:26.5591965Z  * [new branch]        agent/provenance-store  -> origin/agent/provenance-store
+2026-10-09T09:46:26.5592532Z  * [new branch]        agent/provenance-surface-observation-20260924 -> origin/agent/provenance-surface-observation-20260924
+2026-10-09T09:46:26.5593194Z  * [new branch]        agent/provenance-trend-observation-20260924 -> origin/agent/provenance-trend-observation-20260924
+2026-10-09T09:46:26.5593916Z  * [new branch]        agent/public-pages-20260905 -> origin/agent/public-pages-20260905
+2026-10-09T09:46:26.5594463Z  * [new branch]        agent/public-trust-surface-20260904-v19 -> origin/agent/public-trust-surface-20260904-v19
+2026-10-09T09:46:26.5595069Z  * [new branch]        agent/quantified-improvement-transition-v31 -> origin/agent/quantified-improvement-transition-v31
+2026-10-09T09:46:26.5595667Z  * [new branch]        agent/quantified-language-readiness-v30 -> origin/agent/quantified-language-readiness-v30
+2026-10-09T09:46:26.5596133Z  * [new branch]        agent/query-engine      -> origin/agent/query-engine
+2026-10-09T09:46:26.5596545Z  * [new branch]        agent/query-story-cli-20260924 -> origin/agent/query-story-cli-20260924
+2026-10-09T09:46:26.5597036Z  * [new branch]        agent/query-story-evidence-20260924 -> origin/agent/query-story-evidence-20260924
+2026-10-09T09:46:26.5597558Z  * [new branch]        agent/race-job-time-bound-20260916 -> origin/agent/race-job-time-bound-20260916
+2026-10-09T09:46:26.5598244Z  * [new branch]        agent/raw-computes-usability-20261003 -> origin/agent/raw-computes-usability-20261003
+2026-10-09T09:46:26.5598819Z  * [new branch]        agent/read-only-observer-runtime-20260905 -> origin/agent/read-only-observer-runtime-20260905
+2026-10-09T09:46:26.5599406Z  * [new branch]        agent/readiness-autonomy-change-proposal -> origin/agent/readiness-autonomy-change-proposal
+2026-10-09T09:46:26.5599957Z  * [new branch]        agent/readiness-baseline-resolution -> origin/agent/readiness-baseline-resolution
+2026-10-09T09:46:26.5600460Z  * [new branch]        agent/readiness-guarded-capability -> origin/agent/readiness-guarded-capability
+2026-10-09T09:46:26.5600985Z  * [new branch]        agent/readiness-guarded-promotion -> origin/agent/readiness-guarded-promotion
+2026-10-09T09:46:26.5601509Z  * [new branch]        agent/readiness-push-continuity -> origin/agent/readiness-push-continuity
+2026-10-09T09:46:26.5602028Z  * [new branch]        agent/readiness-rollback-fixed-point -> origin/agent/readiness-rollback-fixed-point
+2026-10-09T09:46:26.5602562Z  * [new branch]        agent/readiness-squash-predecessor -> origin/agent/readiness-squash-predecessor
+2026-10-09T09:46:26.5603161Z  * [new branch]        agent/recipe-projection-cost-baseline-20261003 -> origin/agent/recipe-projection-cost-baseline-20261003
+2026-10-09T09:46:26.5603919Z  * [new branch]        agent/recipe-source-boundary-repair-dev-20260929 -> origin/agent/recipe-source-boundary-repair-dev-20260929
+2026-10-09T09:46:26.5604559Z  * [new branch]        agent/reconcile-rollback-attempts-20260912 -> origin/agent/reconcile-rollback-attempts-20260912
+2026-10-09T09:46:26.5605154Z  * [new branch]        agent/reconciliation-compact-auth-20260903 -> origin/agent/reconciliation-compact-auth-20260903
+2026-10-09T09:46:26.5605883Z  * [new branch]        agent/record-candidate-continuation-20261005 -> origin/agent/record-candidate-continuation-20261005
+2026-10-09T09:46:26.5606455Z  * [new branch]        agent/record-field-assembly-20261004 -> origin/agent/record-field-assembly-20261004
+2026-10-09T09:46:26.5606963Z  * [new branch]        agent/record-field-meaning-20261005 -> origin/agent/record-field-meaning-20261005
+2026-10-09T09:46:26.5607453Z  * [new branch]        agent/record-field-updates-20261005 -> origin/agent/record-field-updates-20261005
+2026-10-09T09:46:26.5607938Z  * [new branch]        agent/record-shared-field-20261005 -> origin/agent/record-shared-field-20261005
+2026-10-09T09:46:26.5608420Z  * [new branch]        agent/record-value-origin-20261005 -> origin/agent/record-value-origin-20261005
+2026-10-09T09:46:26.5608896Z  * [new branch]        agent/record-value-plan-20260907 -> origin/agent/record-value-plan-20260907
+2026-10-09T09:46:26.5609475Z  * [new branch]        agent/registration-native-integration-20260907 -> origin/agent/registration-native-integration-20260907
+2026-10-09T09:46:26.5610054Z  * [new branch]        agent/relay-graph-fields-20260911 -> origin/agent/relay-graph-fields-20260911
+2026-10-09T09:46:26.5610593Z  * [new branch]        agent/release-0615-fill-rejection-20261009 -> origin/agent/release-0615-fill-rejection-20261009
+2026-10-09T09:46:26.5611201Z  * [new branch]        agent/release-0616-native-outcomes-20261009 -> origin/agent/release-0616-native-outcomes-20261009
+2026-10-09T09:46:26.5611692Z  * [new branch]        agent/release-0618-inputs -> origin/agent/release-0618-inputs
+2026-10-09T09:46:26.5612111Z  * [new branch]        agent/release-0619-interface -> origin/agent/release-0619-interface
+2026-10-09T09:46:26.5612546Z  * [new branch]        agent/release-0620-identities -> origin/agent/release-0620-identities
+2026-10-09T09:46:26.5613036Z  * [new branch]        agent/release-0621-scalar-identities -> origin/agent/release-0621-scalar-identities
+2026-10-09T09:46:26.5613532Z  * [new branch]        agent/release-0621-zero-duration -> origin/agent/release-0621-zero-duration
+2026-10-09T09:46:26.5614455Z  * [new branch]        agent/release-artifact-execution-isolation-20260907 -> origin/agent/release-artifact-execution-isolation-20260907
+2026-10-09T09:46:26.5615166Z  * [new branch]        agent/release-eligibility-unknown-cause-20260924 -> origin/agent/release-eligibility-unknown-cause-20260924
+2026-10-09T09:46:26.5615879Z  * [new branch]        agent/release-prepare-cache-isolation-20260906 -> origin/agent/release-prepare-cache-isolation-20260906
+2026-10-09T09:46:26.5616545Z  * [new branch]        agent/repair-candidate-digest-boundary-20260920 -> origin/agent/repair-candidate-digest-boundary-20260920
+2026-10-09T09:46:26.5617173Z  * [new branch]        agent/repair-handoff-consumption-20260920 -> origin/agent/repair-handoff-consumption-20260920
+2026-10-09T09:46:26.5617742Z  * [new branch]        agent/repair-handoff-dogfood-20260920 -> origin/agent/repair-handoff-dogfood-20260920
+2026-10-09T09:46:26.5618329Z  * [new branch]        agent/repair-recipe-source-boundary-20260916 -> origin/agent/repair-recipe-source-boundary-20260916
+2026-10-09T09:46:26.5618970Z  * [new branch]        agent/repair-recipe-source-boundary-v2-20260916 -> origin/agent/repair-recipe-source-boundary-v2-20260916
+2026-10-09T09:46:26.5619656Z  * [new branch]        agent/replay-preallocation-codeql-followup-20260906 -> origin/agent/replay-preallocation-codeql-followup-20260906
+2026-10-09T09:46:26.5620281Z  * [new branch]        agent/repository-topology-usecase -> origin/agent/repository-topology-usecase
+2026-10-09T09:46:26.5620818Z  * [new branch]        agent/resolve-declaration-capacity-v21 -> origin/agent/resolve-declaration-capacity-v21
+2026-10-09T09:46:26.5621373Z  * [new branch]        agent/resolve-workflow-run-lineage-v22 -> origin/agent/resolve-workflow-run-lineage-v22
+2026-10-09T09:46:26.5621898Z  * [new branch]        agent/retained-composition-20261005 -> origin/agent/retained-composition-20261005
+2026-10-09T09:46:26.5622565Z  * [new branch]        agent/retained-native-body-worker-20261001 -> origin/agent/retained-native-body-worker-20261001
+2026-10-09T09:46:26.5623152Z  * [new branch]        agent/retained-native-executor-20261003 -> origin/agent/retained-native-executor-20261003
+2026-10-09T09:46:26.5623835Z  * [new branch]        agent/revise-from-handoff-20260920 -> origin/agent/revise-from-handoff-20260920
+2026-10-09T09:46:26.5624385Z  * [new branch]        agent/rollback-integrity-activation -> origin/agent/rollback-integrity-activation
+2026-10-09T09:46:26.5624881Z  * [new branch]        agent/root-observation-witness -> origin/agent/root-observation-witness
+2026-10-09T09:46:26.5625371Z  * [new branch]        agent/root-readme-applicability-v16 -> origin/agent/root-readme-applicability-v16
+2026-10-09T09:46:26.5625829Z  * [new branch]        agent/root-readme-policy -> origin/agent/root-readme-policy
+2026-10-09T09:46:26.5626232Z  * [new branch]        agent/roundtrip-detection -> origin/agent/roundtrip-detection
+2026-10-09T09:46:26.5626737Z  * [new branch]        agent/runtime-binding-execution-20260906 -> origin/agent/runtime-binding-execution-20260906
+2026-10-09T09:46:26.5627415Z  * [new branch]        agent/runtime-execution-provenance-receipt-20260915 -> origin/agent/runtime-execution-provenance-receipt-20260915
+2026-10-09T09:46:26.5628082Z  * [new branch]        agent/runtime-repair-authority-current -> origin/agent/runtime-repair-authority-current
+2026-10-09T09:46:26.5628653Z  * [new branch]        agent/runtime-repair-candidate-20260915 -> origin/agent/runtime-repair-candidate-20260915
+2026-10-09T09:46:26.5629261Z  * [new branch]        agent/runtime-repair-candidate-gofmt-20260915 -> origin/agent/runtime-repair-candidate-gofmt-20260915
+2026-10-09T09:46:26.5629935Z  * [new branch]        agent/runtime-repair-candidate-validation-20260915 -> origin/agent/runtime-repair-candidate-validation-20260915
+2026-10-09T09:46:26.5630574Z  * [new branch]        agent/runtime-replay-comparison-20260915 -> origin/agent/runtime-replay-comparison-20260915
+2026-10-09T09:46:26.5631152Z  * [new branch]        agent/runtime-replay-integrity-20260915 -> origin/agent/runtime-replay-integrity-20260915
+2026-10-09T09:46:26.5631776Z  * [new branch]        agent/runtime-v2-delta-20261003 -> origin/agent/runtime-v2-delta-20261003
+2026-10-09T09:46:26.5632297Z  * [new branch]        agent/runtime-verifier-scope-20260916 -> origin/agent/runtime-verifier-scope-20260916
+2026-10-09T09:46:26.5632797Z  * [new branch]        agent/scalar-entity-identities -> origin/agent/scalar-entity-identities
+2026-10-09T09:46:26.5633385Z  * [new branch]        agent/schema-coherence-migration-adoption-20260831 -> origin/agent/schema-coherence-migration-adoption-20260831
+2026-10-09T09:46:26.5634285Z  * [new branch]        agent/self-improvement-candidate-selection-20260924 -> origin/agent/self-improvement-candidate-selection-20260924
+2026-10-09T09:46:26.5635042Z  * [new branch]        agent/self-improvement-continuation-observation-20260924 -> origin/agent/self-improvement-continuation-observation-20260924
+2026-10-09T09:46:26.5635682Z  * [new branch]        agent/self-improvement-contract -> origin/agent/self-improvement-contract
+2026-10-09T09:46:26.5636330Z  * [new branch]        agent/self-improvement-counterexample-provenance-20260924 -> origin/agent/self-improvement-counterexample-provenance-20260924
+2026-10-09T09:46:26.5637102Z  * [new branch]        agent/self-improvement-counterexample-replay-20260924 -> origin/agent/self-improvement-counterexample-replay-20260924
+2026-10-09T09:46:26.5637745Z  * [new branch]        agent/self-improvement-cycle-envelope -> origin/agent/self-improvement-cycle-envelope
+2026-10-09T09:46:26.5638362Z  * [new branch]        agent/self-improvement-cycle-observation-20260924 -> origin/agent/self-improvement-cycle-observation-20260924
+2026-10-09T09:46:26.5639101Z  * [new branch]        agent/self-improvement-cycle-reverse-observation-20260924 -> origin/agent/self-improvement-cycle-reverse-observation-20260924
+2026-10-09T09:46:26.5639847Z  * [new branch]        agent/self-improvement-execution-history-20260924 -> origin/agent/self-improvement-execution-history-20260924
+2026-10-09T09:46:26.5640642Z  * [new branch]        agent/self-improvement-execution-outcome-20260924 -> origin/agent/self-improvement-execution-outcome-20260924
+2026-10-09T09:46:26.5641323Z  * [new branch]        agent/self-improvement-execution-request-20260924 -> origin/agent/self-improvement-execution-request-20260924
+2026-10-09T09:46:26.5641948Z  * [new branch]        agent/self-improvement-metric-binding -> origin/agent/self-improvement-metric-binding
+2026-10-09T09:46:26.5642506Z  * [new branch]        agent/self-improvement-metric-witness -> origin/agent/self-improvement-metric-witness
+2026-10-09T09:46:26.5643163Z  * [new branch]        agent/self-improvement-outcome-receipt-dev-20260925-r1 -> origin/agent/self-improvement-outcome-receipt-dev-20260925-r1
+2026-10-09T09:46:26.5644368Z  * [new branch]        agent/self-improvement-promotion-execution-binding-20260924 -> origin/agent/self-improvement-promotion-execution-binding-20260924
+2026-10-09T09:46:26.5644964Z  * [new branch]        agent/semantic          -> origin/agent/semantic
+2026-10-09T09:46:26.5645418Z  * [new branch]        agent/semantic-resolution-schema-v23 -> origin/agent/semantic-resolution-schema-v23
+2026-10-09T09:46:26.5645973Z  * [new branch]        agent/skip-sole-path-feedback-20261001 -> origin/agent/skip-sole-path-feedback-20261001
+2026-10-09T09:46:26.5646484Z  * [new branch]        agent/source-assembly-20261004 -> origin/agent/source-assembly-20261004
+2026-10-09T09:46:26.5646986Z  * [new branch]        agent/source-assembly-realize-20261004 -> origin/agent/source-assembly-realize-20261004
+2026-10-09T09:46:26.5647511Z  * [new branch]        agent/source-authority-promotion -> origin/agent/source-authority-promotion
+2026-10-09T09:46:26.5647985Z  * [new branch]        agent/source-authority-shadow -> origin/agent/source-authority-shadow
+2026-10-09T09:46:26.5648448Z  * [new branch]        agent/source-authority-upstream -> origin/agent/source-authority-upstream
+2026-10-09T09:46:26.5648995Z  * [new branch]        agent/source-binding-preservation-20260906 -> origin/agent/source-binding-preservation-20260906
+2026-10-09T09:46:26.5649708Z  * [new branch]        agent/source-context-plan-export-20261003 -> origin/agent/source-context-plan-export-20261003
+2026-10-09T09:46:26.5650294Z  * [new branch]        agent/source-evidence-binding-20260906 -> origin/agent/source-evidence-binding-20260906
+2026-10-09T09:46:26.5650826Z  * [new branch]        agent/source-path-recipes-20261003 -> origin/agent/source-path-recipes-20261003
+2026-10-09T09:46:26.5651404Z  * [new branch]        agent/source-recipe-condition-chains-20261003 -> origin/agent/source-recipe-condition-chains-20261003
+2026-10-09T09:46:26.5652036Z  * [new branch]        agent/source-recipe-projection-reuse-20261003 -> origin/agent/source-recipe-projection-reuse-20261003
+2026-10-09T09:46:26.5652698Z  * [new branch]        agent/source-recipe-projection-reuse-dev-20261003 -> origin/agent/source-recipe-projection-reuse-dev-20261003
+2026-10-09T09:46:26.5653352Z  * [new branch]        agent/source-recipes-unused-input-20261003 -> origin/agent/source-recipes-unused-input-20261003
+2026-10-09T09:46:26.5654142Z  * [new branch]        agent/source-splitter-conformance-adapter -> origin/agent/source-splitter-conformance-adapter
+2026-10-09T09:46:26.5654722Z  * [new branch]        agent/source-splitter-conformance-ci -> origin/agent/source-splitter-conformance-ci
+2026-10-09T09:46:26.5655313Z  * [new branch]        agent/source-splitter-conformance-contract -> origin/agent/source-splitter-conformance-contract
+2026-10-09T09:46:26.5655958Z  * [new branch]        agent/source-splitter-conformance-evaluator -> origin/agent/source-splitter-conformance-evaluator
+2026-10-09T09:46:26.5656593Z  * [new branch]        agent/source-splitter-conformance-fail-closed -> origin/agent/source-splitter-conformance-fail-closed
+2026-10-09T09:46:26.5657232Z  * [new branch]        agent/source-splitter-conformance-governance -> origin/agent/source-splitter-conformance-governance
+2026-10-09T09:46:26.5658023Z  * [new branch]        agent/source-splitter-conformance-governance-v2 -> origin/agent/source-splitter-conformance-governance-v2
+2026-10-09T09:46:26.5658631Z  * [new branch]        agent/source-subject-complete-binding -> origin/agent/source-subject-complete-binding
+2026-10-09T09:46:26.5659259Z  * [new branch]        agent/source-subject-witness-catalog-boundary-v1 -> origin/agent/source-subject-witness-catalog-boundary-v1
+2026-10-09T09:46:26.5659932Z  * [new branch]        agent/source-subject-witness-catalog-boundary-v2 -> origin/agent/source-subject-witness-catalog-boundary-v2
+2026-10-09T09:46:26.5660596Z  * [new branch]        agent/source-subject-witness-counterexample-v1 -> origin/agent/source-subject-witness-counterexample-v1
+2026-10-09T09:46:26.5661227Z  * [new branch]        agent/source-subject-witness-ledger-fix-v1 -> origin/agent/source-subject-witness-ledger-fix-v1
+2026-10-09T09:46:26.5661812Z  * [new branch]        agent/source-subject-witness-observed-v1 -> origin/agent/source-subject-witness-observed-v1
+2026-10-09T09:46:26.5662388Z  * [new branch]        agent/source-subject-witness-producer-v1 -> origin/agent/source-subject-witness-producer-v1
+2026-10-09T09:46:26.5662908Z  * [new branch]        agent/source-subject-witness-v4 -> origin/agent/source-subject-witness-v4
+2026-10-09T09:46:26.5663470Z  * [new branch]        agent/source-subject-workflow-applicability -> origin/agent/source-subject-workflow-applicability
+2026-10-09T09:46:26.5664115Z  * [new branch]        agent/splitgo-generation-receipts -> origin/agent/splitgo-generation-receipts
+2026-10-09T09:46:26.5664607Z  * [new branch]        agent/stable-activity-identities -> origin/agent/stable-activity-identities
+2026-10-09T09:46:26.5665134Z  * [new branch]        agent/stale-action-test-markers-20260906 -> origin/agent/stale-action-test-markers-20260906
+2026-10-09T09:46:26.5665689Z  * [new branch]        agent/story-evidence-binding-20260924 -> origin/agent/story-evidence-binding-20260924
+2026-10-09T09:46:26.5666258Z  * [new branch]        agent/structured-upstream-cause-20260924 -> origin/agent/structured-upstream-cause-20260924
+2026-10-09T09:46:26.5666892Z  * [new branch]        agent/symbolic-usecase-metric -> origin/agent/symbolic-usecase-metric
+2026-10-09T09:46:26.5667292Z  * [new branch]        agent/syntax            -> origin/agent/syntax
+2026-10-09T09:46:26.5667744Z  * [new branch]        agent/syntax-negative-evidence-20260911 -> origin/agent/syntax-negative-evidence-20260911
+2026-10-09T09:46:26.5668333Z  * [new branch]        agent/syntax-registration-operator-20260907 -> origin/agent/syntax-registration-operator-20260907
+2026-10-09T09:46:26.5668915Z  * [new branch]        agent/system-derived-adoption-20260929 -> origin/agent/system-derived-adoption-20260929
+2026-10-09T09:46:26.5669494Z  * [new branch]        agent/system-derived-ci-baselines-20260928 -> origin/agent/system-derived-ci-baselines-20260928
+2026-10-09T09:46:26.5670082Z  * [new branch]        agent/system-derived-eligibility-20260929 -> origin/agent/system-derived-eligibility-20260929
+2026-10-09T09:46:26.5670653Z  * [new branch]        agent/temporal-transition-ticket-v1 -> origin/agent/temporal-transition-ticket-v1
+2026-10-09T09:46:26.5671218Z  * [new branch]        agent/terminal-failure-provenance-20260924 -> origin/agent/terminal-failure-provenance-20260924
+2026-10-09T09:46:26.5671791Z  * [new branch]        agent/three-choice-body-paths-20261002 -> origin/agent/three-choice-body-paths-20261002
+2026-10-09T09:46:26.5672294Z  * [new branch]        agent/tiny-go-provider-20261001 -> origin/agent/tiny-go-provider-20261001
+2026-10-09T09:46:26.5672714Z  * [new branch]        agent/toolchain-cli     -> origin/agent/toolchain-cli
+2026-10-09T09:46:26.5673108Z  * [new branch]        agent/toolchain-conformance -> origin/agent/toolchain-conformance
+2026-10-09T09:46:26.5673604Z  * [new branch]        agent/toolchain-cross-platform-release -> origin/agent/toolchain-cross-platform-release
+2026-10-09T09:46:26.5674435Z  * [new branch]        agent/toolchain-executable-usecases -> origin/agent/toolchain-executable-usecases
+2026-10-09T09:46:26.5674909Z  * [new branch]        agent/toolchain-format-fix -> origin/agent/toolchain-format-fix
+2026-10-09T09:46:26.5675296Z  * [new branch]        agent/toolchain-lsp     -> origin/agent/toolchain-lsp
+2026-10-09T09:46:26.5675709Z  * [new branch]        agent/transformation-effect-v5 -> origin/agent/transformation-effect-v5
+2026-10-09T09:46:26.5676233Z  * [new branch]        agent/transformation-executor-binding-v1 -> origin/agent/transformation-executor-binding-v1
+2026-10-09T09:46:26.5676810Z  * [new branch]        agent/transformation-replay-envelope-v1 -> origin/agent/transformation-replay-envelope-v1
+2026-10-09T09:46:26.5677428Z  * [new branch]        agent/type-evidence-diagnostic-pr707-20260905 -> origin/agent/type-evidence-diagnostic-pr707-20260905
+2026-10-09T09:46:26.5677991Z  * [new branch]        agent/typed-binding-plan-20260916 -> origin/agent/typed-binding-plan-20260916
+2026-10-09T09:46:26.5678526Z  * [new branch]        agent/typed-domain-integration-20260916 -> origin/agent/typed-domain-integration-20260916
+2026-10-09T09:46:26.5679132Z  * [new branch]        agent/typed-feedback-context-decline-20261001 -> origin/agent/typed-feedback-context-decline-20261001
+2026-10-09T09:46:26.5679722Z  * [new branch]        agent/typed-path-completeness-20261002 -> origin/agent/typed-path-completeness-20261002
+2026-10-09T09:46:26.5680256Z  * [new branch]        agent/typed-path-feedback-20261001 -> origin/agent/typed-path-feedback-20261001
+2026-10-09T09:46:26.5680745Z  * [new branch]        agent/typed-path-native-20261001 -> origin/agent/typed-path-native-20261001
+2026-10-09T09:46:26.5681288Z  * [new branch]        agent/typed-path-runtime-receipt-20261002 -> origin/agent/typed-path-runtime-receipt-20261002
+2026-10-09T09:46:26.5681843Z  * [new branch]        agent/typed-producer-result-20260906 -> origin/agent/typed-producer-result-20260906
+2026-10-09T09:46:26.5682378Z  * [new branch]        agent/typed-record-execution-20261005 -> origin/agent/typed-record-execution-20261005
+2026-10-09T09:46:26.5683057Z  * [new branch]        agent/typed-runtime-chain-dogfood-20260924 -> origin/agent/typed-runtime-chain-dogfood-20260924
+2026-10-09T09:46:26.5683649Z  * [new branch]        agent/unfixed-path-feedback-20261001 -> origin/agent/unfixed-path-feedback-20261001
+2026-10-09T09:46:26.5684303Z  * [new branch]        agent/upstream-auth-evidence-20260924 -> origin/agent/upstream-auth-evidence-20260924
+2026-10-09T09:46:26.5684906Z  * [new branch]        agent/upstream-cause-projection-20260924 -> origin/agent/upstream-cause-projection-20260924
+2026-10-09T09:46:26.5685430Z  * [new branch]        agent/user-journey-scorecard -> origin/agent/user-journey-scorecard
+2026-10-09T09:46:26.5686026Z  * [new branch]        agent/v23-exact-producer-subject-payload-20260905 -> origin/agent/v23-exact-producer-subject-payload-20260905
+2026-10-09T09:46:26.5686714Z  * [new branch]        agent/v24-candidate-authorization-bridge-20260905 -> origin/agent/v24-candidate-authorization-bridge-20260905
+2026-10-09T09:46:26.5687399Z  * [new branch]        agent/v25-candidate-execution-contract-20260905 -> origin/agent/v25-candidate-execution-contract-20260905
+2026-10-09T09:46:26.5688039Z  * [new branch]        agent/v25-v26-system-evidence-bridge-20260929 -> origin/agent/v25-v26-system-evidence-bridge-20260929
+2026-10-09T09:46:26.5688710Z  * [new branch]        agent/v25.1-execution-contract-workflow-fix-20260905 -> origin/agent/v25.1-execution-contract-workflow-fix-20260905
+2026-10-09T09:46:26.5689366Z  * [new branch]        agent/v26-separate-execution-grant-20260905 -> origin/agent/v26-separate-execution-grant-20260905
+2026-10-09T09:46:26.5690042Z  * [new branch]        agent/v26.1-execution-grant-artifact-retrieval-20260905 -> origin/agent/v26.1-execution-grant-artifact-retrieval-20260905
+2026-10-09T09:46:26.5690764Z  * [new branch]        agent/v26.2-exact-canonical-grant-fixture-20260905 -> origin/agent/v26.2-exact-canonical-grant-fixture-20260905
+2026-10-09T09:46:26.5691730Z  * [new branch]        agent/v27a-candidate-executable-value-witness-input-binding-20260905 -> origin/agent/v27a-candidate-executable-value-witness-input-binding-20260905
+2026-10-09T09:46:26.5692618Z  * [new branch]        agent/v27a1-authorization-roundtrip-value-equality-20260905 -> origin/agent/v27a1-authorization-roundtrip-value-equality-20260905
+2026-10-09T09:46:26.5693345Z  * [new branch]        agent/v27a2-auth-dispatch-string-audit-20260905 -> origin/agent/v27a2-auth-dispatch-string-audit-20260905
+2026-10-09T09:46:26.5694168Z  * [new branch]        agent/v27a2-ci-continuation-depth-reset-20260905 -> origin/agent/v27a2-ci-continuation-depth-reset-20260905
+2026-10-09T09:46:26.5694852Z  * [new branch]        agent/v27a2-continuation-artifact-path-fix-20260905 -> origin/agent/v27a2-continuation-artifact-path-fix-20260905
+2026-10-09T09:46:26.5695510Z  * [new branch]        agent/v27a2-dispatch-scalar-inputs-20260905 -> origin/agent/v27a2-dispatch-scalar-inputs-20260905
+2026-10-09T09:46:26.5696201Z  * [new branch]        agent/v27a2-v25-authorization-contract-binding-20260905 -> origin/agent/v27a2-v25-authorization-contract-binding-20260905
+2026-10-09T09:46:26.5696863Z  * [new branch]        agent/value-program-dogfood-sign-20260920 -> origin/agent/value-program-dogfood-sign-20260920
+2026-10-09T09:46:26.5697454Z  * [new branch]        agent/value-program-operation-abs-20260920 -> origin/agent/value-program-operation-abs-20260920
+2026-10-09T09:46:26.5698035Z  * [new branch]        agent/value-program-operation-mul-20260920 -> origin/agent/value-program-operation-mul-20260920
+2026-10-09T09:46:26.5698610Z  * [new branch]        agent/value-program-operation-neg-20260920 -> origin/agent/value-program-operation-neg-20260920
+2026-10-09T09:46:26.5699204Z  * [new branch]        agent/value-program-operation-sign-20260920 -> origin/agent/value-program-operation-sign-20260920
+2026-10-09T09:46:26.5699849Z  * [new branch]        agent/value-program-runtime-dogfood-abs-20260920 -> origin/agent/value-program-runtime-dogfood-abs-20260920
+2026-10-09T09:46:26.5700617Z  * [new branch]        agent/value-program-runtime-dogfood-add-20260920 -> origin/agent/value-program-runtime-dogfood-add-20260920
+2026-10-09T09:46:26.5701324Z  * [new branch]        agent/value-program-runtime-dogfood-bool-not-20260920 -> origin/agent/value-program-runtime-dogfood-bool-not-20260920
+2026-10-09T09:46:26.5702079Z  * [new branch]        agent/value-program-runtime-dogfood-boolean-and-20260920 -> origin/agent/value-program-runtime-dogfood-boolean-and-20260920
+2026-10-09T09:46:26.5702868Z  * [new branch]        agent/value-program-runtime-dogfood-boolean-and-20260920-v2 -> origin/agent/value-program-runtime-dogfood-boolean-and-20260920-v2
+2026-10-09T09:46:26.5703873Z  * [new branch]        agent/value-program-runtime-dogfood-boolean-and-plan-20260920 -> origin/agent/value-program-runtime-dogfood-boolean-and-plan-20260920
+2026-10-09T09:46:26.5704853Z  * [new branch]        agent/value-program-runtime-dogfood-boolean-composition-20260920 -> origin/agent/value-program-runtime-dogfood-boolean-composition-20260920
+2026-10-09T09:46:26.5705643Z  * [new branch]        agent/value-program-runtime-dogfood-div-20260920 -> origin/agent/value-program-runtime-dogfood-div-20260920
+2026-10-09T09:46:26.5706337Z  * [new branch]        agent/value-program-runtime-dogfood-iszero-20260920 -> origin/agent/value-program-runtime-dogfood-iszero-20260920
+2026-10-09T09:46:26.5707026Z  * [new branch]        agent/value-program-runtime-dogfood-max-20260920 -> origin/agent/value-program-runtime-dogfood-max-20260920
+2026-10-09T09:46:26.5707678Z  * [new branch]        agent/value-program-runtime-dogfood-min-20260920 -> origin/agent/value-program-runtime-dogfood-min-20260920
+2026-10-09T09:46:26.5708334Z  * [new branch]        agent/value-program-runtime-dogfood-mul-20260920 -> origin/agent/value-program-runtime-dogfood-mul-20260920
+2026-10-09T09:46:26.5708983Z  * [new branch]        agent/value-program-runtime-dogfood-neg-20260920 -> origin/agent/value-program-runtime-dogfood-neg-20260920
+2026-10-09T09:46:26.5709775Z  * [new branch]        agent/verifier-package-summary-advisory-20260911 -> origin/agent/verifier-package-summary-advisory-20260911
+2026-10-09T09:46:26.5710407Z  * [new branch]        agent/vertical-slice-closure-activation -> origin/agent/vertical-slice-closure-activation
+2026-10-09T09:46:26.5710993Z  * [new branch]        agent/vertical-slice-closure-eligibility -> origin/agent/vertical-slice-closure-eligibility
+2026-10-09T09:46:26.5711541Z  * [new branch]        agent/vertical-slice-closure-shadow -> origin/agent/vertical-slice-closure-shadow
+2026-10-09T09:46:26.5712074Z  * [new branch]        agent/whole-candidate-native-20261003 -> origin/agent/whole-candidate-native-20261003
+2026-10-09T09:46:26.5712607Z  * [new branch]        agent/workflow-bootstrap-exception -> origin/agent/workflow-bootstrap-exception
+2026-10-09T09:46:26.5713084Z  * [new branch]        agent/workgraph-cli-contract -> origin/agent/workgraph-cli-contract
+2026-10-09T09:46:26.5713497Z  * [new branch]        agent/workgraph-pilot   -> origin/agent/workgraph-pilot
+2026-10-09T09:46:26.5714100Z  * [new branch]        agent/workload-authority-provenance-20260924 -> origin/agent/workload-authority-provenance-20260924
+2026-10-09T09:46:26.5714765Z  * [new branch]        agent/workload-declaration-provenance-20260924 -> origin/agent/workload-declaration-provenance-20260924
+2026-10-09T09:46:26.5715403Z  * [new branch]        agent/workload-identity-observation-20260924 -> origin/agent/workload-identity-observation-20260924
+2026-10-09T09:46:26.5716025Z  * [new branch]        agent/workload-identity-provenance-20260924 -> origin/agent/workload-identity-provenance-20260924
+2026-10-09T09:46:26.5716636Z  * [new branch]        codex/domain-completeness-vector-20260928 -> origin/codex/domain-completeness-vector-20260928
+2026-10-09T09:46:26.5717118Z  * [new branch]        codex/ontology-visuals  -> origin/codex/ontology-visuals
+2026-10-09T09:46:26.5717742Z  * [new branch]        dependabot/github_actions/github/codeql-action/upload-sarif-4.38.2 -> origin/dependabot/github_actions/github/codeql-action/upload-sarif-4.38.2
+2026-10-09T09:46:26.5718403Z  * [new branch]        dev                     -> origin/dev
+2026-10-09T09:46:26.5718768Z  * [new branch]        docs/gooo-first-run-20261005 -> origin/docs/gooo-first-run-20261005
+2026-10-09T09:46:26.5719284Z  * [new branch]        experiment/lsp-context-completion-20260924 -> origin/experiment/lsp-context-completion-20260924
+2026-10-09T09:46:26.5719847Z  * [new branch]        feat/boolean-record-fields-20261005 -> origin/feat/boolean-record-fields-20261005
+2026-10-09T09:46:26.5720355Z  * [new branch]        feat/gooo-cli-guided-help-20261006 -> origin/feat/gooo-cli-guided-help-20261006
+2026-10-09T09:46:26.5720931Z  * [new branch]        feature/domain-completeness-contract-20260928 -> origin/feature/domain-completeness-contract-20260928
+2026-10-09T09:46:26.5721392Z  * [new branch]        main                    -> origin/main
+2026-10-09T09:46:26.5721862Z  * [new branch]        stack/source-splitter-conformance-evaluator -> origin/stack/source-splitter-conformance-evaluator
+2026-10-09T09:46:26.5722313Z  * [new tag]           v0.1.0-dev              -> v0.1.0-dev
+2026-10-09T09:46:26.5722580Z  * [new tag]           v0.2.0-dev              -> v0.2.0-dev
+2026-10-09T09:46:26.5722845Z  * [new tag]           v0.3.0-dev              -> v0.3.0-dev
+2026-10-09T09:46:26.5723099Z  * [new tag]           v0.4.0-dev              -> v0.4.0-dev
+2026-10-09T09:46:26.5723351Z  * [new tag]           v0.5.0-dev              -> v0.5.0-dev
+2026-10-09T09:46:26.5723605Z  * [new tag]           v0.6.0-dev              -> v0.6.0-dev
+2026-10-09T09:46:26.5723943Z  * [new tag]           v0.6.1-dev              -> v0.6.1-dev
+2026-10-09T09:46:26.5724212Z  * [new tag]           v0.6.10-dev             -> v0.6.10-dev
+2026-10-09T09:46:26.5724471Z  * [new tag]           v0.6.11-dev             -> v0.6.11-dev
+2026-10-09T09:46:26.5724727Z  * [new tag]           v0.6.12-dev             -> v0.6.12-dev
+2026-10-09T09:46:26.5725098Z  * [new tag]           v0.6.13-dev             -> v0.6.13-dev
+2026-10-09T09:46:26.5725362Z  * [new tag]           v0.6.14-dev             -> v0.6.14-dev
+2026-10-09T09:46:26.5725617Z  * [new tag]           v0.6.15-dev             -> v0.6.15-dev
+2026-10-09T09:46:26.5725875Z  * [new tag]           v0.6.16-dev             -> v0.6.16-dev
+2026-10-09T09:46:26.5726136Z  * [new tag]           v0.6.17-dev             -> v0.6.17-dev
+2026-10-09T09:46:26.5726393Z  * [new tag]           v0.6.18-dev             -> v0.6.18-dev
+2026-10-09T09:46:26.5726656Z  * [new tag]           v0.6.19-dev             -> v0.6.19-dev
+2026-10-09T09:46:26.5726920Z  * [new tag]           v0.6.2-dev              -> v0.6.2-dev
+2026-10-09T09:46:26.5727178Z  * [new tag]           v0.6.20-dev             -> v0.6.20-dev
+2026-10-09T09:46:26.5727443Z  * [new tag]           v0.6.21-dev             -> v0.6.21-dev
+2026-10-09T09:46:26.5727698Z  * [new tag]           v0.6.3-dev              -> v0.6.3-dev
+2026-10-09T09:46:26.5727961Z  * [new tag]           v0.6.4-dev              -> v0.6.4-dev
+2026-10-09T09:46:26.5728216Z  * [new tag]           v0.6.5-dev              -> v0.6.5-dev
+2026-10-09T09:46:26.5728476Z  * [new tag]           v0.6.6-dev              -> v0.6.6-dev
+2026-10-09T09:46:26.5728727Z  * [new tag]           v0.6.7-dev              -> v0.6.7-dev
+2026-10-09T09:46:26.5728980Z  * [new tag]           v0.6.8-dev              -> v0.6.8-dev
+2026-10-09T09:46:26.5729233Z  * [new tag]           v0.6.9-dev              -> v0.6.9-dev
+2026-10-09T09:46:26.5730538Z [command]/usr/bin/git rev-parse --verify --quiet 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad^{object}
+2026-10-09T09:46:26.5730921Z 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:46:26.5731519Z ##[endgroup]
+2026-10-09T09:46:26.5731816Z ##[group]Determining the checkout info
+2026-10-09T09:46:26.5732133Z ##[endgroup]
+2026-10-09T09:46:26.5732327Z [command]/usr/bin/git sparse-checkout disable
+2026-10-09T09:46:26.5732952Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-09T09:46:26.5733841Z ##[group]Checking out the ref
+2026-10-09T09:46:26.5734344Z [command]/usr/bin/git checkout --progress --force 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:46:26.9682996Z Note: switching to '936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad'.
+2026-10-09T09:46:26.9683604Z 
+2026-10-09T09:46:26.9684017Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-09T09:46:26.9684649Z changes and commit them, and you can discard any commits you make in this
+2026-10-09T09:46:26.9685286Z state without impacting any branches by switching back to a branch.
+2026-10-09T09:46:26.9685619Z 
+2026-10-09T09:46:26.9685839Z If you want to create a new branch to retain commits you create, you may
+2026-10-09T09:46:26.9686421Z do so (now or later) by using -c with the switch command. Example:
+2026-10-09T09:46:26.9686758Z 
+2026-10-09T09:46:26.9686901Z   git switch -c <new-branch-name>
+2026-10-09T09:46:26.9687137Z 
+2026-10-09T09:46:26.9687318Z Or undo this operation with:
+2026-10-09T09:46:26.9687529Z 
+2026-10-09T09:46:26.9687642Z   git switch -
+2026-10-09T09:46:26.9687808Z 
+2026-10-09T09:46:26.9688106Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-09T09:46:26.9688494Z 
+2026-10-09T09:46:26.9688817Z HEAD is now at 936c7d8e release: retain source model preflight and bind assembly input
+2026-10-09T09:46:26.9705775Z ##[endgroup]
+2026-10-09T09:46:26.9748138Z [command]/usr/bin/git log -1 --format=%H
+2026-10-09T09:46:26.9773188Z 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:46:26.9780223Z ##[group]Removing auth
+2026-10-09T09:46:26.9780553Z Removing SSH command configuration
+2026-10-09T09:46:26.9783265Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-09T09:46:26.9811763Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-09T09:46:27.0013592Z Removing HTTP extra header
+2026-10-09T09:46:27.0016743Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-09T09:46:27.0047203Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-09T09:46:27.0243101Z Removing includeIf entries pointing to credentials config files
+2026-10-09T09:46:27.0245933Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-09T09:46:27.0271591Z includeif.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git.path
+2026-10-09T09:46:27.0272362Z includeif.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git/worktrees/*.path
+2026-10-09T09:46:27.0272765Z includeif.gitdir:/github/workspace/.git.path
+2026-10-09T09:46:27.0273047Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-09T09:46:27.0279956Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git.path
+2026-10-09T09:46:27.0307625Z /home/runner/work/_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:27.0314824Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a52b74d6\-a85e\-4023\-9693\-9484ba31dc85\.config
+2026-10-09T09:46:27.0350931Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git/worktrees/*.path
+2026-10-09T09:46:27.0374261Z /home/runner/work/_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:27.0384909Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/meta-ontology-go/meta-ontology-go/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a52b74d6\-a85e\-4023\-9693\-9484ba31dc85\.config
+2026-10-09T09:46:27.0416951Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-09T09:46:27.0441013Z /github/runner_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:27.0446125Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a52b74d6\-a85e\-4023\-9693\-9484ba31dc85\.config
+2026-10-09T09:46:27.0477672Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-09T09:46:27.0499808Z /github/runner_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config
+2026-10-09T09:46:27.0505634Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a52b74d6\-a85e\-4023\-9693\-9484ba31dc85\.config
+2026-10-09T09:46:27.0536761Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-09T09:46:27.0733022Z Removing credentials config '/home/runner/work/_temp/git-credentials-a52b74d6-a85e-4023-9693-9484ba31dc85.config'
+2026-10-09T09:46:27.0741439Z ##[endgroup]
+2026-10-09T09:46:27.0927866Z ##[group]Run actions/setup-go@v7
+2026-10-09T09:46:27.0928082Z with:
+2026-10-09T09:46:27.0928243Z   go-version: 1.27.2
+2026-10-09T09:46:27.0928416Z   cache: false
+2026-10-09T09:46:27.0928583Z   check-latest: false
+2026-10-09T09:46:27.0930467Z   token: ***
+2026-10-09T09:46:27.0930636Z ##[endgroup]
+2026-10-09T09:46:27.1894022Z Setup go version spec 1.27.2
+2026-10-09T09:46:27.1900050Z Attempting to download 1.27.2...
+2026-10-09T09:46:28.1518365Z matching 1.27.2...
+2026-10-09T09:46:28.1536767Z Acquiring 1.27.2 from https://github.com/actions/go-versions/releases/download/1.27.2-37875086547/go-1.27.2-linux-x64.tar.gz
+2026-10-09T09:46:28.7201836Z Extracting Go...
+2026-10-09T09:46:28.7315335Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/5f40edf0-0b65-49ab-b358-af60bed0bdc6 -f /home/runner/work/_temp/fade9c9c-ccee-459c-8a25-b39d9d591ecb
+2026-10-09T09:46:30.1654725Z Successfully extracted go to /home/runner/work/_temp/5f40edf0-0b65-49ab-b358-af60bed0bdc6
+2026-10-09T09:46:30.1655321Z Adding to the cache ...
+2026-10-09T09:46:40.6207050Z Successfully cached go to /opt/hostedtoolcache/go/1.27.2/x64
+2026-10-09T09:46:40.6208992Z Added go to the path
+2026-10-09T09:46:40.6211224Z Successfully set up Go version 1.27.2
+2026-10-09T09:46:40.6399160Z go version go1.27.2 linux/amd64
+2026-10-09T09:46:40.6399346Z 
+2026-10-09T09:46:40.6399614Z ##[group]go env
+2026-10-09T09:46:40.9896893Z AR='ar'
+2026-10-09T09:46:40.9897218Z CC='gcc'
+2026-10-09T09:46:40.9897456Z CGO_CFLAGS='-O2 -g'
+2026-10-09T09:46:40.9897706Z CGO_CPPFLAGS=''
+2026-10-09T09:46:40.9897957Z CGO_CXXFLAGS='-O2 -g'
+2026-10-09T09:46:40.9898212Z CGO_ENABLED='1'
+2026-10-09T09:46:40.9898428Z CGO_FFLAGS='-O2 -g'
+2026-10-09T09:46:40.9898656Z CGO_LDFLAGS='-O2 -g'
+2026-10-09T09:46:40.9898919Z CXX='g++'
+2026-10-09T09:46:40.9899136Z GCCGO='gccgo'
+2026-10-09T09:46:40.9899349Z GO111MODULE=''
+2026-10-09T09:46:40.9899557Z GOAMD64='v1'
+2026-10-09T09:46:40.9899768Z GOARCH='amd64'
+2026-10-09T09:46:40.9900002Z GOAUTH='netrc'
+2026-10-09T09:46:40.9900229Z GOBIN='/home/runner/go/bin'
+2026-10-09T09:46:40.9900526Z GOCACHE='/home/runner/.cache/go-build'
+2026-10-09T09:46:40.9900827Z GOCACHEPROG=''
+2026-10-09T09:46:40.9901046Z GODEBUG=''
+2026-10-09T09:46:40.9901333Z GOENV='/home/runner/.config/go/env'
+2026-10-09T09:46:40.9901645Z GOEXE=''
+2026-10-09T09:46:40.9901869Z GOEXPERIMENT=''
+2026-10-09T09:46:40.9902124Z GOFIPS140='off'
+2026-10-09T09:46:40.9902356Z GOFLAGS=''
+2026-10-09T09:46:40.9903139Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build4128256752=/tmp/go-build -gno-record-gcc-switches'
+2026-10-09T09:46:40.9904146Z GOHOSTARCH='amd64'
+2026-10-09T09:46:40.9904405Z GOHOSTOS='linux'
+2026-10-09T09:46:40.9904681Z GOINSECURE=''
+2026-10-09T09:46:40.9905083Z GOMOD='/home/runner/work/meta-ontology-go/meta-ontology-go/go.mod'
+2026-10-09T09:46:40.9905537Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-10-09T09:46:40.9905840Z GONOPROXY=''
+2026-10-09T09:46:40.9906074Z GONOSUMDB=''
+2026-10-09T09:46:40.9906338Z GOOS='linux'
+2026-10-09T09:46:40.9906583Z GOPACKAGESDRIVER=''
+2026-10-09T09:46:40.9906892Z GOPATH='/home/runner/go'
+2026-10-09T09:46:40.9907183Z GOPRIVATE=''
+2026-10-09T09:46:40.9907544Z GOPROXY='https://proxy.golang.org,direct'
+2026-10-09T09:46:40.9907940Z GOROOT='/opt/hostedtoolcache/go/1.27.2/x64'
+2026-10-09T09:46:40.9908306Z GOSUMDB='sum.golang.org'
+2026-10-09T09:46:40.9908605Z GOTELEMETRY='local'
+2026-10-09T09:46:40.9908940Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-10-09T09:46:40.9909210Z GOTMPDIR=''
+2026-10-09T09:46:40.9909378Z GOTOOLCHAIN='local'
+2026-10-09T09:46:40.9909824Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.2/x64/pkg/tool/linux_amd64'
+2026-10-09T09:46:40.9910261Z GOVCS=''
+2026-10-09T09:46:40.9910511Z GOVERSION='go1.27.2'
+2026-10-09T09:46:40.9910804Z GOWORK=''
+2026-10-09T09:46:40.9911063Z PKG_CONFIG='pkg-config'
+2026-10-09T09:46:40.9911213Z 
+2026-10-09T09:46:40.9911572Z ##[endgroup]
+2026-10-09T09:46:41.0158478Z Prepare all required actions
+2026-10-09T09:46:41.0243221Z ##[group]Run ./.github/actions/materialize
+2026-10-09T09:46:41.0243455Z with:
+2026-10-09T09:46:41.0243836Z   expected-sha: 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:46:41.0244109Z env:
+2026-10-09T09:46:41.0244264Z   GOTOOLCHAIN: local
+2026-10-09T09:46:41.0244434Z ##[endgroup]
+2026-10-09T09:46:41.0290237Z ##[start-action display=Conform storage, index, and active workspace;id=materialize.materialize]
+2026-10-09T09:46:41.0335725Z ##[group]Run set -euo pipefail
+2026-10-09T09:46:41.0336068Z [36;1mset -euo pipefail[0m
+2026-10-09T09:46:41.0336347Z [36;1mwork="$RUNNER_TEMP/repository-materialize-$GITHUB_JOB"[0m
+2026-10-09T09:46:41.0336655Z [36;1mprojector_work="$work/projector"[0m
+2026-10-09T09:46:41.0336902Z [36;1mmaterializer_work="$work/materializer"[0m
+2026-10-09T09:46:41.0337338Z [36;1mstorage_root="$work/storage"[0m
+2026-10-09T09:46:41.0337564Z [36;1mgit_index="$work/logical.index"[0m
+2026-10-09T09:46:41.0337885Z [36;1mactivation_evidence="$work/activation-evidence.json"[0m
+2026-10-09T09:46:41.0338207Z [36;1mprojection_evidence="$projector_work/evidence.json"[0m
+2026-10-09T09:46:41.0338558Z [36;1mgit_dir="$(git -C "$GITHUB_WORKSPACE" rev-parse --absolute-git-dir)"[0m
+2026-10-09T09:46:41.0338866Z [36;1mphysical_checkout=false[0m
+2026-10-09T09:46:41.0339064Z [36;1m{[0m
+2026-10-09T09:46:41.0339237Z [36;1m  echo "storage-root=$storage_root"[0m
+2026-10-09T09:46:41.0339595Z [36;1m  echo "materialization-evidence=$materializer_work/materialization-evidence.json"[0m
+2026-10-09T09:46:41.0339990Z [36;1m  echo "activation-evidence=$activation_evidence"[0m
+2026-10-09T09:46:41.0340294Z [36;1m  echo "projection-evidence=$projection_evidence"[0m
+2026-10-09T09:46:41.0340566Z [36;1m} >> "$GITHUB_OUTPUT"[0m
+2026-10-09T09:46:41.0340864Z [36;1mif test -f "$GITHUB_WORKSPACE/projection/catalog/manifest.json"; then[0m
+2026-10-09T09:46:41.0341192Z [36;1m  physical_root="$GITHUB_WORKSPACE"[0m
+2026-10-09T09:46:41.0341429Z [36;1m  physical_checkout=true[0m
+2026-10-09T09:46:41.0341624Z [36;1melse[0m
+2026-10-09T09:46:41.0341895Z [36;1m  (cd "$GITHUB_WORKSPACE" && go run ./bootstrap/repository-projector/command \[0m
+2026-10-09T09:46:41.0342267Z [36;1m    --root "$GITHUB_WORKSPACE" --work "$projector_work" \[0m
+2026-10-09T09:46:41.0342608Z [36;1m    --expected-sha "936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad")[0m
+2026-10-09T09:46:41.0342914Z [36;1m  physical_root="$projector_work/physical"[0m
+2026-10-09T09:46:41.0343149Z [36;1mfi[0m
+2026-10-09T09:46:41.0343395Z [36;1mgo run "$GITHUB_WORKSPACE"/bootstrap/repository-materializer/*.go \[0m
+2026-10-09T09:46:41.0344003Z [36;1m  --root "$GITHUB_WORKSPACE" --physical-root "$physical_root" \[0m
+2026-10-09T09:46:41.0344353Z [36;1m  --work "$materializer_work" --git-index "$git_index" \[0m
+2026-10-09T09:46:41.0344681Z [36;1m  --expected-sha "936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad"[0m
+2026-10-09T09:46:41.0345029Z [36;1mgo run "$GITHUB_WORKSPACE"/bootstrap/workspace-activator/*.go \[0m
+2026-10-09T09:46:41.0345403Z [36;1m  --root "$physical_root" --logical-root "$materializer_work/materialized" \[0m
+2026-10-09T09:46:41.0345757Z [36;1m  --storage-root "$storage_root" --git-dir "$git_dir" \[0m
+2026-10-09T09:46:41.0346138Z [36;1m  --git-index "$git_index" --expected-sha "936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad" \[0m
+2026-10-09T09:46:41.0346565Z [36;1m  --materialization "$materializer_work/materialization-evidence.json" \[0m
+2026-10-09T09:46:41.0346893Z [36;1m  --evidence "$activation_evidence"[0m
+2026-10-09T09:46:41.0347138Z [36;1mif test "$physical_checkout" = true; then[0m
+2026-10-09T09:46:41.0347495Z [36;1m  export GIT_DIR="$git_dir" GIT_WORK_TREE="$GITHUB_WORKSPACE" GIT_INDEX_FILE="$git_index"[0m
+2026-10-09T09:46:41.0347980Z [36;1m  (cd "$GITHUB_WORKSPACE" && go run ./bootstrap/repository-projector/command \[0m
+2026-10-09T09:46:41.0348354Z [36;1m    --root "$GITHUB_WORKSPACE" --work "$projector_work" \[0m
+2026-10-09T09:46:41.0348848Z [36;1m    --expected-sha "936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad")[0m
+2026-10-09T09:46:41.0349117Z [36;1mfi[0m
+2026-10-09T09:46:41.0349267Z [36;1m{[0m
+2026-10-09T09:46:41.0349459Z [36;1m  echo "LOGICAL_WORKSPACE=$GITHUB_WORKSPACE"[0m
+2026-10-09T09:46:41.0349720Z [36;1m  echo "PHYSICAL_WORKSPACE=$storage_root"[0m
+2026-10-09T09:46:41.0349962Z [36;1m  echo "GIT_DIR=$git_dir"[0m
+2026-10-09T09:46:41.0350193Z [36;1m  echo "GIT_WORK_TREE=$GITHUB_WORKSPACE"[0m
+2026-10-09T09:46:41.0350434Z [36;1m  echo "GIT_INDEX_FILE=$git_index"[0m
+2026-10-09T09:46:41.0350651Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-10-09T09:46:41.4562467Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-09T09:46:41.4562775Z env:
+2026-10-09T09:46:41.4562949Z   GOTOOLCHAIN: local
+2026-10-09T09:46:41.4563134Z ##[endgroup]
+2026-10-09T09:46:48.6700786Z repository-projector: tracked=8515 objects=8292 loss=0 observed_direct=1 direct=0 exempt_direct=1 mixed=0
+2026-10-09T09:46:49.7737504Z repository-materializer: restored=8515 tree=130570b549cfbacc7486315db5aa6a5cf0b55ff1 replacement=false
+2026-10-09T09:46:50.2134842Z workspace-activator: physical=8442 logical=8515 dirty=0 drift=0
+2026-10-09T09:46:50.2182381Z ##[end-action id=materialize.materialize;outcome=success;conclusion=success;duration_ms=9189]
+2026-10-09T09:46:50.2232831Z ##[group]Run test "$(go env GOVERSION)" = "go1.27.2"
+2026-10-09T09:46:50.2233154Z [36;1mtest "$(go env GOVERSION)" = "go1.27.2"[0m
+2026-10-09T09:46:50.2233393Z [36;1mgo version[0m
+2026-10-09T09:46:50.2289981Z shell: /usr/bin/bash -e {0}
+2026-10-09T09:46:50.2290199Z env:
+2026-10-09T09:46:50.2290370Z   GOTOOLCHAIN: local
+2026-10-09T09:46:50.2290645Z   LOGICAL_WORKSPACE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:46:50.2291057Z   PHYSICAL_WORKSPACE: /home/runner/work/_temp/repository-materialize-format/storage
+2026-10-09T09:46:50.2291455Z   GIT_DIR: /home/runner/work/meta-ontology-go/meta-ontology-go/.git
+2026-10-09T09:46:50.2291787Z   GIT_WORK_TREE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:46:50.2292161Z   GIT_INDEX_FILE: /home/runner/work/_temp/repository-materialize-format/logical.index
+2026-10-09T09:46:50.2292479Z ##[endgroup]
+2026-10-09T09:46:50.2412831Z go version go1.27.2 linux/amd64
+2026-10-09T09:46:50.2440971Z ##[group]Run go fix ./...
+2026-10-09T09:46:50.2441208Z [36;1mgo fix ./...[0m
+2026-10-09T09:46:50.2441387Z [36;1mgo mod tidy[0m
+2026-10-09T09:46:50.2441561Z [36;1mgit diff --exit-code[0m
+2026-10-09T09:46:50.2495590Z shell: /usr/bin/bash -e {0}
+2026-10-09T09:46:50.2495795Z env:
+2026-10-09T09:46:50.2495964Z   GOTOOLCHAIN: local
+2026-10-09T09:46:50.2496235Z   LOGICAL_WORKSPACE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:46:50.2496643Z   PHYSICAL_WORKSPACE: /home/runner/work/_temp/repository-materialize-format/storage
+2026-10-09T09:46:50.2497025Z   GIT_DIR: /home/runner/work/meta-ontology-go/meta-ontology-go/.git
+2026-10-09T09:46:50.2497370Z   GIT_WORK_TREE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:46:50.2497749Z   GIT_INDEX_FILE: /home/runner/work/_temp/repository-materialize-format/logical.index
+2026-10-09T09:46:50.2498062Z ##[endgroup]
+2026-10-09T09:46:50.7375436Z go: downloading github.com/kimjooyoon/gooo-decision-runtime v0.2.26-experimental
+2026-10-09T09:46:50.7376862Z go: downloading github.com/kimjooyoon/gooo-jev v0.0.0-20260928032625-e146e6dbb34a
+2026-10-09T09:47:18.0176707Z diff --git a/cmd/gooo/body_context_model_test.go b/cmd/gooo/body_context_model_test.go
+2026-10-09T09:47:18.0177470Z index 08eeced4..d8dc53af 100644
+2026-10-09T09:47:18.0177831Z --- a/cmd/gooo/body_context_model_test.go
+2026-10-09T09:47:18.0178211Z +++ b/cmd/gooo/body_context_model_test.go
+2026-10-09T09:47:18.0178884Z @@ -63,7 +63,7 @@ func TestBodyContextModelSelectsItsInputContractWithoutPredicting(t *testing.T)
+2026-10-09T09:47:18.0179717Z  func TestBodyContextModelReportsRepresentationDecline(t *testing.T) {
+2026-10-09T09:47:18.0180357Z  	source, model := recordModelContextFixture(t)
+2026-10-09T09:47:18.0180753Z  	var lines []string
+2026-10-09T09:47:18.0181112Z -	for _, line := range strings.Split(string(source), "\n") {
+2026-10-09T09:47:18.0181608Z +	for line := range strings.SplitSeq(string(source), "\n") {
+2026-10-09T09:47:18.0182328Z  		if !strings.Contains(line, `choice "active"`) && !strings.Contains(line, `choice "count"`) {
+2026-10-09T09:47:18.0182920Z  			lines = append(lines, line)
+2026-10-09T09:47:18.0183205Z  		}
+2026-10-09T09:47:18.3090986Z ##[error]Process completed with exit code 1.
+2026-10-09T09:47:18.3141392Z ##[group]Run set -euo pipefail
+2026-10-09T09:47:18.3141727Z [36;1mset -euo pipefail[0m
+2026-10-09T09:47:18.3141986Z [36;1mremediation_root="$RUNNER_TEMP/go-format-remediation"[0m
+2026-10-09T09:47:18.3142294Z [36;1mpaths="$remediation_root/gofmt-paths.txt"[0m
+2026-10-09T09:47:18.3142561Z [36;1mpatch_a="$remediation_root/gofmt.patch"[0m
+2026-10-09T09:47:18.3143003Z [36;1mpatch_b="$remediation_root/gofmt-replay.patch"[0m
+2026-10-09T09:47:18.3143314Z [36;1mpatch_a_fixed="$remediation_root/gofmt-fixed-point.patch"[0m
+2026-10-09T09:47:18.3143609Z [36;1mreceipt="$remediation_root/receipt.json"[0m
+2026-10-09T09:47:18.3144191Z [36;1msource_before="$remediation_root/source-before.status"[0m
+2026-10-09T09:47:18.3144505Z [36;1msource_after="$remediation_root/source-after.status"[0m
+2026-10-09T09:47:18.3144777Z [36;1mmkdir -p "$remediation_root"[0m
+2026-10-09T09:47:18.3144988Z [36;1m: > "$paths"[0m
+2026-10-09T09:47:18.3145162Z [36;1m: > "$patch_a"[0m
+2026-10-09T09:47:18.3145376Z [36;1m: > "$patch_b"[0m
+2026-10-09T09:47:18.3145553Z [36;1m: > "$patch_a_fixed"[0m
+2026-10-09T09:47:18.3145738Z [36;1m: > "$receipt"[0m
+2026-10-09T09:47:18.3146135Z [36;1menv -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git status --porcelain=v1 --untracked-files=all > "$source_before"[0m
+2026-10-09T09:47:18.3146546Z [36;1mgofmt -l . | sort > "$paths"[0m
+2026-10-09T09:47:18.3146801Z [36;1mpath_count="$(wc -l < "$paths" | tr -d '[:space:]')"[0m
+2026-10-09T09:47:18.3147151Z [36;1mcandidate_a="$(mktemp -d "$RUNNER_TEMP/go-format-candidate-a.XXXXXX")"[0m
+2026-10-09T09:47:18.3147527Z [36;1mcandidate_b="$(mktemp -d "$RUNNER_TEMP/go-format-candidate-b.XXXXXX")"[0m
+2026-10-09T09:47:18.3147810Z [36;1m[0m
+2026-10-09T09:47:18.3147980Z [36;1mmaterialize_candidate() {[0m
+2026-10-09T09:47:18.3148185Z [36;1m  candidate="$1"[0m
+2026-10-09T09:47:18.3148367Z [36;1m  patch="$2"[0m
+2026-10-09T09:47:18.3148645Z [36;1m  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git init --quiet "$candidate"[0m
+2026-10-09T09:47:18.3149128Z [36;1m  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git -C "$candidate" config user.email ci-format@example.invalid[0m
+2026-10-09T09:47:18.3149665Z [36;1m  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git -C "$candidate" config user.name ci-format-remediation[0m
+2026-10-09T09:47:18.3150035Z [36;1m  while IFS= read -r path; do[0m
+2026-10-09T09:47:18.3150255Z [36;1m    if [ -z "$path" ]; then[0m
+2026-10-09T09:47:18.3150458Z [36;1m      continue[0m
+2026-10-09T09:47:18.3150627Z [36;1m    fi[0m
+2026-10-09T09:47:18.3150790Z [36;1m    case "$path" in[0m
+2026-10-09T09:47:18.3150976Z [36;1m      /*|../*|*/../*|*/..)[0m
+2026-10-09T09:47:18.3151196Z [36;1m        echo "unsafe gofmt path: $path" >&2[0m
+2026-10-09T09:47:18.3151420Z [36;1m        return 1[0m
+2026-10-09T09:47:18.3151593Z [36;1m        ;;[0m
+2026-10-09T09:47:18.3151756Z [36;1m    esac[0m
+2026-10-09T09:47:18.3151953Z [36;1m    mkdir -p "$candidate/$(dirname -- "$path")"[0m
+2026-10-09T09:47:18.3152217Z [36;1m    cp -- "$path" "$candidate/$path"[0m
+2026-10-09T09:47:18.3152447Z [36;1m  done < "$paths"[0m
+2026-10-09T09:47:18.3152648Z [36;1m  if [ "$path_count" -gt 0 ]; then[0m
+2026-10-09T09:47:18.3152957Z [36;1m    env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git -C "$candidate" add -- .[0m
+2026-10-09T09:47:18.3153392Z [36;1m    env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git -C "$candidate" commit --quiet -m baseline[0m
+2026-10-09T09:47:18.3153959Z [36;1m    ([0m
+2026-10-09T09:47:18.3154129Z [36;1m      cd "$candidate"[0m
+2026-10-09T09:47:18.3154334Z [36;1m      while IFS= read -r path; do[0m
+2026-10-09T09:47:18.3154553Z [36;1m        if [ -n "$path" ]; then[0m
+2026-10-09T09:47:18.3154775Z [36;1m          gofmt -w "./$path"[0m
+2026-10-09T09:47:18.3154973Z [36;1m        fi[0m
+2026-10-09T09:47:18.3155137Z [36;1m      done < "$paths"[0m
+2026-10-09T09:47:18.3155318Z [36;1m    )[0m
+2026-10-09T09:47:18.3155466Z [36;1m  fi[0m
+2026-10-09T09:47:18.3155950Z [36;1m  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git -C "$candidate" diff --binary -- . > "$patch"[0m
+2026-10-09T09:47:18.3156322Z [36;1m}[0m
+2026-10-09T09:47:18.3156475Z [36;1m[0m
+2026-10-09T09:47:18.3156672Z [36;1mmaterialize_candidate "$candidate_a" "$patch_a"[0m
+2026-10-09T09:47:18.3156963Z [36;1mmaterialize_candidate "$candidate_b" "$patch_b"[0m
+2026-10-09T09:47:18.3157313Z [36;1m([0m
+2026-10-09T09:47:18.3157473Z [36;1m  cd "$candidate_a"[0m
+2026-10-09T09:47:18.3157675Z [36;1m  while IFS= read -r path; do[0m
+2026-10-09T09:47:18.3157891Z [36;1m    if [ -n "$path" ]; then[0m
+2026-10-09T09:47:18.3158097Z [36;1m      gofmt -w "./$path"[0m
+2026-10-09T09:47:18.3158288Z [36;1m    fi[0m
+2026-10-09T09:47:18.3158456Z [36;1m  done < "$paths"[0m
+2026-10-09T09:47:18.3158725Z [36;1m  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git diff --binary -- .[0m
+2026-10-09T09:47:18.3159026Z [36;1m) > "$patch_a_fixed"[0m
+2026-10-09T09:47:18.3159231Z [36;1mreplay_equal=false[0m
+2026-10-09T09:47:18.3159424Z [36;1mfixed_point=false[0m
+2026-10-09T09:47:18.3159630Z [36;1mif cmp -s "$patch_a" "$patch_b"; then[0m
+2026-10-09T09:47:18.3159858Z [36;1m  replay_equal=true[0m
+2026-10-09T09:47:18.3160037Z [36;1mfi[0m
+2026-10-09T09:47:18.3160222Z [36;1mif cmp -s "$patch_a" "$patch_a_fixed"; then[0m
+2026-10-09T09:47:18.3160452Z [36;1m  fixed_point=true[0m
+2026-10-09T09:47:18.3160633Z [36;1mfi[0m
+2026-10-09T09:47:18.3160973Z [36;1menv -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE git status --porcelain=v1 --untracked-files=all > "$source_after"[0m
+2026-10-09T09:47:18.3161382Z [36;1msource_repository_writes=0[0m
+2026-10-09T09:47:18.3161624Z [36;1mif ! cmp -s "$source_before" "$source_after"; then[0m
+2026-10-09T09:47:18.3161877Z [36;1m  source_repository_writes=1[0m
+2026-10-09T09:47:18.3162074Z [36;1mfi[0m
+2026-10-09T09:47:18.3162370Z [36;1mpaths_json="$(jq -Rsc 'split("\n") | if . == [""] then [] elif .[-1] == "" then .[:-1] else . end' < "$paths")"[0m
+2026-10-09T09:47:18.3162765Z [36;1mpatch_bytes="$(wc -c < "$patch_a" | tr -d '[:space:]')"[0m
+2026-10-09T09:47:18.3163093Z [36;1mpatch_sha256="sha256:$(sha256sum "$patch_a" | awk '{print $1}')"[0m
+2026-10-09T09:47:18.3163459Z [36;1mreplay_patch_sha256="sha256:$(sha256sum "$patch_b" | awk '{print $1}')"[0m
+2026-10-09T09:47:18.3163945Z [36;1mjq -n \[0m
+2026-10-09T09:47:18.3164258Z [36;1m  --arg schema gooo/go-format-remediation/v1 \[0m
+2026-10-09T09:47:18.3164542Z [36;1m  --arg head_sha "$EXACT_HEAD_SHA" \[0m
+2026-10-09T09:47:18.3164773Z [36;1m  --arg toolchain go1.27.2 \[0m
+2026-10-09T09:47:18.3164987Z [36;1m  --arg go_version "$(go version)" \[0m
+2026-10-09T09:47:18.3165232Z [36;1m  --arg go_env_goversion "$(go env GOVERSION)" \[0m
+2026-10-09T09:47:18.3165483Z [36;1m  --argjson paths "$paths_json" \[0m
+2026-10-09T09:47:18.3165713Z [36;1m  --arg path_count "$path_count" \[0m
+2026-10-09T09:47:18.3165948Z [36;1m  --arg patch_sha256 "$patch_sha256" \[0m
+2026-10-09T09:47:18.3166223Z [36;1m  --arg replay_patch_sha256 "$replay_patch_sha256" \[0m
+2026-10-09T09:47:18.3166488Z [36;1m  --arg patch_bytes "$patch_bytes" \[0m
+2026-10-09T09:47:18.3166727Z [36;1m  --argjson replay_equal "$replay_equal" \[0m
+2026-10-09T09:47:18.3166977Z [36;1m  --argjson fixed_point "$fixed_point" \[0m
+2026-10-09T09:47:18.3167268Z [36;1m  --arg source_repository_writes "$source_repository_writes" \[0m
+2026-10-09T09:47:18.3167586Z [36;1m  --arg candidate_workspace_writes "$path_count" \[0m
+2026-10-09T09:47:18.3168862Z [36;1m  '{schema:$schema,head_sha:$head_sha,toolchain:$toolchain,go_version:$go_version,go_env_goversion:$go_env_goversion,sorted_paths:$paths,path_count:($path_count|tonumber),patch_sha256:$patch_sha256,replay_patch_sha256:$replay_patch_sha256,patch_bytes:($patch_bytes|tonumber),replay_equal:$replay_equal,fixed_point:$fixed_point,source_repository_writes:($source_repository_writes|tonumber),candidate_workspace_writes:($candidate_workspace_writes|tonumber)}' \[0m
+2026-10-09T09:47:18.3170072Z [36;1m  > "$receipt"[0m
+2026-10-09T09:47:18.3170419Z [36;1mtest -s "$receipt"[0m
+2026-10-09T09:47:18.3170619Z [36;1mif [ "$path_count" -gt 0 ]; then[0m
+2026-10-09T09:47:18.3170832Z [36;1m  test -s "$patch_a"[0m
+2026-10-09T09:47:18.3171021Z [36;1m  test -s "$patch_b"[0m
+2026-10-09T09:47:18.3171213Z [36;1m  test -s "$patch_a_fixed"[0m
+2026-10-09T09:47:18.3171414Z [36;1melse[0m
+2026-10-09T09:47:18.3171679Z [36;1m  test ! -s "$patch_a"[0m
+2026-10-09T09:47:18.3171872Z [36;1m  test ! -s "$patch_b"[0m
+2026-10-09T09:47:18.3172066Z [36;1m  test ! -s "$patch_a_fixed"[0m
+2026-10-09T09:47:18.3172259Z [36;1mfi[0m
+2026-10-09T09:47:18.3172420Z [36;1mtest "$replay_equal" = true[0m
+2026-10-09T09:47:18.3172630Z [36;1mtest "$fixed_point" = true[0m
+2026-10-09T09:47:18.3172847Z [36;1mtest "$source_repository_writes" -eq 0[0m
+2026-10-09T09:47:18.3173072Z [36;1mjq -e \[0m
+2026-10-09T09:47:18.3173269Z [36;1m  --arg schema gooo/go-format-remediation/v1 \[0m
+2026-10-09T09:47:18.3173522Z [36;1m  --arg head_sha "$EXACT_HEAD_SHA" \[0m
+2026-10-09T09:47:18.3173938Z [36;1m  --arg toolchain go1.27.2 \[0m
+2026-10-09T09:47:18.3174156Z [36;1m  --argjson paths "$paths_json" \[0m
+2026-10-09T09:47:18.3174383Z [36;1m  --arg path_count "$path_count" \[0m
+2026-10-09T09:47:18.3174610Z [36;1m  --arg patch_sha256 "$patch_sha256" \[0m
+2026-10-09T09:47:18.3174871Z [36;1m  --arg replay_patch_sha256 "$replay_patch_sha256" \[0m
+2026-10-09T09:47:18.3175138Z [36;1m  --arg patch_bytes "$patch_bytes" \[0m
+2026-10-09T09:47:18.3176215Z [36;1m  '.schema == $schema and .head_sha == $head_sha and .toolchain == $toolchain and .sorted_paths == $paths and .path_count == ($path_count|tonumber) and .patch_sha256 == $patch_sha256 and .replay_patch_sha256 == $replay_patch_sha256 and .patch_bytes == ($patch_bytes|tonumber) and .replay_equal == true and .fixed_point == true and .source_repository_writes == 0 and .candidate_workspace_writes == ($path_count|tonumber)' \[0m
+2026-10-09T09:47:18.3177267Z [36;1m  "$receipt" > /dev/null[0m
+2026-10-09T09:47:18.3177745Z [36;1mecho "format remediation paths=$path_count replay_equal=$replay_equal fixed_point=$fixed_point source_repository_writes=$source_repository_writes"[0m
+2026-10-09T09:47:18.3233453Z shell: /usr/bin/bash -e {0}
+2026-10-09T09:47:18.3233805Z env:
+2026-10-09T09:47:18.3234024Z   GOTOOLCHAIN: local
+2026-10-09T09:47:18.3234297Z   LOGICAL_WORKSPACE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:18.3234715Z   PHYSICAL_WORKSPACE: /home/runner/work/_temp/repository-materialize-format/storage
+2026-10-09T09:47:18.3235105Z   GIT_DIR: /home/runner/work/meta-ontology-go/meta-ontology-go/.git
+2026-10-09T09:47:18.3235439Z   GIT_WORK_TREE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:18.3235811Z   GIT_INDEX_FILE: /home/runner/work/_temp/repository-materialize-format/logical.index
+2026-10-09T09:47:18.3236173Z   EXACT_HEAD_SHA: 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:47:18.3236416Z ##[endgroup]
+2026-10-09T09:47:19.1110833Z format remediation paths=0 replay_equal=true fixed_point=true source_repository_writes=0
+2026-10-09T09:47:19.1168099Z ##[group]Run actions/upload-artifact@v7
+2026-10-09T09:47:19.1168336Z with:
+2026-10-09T09:47:19.1168594Z   name: go-format-remediation-936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:47:19.1169632Z   path: /home/runner/work/_temp/go-format-remediation/gofmt-paths.txt
+/home/runner/work/_temp/go-format-remediation/gofmt.patch
+/home/runner/work/_temp/go-format-remediation/gofmt-replay.patch
+/home/runner/work/_temp/go-format-remediation/gofmt-fixed-point.patch
+/home/runner/work/_temp/go-format-remediation/receipt.json
+
+2026-10-09T09:47:19.1170580Z   if-no-files-found: error
+2026-10-09T09:47:19.1170781Z   compression-level: 6
+2026-10-09T09:47:19.1170966Z   overwrite: false
+2026-10-09T09:47:19.1171146Z   include-hidden-files: false
+2026-10-09T09:47:19.1171344Z   archive: true
+2026-10-09T09:47:19.1171503Z env:
+2026-10-09T09:47:19.1171657Z   GOTOOLCHAIN: local
+2026-10-09T09:47:19.1171919Z   LOGICAL_WORKSPACE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:19.1172343Z   PHYSICAL_WORKSPACE: /home/runner/work/_temp/repository-materialize-format/storage
+2026-10-09T09:47:19.1172726Z   GIT_DIR: /home/runner/work/meta-ontology-go/meta-ontology-go/.git
+2026-10-09T09:47:19.1173062Z   GIT_WORK_TREE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:19.1173444Z   GIT_INDEX_FILE: /home/runner/work/_temp/repository-materialize-format/logical.index
+2026-10-09T09:47:19.1174135Z ##[endgroup]
+2026-10-09T09:47:19.2339295Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-10-09T09:47:19.2342709Z The least common ancestor is /home/runner/work/_temp/go-format-remediation. This will be the root directory of the artifact
+2026-10-09T09:47:19.2344043Z With the provided path, there will be 5 files uploaded
+2026-10-09T09:47:19.2345215Z Artifact name is valid!
+2026-10-09T09:47:19.2345839Z Root directory input is valid!
+2026-10-09T09:47:19.5535898Z Uploading artifact: go-format-remediation-936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad.zip
+2026-10-09T09:47:19.5569379Z Beginning upload of artifact content to blob storage
+2026-10-09T09:47:19.7876581Z Uploaded bytes 946
+2026-10-09T09:47:19.8441509Z Finished uploading artifact content to blob storage!
+2026-10-09T09:47:19.8442163Z SHA256 digest of uploaded artifact is 66795ae12e68da615a653f3990b9dcbf33c16d7d36d15ac860134e7d907c543a
+2026-10-09T09:47:19.8442721Z Finalizing artifact upload
+2026-10-09T09:47:20.2408080Z Artifact go-format-remediation-936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad successfully finalized. Artifact ID 11607438769
+2026-10-09T09:47:20.2409134Z Artifact go-format-remediation-936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad has been successfully uploaded! Final size is 946 bytes. Artifact ID is 11607438769
+2026-10-09T09:47:20.2411349Z Artifact download URL: https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37913109716/artifacts/11607438769
+2026-10-09T09:47:20.2513849Z ##[group]Run set -euo pipefail
+2026-10-09T09:47:20.2514236Z [36;1mset -euo pipefail[0m
+2026-10-09T09:47:20.2514505Z [36;1mremediation_root="$RUNNER_TEMP/go-format-remediation"[0m
+2026-10-09T09:47:20.2514824Z [36;1mpaths="$remediation_root/gofmt-paths.txt"[0m
+2026-10-09T09:47:20.2515106Z [36;1mpatch_a="$remediation_root/gofmt.patch"[0m
+2026-10-09T09:47:20.2515411Z [36;1mpatch_b="$remediation_root/gofmt-replay.patch"[0m
+2026-10-09T09:47:20.2515748Z [36;1mpatch_a_fixed="$remediation_root/gofmt-fixed-point.patch"[0m
+2026-10-09T09:47:20.2516062Z [36;1mreceipt="$remediation_root/receipt.json"[0m
+2026-10-09T09:47:20.2516321Z [36;1mtest -s "$receipt"[0m
+2026-10-09T09:47:20.2516568Z [36;1mpath_count="$(jq -r '.path_count' "$receipt")"[0m
+2026-10-09T09:47:20.2516880Z [36;1mtest "$path_count" -ge 0[0m
+2026-10-09T09:47:20.2517093Z [36;1mjq -e \[0m
+2026-10-09T09:47:20.2517294Z [36;1m  --arg head_sha "$EXACT_HEAD_SHA" \[0m
+2026-10-09T09:47:20.2517923Z [36;1m  '.head_sha == $head_sha and .toolchain == "go1.27.2" and .replay_equal == true and .fixed_point == true and .source_repository_writes == 0 and (.path_count|type) == "number" and .path_count >= 0' \[0m
+2026-10-09T09:47:20.2518505Z [36;1m  "$receipt" > /dev/null[0m
+2026-10-09T09:47:20.2518724Z [36;1mcmp -s "$patch_a" "$patch_b"[0m
+2026-10-09T09:47:20.2518964Z [36;1mcmp -s "$patch_a" "$patch_a_fixed"[0m
+2026-10-09T09:47:20.2519199Z [36;1mif [ "$path_count" -ne 0 ]; then[0m
+2026-10-09T09:47:20.2519457Z [36;1m  echo "gofmt required for $path_count paths"[0m
+2026-10-09T09:47:20.2519695Z [36;1m  exit 1[0m
+2026-10-09T09:47:20.2519861Z [36;1mfi[0m
+2026-10-09T09:47:20.2575800Z shell: /usr/bin/bash -e {0}
+2026-10-09T09:47:20.2576021Z env:
+2026-10-09T09:47:20.2576186Z   GOTOOLCHAIN: local
+2026-10-09T09:47:20.2576471Z   LOGICAL_WORKSPACE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:20.2576897Z   PHYSICAL_WORKSPACE: /home/runner/work/_temp/repository-materialize-format/storage
+2026-10-09T09:47:20.2577300Z   GIT_DIR: /home/runner/work/meta-ontology-go/meta-ontology-go/.git
+2026-10-09T09:47:20.2577639Z   GIT_WORK_TREE: /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:20.2578033Z   GIT_INDEX_FILE: /home/runner/work/_temp/repository-materialize-format/logical.index
+2026-10-09T09:47:20.2578404Z   EXACT_HEAD_SHA: 936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad
+2026-10-09T09:47:20.2578652Z ##[endgroup]
+2026-10-09T09:47:20.2799220Z Post job cleanup.
+2026-10-09T09:47:20.3517021Z [command]/usr/bin/git version
+2026-10-09T09:47:20.3554138Z git version 2.55.0
+2026-10-09T09:47:20.3583530Z Temporarily overriding HOME='/home/runner/work/_temp/1bbcd56c-16e1-45e4-96db-a56ca902db26' before making global git config changes
+2026-10-09T09:47:20.3585081Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-09T09:47:20.3588654Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/meta-ontology-go/meta-ontology-go
+2026-10-09T09:47:20.3618994Z Removing SSH command configuration
+2026-10-09T09:47:20.3625043Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-09T09:47:20.3657347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-09T09:47:20.3882877Z Removing HTTP extra header
+2026-10-09T09:47:20.3888046Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-09T09:47:20.3938045Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-09T09:47:20.4172214Z Removing includeIf entries pointing to credentials config files
+2026-10-09T09:47:20.4178947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-09T09:47:20.4231623Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-09T09:47:20.4586346Z Cleaning up orphan processes

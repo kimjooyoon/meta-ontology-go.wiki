@@ -5,8 +5,8 @@
 조립 전에 알 수 있어야 합니다. [tinyjs](https://github.com/tarwin/tinyjsapp)의
 지원 기능·필요 조건 조회에서 이 사용성 원리를 참고했습니다.
 
-[개발 PR 1422](https://github.com/kimjooyoon/meta-ontology-go/pull/1422)의
-[소스 936c7d8e](https://github.com/kimjooyoon/meta-ontology-go/tree/936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad)는
+[개발 PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)의
+[소스 855c0713](https://github.com/kimjooyoon/meta-ontology-go/tree/855c0713b2f88511b135e594b7ee3ca94aefec14)는
 기존 `body-context`에 `--model`을 추가했습니다. 소스에 선언한 레코드 조립과
 실제로 읽은 모델의 입력 규격을 연결합니다. 긴 입력 규격 이름을 직접 적는 대신,
 모델에 맞는 표현을 컴파일러가 고릅니다. 이 소스는 별도 개발 브랜치이며,
@@ -38,6 +38,13 @@ go run ./cmd/gooo body-context --activity Describe \
 배포 검사 패키지 race 7.914초를 통과했고 코드 생성 검사는 동일 코드의 통과 기록을 재사용했습니다.
 깨끗한 최종 실행 파일로 실제 네이티브 사전 확인·조립·재생을 다시 실행했습니다.
 
+첫 PR 1422의 네 플랫폼과 준비 조건 7/7도 원본 기록으로 확인했습니다.
+필수 CI에서는 테스트의 문자열 순회 한 줄이 Go 1.27의 자동 정리 규칙과 달랐습니다.
+CI와 같은 차이를 로컬에서 재현하고 `855c0713`에서 수정했습니다. 수정 소스의
+자동 정리·의존성 정리 차이는 0이고 실제 네이티브 프로필은 5.083초에 통과했습니다.
+새 실행 파일의 조회 두 개·조립/재생 여덟 개·도움말도 모두 실행했습니다.
+이 새 소스는 별도 CI와 네 플랫폼 검사를 진행하며, 앞선 결과는 당시 소스로 남겨 둡니다.
+
 배포 프로필은 각 플랫폼에서 한글·영문 조회 두 개와 기존 조립·재생 보고서 여덟 개를
 남기도록 확장했습니다. 소스·모델·필드 ID와 명시된 0회 카운터를 확인하고,
 조회 입력이 조립과 저장 재생에서도 같은지 대조합니다. 카운터가 없으면 0으로 간주하지 않습니다.
@@ -47,6 +54,7 @@ go run ./cmd/gooo body-context --activity Describe \
 이 숫자는 정해진 예제와 개발 소스의 결과입니다. 학습 자료 노출 여부와 일반적인
 의도 충족률은 확인하지 않았습니다. 소스 중심의 레코드 필드 조립을 우선 지원하고,
 다른 조회 종류는 기존 입력 규격 방식으로 사용합니다.
-[명령과 지원 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad/docs/record-model-preflight.md).
+[명령과 지원 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/855c0713b2f88511b135e594b7ee3ca94aefec14/docs/record-model-preflight.md).
 [원본 조회·조립·재생·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-20261009/README.md).
 [최종 후보 조회·조립·재생·도움말·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-native-20261009/README.md).
+[수정 후보와 CI 차이의 재현](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-corrected-20261009/README.md).

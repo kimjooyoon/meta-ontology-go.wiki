@@ -32,7 +32,7 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 공개 설치본으로 각각 네 입력과 저장 재생을 확인했습니다.
 [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.20-dev/docs/releases/0.6.20-dev.md).
 
-다음 개발 [PR 1422](https://github.com/kimjooyoon/meta-ontology-go/pull/1422)는
+다음 개발 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)는
 조립 전에 소스가 모델 규격에 맞는지 보여줍니다. 모델을 읽었다는 사실과 그 모델이
 받을 수 있는 프로그램인지를 나눠 확인합니다. [소스·모델 사전 확인](Source-and-Model-Preflight)은
 예측·후보 검사 0회로 가능한 입력과 거절 이유를 보여주는 개발 중 기능입니다.
