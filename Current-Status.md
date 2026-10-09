@@ -6,8 +6,9 @@
 ## Go 1.27.2 전환과 0.6.17 준비
 
 현재 개발 소스의 모듈·CI·릴리스 빌드·생성 프로젝트·네이티브 실행 요구 버전을
-Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)의
-현재 소스는 `ef43238227eef652a04430fa7d2d154e06bae77e`입니다.
+Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)는
+검사 소스 `ef43238227eef652a04430fa7d2d154e06bae77e`의 필수 검사 여섯 개와 검증 기록을 확인한 뒤
+dev `ae71176b0c180b1bf3a1d8244a10f5f947b03455`에 병합했습니다. 병합한 파일 트리는 동일합니다.
 생성된 정책의 소스 연결을 갱신했고, Go 요구사항이 바뀌면 이전 구현 호환성 증명서를 재사용하지 않습니다.
 [새 취약점 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37863402780)는
 현재 `ef432382` 소스에서 발견 항목 0건으로 통과했고 SARIF 업로드도 완료했습니다.
@@ -16,7 +17,8 @@ Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontol
 원본 명령 출력을 남기도록 보완했습니다. 해당 실패의 정확한 원인은 기존 출력만으로
 구분할 수 없었습니다. 수정본 `ef432382`의 네 플랫폼 실행 검사는 모두 통과했습니다.
 [릴리스 결과 집계](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37863402530)도
-26개 사례·39개 지표, 준비 조건 7/7로 통과했습니다. 필수 회귀검사를 확인하는 중이며,
+26개 사례·39개 지표, 준비 조건 7/7로 통과했습니다. 같은 dev 트리를 메인에 반영하는
+[PR 1405](https://github.com/kimjooyoon/meta-ontology-go/pull/1405)와 병합 소스의 배포 검증을 진행 중이며,
 0.6.17 공개 배포와 설치는 아직 완료되지 않았습니다.
 
 판단 런타임의 [전환 PR](https://github.com/kimjooyoon/gooo-decision-runtime/pull/12)은
@@ -33,6 +35,7 @@ Go 1.27.2를 고정했고 각각 전체 CI 통과 후 병합했습니다. 이 �
 모델을 끈 실행은 48회·4/4였고 선택된 코드와 실제 출력도 같았습니다.
 두 실행의 원본과 숫자를 보존하는 비교 코드는
 [Go 1.27.2 후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/go1272-candidate-20261009/README.md)에 있습니다.
+저장소 밖에서 실행한 예제도 설치된 Go 1.27.2를 자동 선택해 8/8을 통과했습니다.
 
 ## 개발 중인 패키지 조립
 

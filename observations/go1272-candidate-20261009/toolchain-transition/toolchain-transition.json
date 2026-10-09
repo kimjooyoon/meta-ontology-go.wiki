@@ -1,0 +1,12 @@
+{
+  "schema": "gooo/compiler-toolchain-transition/v1",
+  "predecessor_sha": "138bd5abab7963508d0d841673819ba54c9b3b86",
+  "successor_sha": "ef43238227eef652a04430fa7d2d154e06bae77e",
+  "predecessor_go": "1.27.1",
+  "successor_go": "1.27.2",
+  "toolchain_equal": false,
+  "compatibility_authorized": false,
+  "decision": "REFUTED",
+  "reason": "GO_TOOLCHAIN_IDENTITY_CHANGED",
+  "scope": "Implementation-only certificates require an unchanged Go toolchain; successor tests still run."
+}
