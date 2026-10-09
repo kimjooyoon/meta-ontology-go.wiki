@@ -1,0 +1,2 @@
+PASS clean merged source3828994, Go1.27.2, installed byte identity and actual root/assemble/construct/refine help exit0
+false

@@ -12,7 +12,7 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main ece4da79에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main 38289940에 병합, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 
 공개 0.6.22의 소스는 dev d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
 게시 원본 9/9, 준비 조건 7/7과 설치 파일의 소스·체크섬을 확인했습니다.
@@ -21,6 +21,11 @@
 
 ## 최근 반영과 릴리스 준비
 
+- [작업장 PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51):
+  첫 도움말에서 12개 명령을 찾고, 명령별 도움말이 정상 종료하도록 고쳤습니다.
+  먼저 실패를 재현한 뒤 새 CLI race 검사와 원본 전체 CI 37926712743을 통과했습니다.
+  main 38289940에 병합·설치하고 도움말과 기존 자체 모델 조립을 실제 확인했습니다.
+  [원본 CI·설치 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-command-help-merged-20261009/README.md).
 - [컴파일러 PR1424](https://github.com/kimjooyoon/meta-ontology-go/pull/1424):
   0.6.22 공개 준비. 후보 513dc82f의 네 플랫폼 실행과 원본 준비 조건 7/7,
   로컬 실제 조회·조립·재생을 확인했습니다. 원본 필수 CI도 통과해 dev d3b44fc6에

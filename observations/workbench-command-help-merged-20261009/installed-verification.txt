@@ -1,0 +1,4 @@
+true
+true
+PASS clean merged source3828994, Go1.27.2, installed byte identity and actual root/assemble/construct/refine help exit0
+PASS same retained native report: default public22 own graph QAT caller4/4 fields12/12 selection12/12 targetmodel1, replay true, follow-up0/0 calls0. Same source/selected Go as earlier public observation; no new independent accuracy samples.

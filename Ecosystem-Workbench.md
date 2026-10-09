@@ -9,6 +9,12 @@
 
 ## 현재 연결과 재사용
 
+[PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51)은 원본 전체
+CI를 통과해 main `38289940`에 병합·설치했습니다. `--help`에서 소스 만들기·조립·
+결과 읽기 명령을 찾고 `help assemble`로 해당 옵션을 봅니다. 모든 12개 명령의
+도움말이 작업을 실행하지 않고 정상 종료하는 회귀 검사를 추가했습니다.
+[실행과 결과 안내](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/382899409e6b31698adaab92d167e2f3ffd74eca/docs/usage.ko.md).
+
 [PR50](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/50)은 원본 전체
 CI를 통과해 main `ece4da79`에 병합했습니다. CI와 현재 사용 안내가 공개 Gooo 0.6.22
 소스 `d3b44fc6`에 고정됩니다. 공개 설치본과 기본 `gooo` 경로로 모델 조립·실제 호출·

@@ -37,7 +37,7 @@
 
 Hugging Face의 기존 공유 필드 모델과 위 그래프 모델은 가중치·입력 규격이 각각
 다릅니다. 그래프 모델은 현재 [GitHub의 고정 파일](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/ece4da79ee27db30cbf5428ba63896f7d3deb99e/models/graph-chooser-20261008)에 공개합니다.
-새 그래프 가중치를 학습하거나 기존 HF 가중치를 교체한 성과로 세지 않습니다.
+이번 연결은 기존 가중치를 사용한 언어 도구의 실행 관측입니다.
 
 앞선 [자체 필드 모델](Source-Aware-Field-Models)은 Gooo의 실제 후보식 전체와
 한영 의도로 세 레코드 필드를 조립합니다. 새로운 초기값에서 GPU480회 학습했고,

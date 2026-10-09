@@ -56,7 +56,8 @@ GitHub의 작업 단위 명령 안내도 살펴봤습니다.
 일과 명령을 함께 보여줍니다. 작업장 [PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51)은
 12개 기존 명령을 시작·결과 읽기·반복 실험으로 안내하고, 도움말이 오류 종료하던
 경로를 고칩니다. 먼저 실패를 재현하고 새 CLI race 검사에서 정상 종료를 확인했습니다.
-원본 전체 CI는 진행 중이며 설치된 main에는 아직 이 도움말 변경을 포함하지 않습니다.
+원본 전체 CI 37926712743을 통과해 main 38289940에 병합했습니다.
+설치본의 도움말과 기존 자체 모델 조립도 실제 확인했습니다.
 [별도 사용성 연구](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/811b4be96c30d0e128db50558c7c93f276231ec2/docs/research-usability-2026-10-09.md).
 
 [Matt Pocock의 skills](https://github.com/mattpocock/skills)에서 공유 용어와 작은 테스트

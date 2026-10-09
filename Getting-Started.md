@@ -20,6 +20,11 @@ gooo help models
 
 ## 소스와 모델을 확인하고 조립하기
 
+작업장 루트에서 `go run ./cmd/workbench --help`로 필요한 명령을 고릅니다.
+`go run ./cmd/workbench help assemble`은 조립 옵션을 보여주고 정상 종료합니다.
+[PR51](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/51)이 원본 전체 CI를
+통과해 main 38289940에 반영됐습니다.
+
 [공개 작업장](https://github.com/kimjooyoon/gooo-ecosystem-workbench)의 루트에서 실행합니다.
 예제는 숫자·사용 여부·문장을 받아 세 필드를 만듭니다. 조건식, 지역 변수, 대입식과
 필드 대안은 Gooo 소스에 선언합니다. 기존 작은 자체 모델을 사용합니다.

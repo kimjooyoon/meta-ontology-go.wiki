@@ -1,0 +1,1 @@
+Initial post-install consumer assertion used fields_passed/fields_total; actual Summary fields are record_fields_passed/record_fields_total. That query returned false after the native command had completed. Corrected query below reads the same retained report; assembly was not rerun.
