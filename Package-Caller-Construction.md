@@ -3,8 +3,9 @@
 업데이트: 2026-10-09 KST. [PR 1402](https://github.com/kimjooyoon/meta-ontology-go/pull/1402)의
 필수 CI 여섯 항목과 원본 검증 기록을 확인해 개발 브랜치 `138bd5ab`에 병합했습니다.
 같은 소스를 메인에 반영하는 [PR 1403](https://github.com/kimjooyoon/meta-ontology-go/pull/1403)도 병합했습니다.
-현재 공개 설치본은 0.6.16입니다. Go 1.27.2로 빌드하려면
-[현재 개발 소스와 빌드 안내](Getting-Started)를 사용합니다. 아래 원본 관측은 기존 리비전을 보존합니다.
+현재 공개 설치본 0.6.17에 이 기능이 포함됩니다. Go 1.27.2를 사용하며,
+[공개 실행 파일과 소스 빌드 안내](Getting-Started)에서 시작할 수 있습니다.
+아래 원본 관측은 기존 리비전을 보존합니다.
 
 재시도 도구에서 ‘8번까지 사용했으면 더 늘리지 않는다’는 함수를 가져왔다고 해봅시다.
 그 함수의 예제가 `0번 사용 → 다음은 1번` 하나뿐이면, 경계에서 틀리는 구현도 통과합니다.
@@ -37,8 +38,8 @@
 
 ## 사용하기
 
-[예제와 명령 전체](https://github.com/kimjooyoon/meta-ontology-go/tree/e6a22ba3329c4511ce53296b65b42dc79dbad263/examples/package-caller-construction)를
-내려받고 이 소스 리비전으로 컴파일러를 빌드합니다. 예제 폴더에서는 다음처럼 실행합니다.
+[예제와 명령 전체](https://github.com/kimjooyoon/meta-ontology-go/tree/v0.6.17-dev/examples/package-caller-construction)를
+내려받고 공개 0.6.17 컴파일러를 사용합니다. 예제 폴더에서는 다음처럼 실행합니다.
 
 ```sh
 gooo package construct --json --construction-cases construction-cases.json \

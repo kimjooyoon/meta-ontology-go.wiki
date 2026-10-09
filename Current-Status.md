@@ -3,7 +3,12 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## Go 1.27.2 전환과 0.6.17 준비
+## 공개 0.6.17: Go 1.27.2와 패키지 조립
+
+[0.6.17 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.17-dev)을
+공개하고 macOS ARM64 실행 파일을 설치했습니다. 공개 파일 9개와 체크섬·태그·소스 연결을
+확인했고, 설치된 바이트가 공개 파일과 같음을 확인했습니다. 빌드와 네이티브 실행은 Go 1.27.2,
+선택적으로 연결하는 판단 런타임은 v0.2.26-experimental입니다.
 
 현재 개발 소스의 모듈·CI·릴리스 빌드·생성 프로젝트·네이티브 실행 요구 버전을
 Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)는
@@ -17,9 +22,16 @@ dev `ae71176b0c180b1bf3a1d8244a10f5f947b03455`에 병합했습니다. 병합한 
 원본 명령 출력을 남기도록 보완했습니다. 해당 실패의 정확한 원인은 기존 출력만으로
 구분할 수 없었습니다. 수정본 `ef432382`의 네 플랫폼 실행 검사는 모두 통과했습니다.
 [릴리스 결과 집계](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37863402530)도
-26개 사례·39개 지표, 준비 조건 7/7로 통과했습니다. 같은 dev 트리를 메인에 반영하는
-[PR 1405](https://github.com/kimjooyoon/meta-ontology-go/pull/1405)와 병합 소스의 배포 검증을 진행 중이며,
-0.6.17 공개 배포와 설치는 아직 완료되지 않았습니다.
+26개 사례·39개 지표, 준비 조건 7/7로 통과했습니다. 병합 소스의
+[배포 검증](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37865623861)과
+[게시 작업](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37866359333)도 완료했습니다.
+같은 dev 트리를 메인에 반영하는 [PR 1405](https://github.com/kimjooyoon/meta-ontology-go/pull/1405)는
+필수 CI를 진행 중입니다.
+
+설치본의 세 패키지 예제는 고정 순서 48회·자체 모델 41회로 같은 코드와 별도 평가 4/4를
+얻었습니다. 저장 재실행의 새 추론은 0회였고, 큰 정수와 원래 조립 이력도 그대로였습니다.
+전체 명령 시간은 각각 17.38초·8.10초·7.88초, 최대 RSS는 모두 약 84 MiB였습니다.
+각각 한 번의 관측입니다. [공개 파일·설치·실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0617-published-20261009/README.md).
 
 판단 런타임의 [전환 PR](https://github.com/kimjooyoon/gooo-decision-runtime/pull/12)은
 CI 통과 후 병합했습니다. [작업장](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/43),
@@ -61,7 +73,7 @@ Gooo 규칙이 실패한 호출 사례를 다음 조립에 추가하고 시도 �
 보존하고 마지막 평가에서는 새 추론이 0회였습니다. 로컬 전체 race 검사와
 작업장 CI를 통과했고, CI 원본을 대조해 작업장 main `99a293f7`에 병합했습니다.
 
-공개 설치본은 아래의 0.6.16입니다. 새 패키지 명령은 개발 소스에서 빌드해 사용합니다.
+현재 공개 설치본 0.6.17에는 새 패키지 명령이 포함됩니다. 아래는 앞선 배포의 관측 기록입니다.
 
 ## 공개 0.6.16: 실제 계산 실패 이후에도 조립 이어가기
 
