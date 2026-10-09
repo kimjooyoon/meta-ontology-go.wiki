@@ -2,7 +2,27 @@
 
 확인: **2026-10-10 KST**. Hacker News·GeekNews·GitHub에서 사례를 찾아
 원문 문서와 구현을 읽었습니다. Gooo가 지금 쓸 수 있는 작은 연결을 골라 적용합니다.
-이번 Trending 조회에는 저장소 목록이 반환되지 않아 순위를 판단에 사용하지 않았습니다.
+처음 Trending 조회에는 목록이 없었고, 이후 주간 HTML에서 저장소 목록을 확인했습니다.
+목록을 조사 출발점으로 삼고, 순위와 별 수를 언어 기능의 근거로 쓰지는 않습니다.
+
+## 10월 10일 추가로 본 작은 판단과 도구 연결
+
+[Microsoft-Decision-1의 10월 9일 발표](https://commandline.microsoft.com/microsoft-decision-1-model-foundry/)는
+정해진 선택지의 점수, 표현·순서 변화에 대한 안정성, 확률 보정을 함께 설명합니다.
+Gooo에는 후보 ID를 보존하고 실제 실행 점수와 모델 확률을 따로 읽는 기준으로 참고합니다.
+자체 모델의 숫자를 성공 확률로 읽으려면 별도 보정 실험이 필요합니다.
+현재 새 분기 조립은 소스의 한도 안에서 결정론적으로 이어갑니다.
+
+긱뉴스에서 본 [pg-jev 원문](https://github.com/realZachi/pg-jev)은 자연어 판단을
+기존 SQL의 필터·분류에 연결하고, 배치 크기와 행 위치의 표현 문제도 기록합니다.
+Gooo도 작은 판단을 조건·할당·분기의 후보 선택에 연결합니다.
+배치를 크게 합치거나 자연어 결과를 검사된 값처럼 취급하는 변경은 보류합니다.
+소스의 후보 범위와 실제 실행·재생을 함께 남기는 방식부터 넓힙니다.
+
+GitHub 주간 목록의 [RAD Debugger](https://github.com/EpicGames/raddebugger)는
+별도 디버그 정보 형식과 변환 도구를 제공합니다. Gooo에서는 이미 내보내는
+계획·선택·중간 결과를 다른 도구가 읽게 하는 방향을 참고합니다.
+현재 우선순위는 익숙한 표현과 짧은 실행 예제이며 새 그래픽 디버거 도입은 보류합니다.
 
 ## 공개 파일로 이어가는 첫 사용
 
@@ -17,8 +37,10 @@ construct는 평가 단계를 짧게 보여주고 Gooo가 낸 다음 작업 문�
 독자가 처음부터 얻을 결과를 알게 하는 설명을 참고했습니다. 개발 소스 준비 단계도
 공개 설치 파일로 줄였습니다. [채택·보류 이유와 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/main/docs/research-public-workbench-2026-10-10.md).
 
-다음 언어 확장은 typed_paths 본문을 전체 호출의 반례 조립에 포함하는 것입니다.
-후보 ID·타입·지역 사례와 전체 호출을 함께 확인하고 저장 재생에도 같은 검사를 적용합니다.
+[실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431)은 typed_paths 본문을
+전체 호출의 반례 조립에 연결했습니다. 후보 ID·타입·지역 사례·전체 호출과 저장 재생을
+함께 검사합니다. 첫 CI의 자동 분할 실패와 수정도 보존하고 새 원본 CI를 진행 중입니다.
+[예제와 현재 관측](Typed-Path-Caller-Construction).
 
 ## 앞선 연결과 원본 관측
 
