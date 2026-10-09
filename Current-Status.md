@@ -9,6 +9,8 @@
 공개했습니다. 실제 입력 실행·저장 기록 재사용·후속 평가와 일반 출력까지 네 플랫폼 검사에
 추가했습니다. 후보 `4d16df53`의 로컬 native race 검사와 기존 자체 모델 직접 사용을 확인했고,
 네 플랫폼 실행·배포 준비 7/7과 게시 계약 검사는 통과했습니다. 일반 CI는 진행 중입니다.
+별도의 transformation-effect Windows 검사에서는 저장된 입력 기록을 평가하는 단계가 실패했습니다.
+현재 시도 기록이 반환 과정에서 빠지는 부분을 확인해 수정 중이며, 새 검사가 끝나기 전에는 배포하지 않습니다.
 [원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).
 
 개발 브랜치에 [실제 입력 실행 PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)을 병합했습니다.

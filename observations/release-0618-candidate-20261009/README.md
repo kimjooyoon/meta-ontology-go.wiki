@@ -15,6 +15,15 @@ Go 1.27.2로 빌드했습니다. 공개 [PR 1408](https://github.com/kimjooyoon/
 `MERGE_VALIDATED_CANDIDATE`이며, 병합 후 dev 검사와 별도 게시가 남아 있습니다.
 `readiness-*`에 원본 ZIP과 대조 기록을 보존합니다. 일반 CI는 진행 중입니다.
 
+별도 [transformation-effect Windows 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37872105912/job/113632319980)는
+`inputs-evaluate` 단계에서 실패했습니다. 같은 소스의 준비 검사 성공과 함께 기록합니다.
+오류는 `bounded child failed`였고, 과거 조립 이력은 있지만 현재 재실행 실패의 프로세스
+관측은 반환 과정에서 빠져 있었습니다. 따라서 이 원본만으로 실패 원인을 확정할 수 없습니다.
+`ledger-windows-failure.json.gz`는 공개 job 로그의 JSON 한 줄을 그대로 추출해 압축한 것이고,
+`ledger-windows-job.json`은 소스·실행·종료 상태의 원본입니다. 해당 job은 실패 시 artifact를
+업로드하지 않았습니다. 현재 시도 번호·실행 기록·하위 프로세스 오류 출력을 보존하고 실패
+artifact도 업로드하도록 보완 중입니다. 수정 후 검사가 끝나기 전에는 배포하지 않습니다.
+
 ## 기존 자체 모델로 직접 사용
 
 컴파일러의 `examples/package-caller-construction/mixed.workspace.json`과 기존
