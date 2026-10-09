@@ -1,0 +1,44 @@
+{
+  "after_interface_digest": "sha256:cdae2b5d7146ece7df94fb7ed9d15f3a04a20db29e9cbc0f5ce5a0673eec821e",
+  "before_interface_digest": "sha256:c22d8d13526978559994a4c21124ce281196dda88c2a5ba0bee1f27d78babb2b",
+  "changes": [
+    {
+      "after": {
+        "activity": "합계",
+        "package_path": "example/stable"
+      },
+      "after_required": false,
+      "assessment": {
+        "action": "exercise-package-entry",
+        "code": "package-wiring-changed",
+        "priority": 2
+      },
+      "before": {
+        "activity": "Total",
+        "package_path": "example/stable"
+      },
+      "before_required": false,
+      "input_used": false,
+      "kind": "entry",
+      "output_used": false,
+      "package": ""
+    },
+    {
+      "after": "합계",
+      "after_required": false,
+      "assessment": {
+        "action": "recompile-name-references",
+        "code": "source-names-changed",
+        "priority": 2
+      },
+      "before": "Total",
+      "before_required": false,
+      "declaration_id": "urn:gooo:example:total",
+      "input_used": false,
+      "kind": "declaration-name",
+      "output_used": false,
+      "package": "example/stable"
+    }
+  ],
+  "source_identity_changed": true
+}

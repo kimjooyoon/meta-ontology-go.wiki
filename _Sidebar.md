@@ -32,6 +32,7 @@
 - [선언 안에 본문 조립 의도 적기](Gooo-Source-Assembly)
 - [조립한 활동 본문 연결·실행](Native-Body-Composition)
 - [여러 입력의 순서·합류·일부 연결](Native-Input-Joins)
+- [타입 이름과 실제 조립](Scalar-Identity)
 - [기록 전달과 필드별 완전성 읽기](Native-Record-Values)
 - [필드 후보식 조립과 부분 완전성](Native-Record-Field-Assembly)
 - [실제 필드 후보식으로 학습한 작은 모델](Source-Aware-Field-Models)

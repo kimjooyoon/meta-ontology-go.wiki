@@ -1,0 +1,4 @@
+true
+true
+true
+PASS exact dispatched source, publication receipt and public manifest digest

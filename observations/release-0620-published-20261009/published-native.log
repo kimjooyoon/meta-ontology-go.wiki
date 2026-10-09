@@ -1,0 +1,6 @@
+true
+true
+true
+true
+true
+PASS public20 compiler, English/Korean source, same canonical activity and generated code, four exact native cases each, zero-inference saved replay.

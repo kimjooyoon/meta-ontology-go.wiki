@@ -22,7 +22,7 @@ Gooo 분류가 이전 결과와 같았습니다. 모델 조립 1회·저장 재�
 원본 CI 검증 기록과 준비 조건 7/7을 대조하고, 정상 병합으로 개발 브랜치 `e8ccf425`에
 반영했습니다. 병합 결과의 파일 트리는 검사한 후보와 같습니다.
 [통합 소스와 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-interface-integration-20261009/README.md).
-설치본은 공개 0.6.19입니다.
+이 인터페이스 기능을 공개 0.6.19 설치본에서 확인했습니다.
 [사용법과 관측 범위](Package-Interfaces).
 
 [0.6.19 준비 PR 1413](https://github.com/kimjooyoon/meta-ontology-go/pull/1413)을 병합했습니다.
@@ -56,7 +56,7 @@ Gooo 분류가 같았고 작성된 정책 검사 51/51, 정답 없는 실제 입
 모델 호출 1회·저장 재생의 새 호출 0회였습니다. 단일 전체 명령은 모델 0.76초,
 고정 순서 1.35초로 관측됐으며 실행 순서와 빌드 캐시의 영향이 있습니다.
 필수 CI와 원본 검증 기록을 확인한 뒤 dev `9858fdc2`에 정상 병합했습니다.
-검사한 후보와 병합 결과의 파일 트리가 같습니다. 공개 0.6.19는 기존 문법을 제공합니다.
+검사한 후보와 병합 결과의 파일 트리가 같습니다. 앞선 공개 0.6.19는 기존 문법을 제공합니다.
 최종 후보의 네 플랫폼 검사와 준비 조건 7/7은 원본 ZIP을 대조해 통과를 확인했습니다.
 [사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/27ad7b61d709978154f30923dd18287db866dd77/docs/language/activity-identity.md)과
 [관측 자료](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/stable-activity-20261009/README.md).
@@ -64,7 +64,7 @@ Gooo 분류가 같았고 작성된 정책 검사 51/51, 정답 없는 실제 입
 수정했습니다. 최종 후보 `27ad7b61`은 활동 ID를 정규화해 중복을 거절하고, 인터페이스와
 export에 같은 ID를 담습니다. 최종 실행 파일의 자체 모델 분류·저장 재생도 다시 확인했습니다.
 
-### 0.6.20 배포 준비
+### 0.6.20 공개·설치 완료
 
 [PR 1416](https://github.com/kimjooyoon/meta-ontology-go/pull/1416)의 깨끗한 소스
 `6c843528`에 영어·한글 이름의 공개 실행 예제를 추가했습니다. 두 정수 입력과 변수
@@ -75,9 +75,29 @@ export에 같은 ID를 담습니다. 최종 실행 파일의 자체 모델 분�
 새 예제의 API 변화를 자체 모델로 읽어도 같은 두 변경이 나왔고, 작성된 정책 검사
 51/51·정답 없는 실제 입력 0/0·새 호출 0/1·저장 재생 0을 보존했습니다.
 GitHub 네 플랫폼과 준비 조건 7/7은 원본 기록을 대조해 통과를 확인했습니다.
-필수 CI를 진행 중이며 공개·설치본은 0.6.19입니다.
+필수 CI와 원본 검증 기록을 확인해 dev `16bb6537`에 정상 병합했습니다.
+병합 뒤 dev 소스의 네 플랫폼·준비 조건 7/7을 다시 확인하고
+[0.6.20](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.20-dev)을 공개했습니다.
+게시 원본 기록의 9/9, 체크섬 8개·태그·manifest·설치 파일의 소스와 버전을 대조했습니다.
+공개 macOS ARM64 설치본은 Go 1.27.2·SDK v0.2.26으로 빌드됐습니다.
+영어·한글 예제는 각각 네 입력과 저장 재생을 통과하고 같은 생성 코드·활동 ID를 남겼습니다.
+같은 설치본을 자체 모델 API 도구에 연결해 이름·진입점 변경 두 건도 확인했습니다.
+작성한 정책 필드 51/51·정답 없는 실제 변경 0/0·새 호출 0/1·저장 재생 0입니다.
+[공개·설치 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-published-20261009/README.md).
+[main 반영 PR 1417](https://github.com/kimjooyoon/meta-ontology-go/pull/1417)의 필수 CI는 진행 중입니다.
 [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6c84352871ec2121a005e4a7795a12ce080cfa93/docs/releases/0.6.20-dev.md)와
 [후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-candidate-20261009/README.md).
+
+### 다음 후보: 타입 이름과 값의 ID 이어 보기
+
+[PR 1418](https://github.com/kimjooyoon/meta-ontology-go/pull/1418)는 기본 타입의 이름을
+`정수`·`논리`·`문자열`로 바꿔도 같은 ID로 실행 표현을 찾게 합니다.
+기존에는 의미 계획은 같았지만 생성 단계에서 거절됐습니다. 생성·실행·가져온 패키지의
+경로를 수정하고, 세 관련 패키지의 전체 race 검사와 빌드를 통과했습니다.
+자체 모델은 첫 조합에서 필드 7/12, 사례 검사를 거쳐 여섯 번째 조합에서 12/12를
+맞혔습니다. 별도 실행 입력은 4/4, 저장 재생의 새 추론은 0회입니다.
+소스·검사 자료와 모델의 선택 거절 기록도 [타입 이름과 조립](Scalar-Identity)에 공개했습니다.
+후보 소스는 `28b84915`이고 필수 CI를 진행 중입니다. 공개 0.6.20에는 활동 ID 기능이 있습니다.
 
 [작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은 실패한
 네이티브 실행을 Gooo 규칙으로 진단하고, 다음 도구가 읽을 `next-context.json`을 만듭니다.

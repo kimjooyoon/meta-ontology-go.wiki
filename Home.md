@@ -14,17 +14,22 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 
 ## 지금 어디까지 왔나
 
-[0.6.19 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.19-dev)을
+[0.6.20 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.20-dev)을
 공개했습니다. `package interface`로 함수의 입력 순서와 타입·필드 구조를 데이터로
 꺼낼 수 있습니다. 이를 읽는 Gooo 도구는 입력이 필수가 된 경우와 출력이 선택적으로
 바뀐 경우를 구분해 다음 작업을 제안합니다. 공개 실행 파일을 설치해 자체 모델과
 고정 순서의 분류가 같고 저장 재생에 새 모델 호출이 없는지 확인했습니다.
 [패키지 인터페이스 사용법](Package-Interfaces)과 [API 변경 읽기](Gooo-API-Changes).
 
-개발 브랜치에는 이름을 바꿔도 같은 활동을 따라갈 명시적 ID 문법을 병합했습니다.
-`Total`과 `합계`가 같은 ID로 변수 계산과 조건문을 실행하는 공개 예제를 넣어
-[0.6.20 배포를 준비](https://github.com/kimjooyoon/meta-ontology-go/pull/1416)합니다.
-현재 사용할 공개판과 후보의 검사 상태는 [현재 상태](Current-Status)에 구분해 적습니다.
+0.6.20에는 이름을 바꿔도 같은 활동을 따라갈 명시적 ID 문법이 있습니다.
+`Total`과 `합계`가 같은 ID로 변수 계산과 조건문을 실행하는 공개 예제를 넣었습니다.
+공개 설치본으로 각각 네 입력과 저장 재생을 확인했습니다.
+[실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.20-dev/docs/releases/0.6.20-dev.md).
+
+다음 후보는 기본 타입의 ID와 이름을 함께 다룹니다. `정수`·`논리`·`문자열`로 적은
+프로그램을 자체 모델과 Gooo 사례 검사로 조립해, 별도 입력 네 개를 실행했습니다.
+[타입 이름과 조립 관측](Scalar-Identity)에서 첫 선택의 부족과 최종 결과를 함께 읽습니다.
+공개판과 후보의 검사 상태는 [현재 상태](Current-Status)에 구분해 적습니다.
 
 ### 0.6.18에서 이어받은 실행 흐름
 
