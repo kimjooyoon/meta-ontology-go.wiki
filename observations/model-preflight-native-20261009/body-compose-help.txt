@@ -1,0 +1,19 @@
+Assemble, compile and execute a typed Gooo program
+
+usage: gooo body-compose --source <source.gooo> (--cases <cases.json> | --case-series <series.json>) [--repeat <1..16>] [--model <model.json>] [--fill-model <model.json>] [--composition <composition.json>] [--go-bin <go1.27.2>] [--out <new-directory>] [--assembly-policy <policy.gooo> --policy-activity <name>] [--resume-composition <composition.json>] [--entry <activity>]
+
+From the compiler source checkout, using a new output directory:
+  gooo body-compose --source examples/scalar-identity/source.gooo.fixture \
+    --cases examples/scalar-identity/cases.json --entry Describe \
+    --model examples/scalar-identity/model/model.json --out out/scalar-model
+
+Saved replay:
+  gooo body-compose --source out/scalar-model/original.gooo \
+    --cases examples/scalar-identity/cases.json --composition out/scalar-model/composition.json
+
+The source owns alternatives and finite assembly cases. --cases supplies the
+native execution inputs. Assembly field/case counts and native results are
+reported separately. Omitting --model uses deterministic order. The runtime
+model_calls count is zero during saved replay; the saved assembly report retains
+its original call count. Native compilation requires the project's Go toolchain.
+See docs/native-body-composition.md and gooo help body-context.

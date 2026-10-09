@@ -1,0 +1,44 @@
+{
+  "schema": "gooo/release-publication/v1",
+  "head_sha": "d4d0966f3c463d64119d9b6a6c689da4af2cef4f",
+  "tag": "v0.6.21-dev",
+  "decision": "PUBLISHED",
+  "resolution": "EXACT",
+  "reason": "GOOO_EXPERIMENTAL_PRERELEASE_PUBLISHED",
+  "next_operation": "VERIFY_EXTERNAL_CONSUMER",
+  "mutation_allowed": true,
+  "manifest_digest": "sha256:73510e8ea2bd9273e9f0bacd7cc5fbd068f0faca11facdfb5ec7ca55e18a0103",
+  "publication_meta_source_digest": "sha256:17cc288ea5846687b0ce27ffcecaa9fa6f1d4534a21e46f1d8efbc7782a80aae",
+  "release": {
+    "url": "https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.21-dev",
+    "prerelease": true,
+    "draft": false,
+    "asset_names": [
+      "SHA256SUMS",
+      "gooo-darwin-amd64.tar.gz",
+      "gooo-darwin-arm64.tar.gz",
+      "gooo-linux-amd64.tar.gz",
+      "gooo-windows-amd64.zip",
+      "release-eligibility.json",
+      "release-manifest.json",
+      "release-report.json",
+      "version.json"
+    ]
+  },
+  "claim": {
+    "id": "release://gooo/v0.6.21-dev",
+    "entity": "GoooExperimentalPrerelease",
+    "status": "DISCHARGED",
+    "state": "CLOSED"
+  },
+  "summary": {
+    "total_work": 9,
+    "closed": 9,
+    "unknown": 0,
+    "refuted": 0,
+    "assets_published": 9,
+    "assets_total": 9,
+    "checksum_entries": 8,
+    "repository_writes": 0
+  }
+}

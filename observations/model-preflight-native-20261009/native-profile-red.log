@@ -1,0 +1,5 @@
+--- FAIL: TestNativeScalarIdentityReleaseProfile (3.03s)
+    platform_scalar_identity_test.go:87: native release profile did not retain source/model preflight open /var/folders/t4/mkd0zjsn2hj2mqwsjftxcfmc0000gn/T/TestNativeScalarIdentityReleaseProfile1897322608/001/local-native-scalar-identity-korean-model-preflight.json: no such file or directory
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease	3.491s
+FAIL

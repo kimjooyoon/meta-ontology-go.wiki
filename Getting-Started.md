@@ -4,7 +4,7 @@
 
 ## 지금 시작하기: Go 1.27.2
 
-[0.6.20 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.20-dev)은
+[0.6.21 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.21-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 가져온 함수까지 함께 조립하는 `package construct`와 저장 재실행을 사용할 수 있습니다.
 `--inputs`로 정답 없는 실제 입력을 주고, 나온 값을 저장해 다음 입력이나 후속 평가에 재사용합니다.
@@ -15,15 +15,16 @@ Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 ```sh
 git init gooo-compiler
 git -C gooo-compiler remote add origin https://github.com/kimjooyoon/meta-ontology-go.git
-git -C gooo-compiler fetch --depth 1 origin 16bb6537c8b92104b2ea7a5abf593c7b965fedd5
+git -C gooo-compiler fetch --depth 1 origin d4d0966f3c463d64119d9b6a6c689da4af2cef4f
 git -C gooo-compiler switch --detach FETCH_HEAD
 GOTOOLCHAIN=go1.27.2 go -C gooo-compiler build -trimpath -o gooo ./cmd/gooo
 ./gooo-compiler/gooo version --build --json
 ```
 
-출력의 `go_version`과 `native_go_required`는 `go1.27.2`, `version`은 `0.6.20-dev`,
-`vcs_revision`은 위 소스와 같아야 합니다. [0.6.20 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.20-dev/docs/releases/0.6.20-dev.md)의
-영어·한글 활동 이름과 같은 ID, 변수·조건문·실제 입력·저장 재생을 실행할 수 있습니다.
+출력의 `go_version`과 `native_go_required`는 `go1.27.2`, `version`은 `0.6.21-dev`,
+`vcs_revision`은 위 소스와 같아야 합니다. [0.6.21 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.21-dev/docs/releases/0.6.21-dev.md)의
+영어·한글 타입 이름과 같은 ID, 변수·조건문·자체 모델 조립·실제 입력·저장 재생을 실행할 수 있습니다.
+조립 전 모델 규격을 확인하는 `body-context --model`은 후속 개발 [PR 1422](https://github.com/kimjooyoon/meta-ontology-go/pull/1422)에 있습니다.
 
 ## 이전 공개 실행 파일: 0.6.16
 

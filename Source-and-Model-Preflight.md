@@ -5,11 +5,12 @@
 조립 전에 알 수 있어야 합니다. [tinyjs](https://github.com/tarwin/tinyjsapp)의
 지원 기능·필요 조건 조회에서 이 사용성 원리를 참고했습니다.
 
-[공개 개발 소스 2392641d](https://github.com/kimjooyoon/meta-ontology-go/tree/2392641d5c218604288997d69ef9536bf80e30b4)는
+[개발 PR 1422](https://github.com/kimjooyoon/meta-ontology-go/pull/1422)의
+[소스 936c7d8e](https://github.com/kimjooyoon/meta-ontology-go/tree/936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad)는
 기존 `body-context`에 `--model`을 추가했습니다. 소스에 선언한 레코드 조립과
 실제로 읽은 모델의 입력 규격을 연결합니다. 긴 입력 규격 이름을 직접 적는 대신,
 모델에 맞는 표현을 컴파일러가 고릅니다. 이 소스는 별도 개발 브랜치이며,
-현재 공개 설치본 0.6.20이나 0.6.21 배포 후보에 포함됐다는 뜻은 아닙니다.
+현재 공개 설치본 0.6.21에는 포함되지 않았습니다. PR의 CI와 네 플랫폼 검사를 진행 중입니다.
 
 ```sh
 go run ./cmd/gooo body-context --activity Describe \
@@ -32,10 +33,20 @@ go run ./cmd/gooo body-context --activity Describe \
 저장 재생은 새 모델 호출 0회였습니다. 한 필드로 줄인 조회는
 `THREE_FIELD_CHOICES_REQUIRED`와 빈 모델 입력을 남겼습니다.
 변경한 가중치·맞지 않는 입력 버전·취소된 요청도 거절하는 회귀 검사를 통과했습니다.
-전체 CLI와 코드 생성 코드의 동시 실행 검사는 134.340초와 33.900초에 통과했습니다.
+초기 소스 `2392641d`의 CLI와 코드 생성 동시 실행 검사는 134.340초와 33.900초에 통과했습니다.
+원본 관측은 그 소스 그대로 보존했습니다. 최종 후보 `936c7d8e`는 CLI race 136.121초,
+배포 검사 패키지 race 7.914초를 통과했고 코드 생성 검사는 동일 코드의 통과 기록을 재사용했습니다.
+깨끗한 최종 실행 파일로 실제 네이티브 사전 확인·조립·재생을 다시 실행했습니다.
+
+배포 프로필은 각 플랫폼에서 한글·영문 조회 두 개와 기존 조립·재생 보고서 여덟 개를
+남기도록 확장했습니다. 소스·모델·필드 ID와 명시된 0회 카운터를 확인하고,
+조회 입력이 조립과 저장 재생에서도 같은지 대조합니다. 카운터가 없으면 0으로 간주하지 않습니다.
+이는 기존 타입 예제의 근거를 늘리는 변경이며, 배포 사례 수는 26개로 유지합니다.
+`gooo help body-context`, `gooo help body-compose`, `gooo help models`에서 실제 명령을 읽을 수 있습니다.
 
 이 숫자는 정해진 예제와 개발 소스의 결과입니다. 학습 자료 노출 여부와 일반적인
 의도 충족률은 확인하지 않았습니다. 소스 중심의 레코드 필드 조립을 우선 지원하고,
 다른 조회 종류는 기존 입력 규격 방식으로 사용합니다.
-[명령과 지원 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/2392641d5c218604288997d69ef9536bf80e30b4/docs/record-model-preflight.md).
+[명령과 지원 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/936c7d8e06ca162b0c490a831bfa23bc0a2bf9ad/docs/record-model-preflight.md).
 [원본 조회·조립·재생·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-20261009/README.md).
+[최종 후보 조회·조립·재생·도움말·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-native-20261009/README.md).

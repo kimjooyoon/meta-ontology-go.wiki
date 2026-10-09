@@ -3,6 +3,31 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
+## 최신 공개판: 0.6.21
+
+[0.6.21 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.21-dev)을
+dev `d4d0966f`에서 공개하고 macOS ARM64 실행 파일을 설치했습니다.
+Go 1.27.2·SDK v0.2.26으로 빌드됐으며 공개 파일·태그·manifest·설치된 바이트의
+소스 연결을 확인했습니다. 원본 dev 네 플랫폼 준비 조건은 7/7,
+[게시 원본](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37912190023)은 9/9입니다.
+
+한글·영문 타입 이름의 예제와 기존 자체 모델을 함께 제공합니다. 공개 설치본의
+고정 순서·모델 조립은 필드 12/12, 별도 네 입력 4/4를 맞혔습니다.
+모델의 첫 제안은 7/12였고 여섯 번째 조합에서 모든 작성 사례를 충족했습니다.
+저장 재생의 새 모델 호출은 0회입니다. 실제 Windows에서 관측한 추론 0ns도
+호출·예측·선택 순서를 검증한 채 재생할 수 있도록 수정했습니다.
+[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-published-20261009/README.md).
+
+준비 [PR 1420](https://github.com/kimjooyoon/meta-ontology-go/pull/1420)은 필수 CI와
+원본 검증을 확인해 dev에 병합했습니다. 같은 파일 트리를 main에 반영하는
+[PR 1421](https://github.com/kimjooyoon/meta-ontology-go/pull/1421)도 필수 CI와 원본 검증·승격 조건을
+확인해 정상 병합했습니다. main `f675526d`의 파일 트리는 공개 dev 소스와 같습니다.
+
+별도 개발 [PR 1422](https://github.com/kimjooyoon/meta-ontology-go/pull/1422)는
+[소스·모델 사전 확인](Source-and-Model-Preflight)과 실행 가능한 도움말을 추가합니다.
+조회 시 예측·후보 검사 0회, 실제 조립·저장 재생과 같은 입력 지문을 확인했습니다.
+이 기능의 CI와 네 플랫폼 검사는 진행 중이며 공개 0.6.21에 포함되지 않았습니다.
+
 ## 개발 브랜치 병합: 패키지 인터페이스에 필드 구조 담기
 
 [PR 1410](https://github.com/kimjooyoon/meta-ontology-go/pull/1410)에

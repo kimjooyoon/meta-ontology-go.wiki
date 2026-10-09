@@ -3,14 +3,14 @@
 [공개 PR 1418](https://github.com/kimjooyoon/meta-ontology-go/pull/1418)을 개발 브랜치에 병합했습니다.
 소스 `28b84915`의 로컬 검사·실제 실행과 필수 CI, 원본 검증 기록을 확인했습니다.
 병합 dev `832dbf36`의 파일 트리는 검사한 후보와 같습니다. 이 타입 이름 기능은
-개발 소스에서 사용할 수 있고, 현재 공개 설치본은 활동 ID 기능을 담은 0.6.20입니다.
+공개 [0.6.21 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.21-dev)에서도 사용할 수 있습니다.
 
 [0.6.21 준비 PR 1419](https://github.com/kimjooyoon/meta-ontology-go/pull/1419)은
 한글·영문 예제와 기존 자체 모델의 446바이트 가중치를 소스에 함께 담았습니다.
 로컬 macOS ARM 배포 검사는 통과했고, 원본 GitHub 네 플랫폼 검사에서는 Linux와
 두 macOS가 통과했습니다. Windows는 실제 호출 1회와 필드 검사 12/12 뒤에 추론 시간이
 0ns로 기록되어 재생 검증에서 거절됐습니다. 이 관측을 보존하고 시간 검증 조건을
-수정하고 있습니다. 아직 0.6.21 공개 배포가 완료된 상태는 아닙니다.
+수정했습니다. 첫 후보 PR 1419는 원본 결과를 확인한 뒤 닫았고 아래 수정 후보로 이어갔습니다.
 [후보 실행 원본과 Windows 실패](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-candidate-20261009/README.md).
 
 [수정 후보 PR 1420](https://github.com/kimjooyoon/meta-ontology-go/pull/1420)은
@@ -19,7 +19,10 @@
 로컬 macOS ARM 배포 검사가 통과했습니다. 수정 후보는 Windows를 포함한 네 플랫폼 실행과
 배포 근거 7/7을 통과했고, 원본 결과의 지문과 소스를 확인했습니다. Windows 실제 보고서에서도
 추론 0ns·호출 1회·필드 검사 12/12를 보존한 채 실행과 저장 재생이 4/4로 통과했습니다.
-필수 CI의 최종 결과는 아직 기다리는 중입니다.
+필수 CI와 원본 검증을 확인한 뒤 dev `d4d0966f`에 병합했습니다.
+이 소스의 원본 네 플랫폼 검사를 다시 확인해 0.6.21을 공개하고 설치했습니다.
+공개 설치본에서도 한글·영문 고정/모델 조립과 저장 재생의 필드 12/12·실행 4/4를 확인했습니다.
+[공개·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-published-20261009/README.md).
 [수정 후보 원본 확인](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-corrected-20261009/README.md).
 
 함수를 한글로 적을 수 있어도 입력 타입을 꼭 `Integer`로 적어야 한다면 언어를

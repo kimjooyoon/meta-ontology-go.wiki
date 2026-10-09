@@ -26,3 +26,14 @@ Five invalid inference mutations remain rejected by the new race regression.
 These are finite case and platform observations, not general model accuracy or a
 latency advantage. Training exposure of native cases is unknown. Existing model
 metadata and 446-byte packed weights were reused without downloads or training.
+
+## Subsequent closure
+
+Original canonical run 37908235019 completed successfully. Proof artifact
+11606635561, 11,185 bytes, SHA256 c58b8e5a91b7355d741ab06cb38d34e0c585bc865822129239d85bd0ee471e68,
+was verified with its source/base/PR tuple and frozen body. PR 1420 merged normally
+into dev d4d0966f on 2026-10-09 09:24:28 UTC; the merged tree equals candidate9870e644.
+The accepted source's own push readiness then passed, and public0.6.21 was published
+and installed. Its separate exact original evidence and installed-command reports
+are in ../release-0621-published-20261009 . The initial candidate observations above
+retain their producer source and original times.
