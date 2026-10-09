@@ -238,5 +238,13 @@ PR1432/dev `035e4447`에 이어졌습니다. [선택 순서와 원본](Typed-Pat
 
 ## 이전 자료
 
+이번에는 [0.6.24 개발 후보](Typed-Construction-Release-0.6.24)에서 기존 기능을
+모델 입력 확인·혼합 분기 구성·저장 재실행의 흐름으로 묶었습니다. Microsoft의
+유한한 결정 접근, Lynch의 실행 예제를 앞에 두는 문서 조언과
+[Zotero 개발 회고](https://newsletter.dancohen.org/archive/the-slow-formation-of-durable-software/)를 참고했습니다.
+새 대형 모델이나 캐시 계층은 추가하지 않았고, 실제 사용 중인 작은 모델과
+원본 사례·실패·완성 범위를 배포 검사까지 연결합니다. 코드·지역 검사·원본은
+[PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434)에 공개했습니다.
+
 이 페이지의 이전 1,097줄은 [연구 이력](Research-History-through-2026-10-09)에
 원문 그대로 보관했습니다. 과거 실험·뉴스 날짜·소스 링크와 관측 기록을 유지합니다.
