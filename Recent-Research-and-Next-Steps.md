@@ -9,7 +9,7 @@
 | 원리 | Gooo에 적용한 부분 | 현재 근거 |
 | --- | --- | --- |
 | 실행 전에 지원 범위 확인 | 소스와 모델 입력을 연결하는 body-context --model | 컴파일러 PR1423 병합, 조회 예측·후보 검사 0회 |
-| 작은 색인에서 원본 찾아가기 | 짧은 보고서와 파일·지문·크기·JSON 위치 | 작업장 PR48 병합, PR49의 약 4KB 후속 context |
+| 작은 색인에서 원본 찾아가기 | 짧은 보고서와 파일·지문·크기·JSON 위치 | 작업장 PR48 병합, PR49의 약 3.2KB 후속 context |
 | 실패 결과를 다음 규칙의 입력으로 사용 | Gooo가 실제 개수를 읽고 다음 작업을 제안 | PR49에서 4/4와 합성 3/4를 구분, 제안과 저장 재생 확인 |
 | 첫 명령과 결과를 먼저 설명 | 조립 명령, 선택 이유, 생성 코드 위치와 후속 경로 | [한 명령 사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/07c273a829a0feb6439bff331df30329a6905d6f/examples/model-assembly/README.md) |
 
