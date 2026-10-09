@@ -1,0 +1,6 @@
+--- FAIL: TestAPIFactsKeepReorderingVisibleWhenFieldsAreAdded (0.00s)
+    --- FAIL: TestAPIFactsKeepReorderingVisibleWhenFieldsAreAdded/insertion-and-reorder (0.00s)
+        api_diff_facts_test.go:125: relative ordering of surviving fields lost [{types example://record example://new field-added null {"name":"new","id":"example://new","type_id":"urn:gooo:type:integer","presence":"optional","cardinality":"one"} true false false false <nil>}]
+FAIL
+FAIL	github.com/kimjooyoon/gooo-ecosystem-workbench	0.446s
+FAIL

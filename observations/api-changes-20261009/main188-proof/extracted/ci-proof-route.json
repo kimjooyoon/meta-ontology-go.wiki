@@ -1,0 +1,9 @@
+{
+  "schema": "gooo/ci-proof-route/v1",
+  "event": "push",
+  "event_ref": "refs/heads/main",
+  "base_ref": "main",
+  "head_sha": "188e1c2ec3b0a85fdb07ff618693c7a0b45bba65",
+  "route": "protected_push_main",
+  "digest": "sha256:4ba338d281917a221185d2ea1ccf283b09c608df439de0aece804b56303cf299"
+}

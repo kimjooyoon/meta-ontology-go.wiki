@@ -1,0 +1,51 @@
+{
+  "schema": "gooo/domain-evidence/v2",
+  "repository": "kimjooyoon/meta-ontology-go",
+  "event": "push",
+  "base_ref": "main",
+  "base_sha": "085169ebbfaff081420bb4faf88626c69736c4c6",
+  "head_sha": "188e1c2ec3b0a85fdb07ff618693c7a0b45bba65",
+  "event_ref": "refs/heads/main",
+  "checkout_ref": "188e1c2ec3b0a85fdb07ff618693c7a0b45bba65",
+  "run_id": 37877948144,
+  "run_attempt": 1,
+  "workflow_sha": "188e1c2ec3b0a85fdb07ff618693c7a0b45bba65",
+  "cli": {
+    "command": "go run ./cmd/gooo check examples/billing/main.gooo",
+    "fixture": "examples/billing/main.gooo",
+    "status": "verified",
+    "available": true,
+    "output": "ok: examples/billing/main.gooo\n",
+    "output_sha256": "40c6b6033f6b1826c829d1e22df88dfe1b4eaac0ada8e8ed1e73c2a95cd461cf"
+  },
+  "graph": {
+    "command": "go run ./cmd/gooo graph dump examples/billing/main.gooo",
+    "status": "deferred",
+    "available": false,
+    "reason": "GRAPH_OBSERVER_NOT_RUN",
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observation": {
+      "state": "UNKNOWN",
+      "stage": "DOMAIN_EVIDENCE",
+      "step": "GRAPH_DUMP",
+      "reason": "GRAPH_OBSERVER_NOT_RUN",
+      "unknown_class": "DIRECT_MISSING",
+      "next_operation": "RUN_GRAPH_DUMP_OBSERVER",
+      "blocked_by": []
+    }
+  },
+  "observer_receipt_refs": [],
+  "observer_status": "unavailable",
+  "protection_status": "unavailable",
+  "provenance_status": "not_applicable",
+  "digests": {
+    "source_sha256": "ce1c4b77abcd26f8fd7838d85d012656013af99d97a70373f332e5a1251f783f",
+    "ir_sha256": "ca6b1ab4f49e9a36ac6daa15d947a80160e6bcdd044e481d59990553e538afff",
+    "generated_output_sha256": "38319d3477a99cf7b1824fc54cf12422675da224150cc282faee8188e4ad7149",
+    "bundle_sha256": "06abe8c5cc77896e185edcd477f254dc4bdd43810698925204a01bb4a5b3ab2e",
+    "domain_sha256": "00683f480a3d02a2bfa67e83e04b10b3569fd96b5d2ba865dd0e1176b83f1695"
+  },
+  "missing_reasons": {
+    "protection": "domain_protection_observer_unavailable"
+  }
+}

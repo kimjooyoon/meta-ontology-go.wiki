@@ -11,8 +11,15 @@
 같은 ID 아래에서 필드가 달라져도 차이를 읽을 수 있어 문서·API 변경 도구에 사용할 수 있습니다.
 로컬 패키지/CLI/race 검사와 전체 빌드, 기존 공개판과의 해석 결과 대조를 통과했습니다.
 자체 모델 조립과 저장 기록 재사용도 같은 결과를 유지했고 후속 평가는 4/4였습니다.
-PR CI가 진행 중이며 설치본은 공개 0.6.18입니다.
+필수 여섯 검사와 원본 CI 검증 기록을 확인했습니다. 별도 Windows 배포 검사에서는
+서로 다른 예제가 출력 전에 시간 제한을 넘겨 PR은 열어 두었습니다. 설치본은 공개 0.6.18입니다.
 [사용법과 관측 범위](Package-Interfaces).
+
+이 구조를 받아 API 변경을 분류하는 [작업장 PR 46](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/46)도
+공개했습니다. Gooo 조건문이 입력 필수화·출력 선택화 등을 구분하고 다음 작업을 반환합니다.
+실제 변경 3건은 모델 사용 여부와 관계없이 같은 분류를 얻었고, 저장 재실행은 새 추론 0회였습니다.
+로컬 전체 native race 검사와 최종 API 검사를 통과했고 PR CI가 진행 중입니다.
+[사용법과 모델 역할](Gooo-API-Changes).
 
 ## 공개 0.6.18: 조립한 패키지에 실제 입력 넣기
 
@@ -42,7 +49,9 @@ transformation-effect의 세 플랫폼 실행을 통과했습니다. 필수 CI �
 병합 소스의 네 플랫폼 검사와 준비 조건 7/7, 별도 게시 작업도 완료했습니다.
 같은 구성을 메인에 옮기는 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)도
 필수 여섯 검사와 원본 검증 기록을 확인한 뒤 main `188e1c2e`에 병합했습니다.
-검사 후보·공개 릴리스 소스·병합 결과의 파일 트리는 같습니다. 병합 후 CI는 별도로 진행됩니다.
+검사 후보·공개 릴리스 소스·병합 결과의 파일 트리는 같습니다.
+병합 후 [main CI 37877948144](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37877948144)도
+완료됐으며, 원본 아티팩트의 해시·소스·여섯 검사·검증 기록을 대조했습니다.
 처음 Windows 실패의 원인은 기존 자료로 확정하지 못했습니다.
 [수정과 실제 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-replay-failure-20261009/README.md).
 [원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).

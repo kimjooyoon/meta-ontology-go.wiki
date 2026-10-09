@@ -60,6 +60,8 @@
 
 ### 원리와 개발
 
+- [Gooo로 API 변경 읽기](Gooo-API-Changes)
+
 - [원리와 경계](Principles-and-Boundaries)
 - [Provenance와 결정](Provenance-and-Decisions)
 - [거버넌스와 기여](Governance-and-Contributing)
