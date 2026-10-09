@@ -77,3 +77,34 @@ at `fd53420e3851c46870f846086bc152418f936d4b`. The previous observation contains
 the original final PR artifact verification and candidate/merge tree comparison.
 This metadata closes the previously pending post-merge status; a second copy of
 the complete post-merge artifact was not downloaded.
+
+## Subsequent Windows and readiness evidence
+
+PR readiness run 37883255799 completed successfully at aa79dc94 on all four
+platforms, including Windows job 113667493608. The aggregate passed and the
+original final artifact 11595550600 (1,046 bytes), SHA-256
+`5baf1a7068f4e511c9e31c13ed6a3565018271ca4e8fde125a1f98dab4d5428f`, was checked
+against API metadata. Its exact-head receipt reports EVIDENCE_CLOSED/EXACT, 7/7
+closed, no unknown/refuted work and zero repository writes. The original ZIP,
+receipt, metadata and verification are retained under `readiness-final/`.
+This is PR readiness evidence; canonical CI 37883255852 was still running.
+
+Original Windows artifact 11595094224 (14,151,979 bytes) had SHA-256
+`2bec80fdd908d7665a3e16a9df6cda33a0e6f180f96fde0fb6a0ee3c4fc5f249` and was
+downloaded and digest-verified. `windows-original-json.tar.gz` preserves every
+original JSON file extracted from it. The full ZIP, which also contains the
+binary archive, remains in GitHub Actions and the local work record. Metadata
+and extracted timing summaries are retained alongside the JSON archive.
+
+The JSON corpus contains 481 appearances of process records, including build
+records and repeated history/cache references. The native `runs` arrays contain
+198 appearances; these are not counts of independent executions. Every observed
+Start+Wait sum equals its total, and every Start-return context was ACTIVE.
+The largest native Start interval was 171,646,600 ns in the caller-fill-rejection
+partial record; its Wait was 6,004,000 ns. The largest native Wait was 17,842,500 ns
+in the caller-fill partial record, with Start 71,925,300 ns.
+
+Text-operations saved replay now completed 12/12. Its two native process totals
+were 67,820,200 and 7,650,200 ns. The first Start took 61,471,600 ns and Wait took
+6,348,600 ns. This successful observation provides phase measurements. The older
+failed observations lacked those phases, so their cause remains unconfirmed.

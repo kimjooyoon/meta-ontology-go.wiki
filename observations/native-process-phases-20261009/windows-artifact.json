@@ -1,0 +1,20 @@
+{
+  "id": 11595094224,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU5NTA5NDIyNA==",
+  "name": "gooo-release-platform-windows-amd64-aa79dc9462365d2049da5294e8a0917ad2257fee",
+  "size_in_bytes": 14151979,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11595094224",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11595094224/zip",
+  "expired": false,
+  "digest": "sha256:2bec80fdd908d7665a3e16a9df6cda33a0e6f180f96fde0fb6a0ee3c4fc5f249",
+  "created_at": "2026-10-09T04:20:48Z",
+  "updated_at": "2026-10-09T04:20:48Z",
+  "expires_at": "2026-11-08T04:20:46Z",
+  "workflow_run": {
+    "id": 37883255799,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/native-process-phase-evidence",
+    "head_sha": "aa79dc9462365d2049da5294e8a0917ad2257fee"
+  }
+}

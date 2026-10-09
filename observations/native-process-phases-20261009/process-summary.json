@@ -1,0 +1,29 @@
+{
+  "record_appearances": 481,
+  "max_start": {
+    "file": "/tmp/gooo-native-phase-20261009.qACsel/windows/extracted/windows-amd64-caller-fill-rejection-partial.json",
+    "wall_ns": 177650600,
+    "timing": {
+      "start_ns": 171646600,
+      "wait_ns": 6004000,
+      "deadline_remaining_ns": 1999400400,
+      "context_at_start_return": "ACTIVE"
+    },
+    "completed": true,
+    "timed_out": false
+  },
+  "max_wait": {
+    "file": "/tmp/gooo-native-phase-20261009.qACsel/windows/extracted/windows-amd64-integer-division-replay.json",
+    "wall_ns": 457505500,
+    "timing": {
+      "start_ns": 2787300,
+      "wait_ns": 454718200,
+      "deadline_remaining_ns": 59927664200,
+      "context_at_start_return": "ACTIVE"
+    },
+    "completed": true,
+    "timed_out": false
+  },
+  "all_sums_match": true,
+  "all_start_contexts_active": true
+}
