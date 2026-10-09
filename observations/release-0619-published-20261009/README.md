@@ -18,4 +18,7 @@ Gooo 분류 3건이 같고, 작성된 정책 17개 사례의 필드 51/51과 정
 
 원본 readiness/publication ZIP·검증 기록, tag와 manifest·build identity·SHA256SUMS,
 API 분류 집계·타이밍을 함께 보관합니다. 전체 native 실행 기록은 별도 로컬 원본으로
-남겼습니다. main 반영 PR 1414는 별도 CI를 진행 중입니다.
+남겼습니다. main 반영 PR 1414의 필수 CI와 원본 검증·승격 조건을 확인한 뒤
+정상 병합으로 main `79ea68b4f6c55d3f782307766fb8ee374fcd9d40`에 반영했습니다.
+파일 트리는 검사한 dev와 같고 부모는 이전 main입니다. main-proof에 원본 기록이
+있습니다. 병합 뒤 CI는 별도로 확인합니다.

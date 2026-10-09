@@ -31,7 +31,9 @@ Gooo 분류가 이전 결과와 같았습니다. 모델 조립 1회·저장 재�
 명령 검사와 자체 모델 API 변경 분류·저장 재생을 통과했습니다. 네 플랫폼 검사와 준비
 조건 7/7, 필수 CI와 저장소 투영 검사를 통과했고 dev `68a5de0e`에 반영했습니다.
 병합 뒤 새 dev 소스로 네 플랫폼과 준비 조건 7/7을 다시 확인했습니다.
-[main 반영 PR 1414](https://github.com/kimjooyoon/meta-ontology-go/pull/1414)의 CI는 진행 중입니다.
+[main 반영 PR 1414](https://github.com/kimjooyoon/meta-ontology-go/pull/1414)는 필수 CI와
+원본 검증 기록·승격 조건을 확인한 뒤 정상 병합으로 main `79ea68b4`에 반영했습니다.
+병합 결과의 파일 트리는 검사한 dev 소스와 같습니다. 병합 후 CI는 별도로 확인 중입니다.
 [0.6.19 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.19-dev)은
 검사한 dev 소스 `68a5de0e`로 공개했습니다. 게시 결과 원본의 9/9와 체크섬 8개,
 annotated tag·배포 manifest·실행 파일의 소스와 버전을 대조했습니다. 공개 macOS ARM64
@@ -53,6 +55,7 @@ Gooo 분류가 같았고 작성된 정책 검사 51/51, 정답 없는 실제 입
 모델 호출 1회·저장 재생의 새 호출 0회였습니다. 단일 전체 명령은 모델 0.76초,
 고정 순서 1.35초로 관측됐으며 실행 순서와 빌드 캐시의 영향이 있습니다.
 이 기능은 후보 CI를 진행 중이고 공개 0.6.19 범위에는 들어가지 않습니다.
+최종 후보의 네 플랫폼 검사와 준비 조건 7/7은 원본 ZIP을 대조해 통과를 확인했습니다.
 [사용법](https://github.com/kimjooyoon/meta-ontology-go/blob/27ad7b61d709978154f30923dd18287db866dd77/docs/language/activity-identity.md)과
 [관측 자료](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/stable-activity-20261009/README.md).
 후속 점검에서 URI 대소문자 표기 차이로 같은 활동 선언을 두 번 받는 문제도 재현해
