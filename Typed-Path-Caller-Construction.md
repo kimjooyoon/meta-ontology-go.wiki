@@ -56,6 +56,12 @@ Gooo는 함수를 실제로 쓰는 쪽의 `3 -> 6` 기대값을 실행해 보고
 준비 검사37981912156 역시 같은 소스에서 성공했습니다.
 
 typed recipe의 변수 음수 `-input`은
-[PR1432](https://github.com/kimjooyoon/meta-ontology-go/pull/1432)에서 구현·실험 중입니다.
-원본 네 플랫폼 준비 검사는 성공했고 CI는 진행 중입니다. 일반 Gooo 본문의 음수 표현은 이미 지원합니다.
-dev26c에서는 `0 - input`으로 쓰고, 해당 표현 개선 소스에서는 `-input`을 직접 씁니다.
+[PR1432](https://github.com/kimjooyoon/meta-ontology-go/pull/1432)의 원본 여섯 검사·v5 증거·네 플랫폼 준비 검사를
+통과해 dev `035e4447`에 정상 병합했습니다. 변수·괄호 식·중첩 음수·재할당·조건식 조합의
+지역 사례 35개를 검사했고 정수 상수의 기존 배열 번호를 유지했습니다.
+dev26c에서는 `0 - input`으로 쓰고 dev035에서는 `-input`을 직접 씁니다.
+[실행 원리와 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/035e4447edaad2b24a180bbb1723a22d786458aa/docs/research/unary-arithmetic-usability-20261010.md).
+
+[작업장 PR56](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/56)은 저장한 typed 조립의
+호출 반례를 이 네이티브 경로로 넘기는 변경입니다. 원래 조립 파일을 보존하고 최신 Gooo 정책이
+다음 반례를 고릅니다. 원본 공개 0.6.23의 실제 지원 범위도 따로 검사합니다.

@@ -34,10 +34,19 @@
   공개0.6.23 뒤 개발 소스입니다. [예제와 실제 점수](Typed-Path-Caller-Construction).
 
 - [표현 개선 PR1432](https://github.com/kimjooyoon/meta-ontology-go/pull/1432):
-  typed 조립에서도 변수 음수 `-input`을 사용할 수 있게 구현했습니다.
+  typed 조립에서도 변수 음수 `-input`을 사용할 수 있게 dev `035e4447`에 정상 병합했습니다.
   실제 작은 예제의 별도 입력은 고정 순서와 자체 모델 혼합 모두 3/3, 저장 재생의 새 추론은 0회였습니다.
-  관측 생산자는 깨끗한 개발 소스 `34dc675b`입니다. 원본 네 플랫폼 준비 검사는 성공했고 원본 CI는 진행 중입니다.
+  앞선 관측 생산자는 깨끗한 개발 소스 `34dc675b`입니다. 원본 여섯 검사·v5 증거·네 플랫폼 준비 검사가 성공했습니다.
+  병합한 개발 실행 파일을 별도 `gooo-typed-dev`로 설치했고 실제 생성과 저장 재생에서 각각 3/3, 새 추론 0회를 확인했습니다.
+  공개 릴리스 0.6.23의 소스·파일은 그대로입니다. [원본 검사와 실제 개발판 설치](observations/unary-accepted-20261010/README.md).
   [소스와 원본 관측](https://github.com/kimjooyoon/meta-ontology-go/tree/ffc17deb0032b8325cc8a9e3bb064e8007276ac8/docs/research/unary-arithmetic-20261010).
+
+- [작업장 PR56](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/56):
+  typed 본문을 일괄 차단하던 오래된 Gooo 규칙을 제거하고 실제 컴파일러의 재조립에 연결했습니다.
+  v7의 선택·타입 거절·정확한 정수·실행 실패를 읽고 지역·호출·별도 사례를 나눠 셉니다.
+  자체 모델로 만든 원래 조립의 호출 0/1을 재사용한 뒤, 새 고정·모델 후속 조립 모두 마지막 별도 입력 3/3을 얻었습니다.
+  시도 25·26회로 이 예제의 모델 시도 횟수 개선은 관측하지 못했습니다. 원본 PR/push CI는 진행 중입니다.
+  [직접 쓴 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/094b4b5980f2dfba002248f7008252d72244f2bb/publication/typed-graph-feedback-20261010).
 
 - [작업장 PR55](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/55):
   공개 Linux 컴파일러를 사용한 원본 PR CI37972542048과 feature push37972533634가 성공했습니다.

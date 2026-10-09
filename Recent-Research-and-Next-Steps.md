@@ -43,6 +43,15 @@ construct는 평가 단계를 짧게 보여주고 Gooo가 낸 다음 작업 문�
 네 플랫폼 준비 검사를 통과해 dev `26c4e315`에 정상 병합했습니다.
 [예제와 현재 관측](Typed-Path-Caller-Construction).
 
+이어 [PR1432](https://github.com/kimjooyoon/meta-ontology-go/pull/1432)의 변수 음수 표현도
+원본 검사·증거를 통과해 dev `035e4447`에 정상 병합했습니다. 익숙한 `-input`을 그대로 쓰고,
+정규화된 정수 연산의 의미와 원래 선택 위치를 검사합니다.
+[작업장 PR56](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/56)은 typed 본문을
+일괄 차단하던 규칙을 걷어내고 최신 컴파일러의 지원 범위를 읽습니다.
+원본 CI는 진행 중이고, 실제 고정·자체 모델 후속 실험의 별도 입력은 각각 3/3입니다.
+후속 시도 수는 25·26으로 작은 모델의 개선을 과장하지 않고 원본을 공개합니다.
+[이번 채택·보류와 연결 검사](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/094b4b5980f2dfba002248f7008252d72244f2bb/docs/research-typed-path-feedback-2026-10-10.md).
+
 ## 앞선 연결과 원본 관측
 
 10월 9일에는 HN의 [Meadows](https://github.com/lorezzed/meadows)와 GeekNews의
