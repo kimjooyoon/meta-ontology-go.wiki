@@ -24,7 +24,10 @@ GOTOOLCHAIN=go1.27.2 go -C gooo-compiler build -trimpath -o gooo ./cmd/gooo
 출력의 `go_version`과 `native_go_required`는 `go1.27.2`, `version`은 `0.6.21-dev`,
 `vcs_revision`은 위 소스와 같아야 합니다. [0.6.21 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.21-dev/docs/releases/0.6.21-dev.md)의
 영어·한글 타입 이름과 같은 ID, 변수·조건문·자체 모델 조립·실제 입력·저장 재생을 실행할 수 있습니다.
-조립 전 모델 규격을 확인하는 `body-context --model`은 후속 개발 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)에 있습니다.
+조립 전 모델 규격을 확인하는 `body-context --model`은 [PR1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)을
+병합한 dev `e5be98712f6b435917b297447200ef50e7adb493`에 있습니다. 같은 방식으로
+그 소스를 빌드하면 [한 명령 조립 예제](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/9f60acf6605dbbfda7aaad83851389fdd30dac6e/examples/model-assembly/README.md)를
+실행할 수 있습니다. 공개 태그 소스와 개발 소스는 `version --build --json`으로 구분합니다.
 
 ## 이전 공개 실행 파일: 0.6.16
 

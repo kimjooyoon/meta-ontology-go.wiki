@@ -1,16 +1,16 @@
 # 조립 전에 소스와 모델이 맞는지 보기
 
-모델 파일을 읽었다고 해서 모든 프로그램을 그 모델이 표현할 수 있는 것은 아닙니다.
-작은 자체 모델이 세 필드의 선택을 받는데 소스에 선택이 하나뿐이라면, 그 이유를
-조립 전에 알 수 있어야 합니다. [tinyjs](https://github.com/tarwin/tinyjsapp)의
+작은 자체 모델은 세 필드의 선택을 입력으로 받습니다. 소스에 선택이 하나뿐이라면
+조립 전에 이유를 확인하고 고정 순서로 진행할 수 있습니다. [tinyjs](https://github.com/tarwin/tinyjsapp)의
 지원 기능·필요 조건 조회에서 이 사용성 원리를 참고했습니다.
 
 [개발 PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)의
 [소스 855c0713](https://github.com/kimjooyoon/meta-ontology-go/tree/855c0713b2f88511b135e594b7ee3ca94aefec14)는
 기존 `body-context`에 `--model`을 추가했습니다. 소스에 선언한 레코드 조립과
 실제로 읽은 모델의 입력 규격을 연결합니다. 긴 입력 규격 이름을 직접 적는 대신,
-모델에 맞는 표현을 컴파일러가 고릅니다. 이 소스는 별도 개발 브랜치이며,
-현재 공개 설치본 0.6.21에는 포함되지 않았습니다. PR의 CI와 네 플랫폼 검사를 진행 중입니다.
+모델에 맞는 표현을 컴파일러가 고릅니다. 필수 CI와 네 플랫폼 원본을 확인한 뒤
+개발 브랜치 `e5be9871`로 병합했습니다. 병합 뒤 새 dev 소스의 준비 조건도 7/7입니다.
+현재 공개 설치본 0.6.21에는 포함되지 않았습니다.
 
 ```sh
 go run ./cmd/gooo body-context --activity Describe \
@@ -43,7 +43,8 @@ go run ./cmd/gooo body-context --activity Describe \
 CI와 같은 차이를 로컬에서 재현하고 `855c0713`에서 수정했습니다. 수정 소스의
 자동 정리·의존성 정리 차이는 0이고 실제 네이티브 프로필은 5.083초에 통과했습니다.
 새 실행 파일의 조회 두 개·조립/재생 여덟 개·도움말도 모두 실행했습니다.
-이 새 소스는 별도 CI와 네 플랫폼 검사를 진행하며, 앞선 결과는 당시 소스로 남겨 둡니다.
+새 소스의 필수 CI와 네 플랫폼 검사를 통과해 정상 병합했습니다.
+이전 PR1422는 원래 CI가 실패로 끝난 뒤 닫았고 앞선 결과는 당시 소스로 남겨 둡니다.
 
 배포 프로필은 각 플랫폼에서 한글·영문 조회 두 개와 기존 조립·재생 보고서 여덟 개를
 남기도록 확장했습니다. 소스·모델·필드 ID와 명시된 0회 카운터를 확인하고,
@@ -58,3 +59,20 @@ CI와 같은 차이를 로컬에서 재현하고 `855c0713`에서 수정했습�
 [원본 조회·조립·재생·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-20261009/README.md).
 [최종 후보 조회·조립·재생·도움말·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-native-20261009/README.md).
 [수정 후보와 CI 차이의 재현](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-corrected-20261009/README.md).
+
+## 한 명령으로 다음 경로 이어가기
+
+[작업장 PR48](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/48)에
+`assemble`을 공개했습니다. 사전 확인 결과를 Gooo 규칙이 읽어 모델·고정 순서·중단
+중 다음 경로를 고르고, 실제 조립과 저장 재생을 이어서 실행합니다. 터미널에는 선택
+이유와 검사 결과, 생성 코드 위치가 나오고 자동화에서는 `--json`을 사용합니다.
+[한 명령 사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/9f60acf6605dbbfda7aaad83851389fdd30dac6e/examples/model-assembly/README.md).
+
+작업장 밖에서 한글·영문 모델 경로, 모델 생략, 한 선택 소스의 고정 순서 전환을
+실행했습니다. 각 행의 호출 사례4/4와 필드12/12, 같은 저장 프로그램의 출력을 확인했습니다.
+Gooo 경로 규칙은 정답 없는 입력0/0으로 실행했고 새 추론은0회입니다.
+원본의 긴 그래프는 파일에 남기며 짧은 보고서에는 지문과 원본 위치를 연결합니다.
+[네 경로의 원본과 시간·메모리 관측](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/9f60acf6605dbbfda7aaad83851389fdd30dac6e/publication/source-model-assembly-20261009).
+PR48의 전체 CI는 진행 중입니다.
+
+[컴파일러 CI·네 플랫폼·dev 병합의 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-merged-20261009/README.md).

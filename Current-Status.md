@@ -23,12 +23,18 @@ Go 1.27.2·SDK v0.2.26으로 빌드됐으며 공개 파일·태그·manifest·�
 [PR 1421](https://github.com/kimjooyoon/meta-ontology-go/pull/1421)도 필수 CI와 원본 검증·승격 조건을
 확인해 정상 병합했습니다. main `f675526d`의 파일 트리는 공개 dev 소스와 같습니다.
 
-별도 개발 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)는
+개발 브랜치에 병합한 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)는
 [소스·모델 사전 확인](Source-and-Model-Preflight)과 실행 가능한 도움말을 추가합니다.
 조회 시 예측·후보 검사 0회, 실제 조립·저장 재생과 같은 입력 지문을 확인했습니다.
-이 기능의 CI와 네 플랫폼 검사는 진행 중이며 공개 0.6.21에 포함되지 않았습니다.
+필수 CI와 네 플랫폼 원본을 확인해 dev `e5be9871`에 병합했습니다.
+새 dev 푸시의 준비 조건도 7/7입니다. 공개 0.6.21에는 포함되지 않았습니다.
+[CI·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-merged-20261009/README.md).
+[작업장 PR48](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/48)은 이 결과를
+Gooo 규칙의 경로 선택과 한 명령 조립·저장 재생에 연결합니다. 로컬 실제 실행과
+회귀 검사를 통과했고 전체 CI는 진행 중입니다.
 첫 후보 PR 1422는 네 플랫폼과 준비 조건 7/7을 통과했습니다. 필수 CI에서 테스트 한 줄이
-Go 1.27의 자동 정리 규칙과 달라 실패했고, 해당 줄을 수정한 새 소스로 검사하고 있습니다.
+Go 1.27의 자동 정리 규칙과 달라 실패했고, 수정 소스의 별도 CI를 통과해 병합했습니다.
+이전 PR1422는 원래 실행이 끝난 뒤 닫았습니다.
 
 ## 개발 브랜치 병합: 패키지 인터페이스에 필드 구조 담기
 

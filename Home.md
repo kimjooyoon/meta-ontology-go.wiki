@@ -32,10 +32,12 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 공개 설치본으로 각각 네 입력과 저장 재생을 확인했습니다.
 [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/v0.6.20-dev/docs/releases/0.6.20-dev.md).
 
-다음 개발 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)는
+개발 브랜치에 병합한 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)는
 조립 전에 소스가 모델 규격에 맞는지 보여줍니다. 모델을 읽었다는 사실과 그 모델이
 받을 수 있는 프로그램인지를 나눠 확인합니다. [소스·모델 사전 확인](Source-and-Model-Preflight)은
-예측·후보 검사 0회로 가능한 입력과 거절 이유를 보여주는 개발 중 기능입니다.
+예측·후보 검사 0회로 가능한 입력과 거절 이유를 보여줍니다. 원본 CI와 네 플랫폼
+검사를 통과해 dev `e5be9871`에 반영했습니다. 작업장의 [한 명령 조립](Source-and-Model-Preflight#한-명령으로-다음-경로-이어가기)도
+이 결과를 읽어 Gooo 규칙으로 경로를 고릅니다.
 공개판과 개발 소스의 검사 상태는 [현재 상태](Current-Status)에 구분해 적습니다.
 
 ### 0.6.18에서 이어받은 실행 흐름

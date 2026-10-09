@@ -2,6 +2,25 @@
 
 ## 2026-10-09: 상태·선택·재생을 도구 사이에 연결하기
 
+### 후속 적용: 경로를 고르고 조립하기까지 한 명령으로
+
+[작업장 PR48](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/48)의 `assemble`은
+실제 사전 확인을 읽어 Gooo 규칙으로 모델·고정 순서·중단 경로를 고릅니다.
+조립·실행·저장 재생을 이어서 실행하고, 기본 화면에는 선택 이유와 결과 위치를 표시합니다.
+모델 범위에 맞는지를 따로 읽고 명령을 다시 구성하던 작업을 줄였습니다.
+짧은 보고서에서 전체 그래프를 덜어내고 원본과 지문을 연결했습니다.
+[구현·재현 자료](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/9f60acf6605dbbfda7aaad83851389fdd30dac6e/publication/source-model-assembly-20261009).
+
+추가 조사에서는 [Michael Lynch의 10월7일 글쓰기 사례](https://refactoringenglish.com/blog/anti-patterns-software-blogging/)를
+참고해 사용 안내에 첫 명령과 얻을 결과를 앞에 두었습니다.
+HN에 다시 올라온 [htmx의 Yes, and](https://htmx.org/essays/yes-and/)는 2월27일 글이며,
+복잡성을 이해하고 코드를 읽을 수 있어야 한다는 관점을 소스와 선택 기록을 남기는 기준으로
+참고했습니다. [OpenTelemetry의 10월8일 원문](https://opentelemetry.io/blog/2026/otel-native-by-design/)은
+사용자가 선택한 도구로 관측 맥락을 전달하는 원리를 설명합니다. 현재는 원본 JSON 연결을
+개선했고, OTLP와 OSC7501 연결은 실제 소비 도구가 필요한 시점까지 보류했습니다.
+[적용·보류 범위](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/9f60acf6605dbbfda7aaad83851389fdd30dac6e/docs/research-2026-10-09.md).
+
+
 ### 후속 확인: 조립 전에 지원하는 선택 공간 보여 주기
 
 Hacker News·GeekNews·GitHub Trending을 다시 확인하고, GeekNews에 올라온
@@ -22,7 +41,8 @@ Hacker News·GeekNews·GitHub Trending을 다시 확인하고, GeekNews에 올�
 후속 [PR 1423](https://github.com/kimjooyoon/meta-ontology-go/pull/1423)는 조회를 실제 네이티브
 배포 프로필과 도움말에 연결했습니다. 한글·영문 조회 두 개와 조립·재생 여덟 개를 남기고,
 조회 때 준비한 입력이 실제 조립에도 쓰였는지 확인합니다. 빠진 카운터를 0회로 읽는
-오류도 회귀 검사에서 거절합니다. 이 기능의 CI는 진행 중이고 공개 0.6.21에는 포함되지 않았습니다.
+오류도 회귀 검사에서 거절합니다. 원본 필수 CI와 네 플랫폼7/7을 확인해 dev `e5be9871`에
+병합했습니다. 새 dev 푸시의 준비 조건도7/7입니다. 공개0.6.21에는 포함되지 않았습니다.
 첫 후보의 네 플랫폼 검사는 통과했습니다. CI에서 확인한 테스트의 Go 코드 정리 차이
 한 줄을 재현·수정했고, 새 소스의 네이티브 조회·조립·재생과 도움말을 다시 확인했습니다.
 
