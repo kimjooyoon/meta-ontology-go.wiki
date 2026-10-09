@@ -6,13 +6,21 @@
 ## 개발 후보: 패키지 인터페이스에 필드 구조 담기
 
 [PR 1410](https://github.com/kimjooyoon/meta-ontology-go/pull/1410)에
-`package interface` 명령을 추가했습니다. 후보 `8951c5f8`은 여러 파일과 가져온
+`package interface` 명령을 추가했습니다. 현재 후보 `8f4c9638`은 여러 파일과 가져온
 패키지의 타입·필드 ID, 필드 타입·필수 여부와 함수 입력 순서를 출력합니다.
 같은 ID 아래에서 필드가 달라져도 차이를 읽을 수 있어 문서·API 변경 도구에 사용할 수 있습니다.
 로컬 패키지/CLI/race 검사와 전체 빌드, 기존 공개판과의 해석 결과 대조를 통과했습니다.
 자체 모델 조립과 저장 기록 재사용도 같은 결과를 유지했고 후속 평가는 4/4였습니다.
-필수 여섯 검사와 원본 CI 검증 기록을 확인했습니다. 별도 Windows 배포 검사에서는
-서로 다른 예제가 출력 전에 시간 제한을 넘겨 PR은 열어 두었습니다. 설치본은 공개 0.6.18입니다.
+초기 후보 `8951c5f8`의 필수 여섯 검사와 원본 CI 검증 기록을 확인했습니다. 별도 Windows
+배포 검사에서 발생한 시간 초과를 관측한 뒤 아래의 시작·대기 예산 수정을 통합했습니다.
+통합본의 로컬 패키지/CLI race 검사와 전체 빌드를 통과했고, 실제 API 변경 3건의 구조와
+Gooo 분류가 이전 결과와 같았습니다. 모델 조립 1회·저장 재실행의 새 추론 0회,
+작성한 정책 검사 51/51과 정답을 붙이지 않은 실제 입력 0/0을 각각 보존했습니다.
+새 [필수 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887541022),
+[네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887540991),
+[별도 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37887541207)는 진행 중입니다.
+[통합 소스와 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-interface-integration-20261009/README.md).
+설치본은 공개 0.6.18입니다.
 [사용법과 관측 범위](Package-Interfaces).
 
 이 구조를 받아 API 변경을 분류하는 [작업장 PR 46](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/46)도
@@ -36,7 +44,9 @@ Windows 시간 초과를 구분하는 [PR 1411](https://github.com/kimjooyoon/me
 시작 중 전체 제한이 만료되거나 사용자가 취소하면 그대로 종료합니다. 로컬 회귀·race·빌드와
 실제 패키지 실행 검사를 통과했습니다. 새 기본 네 플랫폼 준비 검사와 원본 준비 조건 7/7,
 이전에 실패한 별도 Windows ledger 실행을 포함한 세 플랫폼 실행도 통과했습니다.
-필수 CI는 진행 중입니다.
+필수 CI와 원본 검증 기록, 소스·브랜치·파일 트리를 확인한 뒤 개발 브랜치
+`150dedc0`에 정상 병합했습니다. 병합한 파일 트리는 검사한 후보와 같습니다.
+main 승격과 새 릴리스는 아직 진행하지 않았습니다.
 자체 모델은 실제 변경 3건을 이전과 같이 분류했습니다. 정책 선택 검사 51/51, 실제 입력의
 정답 점수 0/0, 저장 재실행의 새 추론 0회를 구분해 기록했습니다. 한 번의 로컬 관측에서
 모델 예측은 0.274ms, 전체 실행은 0.38초, 최대 RSS는 86,261,760바이트였습니다.

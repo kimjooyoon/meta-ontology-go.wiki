@@ -118,3 +118,21 @@ The caller-fill-rejection executable/generated/driver/suite digests equal those
 of the earlier failure, including executable `4b77503b…`. The stored comparison
 retains the full digests. Canonical CI 37885825449 remains in progress; these
 platform observations are not a main-promotion or release authorization.
+
+## Canonical completion and development integration
+
+Canonical run 37885825449 completed successfully on the original first attempt.
+Original proof artifact 11597111331 is 11,213 bytes with SHA-256
+`de3d3965e257aab9004f5ae16d469aa1a4cd24e36b95e3b400dc0f86811de3b9`.
+`pr1412-proof/` retains its original ZIP, metadata, extracted evidence, verification
+and expected-head merge response. The digest, receipt, exact head/base/refs and
+six successful checks were verified. The live PR was CLEAN/MERGEABLE with no
+pending or failed checks. Readiness and the complete secondary ledger were also
+successful at the same source and attempt.
+
+PR 1412 was normally squash-merged into development commit
+`150dedc0fad61630077b12d7a011269c08415415`. Its tree equals tested candidate
+`886ba5c3`, and its sole parent is the previously observed dev `31d3419c`.
+This records development integration; installed 0.6.18 and main are unchanged.
+Package-interface PR 1410 now includes the correction at `8f4c9638` and has fresh
+CI, with separate local integration observations linked from Current Status.

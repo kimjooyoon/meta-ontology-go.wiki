@@ -1,0 +1,9 @@
+{
+  "schema": "gooo/ci-proof-route/v1",
+  "event": "pull_request",
+  "event_ref": "refs/pull/1412/merge",
+  "base_ref": "dev",
+  "head_sha": "886ba5c31537a65842a09922d3b387ccf495e1e0",
+  "route": "feature_dev",
+  "digest": "sha256:cf8c02ab64ad76b6a355585ad27d9d78de6600dac10ff213c78fea52721be53f"
+}
