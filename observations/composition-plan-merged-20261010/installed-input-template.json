@@ -1,0 +1,10 @@
+{
+  "schema": "gooo/body-composition-inputs/v1",
+  "inputs": [
+    {
+      "Describe.input0": 0,
+      "Describe.input1": false,
+      "Describe.input2": ""
+    }
+  ]
+}

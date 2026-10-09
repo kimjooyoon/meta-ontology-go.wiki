@@ -1,8 +1,19 @@
 # 최근 연구에서 가져온 것과 다음 작업
 
-확인: **2026-10-09 KST**. Hacker News·GeekNews·GitHub에서 사례를 찾아
+확인: **2026-10-10 KST**. Hacker News·GeekNews·GitHub에서 사례를 찾아
 원문 문서와 구현을 읽었습니다. Gooo가 지금 쓸 수 있는 작은 연결을 골라 적용합니다.
 순위와 별 수는 사례를 찾는 단서로만 사용합니다.
+
+10월 9일에는 HN의 [Meadows](https://github.com/lorezzed/meadows)와 GeekNews의
+[Dan Cohen의 Zotero 회고](https://newsletter.dancohen.org/archive/the-slow-formation-of-durable-software/)를
+읽었습니다. 언어가 도구에서 읽을 구조 계획을 내보내는 방식과, 기존 작업을
+연결해 사용 흐름을 구체화하는 원리를 참고했습니다. `body-plan`은 실행 없이
+입력 키·연결·조립 본문을 보여주고 편집할 양식을 만듭니다.
+[PR1427](https://github.com/kimjooyoon/meta-ontology-go/pull/1427)은 원본 여섯 검사와
+v5 증거를 통과해 10월 10일 dev a15b4134에 병합·설치됐습니다.
+다섯 계획을 실제 생성과 비교했고, 예산 계산의 호출 기대값 1/4도 보존했습니다.
+[사용법과 관측](Composition-Plan-Inspection). 다중 조립의 저장 반례 루프 연결은
+이 계획을 소비하는 다음 범위로 남습니다.
 
 이번 [작업장 PR53](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/53)은
 작은 도구를 이어 쓰는 구성을 연결 활동의 반례에 적용했습니다. 원본 전체 CI의

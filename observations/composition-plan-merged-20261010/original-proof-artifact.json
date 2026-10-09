@@ -1,0 +1,20 @@
+{
+  "id": 11625041940,
+  "node_id": "MDg6QXJ0aWZhY3QxMTYyNTA0MTk0MA==",
+  "name": "ci-proof-37947177323-1",
+  "size_in_bytes": 11195,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11625041940",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11625041940/zip",
+  "expired": false,
+  "digest": "sha256:25defca067bda10071b2586454d2cd822c593daddbd6c6441e32ba80d96cf883",
+  "created_at": "2026-10-09T15:10:58Z",
+  "updated_at": "2026-10-09T15:10:58Z",
+  "expires_at": "2026-10-23T15:10:56Z",
+  "workflow_run": {
+    "id": 37947177323,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/composition-plan-inspection-20261009",
+    "head_sha": "6a0d64277309e8a49f74aee2c00c7cbc2b4bd13e"
+  }
+}

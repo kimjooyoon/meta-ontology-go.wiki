@@ -1,0 +1,66 @@
+{
+  "schema": "gooo/installed-composition-plan-observation/v1",
+  "compiler": {
+    "schema": "gooo/build-identity/v1",
+    "language": "gooo",
+    "version": "0.6.22-dev",
+    "status": "development",
+    "build_info_observed": true,
+    "go_version": "go1.27.2",
+    "module_version": "v0.6.14-dev.0.20261009151403-a15b413412ad",
+    "module": {
+      "path": "github.com/kimjooyoon/meta-ontology-go",
+      "version": "v0.6.14-dev.0.20261009151403-a15b413412ad"
+    },
+    "compiler_source_sha": "a15b413412ad7b465a0567fb1db4de5706a8c2a8",
+    "source_status": "CLEAN_VCS",
+    "vcs_revision": "a15b413412ad7b465a0567fb1db4de5706a8c2a8",
+    "vcs_modified": "false",
+    "decision_runtime": {
+      "module_path": "github.com/kimjooyoon/gooo-decision-runtime",
+      "version": "v0.2.26-experimental",
+      "replaced": false
+    },
+    "native_go_required": "go1.27.2"
+  },
+  "binary": {
+    "sha256": "e56da27bb509cf106b55e0cce5736e192dfaaf168814faf746b61b8affc1d59d",
+    "bytes": 23287714
+  },
+  "inspection": {
+    "model_calls": 0,
+    "candidate_tests": 0,
+    "native_executions": 0,
+    "input_keys": [
+      "Describe.input0",
+      "Describe.input1",
+      "Describe.input2"
+    ],
+    "source_sha256": "sha256:ac67b0d19cf49dec85c781bb28977c8238f43f008215f2fa2a7f250c925bffe3"
+  },
+  "exact_plan_equality_verified": true,
+  "initial": {
+    "record_assembly": {
+      "status": "COMPLETE_FINITE",
+      "model_calls": 1,
+      "passed": 4,
+      "total": 4,
+      "fields_passed": 12,
+      "fields_total": 12
+    },
+    "runtime": {
+      "finite_passed": 0,
+      "finite_total": 0,
+      "model_calls": 0,
+      "correctness": "NO_RUNTIME_EXPECTATIONS"
+    }
+  },
+  "replay": {
+    "generated_now": false,
+    "finite_passed": 4,
+    "finite_total": 4,
+    "new_model_calls": 0,
+    "runtime_replayed": true
+  },
+  "scope": "same small own-model fixture, no training/generalization/isolated-latency claim; original raw outputs retained locally"
+}

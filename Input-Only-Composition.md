@@ -60,8 +60,11 @@ joins.json 예제는 독립 입력, 합류, 분기, 일부만 연결한 여러 �
 
 `inputs.json`에는 원본 문서를 그대로 보관하며, `input_schema`는 실행 모드를
 표시합니다. `--inputs`, `--cases`, `--case-series` 중 하나를 선택합니다.
-현재 작업장의 `assemble` 명령은 `--cases`를 사용합니다. 여러 활동의 저장 조립을
+현재 작업장의 `assemble` 명령은 `--cases`를 사용합니다. 여러 조립 본문과 추가 루트 입력을
 작업장 반례 루프로 옮기는 연결은 다음 범위입니다.
+
+입력 키나 연결을 먼저 확인하려면 개발판 [body-plan](Composition-Plan-Inspection)을
+사용합니다. native 생성과 같은 구조 계획에서 편집할 입력 양식까지 만들 수 있습니다.
 
 ## 참고한 사용 원리
 
