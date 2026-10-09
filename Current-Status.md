@@ -28,12 +28,15 @@ Gooo 분류가 이전 결과와 같았습니다. 모델 조립 1회·저장 재�
 [0.6.19 준비 PR 1413](https://github.com/kimjooyoon/meta-ontology-go/pull/1413)을 공개했습니다.
 후보 `9d8bdd97`은 버전·배포 설정·설명서를 갱신하고, 네 플랫폼의 기존 검사에
 인터페이스 JSON 반복 실행과 사람이 읽는 출력을 추가합니다. 최종 로컬 후보의 실제
-명령 검사와 자체 모델 API 변경 분류·저장 재생을 통과했습니다. PR의 원격 검사는 진행 중입니다.
+명령 검사와 자체 모델 API 변경 분류·저장 재생을 통과했습니다. 네 플랫폼 검사와 준비
+조건 7/7도 통과했으며, 나머지 필수 CI는 진행 중입니다.
 
 [작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은 실패한
 네이티브 실행을 Gooo 규칙으로 진단하고, 다음 도구가 읽을 `next-context.json`을 만듭니다.
 실제 Windows 실패에서 고정 순서·자체 모델의 진단이 같았고, 원본 입력도 그대로 남았습니다.
 외부 사례에서 가져온 원리와 적용 범위는 [최근 연구](Recent-Research-and-Next-Steps)에 있습니다.
+PR·push CI와 원본 결과를 확인하고 작업장 main `59bc4118`에 병합했습니다.
+검사한 후보의 파일 트리와 병합 결과가 같습니다.
 
 이 구조를 받아 API 변경을 분류하는 [작업장 PR 46](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/46)도
 공개했습니다. Gooo 조건문이 입력 필수화·출력 선택화 등을 구분하고 다음 작업을 반환합니다.

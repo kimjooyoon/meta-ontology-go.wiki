@@ -18,7 +18,8 @@
 일반화 성과로 계산하지 않습니다.
 
 [공개 작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은
-CI 진행 중입니다. 연결 코드는 Go이며, 새 모델 다운로드나 추가 학습 없이 기존 모델을
+PR·push CI와 원본 결과를 확인한 뒤 main `59bc4118`에 병합했습니다.
+검사한 파일 트리와 병합 결과도 같습니다. 연결 코드는 Go이며, 새 모델 다운로드나 추가 학습 없이 기존 모델을
 사용했습니다. 진단 이후 작업을 자동으로 실행하는 연결은 다음 실험 범위입니다.
 [원문 출처·구현 범위·후속 아이디어](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/829a3411c9a3f107699c435011fa3ef9548e8302/docs/research-2026-10-09.md),
 [실제 실행과 근거 파일](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/process-next-context-20261009/README.md).
@@ -26,7 +27,8 @@ CI 진행 중입니다. 연결 코드는 Go이며, 새 모델 다운로드나 �
 패키지 인터페이스 기능은 필수 CI와 네 플랫폼 검사를 거쳐 개발 브랜치에 병합했습니다.
 [0.6.19 준비 PR 1413](https://github.com/kimjooyoon/meta-ontology-go/pull/1413)에서
 각 배포 플랫폼이 실제 인터페이스 명령을 반복 실행해 확인하도록 추가했습니다.
-현재 설치·공개판은 0.6.18이며, 새 배포의 검사는 진행 중입니다.
+현재 설치·공개판은 0.6.18이며, 새 배포 후보의 네 플랫폼 검사는 통과했습니다.
+나머지 필수 검사는 진행 중입니다.
 
 ## 2026-10-08 후속 구현: 보조 함수를 바꾼 뒤 조립 이어가기
 

@@ -2,8 +2,7 @@
 
 Public workbench [PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47),
 source `829a3411c9a3f107699c435011fa3ef9548e8302`, reads failed native runtimes with
-Gooo rules and emits a context index for subsequent tools. Its remote CI is pending
-at publication. The compiler used locally is clean release candidate
+Gooo rules and emits a context index for subsequent tools. The compiler used locally is clean release candidate
 `9d8bdd97979d19342d28c6cd99e9bd3786808213`, version 0.6.19-dev, Go 1.27.2.
 
 `dogfood.tar.gz` contains both fixed-order and own-model runs against the original
@@ -31,7 +30,23 @@ Final focused race tests passed in 3.510 seconds, including eleven synthetic
 process-state combinations in fixed and model modes, the context projection,
 large integers and original evidence references. Vet and command-package build
 passed. The complete native race suite passed before the final context addition;
-the PR's CI covers the complete final revision.
+the PR's CI has now also passed the complete final revision.
+
+## CI and merge completion
+
+PR run 37891121183 and push run 37891116434 both completed successfully on the
+exact source, attempt 1. Original artifact 11598194368 is 11,676,363 bytes with
+SHA-256 `e199601e64560915748cdd31794a237210e25703e4ddad715f95c4a72fccc77e`.
+Its ZIP digest and compiler source were checked. The retained original API-change
+outputs preserve 51/51 authored fields, actual 0/0 and zero-inference replay.
+The CI's compiler is merged dev `e8ccf425`, version string 0.6.18-dev, Go 1.27.2;
+local measurements above use release candidate `9d8bdd97` and keep that identity.
+
+Normal expected-head squash merge produced main
+`59bc4118a5c4b50843412ed793d61373b065183f`. Its tree equals the tested source and
+its sole parent is `fd53420e`. `ci-completion.tar.gz` retains CI metadata, merge
+checks and the selected original compiler/API files extracted from the artifact.
+The full ZIP remains the identified GitHub artifact and is not duplicated here.
 
 Single local whole-command observations (fixed ran first):
 
