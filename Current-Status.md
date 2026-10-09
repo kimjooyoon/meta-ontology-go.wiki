@@ -23,7 +23,11 @@
 
 - [컴파일러 PR1424](https://github.com/kimjooyoon/meta-ontology-go/pull/1424):
   0.6.22 공개 준비. 후보 513dc82f의 네 플랫폼 실행과 원본 준비 조건 7/7,
-  로컬 실제 조회·조립·재생을 확인했습니다. 필수 CI와 게시·main 반영을 이어갑니다.
+  로컬 실제 조회·조립·재생을 확인했습니다. 원본 필수 CI도 통과해 dev d3b44fc6에
+  정상 병합했습니다. 게시·main 반영은 이 소스를 고정해 이어갑니다.
+  [준비·병합 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0622-preparation-merged-20261009/README.md).
+  같은 파일 트리의 [main PR1425](https://github.com/kimjooyoon/meta-ontology-go/pull/1425)는
+  별도 원본 CI와 승격 조건을 확인합니다.
 - [작업장 PR49](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/49):
   실제 조립 결과를 Gooo 후속 규칙이 읽고 다음 작업을 제안합니다.
   next-context.json에서 불일치가 있는 원본 위치를 찾을 수 있습니다.
