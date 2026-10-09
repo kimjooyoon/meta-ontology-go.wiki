@@ -27,3 +27,12 @@ separately from the completed PR tuple and are still in progress here.
 
 Original gzip payloads were byte-compared. `FILES.sha256` binds their bytes.
 The observations cover supplied finite inputs; training exposure is unknown.
+
+## Accepted-source original runs — final observation
+
+The original watch completed normally with exit0. Accepted035 push CI
+37986161996, attempt1, check suite102926697424 completed SUCCESS. The six
+canonical jobs, CI evidence and CI proof bundle succeeded. Readiness37986162373
+also completed SUCCESS. Original final metadata, job statuses and watch bytes
+are appended here; the earlier in-progress observation remains dated history.
+No run was cancelled, restarted, rerun or replaced.

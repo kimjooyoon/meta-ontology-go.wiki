@@ -45,3 +45,8 @@ v7 영수증의 mask·문서·계획 지문과 정확한 지역 사례 값을 �
 
 [기존 개발 생산자의 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/8302cd7b348c6846c3656be9ef16b68863d87bbe/publication/typed-graph-feedback-20261010) ·
 [원본 CI·정상 병합·새 설치본 사용 기록](observations/typed-workbench-accepted-20261010/README.md).
+
+병합 뒤 새 소스의 원본 CI도 완료했습니다. 컴파일러035의
+[37986161996](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37986161996)와
+작업장83의 [37987133986](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37987133986)은
+각각 attempt1에서 SUCCESS였습니다. 앞선 PR 검사·실험 생산자의 기록과 함께 원본을 보관합니다.

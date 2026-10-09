@@ -28,3 +28,12 @@ SUCCESS. Earlier producerf397/compiler34 observations remain unchanged.
 No new public compiler tag, model upload, agent or worktree was created.
 
 Gzip payloads were compared with original bytes. FILES.sha256 binds them.
+
+## Accepted-source original run — final observation
+
+The original watch completed normally with exit0. Accepted83 push CI37987133986,
+attempt1, check suite102929420179 completed SUCCESS; native-examples succeeded.
+Compiler035 push CI37986161996 also completed SUCCESS at attempt1, suite
+102926697424. Original final metadata, job statuses and watch bytes are appended.
+The earlier in-progress observation remains dated history. No run was cancelled,
+restarted, rerun or replaced.

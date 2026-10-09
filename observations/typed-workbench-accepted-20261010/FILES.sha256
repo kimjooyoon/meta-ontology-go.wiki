@@ -12,3 +12,6 @@ c82287975f918bfc576ed813e15a198a94174bfe0805516f034d818fe20dca3f  observations/t
 23f5b57473c3252b1442b68ca5d385ce88b30f4f97375517d6001ffe772bf82f  observations/typed-workbench-accepted-20261010/workbench-typed-final-suite-102926810426.json.gz
 cfafb46c1b13c8c82bb57700c2d26f45fbbbfbfc36f9c092a32410942ad8998a  observations/typed-workbench-accepted-20261010/workbench-typed-normal-merge.log.gz
 5cc73c63f3cdf253e6d5187647c65e308527499359a4842748a82012e045d16c  observations/typed-workbench-accepted-20261010/workbench-typed-pr-merged.json.gz
+b83fc136f01ab6a2a471907088130490672abcee8574c9675c03fb041887eb92  observations/typed-workbench-accepted-20261010/workbench-typed-accepted-ci-result.json.gz
+b61aec4f9aa7acb5d951270020b00ff93bf2b527240983f8afef09f0e91d91b8  observations/typed-workbench-accepted-20261010/workbench-typed-accepted-ci-jobs.json.gz
+466adf03db4007b3da86058e3d9d8c02c2d17f1937401132f547e3edff940ff5  observations/typed-workbench-accepted-20261010/workbench-typed-accepted-ci-watch.log.gz
