@@ -5,6 +5,14 @@
 병합 dev `832dbf36`의 파일 트리는 검사한 후보와 같습니다. 이 타입 이름 기능은
 개발 소스에서 사용할 수 있고, 현재 공개 설치본은 활동 ID 기능을 담은 0.6.20입니다.
 
+[0.6.21 준비 PR 1419](https://github.com/kimjooyoon/meta-ontology-go/pull/1419)은
+한글·영문 예제와 기존 자체 모델의 446바이트 가중치를 소스에 함께 담았습니다.
+로컬 macOS ARM 배포 검사는 통과했고, 원본 GitHub 네 플랫폼 검사에서는 Linux와
+두 macOS가 통과했습니다. Windows는 실제 호출 1회와 필드 검사 12/12 뒤에 추론 시간이
+0ns로 기록되어 재생 검증에서 거절됐습니다. 이 관측을 보존하고 시간 검증 조건을
+수정하고 있습니다. 아직 0.6.21 공개 배포가 완료된 상태는 아닙니다.
+[후보 실행 원본과 Windows 실패](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-candidate-20261009/README.md).
+
 함수를 한글로 적을 수 있어도 입력 타입을 꼭 `Integer`로 적어야 한다면 언어를
 사용하기 불편합니다. `정수`로 이름을 바꾸고 같은 타입 ID를 남겼는데, 의미 계획은
 같고 코드 생성은 거절되는 문제가 있었습니다. 이 후보는 알려진 ID로 값의 표현을
