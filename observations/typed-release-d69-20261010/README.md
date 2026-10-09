@@ -28,11 +28,18 @@ d69; portable compiler fixtures separately retain historical source426.
 
 Original PR CI38001311761/attempt1/suite102968124441,
 readiness38001311790/attempt1/suite102968124507, and publication conformance
-38001311789/attempt1/suite102968124505 were pending at this publication.
+38001311789/attempt1/suite102968124505 were pending at the first publication.
 They bind source d69 and have one original watcher each. No original run was
 canceled or rerun, no subsequent source push occurred, and no release tag was
 created. Frozen PR body SHA256:
 `9621cc83c955b02db6e5063e154b83a7e194eae2e5ad98aef58fdd31cae961bf`.
+
+Publication conformance38001311789 subsequently completed SUCCESS normally;
+its original watcher closed exit0. Exact source/run/attempt/suite/event/path
+were verified; terminal API/jobs/watch are appended unchanged. CI/readiness
+remain separate original runs. The temporary local d69 candidate executable
+was deleted after all local consumers closed and its SHA matched the saved
+inventory; installed compilers and original observation bytes remain intact.
 
 Every gzip -n file is a byte-compared copy of its original. FILES.sha256 binds
 the files. No binary, model weight, platform ZIP or credential is included.

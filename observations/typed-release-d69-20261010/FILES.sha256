@@ -1,4 +1,4 @@
-fd3df6aa7e353998cc812a5c7ae89a36c8f6b598e444fdbab0969470c407c06e  ./README.md
+992d140c7fba02e57704b9a83245c72f73715d0f3bd927231f8b5c540453b3bc  ./README.md
 0636b1e31bd174517c23c94bc1d71e4a02ae9b58cec61aa6bdd79a4f2716eeb0  ./candidate-binary.sha256
 ba9d2d5fcd819620f7e10679ef98e4ee0515506eefc37913358081b43b41a91b  ./candidate-native.stdout.json.gz
 5319698b9a150d98e50b3a1a7ced4dea20b116da5b9682c1dcbe1628e2b61574  ./candidate-record.stdout.json.gz
@@ -13,6 +13,9 @@ f85f28e4f1040543d8418358cd291f38f7829facc0eff11eef0dfc73a5d4eccc  ./overlay-nati
 156d76f39b651747b7d244062a90bdc92eb6080b7b4169c9fbd1f7f602565e88  ./pr-created.json.gz
 d188ee4eb15072170d889227df0903c88c7acf3ddcf296fb5544023e1166b9ee  ./producer-build.json.gz
 2785247a3de2be53b43623c5bdd8891c1e37f95788573f54ad7609725241786f  ./proof-tests.log.gz
+01ad1efca63b55b26090fd6b62887b708da36fe1a8b2e6d2a2f47d42036185dc  ./publication-jobs.json.gz
+fc1e207aee3723f55ca1f2d2e457eff70a23ea5bac4563b81b9facdd2778f94e  ./publication-result.json.gz
+fbc6f56d1048a502d6b932b2bff3ad69b706c9309e22c4c71db2d4ca2c37d8bb  ./publication-watch.log.gz
 bd6b70e90863c242ea62e3f5f7c44bb7382a1bed1526c0b4e16ecf7857c0d7fd  ./typed-profile-native-corrected.log.gz
 67ffe3bffcdd138a49b0e29f101a360932d5e9102b8dc5462ac741601843a26d  ./typed-profile-native.log.gz
 89edd7cd5b871c31cf3a47a2e4ea11cd2a5eac60572984d8e34298273c14902d  ./typed-profile-red.log.gz
