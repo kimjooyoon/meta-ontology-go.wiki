@@ -32,8 +32,9 @@ The successful fetch explicitly allowed those bytes. The compressed file above
 is the unchanged successful response. The artifact metadata records
 artifact11629085180, bytes13,919,462 and digest
 `e49b7ac0482459b79eedab607cc0ec9cf54e15635f6c06c74a24a41226eafcdc`.
-Its ZIP was not downloaded. Post-merge main CI is a separate run; the merge proof
-here is the completed original candidate CI and identical accepted tree.
+Its ZIP was not downloaded. Separate post-merge main run37958035452 attempt1 was
+also confirmed terminal SUCCESS at exact accepted0d7d30a9 (postmerge-main-run.json).
+The merge proof is the completed original candidate CI and identical accepted tree.
 
 ## Clean installation and actual CLI use
 

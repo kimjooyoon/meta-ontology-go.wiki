@@ -15,7 +15,7 @@
 | 한 명령 조립과 후속 제안 | workbench main 0d7d30a9에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
-| 입력만 넣는 native 조립 | 개발 dev a15b4134·gooo-dev 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
+| 입력만 넣는 native 조립 | 개발 기능 a15b4134·gooo-dev 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 
@@ -25,6 +25,14 @@
 기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [컴파일러 문서 PR1428](https://github.com/kimjooyoon/meta-ontology-go/pull/1428):
+  한 본문만 지원한다던 오래된 작업장 설명을 현재 전체 그래프 사용법으로 맞췄습니다.
+  원본 CI 37958745152의 12개 작업, 같은 커밋의 여섯 필수 검사와 v5 증거를 확인해
+  dev e25959dc에 정상 병합했습니다. 코드·모델·실행 파일은 그대로입니다.
+  현재 설치한 네이티브 실행 소스는 a15이며 저장한 그래프의 출처 연결을 유지합니다.
+  [수정한 가이드](https://github.com/kimjooyoon/meta-ontology-go/blob/e25959dc54e913740fdbdf4656452341d2246fac/docs/composition-plan-inspection.md) ·
+  [원본 CI·증거·병합](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/graph-consumer-docs-merged-20261010/README.md).
 
 - [작업장 PR54](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/54):
   네이티브 계획을 여러 본문·보조 함수·추가 루트의 저장 반례 반복에 연결했습니다.

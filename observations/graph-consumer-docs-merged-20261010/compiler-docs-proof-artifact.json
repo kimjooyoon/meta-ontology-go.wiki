@@ -1,0 +1,20 @@
+{
+  "id": 11631730091,
+  "node_id": "MDg6QXJ0aWZhY3QxMTYzMTczMDA5MQ==",
+  "name": "ci-proof-37958745152-1",
+  "size_in_bytes": 11156,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11631730091",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11631730091/zip",
+  "expired": false,
+  "digest": "sha256:985e7cb0ead5853327246bb939a9fc460de1fdf5276d6903984379194a03f20b",
+  "created_at": "2026-10-09T16:45:07Z",
+  "updated_at": "2026-10-09T16:45:07Z",
+  "expires_at": "2026-10-23T16:45:06Z",
+  "workflow_run": {
+    "id": 37958745152,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/graph-consumer-docs-20261010",
+    "head_sha": "ce45d2bcb8a7089eba1eb4e73309f31dde871be0"
+  }
+}

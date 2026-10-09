@@ -5,6 +5,9 @@
 [PR54](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/54)는 원본 전체 CI
 37956868551의 38단계와 별도 push 검사를 통과해 main `0d7d30a9`에 병합·설치됐습니다.
 [CI·병합·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-full-graph-merged-20261010/README.md).
+컴파일러 가이드의 오래된 한 본문 설명도 [PR1428](https://github.com/kimjooyoon/meta-ontology-go/pull/1428)로
+갱신했습니다. 원본 전체 CI와 v5 증거를 확인해 dev e25959dc에 병합했습니다.
+실행 코드는 바뀌지 않았으며 이 페이지의 네이티브 실행 소스는 a15입니다.
 
 Gooo 소스에는 만들 수 있는 부품과 검사할 작은 예시가 들어 있습니다.
 각 부품의 예시를 만족해도, 연결한 프로그램의 결과가 원하는 값과 다를 수 있습니다.

@@ -1,0 +1,7 @@
+commit e25959dc54e913740fdbdf4656452341d2246fac
+Author:     kimjooyoon <115961382+kimjooyoon@users.noreply.github.com>
+AuthorDate: Sat Oct 10 01:48:25 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Oct 10 01:48:25 2026 +0900
+
+    Document saved multi-body workbench use of native plans (#1428)
