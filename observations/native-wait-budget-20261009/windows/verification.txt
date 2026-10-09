@@ -1,0 +1,2 @@
+true
+PASS original archive digest matches GitHub artifact metadata

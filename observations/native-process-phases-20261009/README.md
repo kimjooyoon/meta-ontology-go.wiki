@@ -116,3 +116,20 @@ binary SHA-256 `21e12aef61580a336f0e86cf9aa238277244eaa51e4f1bea802676e9d643f2ea
 comparison against the original failed JSON published in the previous observation.
 This narrows the investigation to execution conditions and deadline handling for
 the same program/input. It does not identify a specific host component as the cause.
+
+## Later completion and separate ledger failure
+
+Canonical run 37883255852 subsequently completed successfully. Its original
+artifact 11596430789 (11,164 bytes), SHA-256
+`208fd48a2c604426805c4a1f1a9f850e9abcf38dc5dbe2fac7e1ad26ae05eae7`, passed
+the six-job, source/ref, digest and provenance checks. PR 1411 was normally
+merged with the expected head to dev `31d3419cd1b8a66d01fa1a2115c50831b0898944`;
+the merged tree equals the tested aa79dc94 tree.
+
+The full PR check listing also revealed a separate Windows ledger failure in
+run 37883255912. Its process Start consumed 2,854,721,800 ns of a two-second
+deadline; Wait then took 510,000 ns. The original phase-observation change was
+integrated into dev with this known failure retained. This was not a main
+promotion or release, and the PR was not described as fully green.
+The original proof, merge metadata, failed artifact and subsequent budget
+correction are preserved in [the follow-up observation](../native-wait-budget-20261009/README.md).

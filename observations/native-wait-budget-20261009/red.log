@@ -1,0 +1,8 @@
+# github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution [github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution.test]
+internal/bodyexecution/process_wait_limit_test.go:18:31: undefined: timedProcessCalls
+internal/bodyexecution/process_wait_limit_test.go:41:29: undefined: timedProcessCalls
+internal/bodyexecution/process_wait_limit_test.go:60:28: undefined: timedProcessCalls
+internal/bodyexecution/process_wait_limit_test.go:75:28: undefined: timedProcessCalls
+internal/bodyexecution/process_wait_limit_test.go:91:15: undefined: processWithWaitLimit
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution [build failed]
+FAIL

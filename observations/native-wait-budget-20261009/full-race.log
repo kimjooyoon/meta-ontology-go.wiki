@@ -1,0 +1,3 @@
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution	164.234s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime/workspaceexecution	59.190s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease	13.598s

@@ -1,0 +1,20 @@
+{
+  "id": 11596430789,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU5NjQzMDc4OQ==",
+  "name": "ci-proof-37883255852-1",
+  "size_in_bytes": 11164,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11596430789",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11596430789/zip",
+  "expired": false,
+  "digest": "sha256:208fd48a2c604426805c4a1f1a9f850e9abcf38dc5dbe2fac7e1ad26ae05eae7",
+  "created_at": "2026-10-09T04:38:49Z",
+  "updated_at": "2026-10-09T04:38:49Z",
+  "expires_at": "2026-10-23T04:38:48Z",
+  "workflow_run": {
+    "id": 37883255852,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "agent/native-process-phase-evidence",
+    "head_sha": "aa79dc9462365d2049da5294e8a0917ad2257fee"
+  }
+}

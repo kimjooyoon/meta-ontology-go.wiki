@@ -1,0 +1,76 @@
+{
+  "failed_run": 37883255912,
+  "completed_run": 37883255799,
+  "failed_source": "aa79dc9462365d2049da5294e8a0917ad2257fee",
+  "completed_source": "aa79dc9462365d2049da5294e8a0917ad2257fee",
+  "same": [
+    {
+      "field": "executable_sha256",
+      "failed": "sha256:4b77503bac6766ca20f71a5b45b6521cd1118c087a9be72069167de14803d10f",
+      "completed": "sha256:4b77503bac6766ca20f71a5b45b6521cd1118c087a9be72069167de14803d10f",
+      "equal": true
+    },
+    {
+      "field": "generated_sha256",
+      "failed": "sha256:f801aa501b836701720841e444484a0f8d0e476b05c1a6fb9fe97487845f49d3",
+      "completed": "sha256:f801aa501b836701720841e444484a0f8d0e476b05c1a6fb9fe97487845f49d3",
+      "equal": true
+    },
+    {
+      "field": "driver_sha256",
+      "failed": "sha256:e51600f68edd0720eb270bbb09eb86432892d6727e461ab74f0f1b38c03d32a2",
+      "completed": "sha256:e51600f68edd0720eb270bbb09eb86432892d6727e461ab74f0f1b38c03d32a2",
+      "equal": true
+    },
+    {
+      "field": "runtime_suite_sha256",
+      "failed": "sha256:c6effe96af13099dbf5d7b87159435d5ac342ecdb9992dbd235882c598c4dbea",
+      "completed": "sha256:c6effe96af13099dbf5d7b87159435d5ac342ecdb9992dbd235882c598c4dbea",
+      "equal": true
+    }
+  ],
+  "failed_process": {
+    "started": true,
+    "completed": false,
+    "canceled": false,
+    "timed_out": true,
+    "diagnostics_bytes": 0,
+    "output_truncated": false,
+    "exit_code": 1,
+    "wall_ns": 2855231800,
+    "user_ns": 0,
+    "system_ns": 0,
+    "peak_rss_bytes": null,
+    "stdout_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "failure": "exit status 1",
+    "timing": {
+      "start_ns": 2854721800,
+      "wait_ns": 510000,
+      "deadline_remaining_ns": 2000000000,
+      "context_at_start_return": "DEADLINE_EXCEEDED"
+    },
+    "failure_phase": "WAIT"
+  },
+  "completed_process": {
+    "started": true,
+    "completed": true,
+    "canceled": false,
+    "timed_out": false,
+    "diagnostics_bytes": 0,
+    "output_truncated": false,
+    "exit_code": 0,
+    "wall_ns": 81602600,
+    "user_ns": 15625000,
+    "system_ns": 0,
+    "peak_rss_bytes": null,
+    "stdout_sha256": "sha256:0e8085c46f32619c35591adb86bfa8455905de22af9d157c09541cb828fac2ce",
+    "stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": {
+      "start_ns": 73504100,
+      "wait_ns": 8098500,
+      "deadline_remaining_ns": 2000000000,
+      "context_at_start_return": "ACTIVE"
+    }
+  }
+}

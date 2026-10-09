@@ -24,11 +24,21 @@ PR·push CI와 원본 아티팩트의 소스·결과를 대조한 뒤 main `fd53
 [병합 후 main CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37882197317)도 완료됐습니다.
 [사용법과 모델 역할](Gooo-API-Changes).
 
-Windows 시간 초과를 구분하기 위한 [PR 1411](https://github.com/kimjooyoon/meta-ontology-go/pull/1411)을
-별도로 열었습니다. 프로세스 시작과 대기 시간을 나누어 기록하고 실패한 배포 예제의 원본 출력을
-보존합니다. 자체 모델·Gooo 규칙의 실제 결과와 저장 재실행은 유지됐고 로컬 검사를 통과했습니다.
-네 플랫폼 실행 검사와 원본 준비 기록 7/7을 확인했습니다. 필수 CI는 진행 중이며,
-기존 실패의 원인은 아직 확정하지 않았습니다.
+Windows 시간 초과를 구분하는 [PR 1411](https://github.com/kimjooyoon/meta-ontology-go/pull/1411)은
+필수 여섯 검사와 원본 검증 기록을 확인한 뒤 개발 브랜치 `31d3419c`에 병합했습니다.
+기본 네 플랫폼 준비 검사는 통과했지만 별도 Windows ledger 실행은 실패했습니다.
+새 기록에서 프로세스 시작에 2.855초가 걸려 기존 2초 예산을 소진한 사실을 확인했습니다.
+같은 실행 파일·생성 코드·입력의 다른 실행은 완료됐습니다. Windows 내부의 어느 요소가
+시작을 지연시켰는지는 이 자료로 확정할 수 없습니다.
+
+[PR 1412](https://github.com/kimjooyoon/meta-ontology-go/pull/1412)의 후보 `886ba5c3`은
+전체 호출의 제한을 유지하면서 시작 호출 이후에 네이티브 실행의 2초 예산을 적용합니다.
+시작 중 전체 제한이 만료되거나 사용자가 취소하면 그대로 종료합니다. 로컬 회귀·race·빌드와
+실제 패키지 실행 검사를 통과했고, 새 필수·플랫폼 CI는 진행 중입니다.
+자체 모델은 실제 변경 3건을 이전과 같이 분류했습니다. 정책 선택 검사 51/51, 실제 입력의
+정답 점수 0/0, 저장 재실행의 새 추론 0회를 구분해 기록했습니다. 한 번의 로컬 관측에서
+모델 예측은 0.274ms, 전체 실행은 0.38초, 최대 RSS는 86,261,760바이트였습니다.
+[실패 원본·예산 경계·새 실행 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/native-wait-budget-20261009/README.md).
 [기록 읽는 방법](Handling-Tool-Errors#개발-후보의-프로세스-시작대기-기록).
 
 ## 공개 0.6.18: 조립한 패키지에 실제 입력 넣기
