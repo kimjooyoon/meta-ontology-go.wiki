@@ -1,0 +1,98 @@
+{
+  "schema": "gooo/ecosystem-source-model-assembly/v1",
+  "route": {
+    "code": "source-encoded",
+    "message": "모델이 읽을 입력을 준비했습니다. 후보를 정렬한 뒤 선언한 사례로 검사합니다.",
+    "action": "model"
+  },
+  "preflight": {
+    "schema": "gooo/record-assembly-input-export/v1",
+    "original_source_sha256": "sha256:9494f245d0387726e9403b647e3e56d40636e2978307b2e39ca188294b54eebe",
+    "contract_sha256": "sha256:03bc66d5129f84b00739f5343eb5e1ed35c1514d347ce4e59c600644c4bcbe47",
+    "activity_id": "urn:gooo:assembly-graph:describe",
+    "model_predictions": 0,
+    "candidate_tests": 0,
+    "model_compatibility": {
+      "schema": "gooo/record-model-compatibility/v1",
+      "status": "READY_FOR_RANKING",
+      "reason": "SOURCE_INPUT_ENCODED",
+      "model": {
+        "schema": "gooo/retained-path-model/v1",
+        "loaded": true,
+        "metadata_sha256": "3c68205a660695103712e2115ce90accd298b406dced8ad5ad5c9b84bab0a202",
+        "weights_sha256": "76f68845a03ed8c8bc261a57c919e96dcdd352d3c35bcdaeb3d9b51a88975c6f",
+        "model_schema": "gooo/tiny-shared-three-choice-path-model/v1",
+        "feature_version": "triple_record_value_graph_v3_shared_v1",
+        "arithmetic_version": "float32_separate_v1"
+      }
+    },
+    "context": {
+      "status": "ENCODED",
+      "reason": "",
+      "sha256": "sha256:70fd5614f8ca4b9c011f295fd5290149f85a32a1ce60a7878b5f6c6d33688b99",
+      "feature_version": "triple_record_value_graph_v3_shared_v1"
+    }
+  },
+  "policy_observation": {
+    "recipe": "assembly-route",
+    "mode": "fixed",
+    "compiler_source": "d3b44fc63a340d825108c97f61eeb18900219b28",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 0,
+    "selection_fields_total": 0,
+    "generation_model_calls": 0,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "1b5ef50e0c79e6425868e0d124732667fbc01bef72dc6a79e77d56d2bace9ffd"
+  },
+  "observation": {
+    "recipe": "source-model-assembly",
+    "mode": "model",
+    "compiler_source": "d3b44fc63a340d825108c97f61eeb18900219b28",
+    "named_passed": 1,
+    "named_total": 2,
+    "record_fields_passed": 4,
+    "record_fields_total": 6,
+    "selection_fields_passed": 3,
+    "selection_fields_total": 3,
+    "generation_model_calls": 1,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "80ef1fbb458bd3fc62d0cd39c2b2a8a7b1948d939dba527f832e047ce1a3d1e5"
+  },
+  "next": {
+    "code": "partial",
+    "message": "기대값과 다른 호출 결과가 있습니다. 원래 입력과 기대값을 확인하고 필요한 반례를 조립 조건에 추가하세요.",
+    "action": "add-counterexamples-to-construction"
+  },
+  "follow_up_observation": {
+    "recipe": "assembly-next",
+    "mode": "fixed",
+    "compiler_source": "d3b44fc63a340d825108c97f61eeb18900219b28",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 0,
+    "selection_fields_total": 0,
+    "generation_model_calls": 0,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "9c9be786d58df9607f75de819ba094d44a424eb76c18b325e5cdb2ec2a6058ec"
+  },
+  "next_context": "next-context.json",
+  "generated_sha256": "sha256:66bf81a24e90ae74b0bb06929d9c7ce697f92014bafc07eb96beedfe8df175c8",
+  "artifacts": {
+    "assembly": "assembly.json",
+    "generated_go": "composition/generated.go",
+    "preflight": "preflight.json",
+    "replay": "replay.json",
+    "routing": "routing/execution.json",
+    "routing_replay": "routing/replay.json",
+    "saved_composition": "composition/composition.json"
+  },
+  "scope": "one source-owned root record assembler with fixed bound consumers and pure helpers; representation readiness, source selection cases and caller native cases are separate; saved replay performs zero fresh inference; no general accuracy claim"
+}

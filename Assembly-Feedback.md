@@ -47,10 +47,13 @@ gooo-workbench construct --assembly out/first \
 
 ## 사용하는 범위
 
-현재 연결은 준비된 보조 활동이 없는 루트 레코드 활동 하나입니다.
+루트 레코드 뒤에 고정 활동을 bind로 연결하는 흐름도 지원합니다.
+마지막 활동을 --entry, 루트 조립 활동을 --assembly-activity로 지정합니다.
+[연결 활동과 보조 함수](Bound-Assembly-Feedback)에서 같은 저장 폴더를 이어 씁니다.
 여러 패키지에는 기존 `construct --workspace`를 사용합니다. 이미 충족한
 결과는 새 조립을 시작하지 않고, 별도 최종 입력이 있으면 저장된 프로그램으로 평가합니다.
-현재 body-compose는 호출 기대값을 요구합니다. 누락된 기대값을 추측해 채우지 않습니다.
+작업장의 assemble는 호출 기대값을 사용합니다. 기대값을 나중에 붙이는 native
+개발판 경로는 [입력부터 실행하기](Input-Only-Composition)에 따로 설명합니다.
 실행 실패 뒤에도 원본과 부분 진행 기록이 새 폴더에 남습니다.
 
 [최근 도구에서 참고한 원리](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/33b662894e789d0cd53dda5dca8c5f9a4dc1a00d/docs/research-feedback-2026-10-09.md)는

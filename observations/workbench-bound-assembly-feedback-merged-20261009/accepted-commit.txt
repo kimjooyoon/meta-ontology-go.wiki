@@ -1,0 +1,1 @@
+7d64f52905e16d150baaa9c685c0ad5740a860a6 83cbe4493c7791a1313bdecfeecac75aefc6aa93 Connect bound consumer failures to retained Gooo assembly (#53)

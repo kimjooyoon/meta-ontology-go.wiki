@@ -1,0 +1,17 @@
+Usage of assemble:
+  -assembly-activity string
+    	root record activity to check; defaults to --entry
+  -cases string
+    	caller native cases with expected outputs
+  -compiler string
+    	Gooo compiler executable with body-context --model (default "gooo")
+  -entry string
+    	final activity to execute, including its bound producers
+  -json
+    	emit the complete machine-readable report; originals are always saved
+  -model string
+    	optional local record model or builtin; omission is deterministic
+  -out string
+    	new output directory containing result, generated Go and original records
+  -source string
+    	Gooo source with a root record assembler and optional bound consumers

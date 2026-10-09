@@ -9,6 +9,15 @@
 
 ## 현재 연결과 재사용
 
+[PR53](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/53)을 원본 전체
+CI 38단계와 push 검사 뒤 main `7d64f529`에 병합·설치했습니다. 루트 레코드를
+조립하고 그 값을 받는 고정 활동·순수 보조 함수를 실행하는 흐름을 연결합니다.
+`--entry`는 마지막 활동, `--assembly-activity`는 루트 조립 활동입니다.
+단일·다중 인자의 원래 입력 형식을 보존하고, 마지막 실패 행을 다음 조립에 씁니다.
+[두 명령과 관측 범위](Bound-Assembly-Feedback).
+
+아래는 한 활동 연결을 먼저 구현한 PR52의 기록입니다.
+
 [PR52](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/52)은 원본 전체
 CI를 통과해 main `83cbe449`에 병합·설치했습니다. `construct --assembly`로 이전
 폴더 하나를 넘기면 Gooo가 원래 실패 행을 고르고 기존 조립 반복에 넣습니다.

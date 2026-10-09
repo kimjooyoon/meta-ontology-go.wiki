@@ -12,8 +12,9 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.22에 포함, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main 83cbe449에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main 7d64f529에 병합·설치, 실제 결과에서 다음 작업까지 연결 | [작업장](Ecosystem-Workbench) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
+| 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 개발 dev 485ef8ed에 병합·gooo-dev 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 
 공개 0.6.22에 사용한 소스 리비전은 d3b44fc6입니다. 같은 파일 트리를 원본 CI로 확인해 main 340982bb에 병합했습니다.
@@ -22,6 +23,16 @@
 기본 gooo 경로로 모델 조립과 후속 제안까지 실제 실행했습니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [작업장 PR53](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/53):
+  저장 연결의 한 활동 제한을 확장했습니다. 마지막 활동의 실패 행을 원래 루트
+  입력과 기대값으로 다음 조립에 넘깁니다. 단일 인자의 input_from과 다중 인자의
+  inputs 배열을 실제 native 형식으로 읽습니다. 수정 커밋의 원본 전체 CI
+  37942229769의 38단계와 push CI를 통과해 main 7d64f529에 병합·설치했습니다.
+  네 경로의 별도 최종 입력은 필드 6/6, 새 추론 0회였습니다. 설치본의 모델 시작·
+  고정 후속 조립도 4회차·15번 시도·최종 6/6을 확인했습니다.
+  [사용법](Bound-Assembly-Feedback) ·
+  [CI·병합·설치 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/workbench-bound-assembly-feedback-merged-20261009/README.md).
 
 - [컴파일러 PR1426](https://github.com/kimjooyoon/meta-ontology-go/pull/1426):
   내부 입력 전용 실행을 `body-compose --inputs`로 연결했습니다. 정답을 준비하기
