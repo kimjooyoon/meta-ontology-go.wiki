@@ -64,7 +64,7 @@ go run ./cmd/workbench api-diff --compiler ./.gooo \
 작업장 전체 native race 검사와 최종 API 검사를 통과했습니다. CI 결과 보관 경로를
 추가한 최종 후보 `e14e5e67`도 PR·push 검사와 원본 아티팩트 검증을 마쳤고,
 PR 46을 main `fd53420e`에 병합했습니다. 검사 후보와 병합 결과의 파일 트리는 같습니다.
-병합 후 main CI는 별도로 진행 중입니다.
+[병합 후 main CI](https://github.com/kimjooyoon/gooo-ecosystem-workbench/actions/runs/37882197317)도 완료됐습니다.
 컴파일러 후보는 필수 여섯 검사를 통과했지만 별도 Windows 배포 검사에서 시간 초과가
 남아 있어 PR 1410은 병합하지 않았습니다. 현재 공개 0.6.18에는 새 인터페이스 명령이
 포함되어 있지 않습니다.

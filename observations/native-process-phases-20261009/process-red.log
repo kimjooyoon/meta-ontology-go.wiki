@@ -1,0 +1,14 @@
+# github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution [github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution.test]
+internal/bodyexecution/process_timing_test.go:13:34: r.FailurePhase undefined (type ProcessObservation has no field or method FailurePhase)
+internal/bodyexecution/process_timing_test.go:13:63: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:14:5: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:15:5: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:32:39: r.FailurePhase undefined (type ProcessObservation has no field or method FailurePhase)
+internal/bodyexecution/process_timing_test.go:32:68: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:33:7: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:36:43: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:50:5: r.FailurePhase undefined (type ProcessObservation has no field or method FailurePhase)
+internal/bodyexecution/process_timing_test.go:50:65: r.Timing undefined (type ProcessObservation has no field or method Timing)
+internal/bodyexecution/process_timing_test.go:50:65: too many errors
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/bodyexecution [build failed]
+FAIL

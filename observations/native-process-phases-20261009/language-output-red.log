@@ -1,0 +1,6 @@
+# github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease [github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease.test]
+internal/meta/languagereadiness/toolchainrelease/platform_language_output_test.go:18:16: undefined: runLanguageSmokeCommand
+internal/meta/languagereadiness/toolchainrelease/platform_language_output_test.go:32:14: undefined: runLanguageSmokeCommand
+internal/meta/languagereadiness/toolchainrelease/platform_language_output_test.go:43:12: undefined: runLanguageSmokeCommand
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/meta/languagereadiness/toolchainrelease [build failed]
+FAIL
