@@ -3,12 +3,16 @@
 최근 상태 확인: **2026-10-09 KST**. 배포 준비와 공개 완료를 구분하며,
 이전 실험과 설치 기록은 각 항목의 소스·날짜를 기준으로 읽습니다.
 
-## 개발 중: 조립한 패키지에 실제 입력 넣기
+## 개발 소스: 조립한 패키지에 실제 입력 넣기
 
-다음 개발 변경은 [실제 입력 실행 PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)입니다.
+개발 브랜치에 [실제 입력 실행 PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)을 병합했습니다.
 조립한 패키지에 정답 없이 입력을 넣고, 나온 값을 저장해 다시 쓰는 경로를 추가했습니다.
-로컬 관련 테스트와 자체 모델 비교는 통과했고 공개 CI를 진행 중입니다. 공개 0.6.17에는
-아직 포함되지 않습니다. [입력·출력·검산 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md).
+필수 CI 여섯 검사와 원본 검증 기록을 확인했고, 개발 리비전은 `86d565b4`입니다.
+같은 파일 구성을 메인에 옮기는 [PR 1407](https://github.com/kimjooyoon/meta-ontology-go/pull/1407)은 CI를 진행 중입니다.
+작업장의 [Gooo 진단 연결 PR 44](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/44)도
+CI와 원본 관측을 확인한 뒤 메인 `a0152116`에 병합했습니다. 정답 없는 출력·조립 미완료·계산 오류를 구분합니다.
+새 입력 생성 옵션은 공개 0.6.17 실행 파일에는 아직 포함되지 않습니다.
+[입력·출력·검산·병합 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/package-construction-inputs-20261009/README.md).
 
 ## 공개 0.6.17: Go 1.27.2와 패키지 조립
 

@@ -55,7 +55,7 @@ gooo package construct --json --receipt construction.json \
 
 ## 실제 입력으로 쓰기
 
-그 전에 실제 입력으로 쓰려면, 개발 중인 [PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)의
+실제 입력으로 쓰려면, 개발 브랜치에 병합한 [PR 1406](https://github.com/kimjooyoon/meta-ontology-go/pull/1406)의
 `package construct --receipt construction.json --inputs inputs.json gooo.workspace.json`을
 사용할 수 있습니다. 정답 파일 없이 결과를 한 줄에 하나씩 출력합니다. `--json`을
 붙이면 `OBSERVED` 기록을 저장하고, 나중에 새 입력이나 정답이 있는 평가에 다시
@@ -67,8 +67,8 @@ gooo package construct --json --receipt construction.json \
 작업장 [PR 44](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/44)는 이 기록을
 읽어 Gooo 규칙으로 다음 작업을 제안합니다. 조립 미완료, 비교할 정답이 없는 상태,
 실제 계산 오류를 구분하고 이전 조립의 점수는 따로 남깁니다. 공개 0.6.17로 진단
-규칙을 실행한 [네 관측과 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/agent/diagnose-construction-inputs/publication/package-input-diagnosis-20261009)을
-올렸으며 현재 CI를 진행 중입니다.
+규칙을 실행한 [네 관측과 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/main/publication/package-input-diagnosis-20261009)을
+공개했고, 작업장 CI와 원본 관측을 확인한 뒤 메인에 병합했습니다.
 
 ## 실패 사례를 넣고 이어 조립하기
 

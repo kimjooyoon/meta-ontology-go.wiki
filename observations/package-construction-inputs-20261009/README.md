@@ -53,3 +53,22 @@ go run compare.go prior-fixed.json prior-model.json fixed.json model.json \
 회귀 테스트가 통과했습니다. 해당 원본 로그를 함께 보존했습니다. JSON은 실제
 오류를 관측으로 남기고, 일반 출력은 반환값을 얻지 못한 행에서 실패 종료합니다.
 `SHA256SUMS`는 이 폴더 파일의 지문입니다. 공개 CI 상태는 PR에서 확인합니다.
+
+## 개발 소스와 작업장 병합
+
+컴파일러 PR 1406은 필수 여섯 검사와 원본 proof·provenance를 확인한 뒤
+dev `86d565b43f7a9ae6f94add74475c280fb57f19a5`에 병합했습니다.
+CI `37868747734`의 artifact `11589783823`은 11,204바이트,
+SHA-256은 `c3da81a8ec4effae366415b3d17f74d3de63a79dd6f78b1ce1c5691087aae0cc`입니다.
+`source-ci-*`에 원본 ZIP과 대조 결과를 보존했습니다. 병합 후 파일 트리는 검사한
+`92c1b7f8`과 같았습니다. 메인 반영 PR 1407은 별도 검사를 진행합니다.
+
+작업장 PR 44는 main `a0152116bba110d6ef4f6a7404d8d954ff7ef8d8`에 병합했습니다.
+CI `37870039984`의 원본 관측 묶음 `11590150802`는 11,489,313바이트이며,
+SHA-256은 `c004d2e8655797c47d028c54ddd3b9ee0aee028f27990f9677fdd31264029908`입니다.
+전체 ZIP 지문을 확인하고 고정 컴파일러의 Go 1.27.2·소스 식별 정보와 기존 패키지
+조립 집계도 대조했습니다. CI는 새 진단 규칙을 기존 고정 컴파일러 `be4ef88c`로
+실행했으며, 앞선 로컬 관측에서는 공개 설치본 `ae71176b`를 사용했습니다.
+새 기능의 [Gooo 진단 관측 원본](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/main/publication/package-input-diagnosis-20261009)은
+작업장에 보존했습니다. 이 폴더의 `workbench-ci-*`는 CI artifact 정보, 원본에서
+추출한 컴파일러 식별 정보, 검산 결과입니다.
