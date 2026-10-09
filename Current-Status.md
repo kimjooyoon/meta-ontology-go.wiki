@@ -90,7 +90,7 @@ GitHub 네 플랫폼과 준비 조건 7/7은 원본 기록을 대조해 통과�
 [실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/6c84352871ec2121a005e4a7795a12ce080cfa93/docs/releases/0.6.20-dev.md)와
 [후보 관측](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0620-candidate-20261009/README.md).
 
-### 다음 후보: 타입 이름과 값의 ID 이어 보기
+### 개발 브랜치 병합: 타입 이름과 값의 ID 이어 보기
 
 [PR 1418](https://github.com/kimjooyoon/meta-ontology-go/pull/1418)는 기본 타입의 이름을
 `정수`·`논리`·`문자열`로 바꿔도 같은 ID로 실행 표현을 찾게 합니다.
@@ -99,7 +99,9 @@ GitHub 네 플랫폼과 준비 조건 7/7은 원본 기록을 대조해 통과�
 자체 모델은 첫 조합에서 필드 7/12, 사례 검사를 거쳐 여섯 번째 조합에서 12/12를
 맞혔습니다. 별도 실행 입력은 4/4, 저장 재생의 새 추론은 0회입니다.
 소스·검사 자료와 모델의 선택 거절 기록도 [타입 이름과 조립](Scalar-Identity)에 공개했습니다.
-후보 소스는 `28b84915`이고 필수 CI를 진행 중입니다. 공개 0.6.20에는 활동 ID 기능이 있습니다.
+후보 `28b84915`의 필수 CI와 원본 검증 기록, 네 플랫폼의 기존 배포 프로필·준비 조건
+7/7을 확인해 dev `832dbf36`에 정상 병합했습니다. 병합 결과의 파일 트리가 후보와 같습니다.
+병합 후 CI는 별도로 확인합니다. 공개 0.6.20에는 활동 ID 기능이 있습니다.
 
 [작업장 PR 47](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/47)은 실패한
 네이티브 실행을 Gooo 규칙으로 진단하고, 다음 도구가 읽을 `next-context.json`을 만듭니다.

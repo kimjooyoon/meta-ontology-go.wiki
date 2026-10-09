@@ -2,7 +2,15 @@
 
 Public candidate: [PR 1418](https://github.com/kimjooyoon/meta-ontology-go/pull/1418),
 source `28b84915a322b86a2ea0676c8b12c34f1ac1a947`. Canonical CI
-`37901769992` is pending. This feature is separate from public release 0.6.20.
+`37901769992` passed. Verified normal merge to dev
+`832dbf3684b104b03101f41beb8f2c5efc517ec9` preserves the exact tested tree, with
+sole previous-dev parent. This feature is separate from public release 0.6.20.
+
+`final-proof/` retains original canonical artifact `11603048841`, 11,186 bytes,
+SHA256 `ef918d997ded8a75f9dea0b81716c086f521d107e4c4020048e2f8e45a82333a`.
+The verifier requires PASS for all six current checks, exact head/base refs, the
+frozen PR body and original provenance. Release20 publication and main promotion
+completed before this dev merge. Post-merge CI is a separate observation.
 
 The clean release20 source rejected a renamed Integer with the unchanged canonical
 ID at code generation, although its semantic plan stayed the same. The original
