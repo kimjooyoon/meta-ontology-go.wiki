@@ -6,6 +6,7 @@
 
 ## 날짜가 고정된 기록
 
+- [2026-10-10 홈의 릴리스·도구 기록 원문](Home-History-through-2026-10-10)
 - [2026-09-13 14:27 KST 상태 원문](Archive-Status-2026-09-13-1427)
 - [2026-09-11 상태](https://github.com/kimjooyoon/meta-ontology-go/wiki/Status-2026-09-11)
 - [2026-09-11 실제 CI와 근거의 경계](https://github.com/kimjooyoon/meta-ontology-go/wiki/CI-Evidence-Boundaries-2026-09-11)

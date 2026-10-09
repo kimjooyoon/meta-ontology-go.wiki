@@ -18,7 +18,7 @@
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 일반 분기·변수의 모델 사전 확인 | 공개 PR1433의 개발 기능, 도움말 분할·로드 시간의 로컬 수정과 전체 검사 통과; 원본 CI 종료 대기 | [분기와 모델 확인](Typed-Model-Preflight) |
+| 일반 분기·변수의 모델 사전 확인 | 공개 PR1433, 첫 CI 실패 보존·로컬 수정의 전체 검사 통과; 수정 소스 bff의 새 CI 진행 중 | [분기와 모델 확인](Typed-Model-Preflight) |
 
 공개 0.6.23의 소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
 원본 push 준비 검사 37968304797과 배포 37969978435가 성공했습니다.

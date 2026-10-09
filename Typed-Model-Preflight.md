@@ -3,13 +3,16 @@
 Gooo 소스의 분기·변수 선택을 작은 모델이 받을 수 있는지 미리 읽는 기능을 만들었습니다.
 어떤 선택지가 있는지 보고, 모델 입력이 맞지 않으면 고정 순서로 이어갈 이유를 확인합니다.
 [공개 PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433)의 개발 기능이며
-확인 시점의 원본 CI는 진행 중입니다. 공개 0.6.23/source2b의 사전 확인은 레코드용입니다.
+수정 소스 `bff57e7e`의 새 원본 CI는 진행 중입니다. 공개 0.6.23/source2b의 사전 확인은 레코드용입니다.
 
 첫 후보의 네 플랫폼 준비 검사는 통과했고, 원본 CI의
 [의미 일관성 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37990072227/job/114021669927)는
 늘어난 도움말 선언의 자동 분할에서 실패했습니다. 도움말과 CLI 처리를 나눈 로컬 수정의
 추출·전체 race 검사는 통과했습니다. 모델 로드를0으로 표시하던 시간 항목도 로컬에서 수정했습니다.
-원본 전체 실행의 종료 뒤 수정 소스로 새 검사를 이어갑니다.
+첫 원본 CI는 실패로 정상 종료했습니다. 실패한 의미 검사를 성공 증거로 사용할 수 없어
+증거·proof 단계도 실패했습니다. [당시 원본과 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/bff57e7ecb612272190504145d4b9384cfe87020/docs/research/typed-model-preflight-20261010/ci-4be)을
+보존한 뒤, 수정 소스의 [새 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667254)와
+[네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37995667634)를 시작했습니다.
 
 깨끗한 로컬 후속 소스 `3def7c5d`의 한 번의 사전 확인에서 실제 로드0.638167ms,
 전체1.294917ms를 기록했습니다. 예측·후보 검사0회, 도움말의 기존 출력과 바이트 동일을
@@ -42,8 +45,20 @@ go run ./cmd/gooo body-context --activity Choose --include-plan \
 모델 텐서는2,096바이트, 한 번의 예측 시간은25,208ns였습니다. 학습 노출은 UNKNOWN입니다.
 새 학습 품질이나 시도 수 개선을 측정한 실험으로 해석하지 않습니다.
 
-[실행 안내와 입력 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/4be83252b631cd92e5c74ea12faf88535279e4b8/docs/typed-model-preflight.md) ·
-[실제 실행·실패·검사 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/4be83252b631cd92e5c74ea12faf88535279e4b8/docs/research/typed-model-preflight-20261010).
+[실행 안내와 입력 계약](https://github.com/kimjooyoon/meta-ontology-go/blob/bff57e7ecb612272190504145d4b9384cfe87020/docs/typed-model-preflight.md) ·
+[실제 실행·실패·검사 원본](https://github.com/kimjooyoon/meta-ontology-go/tree/bff57e7ecb612272190504145d4b9384cfe87020/docs/research/typed-model-preflight-20261010).
+
+## 결과에 따라 이어가기
+
+| 결과 | 읽는 뜻과 다음 단계 |
+| --- | --- |
+| `READY_FOR_RANKING` | 이 소스를 모델 입력으로 표현할 수 있습니다. 조립을 실행해서 실제 결과를 확인합니다. |
+| `DECLINED_TO_DETERMINISTIC` | 입력 규격이 맞지 않은 이유가 기록됩니다. 조립을 고정 순서로 진행할 수 있습니다. |
+| 파일·모델·소스 검사 오류 | 명령이 실패로 끝납니다. 지목한 파일이나 소스·계획 불일치를 먼저 고칩니다. |
+
+사전 확인은 모델을 한 번 읽지만 예측은 하지 않습니다. `--include-plan`은 후보의 ID와
+내용을 더 보여주는 옵션입니다. 조립용 사례와 나중에 평가할 입력은 별도로 준비합니다.
+확인 명령의 정상 종료가 이후 프로그램의 완성을 뜻하지는 않습니다.
 
 ## 이번에 가져온 아이디어
 
