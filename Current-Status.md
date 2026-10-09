@@ -29,7 +29,9 @@ Gooo 진단 도구도 정답 없는 출력과 평가 완료를 구분해 다음 
 transformation-effect의 세 플랫폼 실행을 통과했습니다. 필수 CI 여섯 검사와 원본 검증
 기록을 대조한 뒤 dev `13d576ef`에 병합했고, 검사한 후보와 병합된 파일 트리는 같습니다.
 병합 소스의 네 플랫폼 검사와 준비 조건 7/7, 별도 게시 작업도 완료했습니다.
-같은 구성을 메인에 옮기는 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)는 CI가 진행 중입니다.
+같은 구성을 메인에 옮기는 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)도
+필수 여섯 검사와 원본 검증 기록을 확인한 뒤 main `188e1c2e`에 병합했습니다.
+검사 후보·공개 릴리스 소스·병합 결과의 파일 트리는 같습니다. 병합 후 CI는 별도로 진행됩니다.
 처음 Windows 실패의 원인은 기존 자료로 확정하지 못했습니다.
 [수정과 실제 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-replay-failure-20261009/README.md).
 [원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).
