@@ -10,7 +10,10 @@
 추가했습니다. 초기 후보 `4d16df53`은 준비 검사 7/7을 통과했으나 별도의 Windows 실행이 실패했습니다.
 실패한 현재 시도와 원본 오류 출력이 빠지던 부분을 수정해 후보 `63150826`을 공개했습니다.
 이 후보는 로컬 native race 검사와 자체 모델 대조, 네 플랫폼 준비 검사 7/7과 별도
-transformation-effect의 세 플랫폼 실행을 통과했습니다. 일반 CI와 게시가 남아 있습니다.
+transformation-effect의 세 플랫폼 실행을 통과했습니다. 필수 CI 여섯 검사와 원본 검증
+기록을 대조한 뒤 dev `13d576ef`에 병합했고, 검사한 후보와 병합된 파일 트리는 같습니다.
+같은 구성을 메인에 옮기는 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)와
+병합 소스의 네 플랫폼 배포 준비 검사가 진행 중입니다. 0.6.18 공개 파일은 아직 게시하지 않았습니다.
 처음 Windows 실패의 원인은 기존 자료로 확정하지 못했습니다.
 [수정과 실제 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-replay-failure-20261009/README.md).
 [원본과 관측 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0618-candidate-20261009/README.md).
@@ -65,6 +68,15 @@ CI 통과 후 병합했습니다. [작업장](https://github.com/kimjooyoon/gooo
 [Policy Studio](https://github.com/kimjooyoon/gooo-policy-studio/pull/1)도 새 컴파일러 리비전과
 Go 1.27.2를 고정했고 각각 전체 CI 통과 후 병합했습니다. 이 세 도구는 검사를 마친
 컴파일러 `be4ef88c`를 고정합니다. 이전 실험의 원본 버전 표기는 당시 기록으로 남깁니다.
+
+실행 안내에 남아 있던 이전 버전도
+[작업장 PR 45](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/45)와
+[표준 함수 PR 3](https://github.com/kimjooyoon/gooo-standard-library/pull/3)에서 갱신하고,
+각각 push·PR CI 통과 후 병합했습니다. 설치된 공개 0.6.17로 표준 함수 79/79개,
+가져다 쓰는 예제 10/10개, 고정·모델 소스 수정과 저장 재실행을 확인했습니다.
+그래프 입력 72개도 새로 생성하고 Gooo의 평가 규칙으로 읽었습니다.
+[이번 실행 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/go1272-examples-20261009/README.md)에
+실행 파일의 출처, 부분 결과, 별도 입력과 모델 사용 범위를 남겼습니다.
 
 새 Go 1.27.2 빌드(`ef432382`)에서도 같은 세 패키지 예제와 기존 자체 그래프 모델을
 실행했습니다. 41번의 시도 후 별도 입력 4/4를 맞혔고, 저장 재실행의 새 추론은

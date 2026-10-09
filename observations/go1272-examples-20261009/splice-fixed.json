@@ -1,0 +1,25 @@
+{
+  "schema": "gooo/source-splice/v1",
+  "edit": {
+    "changed": true,
+    "source": "package edited\nnamespace edited\nentity Integer id \"edited://integer\"\nactivity Calculate(Integer) -\u003e Integer computes `return input * 2`\n",
+    "bytes": 136
+  },
+  "request_sha256": "sha256:f82838b9a1438b44752d8a6a582324b8e8eb03ae757409f49cf2b05bb77f5ef7",
+  "observation": {
+    "recipe": "splice",
+    "mode": "deterministic",
+    "compiler_source": "ae71176b0c180b1bf3a1d8244a10f5f947b03455",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 24,
+    "selection_fields_total": 24,
+    "generation_model_calls": 0,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "2c4dc56dd88600580d36d22b010a2b585c249674e9373a138ca5d795c2d8c6fc"
+  },
+  "scope": "Gooo exact-context source fragment edit; each Text and resulting source bounded to 1024 UTF-8 bytes. Declared selection cases scored separately; this request has observed output and saved replay, without a supplied external expected value."
+}

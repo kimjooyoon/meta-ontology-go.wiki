@@ -28,7 +28,18 @@ Go 1.27.2, decision runtime v0.2.26-experimental입니다.
 [배포 준비 Windows 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/37874062700)는
 각각 통과했습니다. 준비 workflow는 네 플랫폼과 집계·eligibility까지 모두 성공했고,
 transformation-effect도 세 플랫폼을 포함해 성공했습니다. 처음 실패의 원인은 아직 확인되지 않았습니다.
-일반 CI와 별도 게시가 남아 있습니다.
+후속 일반 CI `37874062602`도 통과했습니다. 원본 proof artifact `11592680332`
+(11,183바이트)의 SHA-256은
+`3157ed4907ea226d091d93f3766b2bc8be6ec5c817d1fb979d9cc474b05f9974`입니다.
+원본 ZIP·검증 기록·실제 PR 소스와 기준 브랜치를 확인한 뒤 PR 1408을
+dev `13d576efb191cd74a03c2c19c1b48fe488db58e7`에 병합했습니다.
+검사 후보와 병합 결과의 파일 트리는 `2897cfdcc54bfe54a5512e4e128a78d1874e3b91`로 같습니다.
+`canonical-*`에 원본과 대조·병합 기록을 보존합니다.
+
+동일한 dev 트리의 메인 반영 [PR 1409](https://github.com/kimjooyoon/meta-ontology-go/pull/1409)와
+병합 소스의 배포 준비 실행 `37875891359`는 진행 중입니다. 메인 후보 `98613863`의
+유일한 부모는 당시 main `085169eb`입니다. `main-promotion-tuple.json`에 이 관계를 남겼습니다.
+0.6.18 공개 파일은 아직 게시하지 않았습니다.
 
 준비 실행 `37874062700`의 원본 eligibility artifact는 `11592115806`, 1,051바이트,
 SHA-256 `45822cca79d3d4f12d999f75a108a095b699848b1ed3ee2404a40818f1a1426e`입니다.

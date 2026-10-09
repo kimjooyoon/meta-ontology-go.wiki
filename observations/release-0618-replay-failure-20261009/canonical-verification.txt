@@ -1,0 +1,6 @@
+true
+true
+true
+true
+true
+PASS merged source tree equals the tested candidate
