@@ -1,0 +1,41 @@
+# 조립 전에 소스와 모델이 맞는지 보기
+
+모델 파일을 읽었다고 해서 모든 프로그램을 그 모델이 표현할 수 있는 것은 아닙니다.
+작은 자체 모델이 세 필드의 선택을 받는데 소스에 선택이 하나뿐이라면, 그 이유를
+조립 전에 알 수 있어야 합니다. [tinyjs](https://github.com/tarwin/tinyjsapp)의
+지원 기능·필요 조건 조회에서 이 사용성 원리를 참고했습니다.
+
+[공개 개발 소스 2392641d](https://github.com/kimjooyoon/meta-ontology-go/tree/2392641d5c218604288997d69ef9536bf80e30b4)는
+기존 `body-context`에 `--model`을 추가했습니다. 소스에 선언한 레코드 조립과
+실제로 읽은 모델의 입력 규격을 연결합니다. 긴 입력 규격 이름을 직접 적는 대신,
+모델에 맞는 표현을 컴파일러가 고릅니다. 이 소스는 별도 개발 브랜치이며,
+현재 공개 설치본 0.6.20이나 0.6.21 배포 후보에 포함됐다는 뜻은 아닙니다.
+
+```sh
+go run ./cmd/gooo body-context --activity Describe \
+  --model examples/scalar-identity/model/model.json \
+  examples/scalar-identity/source.gooo.fixture
+```
+
+| 응답 | 읽는 방법 |
+| --- | --- |
+| `READY_FOR_RANKING` | 해당 모델이 받을 입력 표현을 만들었습니다. 다음에 조립을 요청할 수 있습니다. |
+| `DECLINED_TO_DETERMINISTIC` | 입력 표현이 모델 규격과 맞지 않습니다. 표시된 이유를 확인하고 고정 순서로 진행합니다. |
+| `FAIL_CLOSED` | 모델 파일이나 소스 확인에 실패했습니다. 해당 입력을 먼저 수정합니다. |
+
+`READY_FOR_RANKING`은 코드의 정답률을 말하지 않습니다. 이 조회는 모델 예측과
+후보 테스트가 모두 0회입니다. 파일을 확인하고 소스 대안의 타입과 입력 표현을
+준비합니다. 모델·가중치 지문, 준비 시간과 텐서 바이트도 확인한 파일 기준으로 남깁니다.
+
+세 필드 예제의 사전 조회 입력과 실제 모델 조립에 전달된 입력의 지문이 같았습니다.
+이어서 모델 호출 1회로 필드 검사 12/12와 다른 네 입력의 실행 4/4를 확인했습니다.
+저장 재생은 새 모델 호출 0회였습니다. 한 필드로 줄인 조회는
+`THREE_FIELD_CHOICES_REQUIRED`와 빈 모델 입력을 남겼습니다.
+변경한 가중치·맞지 않는 입력 버전·취소된 요청도 거절하는 회귀 검사를 통과했습니다.
+전체 CLI와 코드 생성 코드의 동시 실행 검사는 134.340초와 33.900초에 통과했습니다.
+
+이 숫자는 정해진 예제와 개발 소스의 결과입니다. 학습 자료 노출 여부와 일반적인
+의도 충족률은 확인하지 않았습니다. 소스 중심의 레코드 필드 조립을 우선 지원하고,
+다른 조회 종류는 기존 입력 규격 방식으로 사용합니다.
+[명령과 지원 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/2392641d5c218604288997d69ef9536bf80e30b4/docs/record-model-preflight.md).
+[원본 조회·조립·재생·회귀 검사](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/model-preflight-20261009/README.md).

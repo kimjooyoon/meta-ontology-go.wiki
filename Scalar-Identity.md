@@ -13,6 +13,11 @@
 수정하고 있습니다. 아직 0.6.21 공개 배포가 완료된 상태는 아닙니다.
 [후보 실행 원본과 Windows 실패](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0621-candidate-20261009/README.md).
 
+[수정 후보 PR 1420](https://github.com/kimjooyoon/meta-ontology-go/pull/1420)은
+관측된 0ns를 보존하며, 실제 호출·예측·선택 순서를 확인하도록 수정했습니다.
+0ns 재생 회귀 검사, 잘못된 추론 기록 다섯 종류의 거절, 전체 코드 생성 동시 실행 검사와
+로컬 macOS ARM 배포 검사가 통과했습니다. 수정 후보의 네 플랫폼 검사는 진행 중입니다.
+
 함수를 한글로 적을 수 있어도 입력 타입을 꼭 `Integer`로 적어야 한다면 언어를
 사용하기 불편합니다. `정수`로 이름을 바꾸고 같은 타입 ID를 남겼는데, 의미 계획은
 같고 코드 생성은 거절되는 문제가 있었습니다. 이 후보는 알려진 ID로 값의 표현을

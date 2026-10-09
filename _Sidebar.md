@@ -38,6 +38,7 @@
 - [실제 필드 후보식으로 학습한 작은 모델](Source-Aware-Field-Models)
 - [필드별 공유 판단과 조립](Shared-Field-Judgment)
 - [모델에게 계산 과정 전달하기](Source-Graph-Model-Input)
+- [조립 전 소스·모델 사전 확인](Source-and-Model-Preflight)
 - [세 프로그램과 한·영 의도의 입력 실험](Three-Family-Graph-Corpus)
 - [같은 부품에 다른 요구 주기](Intent-Contrast-Assembly)
 - [자체 그래프 모델 학습과 실제 조립](First-Graph-Chooser-Training)

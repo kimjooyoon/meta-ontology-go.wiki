@@ -1,0 +1,15 @@
+--- FAIL: TestBodyContextModelSelectsItsInputContractWithoutPredicting (0.00s)
+    body_context_model_test.go:43:  usage: gooo body-context [--plan <plan.json>] --activity <name> [--feature-version <version>] [--include-plan] [--value-flow] <file.gooo>
+        
+--- FAIL: TestBodyContextModelReportsRepresentationDecline (0.00s)
+    body_context_model_test.go:74:  usage: gooo body-context [--plan <plan.json>] --activity <name> [--feature-version <version>] [--include-plan] [--value-flow] <file.gooo>
+        
+--- FAIL: TestBodyContextModelRejectsMismatchedFeatureAndMissingModel (0.00s)
+    body_context_model_test.go:95: invalid model input advertised as compatible  usage: gooo body-context [--plan <plan.json>] --activity <name> [--feature-version <version>] [--include-plan] [--value-flow] <file.gooo>
+        
+--- FAIL: TestBodyContextModelPreservesExplicitFlowAndCancellation (0.00s)
+    body_context_model_test.go:111:  usage: gooo body-context [--plan <plan.json>] --activity <name> [--feature-version <version>] [--include-plan] [--value-flow] <file.gooo>
+        
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/cmd/gooo	0.535s
+FAIL
