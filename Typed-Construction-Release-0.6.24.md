@@ -1,6 +1,8 @@
 # 분기를 만들고, 실제 결과로 고르고, 그대로 다시 실행하기
 
-0.6.24는 [PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434)의 원본 CI·배포 계약·네 플랫폼 실행 검사를 통과해 dev366ee6ef에 정상 병합·로컬 설치했습니다. 병합 뒤 새 원본 네 플랫폼 실행 검사38003560817도 통과했고, push CI38003560790은 진행 중입니다. 공개 파일은0.6.23이며 새 공개 태그는 아직 만들지 않았습니다.
+0.6.24는 [PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434)의 원본 CI·배포 계약·네 플랫폼 실행 검사를 통과해 dev366ee6ef에 정상 병합했습니다. 병합 뒤 원본 push CI38003560790과 네 플랫폼 실행 검사38003560817도 통과했습니다. 원본 공개 배포38005402704가 통과해 [v0.6.24-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.24-dev)의 파일9개를 공개했습니다. 실제 macOS arm64 공개 파일을 내려받아 체크섬·버전·소스를 확인하고 로컬 `gooo`에 설치했습니다. 기존0.6.23 태그와 기록은 유지됩니다.
+
+main으로의 소스 승격은 같은 dev 트리와 main 부모를 가진 [PR1435](https://github.com/kimjooyoon/meta-ontology-go/pull/1435)에서 원본 CI를 진행하고 있습니다. 자체 PC 판단 모델의 개발과 새 반례는 [경로별 모델 기록](Per-Choice-Decision-Model)을 참고하세요.
 
 이번에는 기능이 있는 곳들을 한 사용 흐름으로 연결했습니다. [실행 가이드](https://github.com/kimjooyoon/meta-ontology-go/blob/d69cfe415c2ac832a916e528022f88388e639921/docs/releases/0.6.24-dev.md)의 예제를 소스 폴더에서 따라갈 수 있습니다.
 

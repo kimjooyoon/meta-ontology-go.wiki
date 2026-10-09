@@ -7,20 +7,27 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.23-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev), Go 1.27.2 | [시작하기](Getting-Started) |
+| 공개 컴파일러 | [0.6.24-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.24-dev), Go 1.27.2, 실제 공개 파일 설치 | [새 릴리스](Typed-Construction-Release-0.6.24) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
-| 소스·모델 사전 확인 | 공개 0.6.23의 레코드 확인, 예측·후보 검사 0회 | [사전 확인](Source-and-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main8302cd7 병합·설치, 공개 Gooo0.6.23 연결과 개발판 typed 경로 | [작업장](Ecosystem-Workbench) |
+| 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
+| 한 명령 조립과 후속 제안 | workbench main0aa566b9에 자체 경로 모델 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
+| PC용 자체 판단 모델 |12,728개 매개변수, QAT 가중치2,759B, 기존 후보 선택·보류 | [모델과 실제 반례](Per-Choice-Decision-Model) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 일반 분기·변수의 모델 사전 확인 | PR1433 원본 검사·증거 통과, dev426 병합·개발판 설치; 실제 별도 입력3/3·저장 재생3/3 | [분기와 모델 확인](Typed-Model-Preflight) |
+| 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-공개 0.6.23의 소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
+현재 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
+원본 push CI38003560790·네 플랫폼 준비38003560817·공개 배포38005402704가 통과했습니다.
+macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했습니다.
+새 자체 판단 모델의 세 입력 사전 확인은 실제 개발판 생성 입력과 같습니다.
+[배포와 실행 기록](Typed-Construction-Release-0.6.24).
+
+이전 공개0.6.23의 소스는 `2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
 원본 push 준비 검사 37968304797과 배포 37969978435가 성공했습니다.
 게시 원본 9/9, 준비 조건 7/7과 실제 설치 파일의 소스·체크섬을 확인했습니다.
 설치한 macOS arm64 파일로 네 입력 흐름의 원본 보고서 20개를 다시 확인했습니다.
@@ -28,6 +35,17 @@
 기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [자체 모델 PR57](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/57):
+  원본 push·PR CI 통과 후 main0aa566b9에 정상 병합했습니다.
+  CPU 학습 전체0.86초, SDK 판단 약10µs/선택이며 같은 소스 특징의 새 문장24개 중15개를 맞혔습니다.
+  세 선택을 연결한 새 프로그램은 모델 경로2/3, 고정 경로3/3이었습니다.
+  그 실패 하나를 소비한 다음 결정론적 조립은 새 입력5/5와 저장5/5, 새 추론0회를 확인했습니다.
+  [원본과 모델 설계](Per-Choice-Decision-Model).
+
+- [0.6.24 PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434):
+  dev366에 병합하고 공개 파일9개를 배포·설치했습니다.
+  main 승격 [PR1435](https://github.com/kimjooyoon/meta-ontology-go/pull/1435)의 원본 CI는 진행 중입니다.
 
 - [모델 입력 확인 PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433):
   수정 후보 bff의 원본 CI37995667254·준비 검사37995667634를 통과했습니다.
