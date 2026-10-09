@@ -1,0 +1,84 @@
+{
+  "schema": "gooo/api-declaration-difference/v1",
+  "decision": "OBSERVED",
+  "before_interface_digest": "sha256:686542ecb3113f8ae851c075d3333cd974535805a12fc16d7e92c18a30aaa843",
+  "after_interface_digest": "sha256:3aa74cfd953205314453de459561d79f6deb42ffe6dd26db71158d759a809565",
+  "source_identity_changed": true,
+  "change_count": 3,
+  "classified_changes": 3,
+  "changes": [
+    {
+      "package": "example/api",
+      "declaration_id": "example://api/request",
+      "field_id": "example://api/request/count",
+      "kind": "field-presence",
+      "before": "optional",
+      "after": "required",
+      "input_used": true,
+      "output_used": false,
+      "before_required": false,
+      "after_required": true,
+      "assessment": {
+        "code": "input-tightened",
+        "action": "supply-required-input",
+        "priority": 2
+      }
+    },
+    {
+      "package": "example/api",
+      "declaration_id": "example://api/response",
+      "field_id": "example://api/response/count",
+      "kind": "field-presence",
+      "before": "required",
+      "after": "optional",
+      "input_used": false,
+      "output_used": true,
+      "before_required": true,
+      "after_required": false,
+      "assessment": {
+        "code": "output-weakened",
+        "action": "handle-missing-output",
+        "priority": 2
+      }
+    },
+    {
+      "package": "example/api",
+      "declaration_id": "example://api/response",
+      "field_id": "example://api/response/note",
+      "kind": "field-added",
+      "after": {
+        "name": "note",
+        "id": "example://api/response/note",
+        "type_id": "urn:gooo:type:string",
+        "presence": "optional",
+        "cardinality": "one"
+      },
+      "input_used": false,
+      "output_used": true,
+      "before_required": false,
+      "after_required": false,
+      "assessment": {
+        "code": "field-added",
+        "action": "check-record-construction",
+        "priority": 1
+      }
+    }
+  ],
+  "observation": {
+    "recipe": "api-changes",
+    "mode": "model",
+    "compiler_source": "68a5de0ea15f3a19b6fea182712f7a71cb442852",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 51,
+    "selection_fields_total": 51,
+    "generation_model_calls": 1,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "f9a63d2c61677d357e687279904c8469fd5041e54bb2dc5497af8aa3629047ec"
+  },
+  "replay_batches": 1,
+  "scope": "Declared workspace changes and Gooo-authored next operations. Usage includes all declared activity signatures in either snapshot; external consumers and runtime behavior are unobserved. Selection cases are finite policy examples; actual changes have no supplied correctness labels."
+}

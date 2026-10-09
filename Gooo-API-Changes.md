@@ -68,7 +68,7 @@ PR 46을 main `fd53420e`에 병합했습니다. 검사 후보와 병합 결과�
 초기 컴파일러 후보의 별도 Windows 검사에서 시간 초과를 발견했습니다. 시작·대기
 예산 수정을 통합한 `8f4c9638`은 필수 CI와 네 플랫폼·별도 ledger 검사를 모두 통과했고,
 PR 1410을 dev `e8ccf425`에 병합했습니다. 기존 API 변경 분류도 그대로 확인했습니다.
-새 사용 환경은 `e8ccf425c93ed1499dd27a1e20e8ec574b36069b` 소스로 준비할 수 있습니다.
+새 사용 환경은 dev `68a5de0ea15f3a19b6fea182712f7a71cb442852` 소스로 준비할 수 있습니다.
 현재 공개 0.6.18에는 인터페이스 명령이 아직 없으며 0.6.19 배포를 준비 중입니다.
 
 [실행·검사·Windows 실패 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/api-changes-20261009/README.md).

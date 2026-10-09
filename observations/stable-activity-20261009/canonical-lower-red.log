@@ -1,0 +1,5 @@
+--- FAIL: TestLowerRejectsEmptyInvalidAndDuplicateExplicitActivityIdentity (0.00s)
+    activity_identity_test.go:66: invalid explicit identity silently changed or accepted id "URN:gooo:activity:sum" activity Other(Integer) -> Integer id "urn:gooo:activity:sum"
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/bidir	0.440s
+FAIL

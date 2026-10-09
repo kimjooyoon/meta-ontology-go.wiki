@@ -1,0 +1,65 @@
+{
+  "schema": "gooo/api-declaration-difference/v1",
+  "decision": "OBSERVED",
+  "before_interface_digest": "sha256:826c7216710b5bec1d0d1cfb342247fc2f066012be05eaf67b1b87d653b2c40e",
+  "after_interface_digest": "sha256:724eb7eeea3515a70b9c503efbf664f251fd74fbd414d7e55988dd8b1ef7d77f",
+  "source_identity_changed": true,
+  "change_count": 2,
+  "classified_changes": 2,
+  "changes": [
+    {
+      "package": "",
+      "kind": "entry",
+      "before": {
+        "package_path": "example/stable",
+        "activity": "Calculate"
+      },
+      "after": {
+        "package_path": "example/stable",
+        "activity": "합계"
+      },
+      "input_used": false,
+      "output_used": false,
+      "before_required": false,
+      "after_required": false,
+      "assessment": {
+        "code": "package-wiring-changed",
+        "action": "exercise-package-entry",
+        "priority": 2
+      }
+    },
+    {
+      "package": "example/stable",
+      "declaration_id": "urn:gooo:activity:sum",
+      "kind": "declaration-name",
+      "before": "Calculate",
+      "after": "합계",
+      "input_used": false,
+      "output_used": false,
+      "before_required": false,
+      "after_required": false,
+      "assessment": {
+        "code": "source-names-changed",
+        "action": "recompile-name-references",
+        "priority": 2
+      }
+    }
+  ],
+  "observation": {
+    "recipe": "api-changes",
+    "mode": "deterministic",
+    "compiler_source": "27ad7b61d709978154f30923dd18287db866dd77",
+    "named_passed": 0,
+    "named_total": 0,
+    "record_fields_passed": 0,
+    "record_fields_total": 0,
+    "selection_fields_passed": 51,
+    "selection_fields_total": 51,
+    "generation_model_calls": 0,
+    "type_rejected_candidates": 0,
+    "saved_replay_verified": true,
+    "result_sha256": "9bc07216a84830cc93607468841dab7725fd29cc5e9756c1d997d54146510029"
+  },
+  "replay_batches": 1,
+  "scope": "Declared workspace changes and Gooo-authored next operations. Usage includes all declared activity signatures in either snapshot; external consumers and runtime behavior are unobserved. Selection cases are finite policy examples; actual changes have no supplied correctness labels."
+}

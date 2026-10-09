@@ -14,6 +14,15 @@ Gooo는 **코드에 바꿀 수 있는 부분과 확인할 예시를 함께 적�
 
 ## 지금 어디까지 왔나
 
+[0.6.19 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.19-dev)을
+공개했습니다. `package interface`로 함수의 입력 순서와 타입·필드 구조를 데이터로
+꺼낼 수 있습니다. 이를 읽는 Gooo 도구는 입력이 필수가 된 경우와 출력이 선택적으로
+바뀐 경우를 구분해 다음 작업을 제안합니다. 공개 실행 파일을 설치해 자체 모델과
+고정 순서의 분류가 같고 저장 재생에 새 모델 호출이 없는지 확인했습니다.
+[패키지 인터페이스 사용법](Package-Interfaces)과 [API 변경 읽기](Gooo-API-Changes).
+
+### 0.6.18에서 이어받은 실행 흐름
+
 [0.6.18 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.18-dev)을
 공개했습니다. 조립한 패키지 프로그램에 실제 입력을 넣고, 나온 값을 저장해 다시
 사용할 수 있습니다. 처음에는 계산기 조립용 예제로 동작을 고른 뒤, 완성한 계산기에

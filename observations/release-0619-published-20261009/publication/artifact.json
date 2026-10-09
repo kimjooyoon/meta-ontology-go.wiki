@@ -1,0 +1,20 @@
+{
+  "id": 11598999963,
+  "node_id": "MDg6QXJ0aWZhY3QxMTU5ODk5OTk2Mw==",
+  "name": "gooo-release-publication-final-68a5de0ea15f3a19b6fea182712f7a71cb442852",
+  "size_in_bytes": 838,
+  "url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11598999963",
+  "archive_download_url": "https://api.github.com/repos/kimjooyoon/meta-ontology-go/actions/artifacts/11598999963/zip",
+  "expired": false,
+  "digest": "sha256:5f7df5d90b481466c11a54acca39f4cb903c6295aa26925f8ebebdf96ace5926",
+  "created_at": "2026-10-09T06:35:37Z",
+  "updated_at": "2026-10-09T06:35:37Z",
+  "expires_at": "2027-01-07T06:30:27Z",
+  "workflow_run": {
+    "id": 37893873688,
+    "repository_id": 1331308051,
+    "head_repository_id": 1331308051,
+    "head_branch": "dev",
+    "head_sha": "68a5de0ea15f3a19b6fea182712f7a71cb442852"
+  }
+}

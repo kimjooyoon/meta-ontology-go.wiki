@@ -3,8 +3,9 @@
 개발 브랜치에 병합한 [PR 1410](https://github.com/kimjooyoon/meta-ontology-go/pull/1410)에
 `gooo package interface` 명령을 추가했습니다. 아래 초기 관측의 소스는 `8951c5f8`이며,
 최종 통합 소스 `8f4c9638`은 필수 CI와 네 플랫폼 검사를 거쳐 dev `e8ccf425`에 병합했습니다.
-현재 사용할 소스는 `e8ccf425c93ed1499dd27a1e20e8ec574b36069b`입니다.
-공개 0.6.18 실행 파일은 이전 소스이고, 이 기능을 담은 0.6.19 배포를 준비 중입니다.
+현재 사용할 dev 소스는 `68a5de0ea15f3a19b6fea182712f7a71cb442852`입니다.
+이 기능을 담은 [공개 0.6.19](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.19-dev)를
+배포하고 macOS ARM64 설치본으로 자체 모델 API 도구·저장 재생을 확인했습니다.
 
 패키지의 타입 이름과 ID만 알면 같은 ID 아래에서 필드가 달라진 상황을 놓칠 수 있습니다.
 새 출력에는 필드 타입·필수 여부·개수 조건과 함수 입력의 순서를 함께 담았습니다.
@@ -25,6 +26,9 @@ go run ./cmd/gooo package interface --json \
 타입과 필드의 명시적 ID가 같아도 이름·타입·필수 여부의 변화가 출력에 나타납니다.
 활동의 ID는 현재 컴파일러의 namespace/name 규칙으로 만들어지므로,
 활동의 이름을 바꾸면 활동 ID도 바뀝니다.
+이를 보완하는 [명시적 활동 ID 후보 PR 1415](https://github.com/kimjooyoon/meta-ontology-go/pull/1415)를
+작성했습니다. `activity Calculate(Integer) -> Integer id "urn:gooo:activity:sum"`처럼
+적어 이름을 바꿔도 인터페이스와 실행 기록의 활동 ID를 유지합니다. 아직 후보 단계입니다.
 
 기존 워크스페이스 읽기·가져오기 해석·의미 검사를 재사용하며, 함수 본문은 실행하지 않습니다.
 하나의 파일부터 여러 패키지까지 같은 명령으로 읽습니다.
@@ -55,4 +59,5 @@ go run ./cmd/gooo package interface --json \
 [API 변경 도구](Gooo-API-Changes)가 이 구조를 읽고 Gooo 규칙으로 다음 작업을 반환합니다.
 입력 필드의 필수화와 출력 필드의 선택화를 서로 다르게 분류하고 사용 방향도 기록합니다.
 현재 컴파일러 명령은 선언 구조를 제공합니다. 동작 호환성 평가와 자동 호출자 수정은 남아 있습니다.
-필수 CI는 통과했으나 별도 Windows 실행의 시간 초과가 남아 있어 컴파일러 PR은 열려 있습니다.
+Windows 시작·대기 예산 수정을 통합한 PR 1410과 0.6.19 준비 PR 1413은 필수 CI와
+네 플랫폼 검사를 통과하고 dev에 병합됐습니다. 같은 소스의 공개 0.6.19를 사용할 수 있습니다.

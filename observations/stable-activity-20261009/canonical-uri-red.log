@@ -1,0 +1,12 @@
+--- FAIL: TestFormatterComparesCanonicalActivityIdentities (0.00s)
+    activity_identity_test.go:67: URI casing hid activity/entity collision {package billing
+        namespace billing
+        
+        entity Order id "BILLING://ENTITY/order"
+        entity Payment id "billing://entity/payment"
+        
+        activity PayOrder(Order) -> Payment id "billing://entity/order"
+         []}
+FAIL
+FAIL	github.com/kimjooyoon/meta-ontology-go/internal/formatter	0.450s
+FAIL

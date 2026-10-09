@@ -1,0 +1,4 @@
+package stable
+namespace stable
+entity Integer id "urn:gooo:type:integer"
+activity 합계(Integer) -> Integer id "urn:gooo:activity:sum" computes "return input"

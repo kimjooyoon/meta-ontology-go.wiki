@@ -1,0 +1,4 @@
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/syntax	3.506s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/formatter	1.794s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/bidir	2.090s
+ok  	github.com/kimjooyoon/meta-ontology-go/internal/packageruntime	1.565s
