@@ -9,6 +9,8 @@
 공개하고 macOS ARM64 실행 파일을 설치했습니다. 공개 파일 9개와 체크섬·태그·소스 연결을
 확인했고, 설치된 바이트가 공개 파일과 같음을 확인했습니다. 빌드와 네이티브 실행은 Go 1.27.2,
 선택적으로 연결하는 판단 런타임은 v0.2.26-experimental입니다.
+설치된 macOS ARM64 실행 파일도 `govulncheck v1.7.0`의 binary 모드로 직접 검사했고,
+Go 1.27.2 표준 라이브러리와 finding 0개를 확인했습니다.
 
 현재 개발 소스의 모듈·CI·릴리스 빌드·생성 프로젝트·네이티브 실행 요구 버전을
 Go 1.27.2로 맞췄습니다. [PR 1404](https://github.com/kimjooyoon/meta-ontology-go/pull/1404)는
