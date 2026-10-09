@@ -32,7 +32,9 @@
   입력 계획·템플릿·입력 전용 실행·반복·저장 재생을 네 플랫폼 릴리스 검사에 연결했습니다.
   원본 여섯 검사와 v5 증거를 확인해 dev 2b17c487에 정상 병합했고 0.6.23 공개·설치를 완료했습니다.
   입력만 있을 때 0/0·UNKNOWN, 나중에 제공한 기대값은 각 프로그램에서 4·4·49·2개입니다.
-  main 승격은 [PR1430](https://github.com/kimjooyoon/meta-ontology-go/pull/1430)의 별도 원본 검사를 진행합니다.
+  [PR1430](https://github.com/kimjooyoon/meta-ontology-go/pull/1430)의 원본 CI 37969441891에서
+  여섯 검사와 v5 승격 증거를 확인해 main `ab4bb1b6`에도 정상 병합했습니다.
+  main 파일 트리는 공개 소스 dev2b와 같습니다. [승격 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/compiler-main-0623-20261010/README.md).
 
 - [컴파일러 문서 PR1428](https://github.com/kimjooyoon/meta-ontology-go/pull/1428):
   한 본문만 지원한다던 오래된 작업장 설명을 현재 전체 그래프 사용법으로 맞췄습니다.
