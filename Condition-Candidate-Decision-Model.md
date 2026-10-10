@@ -129,7 +129,7 @@ SDK에서 `go run ./examples/contract-model inspect -ordered-source DOCUMENT`로
 기존 실험의 40쌍은 새 배열에서 모두 구별됐고, 기존 배열의 값은 유지됐습니다.
 현재 가중치는 여전히 원래 입력을 사용합니다. 이 정보로 학습했을 때의 성적은
 새 가중치와 별도 평가로 확인할 예정입니다. 전체 SDK race·정적 검사가 통과했고
-공개 PR의 CI를 확인 중입니다.
+원래 PR·push CI를 통과해 main `4e7e24e7`에 병합했습니다. 병합 후 CI도 통과했습니다.
 
 ### 기존 선택 모델의 점수 조회
 
