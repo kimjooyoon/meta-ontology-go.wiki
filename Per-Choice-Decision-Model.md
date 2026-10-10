@@ -68,4 +68,4 @@ Gooo는 로컬 사례1/1, 호출자 사례1/1, 별도 입력3/3을 통과한 프
 
 후보 두 개를 같은 작은 점수 함수로 비교하는 다음 실험에는 [RankNet 연구](https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/)의 순위 학습 원리를 참고합니다. 현재 모델은 여전히 여덟 라벨의 분류기입니다. 보류 점수의 다음 비교에는 [Guo 등의 확률 보정 연구](https://arxiv.org/abs/1706.04599)의 temperature scaling을 참고합니다. Gooo의 새로운 소스 구조에서도 보정 효과가 있는지는 별도 자료로 측정할 계획입니다.
 
-[PC 설계 문서 PR58](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/58)에 현재 구조와 원본 반례, 후속 연구를 함께 정리했습니다. 원본 push·PR CI가 통과해 main5c7f3ab4에 정상 병합했고, 병합 뒤 원본 CI38007228131은 진행 중입니다. [현재 설계 문서](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/5c7f3ab455dd04e2c9abc303806ee8b39f08a1f6/docs/pc-decision-design.md)를 읽을 수 있습니다. 입력·후보 표현을 먼저 확인하고 현재 작은 크기로 이어가는 방향입니다.
+[PC 설계 문서 PR58](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/58)에 현재 구조와 원본 반례, 후속 연구를 함께 정리했습니다. 원본 push·PR CI가 통과해 main5c7f3ab4에 정상 병합했고, 병합 뒤 원본 CI38007228131도 같은 소스에서 통과했습니다. [현재 설계 문서](https://github.com/kimjooyoon/gooo-ecosystem-workbench/blob/5c7f3ab455dd04e2c9abc303806ee8b39f08a1f6/docs/pc-decision-design.md)를 읽을 수 있습니다. 입력·후보 표현을 먼저 확인하고 현재 작은 크기로 이어가는 방향입니다.

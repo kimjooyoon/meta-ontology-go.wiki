@@ -18,6 +18,10 @@ a78f7b6c6e2cf90c9ea0ef2c895c52d046c35c28a1d5b439d502ad529e95a736  ./feedback-der
 47cbc27df60f52f5b89b5271a19408ae3042893609571c69760d18eaf10f0577  ./fixed.time.log.gz
 6bb970857f08916f67de2cf75cc6687a9f1a98269214242a07e0384284b9daab  ./model.stdout.json.gz
 084967400715692f24055fef23b67ced000d09a3ce85b44d7881480df1055dca  ./model.time.log.gz
+de6c1aa7fbf17338cb62f13b5919bb8572113ca319c07b0a0222a52f4a0e08d0  ./pc-design-accepted-original-final-jobs.json.gz
+2aa11b34770dd86c8417b59b5ee53ddaa112f03fa4af26cfa5dd88df187ceb94  ./pc-design-accepted-original-final-run.json.gz
+ee99fb1385f8efbd89e10d21ae62be3820c6a13f981589a8735ea3f4c54e5bf6  ./pc-design-pr-body-after-merge.txt.gz
+17a7850311666e97252493970d28b00fe5387ea72b60cbf43f12b0ab8a448191  ./pc-design-pr-merged.json.gz
 af07ecd821e74edc5d9f7b1eed64ac11e2dc860be1adccacac4c3f19606c2d49  ./per-choice-accepted-original-final-jobs.json.gz
 5fbafbd24890e577d4a0cecab759d8ec83737607c058f20c2de62301ab1c17db  ./per-choice-accepted-original-final-run.json.gz
 72e76c4f3ae5182afdc438821b116d4aff07152b95b5398f53e0b07d88883341  ./per-choice-pr-merged-body.txt.gz
