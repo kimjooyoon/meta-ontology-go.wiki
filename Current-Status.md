@@ -122,7 +122,8 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [지원 범위와 낮게 나온 성적](Canonical-Branch-Inputs)을 함께 읽을 수 있습니다.
 
 - [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
-  [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)에 원본을 공개했습니다.
+  [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)로 원본을 공개·병합했습니다.
+  main `d80acd0c`의 [원래 CI38090873163](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38090873163)도 통과했습니다.
   같은 크기의 평균·극값 모델은 학습에서14/64·29/64, 관련 평가에서32/128·36/128을 처음 맞혔습니다.
   제외한 계산 유형에서는 둘 다16/64였습니다. 전체 한 번의 관측은31.29초·최대77.031MiB였고,
   고정 순서도 네 후보 안에서 같은 최종 검사를 모두 통과했습니다. 기본 모델은 유지합니다.
