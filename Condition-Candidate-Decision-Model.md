@@ -11,6 +11,13 @@ main `11356f6b6fbed99ca098d7813ef47ff280e5783e`에 병합됐습니다. 병합 �
 
 ### 선언된 목표를 보고 고르는 첫 실측
 
+원래 PR·push CI와 병합 후·태그 CI를 통과해
+[SDK0.2.36과 모델 파일](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.36-experimental)을
+공개했습니다. `model-contract-v1.json`은 114,032바이트이며 내려받은 파일의 해시와
+원본 바이트가 같습니다. 개발 컴파일러의 일반 입력 확인·코드 구성 명령에도 로컬 연결을
+구현했고, 네이티브 구성과 모델 없는 저장 재실행 테스트가 통과했습니다.
+이 연결은 설치된 공개 컴파일러 0.6.25에 아직 포함되지 않습니다.
+
 [PR37](https://github.com/kimjooyoon/gooo-decision-runtime/pull/37)은 실제 Gooo 문서 196개를
 읽고, 24개로 자체 모델을 한 번 학습한 뒤 나머지 문서를 따로 확인했습니다. 경계값,
 부호·거리, 분기별 덧셈·뺄셈, 상수 반환을 직접 반환·별칭·대입 형태로 작성했습니다.
