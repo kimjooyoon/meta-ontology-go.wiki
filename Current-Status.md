@@ -67,7 +67,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   첫 선택이 모두 맞아 이번 탐색에서는 실패 뒤 재판단이 발생하지 않았습니다. 그 능력은
   잘못된 후보에서 시작하는 별도 실험으로 확인할 예정입니다. 서로 비슷한 작은 과제의
   유한 사례 결과이며, 익숙하지 않은 과제와 더 넓은 한영 표현에 대한 검증은 남아 있습니다.
-  원자료·가중치·검산을 공개했고 원래 PR·push CI가 진행 중입니다.
+  원래 PR·push CI 통과 후 main `da15815d`에 병합했습니다. 원자료·가중치·검산이
+  공개됐고 병합 후 CI가 진행 중입니다.
   [실험 방법과 기록](https://github.com/kimjooyoon/gooo-decision-runtime/tree/55f31b2bcb2ddddfd00a6b86a7b7ba3ff1e9cb22/studies/feedback-flow-learning-20261010).
 
 - [컴파일러 PR1443](https://github.com/kimjooyoon/meta-ontology-go/pull/1443)은 공개 SDK35의
