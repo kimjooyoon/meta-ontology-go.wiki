@@ -59,6 +59,17 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [선택별 사례 모델의 컴파일러 연결 PR1445](https://github.com/kimjooyoon/meta-ontology-go/pull/1445)에
+  공개 SDK0.2.37의 모델로 실제 구성·실행·저장 재실행을 한 기록을 올렸습니다. 기존 공개 예제
+  세 개에서 후보 시도는 5→4회, 첫 선택 성공은 양쪽 모두 2/3이었습니다. 곱셈 예제는
+  1→2회로 퇴보했습니다. 네이티브 구성 평가와 모델 없는 저장 재실행은 각각 24/24개
+  출력 사례를 통과했습니다. 판단은 45~64µs였지만 파일 읽기를 포함한 구성은
+  4.26~5.20ms로 고정 순서보다 길었습니다. 전체 15개 명령의 최대 RSS는 84.23MiB였습니다.
+  로컬 425개 패키지 순차 race 검사와 정적 검사·billing 예제는 통과했습니다.
+  최초 병렬 검사에서 기존 네이티브 2초 제한에 걸린 기록도 보관했습니다. 현재 원래 CI·
+  배포 준비·독립 호환성 검사가 진행 중이며, 설치된 공개0.6.25는 그대로입니다.
+  [원본 관측·검산·사용 범위](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
+
 - [196개 Gooo 문서 실험 PR37](https://github.com/kimjooyoon/gooo-decision-runtime/pull/37)에
   새 사례 판단 모델의 가중치와 모든 실행 기록을 공개했습니다. 학습용 24개와 별도로
   검사한 충족 가능한 170개 문서에서 첫 선택 성공은 기본 85/170·모델 107/170이었습니다.
@@ -94,7 +105,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   통과했고 원래 PR·push CI도 통과해 main `3f032abf`에 병합했습니다. 병합 후·태그 CI도
   통과해 [SDK0.2.37과 두 모델](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.37-experimental)을
   배포했습니다. 공개 파일3개를 내려받아 원본 바이트·크기·체크섬과 대조했습니다.
-  기본 모델은 유지하며 새 형식의 일반 컴파일러 연결은 개발 중입니다.
+  기본 모델은 유지하며 새 형식의 일반 컴파일러 연결은 위 PR1445에서 검사 중입니다.
   [원자료·두 모델·실패 사례·사용 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 
 - [소스 상수와 목표를 연결한 PR41](https://github.com/kimjooyoon/gooo-decision-runtime/pull/41)을
