@@ -13,6 +13,11 @@
 전용 칸에서 구분됐습니다. 새 가중치의 학습과 정답률 평가는 이어질 단계입니다.
 [입력 구성과 확인 결과](Source-Condition-Cases#다음-자체-모델을-위한-입력-분리).
 
+후속 [SDK PR17](https://github.com/kimjooyoon/gooo-decision-runtime/pull/17)은 같은 Gooo 계획의
+선언 의도·소스 특징·실제 조건 실패로 이 입력을 만드는 연결부입니다. 원래 CI 통과 후 main에 병합했습니다.
+실행하지 않은 분기는 미관측으로 유지하고, 이미 확인한 실패는 여러 선택에서 재사용합니다.
+[사용 예와 적용 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/e134b863452a26a6ab88cba9ae1c8cd7fb3b7a34/docs/condition-feature-channels.md).
+
 ## 무엇을 입력하고 출력하나
 
 입력은 컴파일러가 소스에서 추출한 분기·변수·할당·피연산자·선언 순서의 특징과 한영 의도입니다. 출력은 이미 선언된 후보의 라벨과 점수, 보류 여부입니다. 같은 작은 판단기를 선택마다 재사용하므로 선택이 하나일 때도 사용할 수 있습니다. 이번 측정은1·2·3·6·16곳을 순서대로 판단했습니다.
