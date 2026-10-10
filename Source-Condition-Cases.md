@@ -121,9 +121,21 @@ condition_case "comparison" input "1" -> "false"
 
 추가 학습 없이24회 로컬 판단을 했고 원래 확률은 모두 재현됐습니다.
 가상으로 바꾼 조건은 실제 소스나 실행 증거에 반영하지 않았습니다.
-다음 모델에서는 의도와 관측값을 별도로 읽고, Gooo가 확인한 후보 집합으로 학습해
-반대 조건 쌍과 새 코드 구조에서 평가하려고 합니다.
+후속 SDK PR16에서 의도와 관측값을 별도 배열 구간으로 읽는 입력 함수를 구현했습니다.
+다음 학습에서는 Gooo가 확인한 후보 집합을 사용하고 반대 조건 쌍과 새 코드 구조를 평가합니다.
 [원본24행·Go 재집계·구체적인 한계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/condition-feedback-ablation-20261010/README.md).
+
+### 다음 자체 모델을 위한 입력 분리
+
+[SDK PR16](https://github.com/kimjooyoon/gooo-decision-runtime/pull/16)은 원래 push·PR CI를
+통과해 main `13d7f010`에 병합했습니다. 소스 구조 64칸, 의도 128칸, 조건 관측 64칸으로
+나눠 담는 방식입니다. 기대값과 실제값, 미실행 분기를 별도로 표현하며 큰 정수도 보존합니다.
+출력 배열은 1,024바이트이고 새 학습과 추론 연결은 다음 단계입니다.
+
+이미 실행한 여섯 입력을 새 형식으로 바꿔 확인했습니다. 관측값을 없애거나 참거짓을
+교환해도 소스·의도 부분은 유지됐고, 참거짓 교환은 해당 네 칸만 바꿨습니다.
+새 모델 판단이나 학습 없이 확인한 입력 표현의 성질입니다.
+[18회 특징 추출과 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/condition-channel-projection-20261010/README.md).
 
 ### 현재 문법과 학습 자료
 
