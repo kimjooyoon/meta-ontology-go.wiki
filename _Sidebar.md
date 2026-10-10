@@ -24,6 +24,7 @@
 - [설명·변수 이름 변화의 27회 관측](Wording-and-Variable-Stability)
 - [작은 모델의 학습 범위를 넓힌 결과](Broader-Small-Model-Learning)
 - [같은 계산을 같은 모델 입력으로 읽기](Canonical-Branch-Inputs)
+- [사례를 통과해도 의도가 다를 때](Examples-and-Counterexamples)
 - [소스에 적는 중간 조건과 선택](Source-Condition-Cases)
 - [지표와 증거](Metrics-and-Evidence)
 - [참고하고 감사하는 연구](Research-Connections)
