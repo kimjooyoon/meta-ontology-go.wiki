@@ -45,13 +45,29 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [출력 실패를 다음 판단에 연결하는 SDK PR23](https://github.com/kimjooyoon/gooo-decision-runtime/pull/23):
+  실패한 입력·기대 출력·실제 출력을 정확한 정수 바이트로 담는 320칸 입력과
+  7,754개 매개변수의 소형 모델을 추가했습니다. 가중치 값은 31,016바이트입니다.
+  조건은 통과했지만 출력이 틀린 경우에도 다음 본문의 선택 순서를 바꾸도록 연결했습니다.
+  전체 로컬 race·정적 검사는 통과했고, 원래 PR·push CI를 확인 중입니다.
+  Gooo 소스로 새 모델을 학습한 성적과 컴파일러 릴리스 연결은 후속 단계입니다.
+  [출력 피드백과 현재 범위](Condition-Candidate-Decision-Model#출력-실패를-담는-v3-연결).
+
+- [Gooo 소스로 새 판단 모델을 학습한 SDK PR22](https://github.com/kimjooyoon/gooo-decision-runtime/pull/22):
+  60개 소스 변형 중 8개로 두 모델을 같은 설정에서 각각 학습했습니다.
+  새 입력 모델은 학습 소스 8/8, 새 한영 표현 6/16, 지역 변수 4/8, 중첩 조건 2/8입니다.
+  다섯 탐색 방식은 모두 60/60개의 선언 사례를 마쳤습니다. 학습은 각각 약 0.16초,
+  전체 실행 최대 메모리는 약 17.9MB였습니다. 가중치와 584회 선택·300회 탐색 원본을 공개했습니다.
+  로컬 검사와 원래 PR·push CI를 통과해 main `e7fb6f0d`에 병합했습니다. 병합 후 CI도 통과했습니다.
+  [성적과 다음 입력 과제](Condition-Candidate-Decision-Model#같은-설정으로-두-모델을-학습한-결과).
+
 - [분기 반환 역할을 담는 SDK PR21](https://github.com/kimjooyoon/gooo-decision-runtime/pull/21):
   입력 배열의 빈 20칸에 각 분기가 입력값·상수·변수·계산식 중 무엇을 반환하는지 담았습니다.
   지역 변수의 선언과 대입 여부도 함께 읽습니다. 모델 크기는 6,218개 매개변수로 유지됩니다.
   저장된 충돌 반례를 새 입력에서 구분하고, 기존 입력·가중치 식별값·정확한 정수 처리를 검사했습니다.
   원래 push·PR CI와 병합 후 CI를 통과해 main `437de8c0`에 반영했습니다.
   태그 CI도 통과해 [SDK0.2.31](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.31-experimental)을 공개했습니다.
-  새 입력으로 학습한 가중치는 후속 단계입니다. [입력 버전과 현재 범위](Condition-Candidate-Decision-Model#분기-반환값을-읽는-v2-입력).
+  이 입력으로 학습한 가중치는 후속 PR22에 공개했습니다. [입력 버전과 현재 범위](Condition-Candidate-Decision-Model#분기-반환값을-읽는-v2-입력).
 
 - [분기 반환값의 입력 충돌 SDK PR20](https://github.com/kimjooyoon/gooo-decision-runtime/pull/20):
   서로 반대인 분기 배치가 정답인 두 Gooo 본문에서 모델 입력1,024바이트가 같음을 확인했습니다.
