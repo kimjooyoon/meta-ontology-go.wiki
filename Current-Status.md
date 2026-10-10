@@ -57,17 +57,21 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   새 학습은 없으며 모델의 잘못된 제안을 컴파일러가 걸러냅니다. 새 기능의 집중 검사와 실제 실행은 통과했습니다.
   macOS 전체 동시 검사는 기존 플랫폼 검사와 시간 제한에서 실패가 남았습니다.
   원래 Linux CI의 일반 테스트·race·의미 검사는 통과했습니다. 형식 검사 실패를 수정하고
-  새 SDK·변수 재대입·조건 피드백 검사를 추가한 `a63be8ed`에서 새 원래 CI가 진행 중입니다.
+  새 SDK·변수 재대입·조건 피드백 검사를 추가한 `a63be8ed`의 새 원래 CI와 네 플랫폼 준비 검사를
+  모두 통과해 `dev` `92dc06b3`에 병합했습니다. 로컬 `gooo-typed-dev`에도 설치했습니다.
+  새 실제 실행에서 모델 없는 조립11/11·저장 재실행11/11·조건3/3, 자체 모델 경로의
+  출력7/7·조건3/3·판단9회를 확인했습니다. 병합 후 CI는 진행 중이며 공개 배포본은0.6.24입니다.
   런타임 PR14는 main `c1eec1d5`에 병합됐고
   병합 후 CI `38012678205` 통과 뒤 `v0.2.27-experimental`을 공개했습니다.
-  [쉬운 설명과 측정 범위](Source-Condition-Cases).
+  [쉬운 설명과 측정 범위](Source-Condition-Cases) ·
+  [병합·설치·원본 실행](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-conditions-merged-20261010/README.md).
 
 - [중간 조건 관측 SDK PR13](https://github.com/kimjooyoon/gooo-decision-runtime/pull/13):
   실제 `if`의 참·거짓과 미실행 분기를 구분하는 Go API를 공개했습니다.
   기존 세 모델의 선택 바디에서 중간 조건은 각각 1/3이며, 이전 Go AST 진단과 일치했습니다.
   새 모델 호출은 0회입니다. 로컬 전체 테스트·race·vet와 원본 push·PR CI 통과 후 main `d7d92dea`에 병합했습니다.
   병합 뒤 원본 CI `38011805699`도 통과했습니다.
-  후속 문법·선택 제약·저장 재실행 연결은 PR1439에서 진행 중입니다. [현재 범위](Source-Condition-Cases).
+  후속 문법·선택 제약·저장 재실행 연결은 PR1439로 병합했습니다. [현재 범위](Source-Condition-Cases).
 
 - [조합 학습 모델 PR60](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/60):
   자체 소형 모델을 Gooo에 직접 연결했습니다. 같은 함수의 새 입력은 이전·문장 추가 모델6/11,

@@ -1,17 +1,22 @@
 # 결과뿐 아니라 중간 조건도 소스에 적기
 
 확인: 2026-10-10 KST. 새 문법과 컴파일러 연결은
-[PR1439](https://github.com/kimjooyoon/meta-ontology-go/pull/1439)에 공개했고 CI가 진행 중입니다.
-런타임은 [SDK PR14](https://github.com/kimjooyoon/gooo-decision-runtime/pull/14)를
-병합해 `v0.2.27-experimental` 모듈로 배포했습니다. 공개 컴파일러 0.6.24에는
-아직 이 새 문법이 포함되지 않습니다.
+[PR1439](https://github.com/kimjooyoon/meta-ontology-go/pull/1439)의 원래 CI와 네 플랫폼 준비 검사를
+통과해 `dev`의 `92dc06b3`에 병합했습니다. 공개 SDK `v0.2.28-experimental`을 사용합니다.
+병합된 소스를 로컬 `gooo-typed-dev`에 설치했습니다. 공개 배포본0.6.24에는
+아직 이 새 문법이 포함되지 않습니다. 병합 후 `dev`의 CI는 진행 중입니다.
+[병합·설치·새 실제 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-conditions-merged-20261010/README.md).
 
 컴파일러의 원래 CI에서 일반 테스트·race·의미 검사는 통과했습니다.
 형식 검사는 Go 구문 두 곳과 오래된 의존성 기록의 정리를 요구했습니다. 원래 실행이
-끝난 뒤 수정하고 SDK v0.2.28을 연결해 `a63be8ed`로 공개했으며 새 CI가 진행 중입니다.
+끝난 뒤 수정하고 SDK v0.2.28을 연결한 `a63be8ed`의 새 원래 CI는 모두 통과했습니다.
 로컬에서는 새 기능의 집중 검사와 네이티브 실행을
 확인했습니다. macOS 전체 동시 검사는 기존 플랫폼별 검사와 실행 시간 제한에서
 실패도 남아 있어, 전체 로컬 검사가 통과했다고 해석하면 안 됩니다.
+
+병합된 소스로 새로 확인한 모델 없는 조립과 저장 재실행은 각각11/11, 중간 조건은3/3이었고
+모델 판단은0회였습니다. 같은 자체 모델의 조건 피드백 조립도 출력7/7·조건3/3을 확인했습니다.
+이 결과는 아래 이전 생산자의 실험과 구분해 별도로 보관했습니다.
 
 ## 왜 필요했나
 
