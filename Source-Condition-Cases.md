@@ -4,7 +4,7 @@
 [PR1439](https://github.com/kimjooyoon/meta-ontology-go/pull/1439)의 원래 CI와 네 플랫폼 준비 검사를
 통과해 `dev`의 `92dc06b3`에 병합했습니다. 공개 SDK `v0.2.28-experimental`을 사용합니다.
 병합된 소스를 로컬 `gooo-typed-dev`에 설치했습니다. 공개 배포본0.6.24에는
-아직 이 새 문법이 포함되지 않습니다. 병합 후 `dev`의 CI는 진행 중입니다.
+아직 이 새 문법이 포함되지 않습니다. 병합 후 `dev`의 CI와 네 플랫폼 준비 검사도 통과했습니다. 공개 배포 준비는 [PR1440](https://github.com/kimjooyoon/meta-ontology-go/pull/1440)에서 진행합니다.
 [병합·설치·새 실제 실행 기록](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/source-conditions-merged-20261010/README.md).
 
 컴파일러의 원래 CI에서 일반 테스트·race·의미 검사는 통과했습니다.

@@ -20,7 +20,7 @@ PR 본문도 병합 전후 바이트가 같습니다.
 이전 후보의 형식 검사 실패는 이전 자료에 그대로 남아 있습니다.
 병합 후 [dev CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38016900868)와
 [준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38016900754)는 별도 실행이며,
-이 기록을 공개하는 시점에는 진행 중입니다.
+이후 두 실행 모두 같은 병합 소스에서 통과했습니다. 완료 응답을 `ci/`에 추가했습니다.
 
 ## 병합된 소스로 새로 확인한 실행
 
