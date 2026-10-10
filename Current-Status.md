@@ -155,6 +155,9 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   공개 커밋 `c3d87b2e`에서 파일 16개를 받아 원본 체크섬과 대조했고 공개·비제한 상태를 확인했습니다.
   이 형식은 개발 소스에서 사용할 수 있으며 현재 공개 컴파일러 0.6.27은 지원하지 않습니다.
   [게시 파일과 사용 범위](Canonical-Decision-Hub).
+  [SDK PR62](https://github.com/kimjooyoon/gooo-decision-runtime/pull/62)에서도 고정 버전 다운로드와
+  실제 컴파일러 지원 상태를 연결했습니다. 원래 push·PR CI 통과 후 `main`의 `6835253d`에
+  병합했고, 병합된 소스의 검사는 진행 중입니다.
 
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
