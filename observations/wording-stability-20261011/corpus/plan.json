@@ -1,0 +1,158 @@
+{
+  "compiler_source_sha": "2e0e34f880baa2681ec48e22a5318e62739dcff9",
+  "files": {
+    "construction.json": "f2fadc29d29c318d31167b1724321bb8cd7c6f2a762b9243196928310b734764",
+    "en-descriptive.gooo": "2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c",
+    "en-direct.gooo": "fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab",
+    "en-short.gooo": "a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba",
+    "evaluation.json": "4e47ad7f30a390c84d6be1507b637f0dffb27209a68c6764dee3a0c11cd8cdcf",
+    "ko-descriptive.gooo": "d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874",
+    "ko-direct.gooo": "b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8",
+    "ko-short.gooo": "d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed",
+    "paraphrase-descriptive.gooo": "3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b",
+    "paraphrase-direct.gooo": "4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8",
+    "paraphrase-short.gooo": "08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85"
+  },
+  "model_sha256": {
+    "interaction": "4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+    "ordered": "9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d"
+  },
+  "runs": [
+    {
+      "id": "en-direct-deterministic",
+      "source": "en-direct.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "en-direct-ordered",
+      "source": "en-direct.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "en-direct-interaction",
+      "source": "en-direct.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "en-descriptive-ordered",
+      "source": "en-descriptive.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "en-descriptive-interaction",
+      "source": "en-descriptive.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "en-descriptive-deterministic",
+      "source": "en-descriptive.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "en-short-interaction",
+      "source": "en-short.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "en-short-deterministic",
+      "source": "en-short.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "en-short-ordered",
+      "source": "en-short.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "ko-direct-deterministic",
+      "source": "ko-direct.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "ko-direct-ordered",
+      "source": "ko-direct.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "ko-direct-interaction",
+      "source": "ko-direct.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "ko-descriptive-ordered",
+      "source": "ko-descriptive.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "ko-descriptive-interaction",
+      "source": "ko-descriptive.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "ko-descriptive-deterministic",
+      "source": "ko-descriptive.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "ko-short-interaction",
+      "source": "ko-short.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "ko-short-deterministic",
+      "source": "ko-short.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "ko-short-ordered",
+      "source": "ko-short.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "paraphrase-direct-deterministic",
+      "source": "paraphrase-direct.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "paraphrase-direct-ordered",
+      "source": "paraphrase-direct.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "paraphrase-direct-interaction",
+      "source": "paraphrase-direct.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "paraphrase-descriptive-ordered",
+      "source": "paraphrase-descriptive.gooo",
+      "policy": "ordered"
+    },
+    {
+      "id": "paraphrase-descriptive-interaction",
+      "source": "paraphrase-descriptive.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "paraphrase-descriptive-deterministic",
+      "source": "paraphrase-descriptive.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "paraphrase-short-interaction",
+      "source": "paraphrase-short.gooo",
+      "policy": "interaction"
+    },
+    {
+      "id": "paraphrase-short-deterministic",
+      "source": "paraphrase-short.gooo",
+      "policy": "deterministic"
+    },
+    {
+      "id": "paraphrase-short-ordered",
+      "source": "paraphrase-short.gooo",
+      "policy": "ordered"
+    }
+  ],
+  "schema": "gooo/wording-stability-plan/v1"
+}

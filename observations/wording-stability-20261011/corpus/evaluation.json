@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "inputs": {
+        "Main": -9007199254740993
+      },
+      "expected": {
+        "Main": 0
+      }
+    },
+    {
+      "inputs": {
+        "Main": -10
+      },
+      "expected": {
+        "Main": 0
+      }
+    },
+    {
+      "inputs": {
+        "Main": 0
+      },
+      "expected": {
+        "Main": 0
+      }
+    },
+    {
+      "inputs": {
+        "Main": 2
+      },
+      "expected": {
+        "Main": 2
+      }
+    },
+    {
+      "inputs": {
+        "Main": 22
+      },
+      "expected": {
+        "Main": 22
+      }
+    },
+    {
+      "inputs": {
+        "Main": 23
+      },
+      "expected": {
+        "Main": 23
+      }
+    },
+    {
+      "inputs": {
+        "Main": 24
+      },
+      "expected": {
+        "Main": 24
+      }
+    },
+    {
+      "inputs": {
+        "Main": 25
+      },
+      "expected": {
+        "Main": 24
+      }
+    },
+    {
+      "inputs": {
+        "Main": 26
+      },
+      "expected": {
+        "Main": 24
+      }
+    },
+    {
+      "inputs": {
+        "Main": 9007199254740993
+      },
+      "expected": {
+        "Main": 24
+      }
+    }
+  ],
+  "schema": "gooo/body-composition-cases/v1"
+}
