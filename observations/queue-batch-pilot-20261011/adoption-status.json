@@ -1,0 +1,19 @@
+{
+  "schema": "gooo/adoption-observation/v1",
+  "scope": "synthetic queue batch rule-change example",
+  "observed_at": "2026-10-11",
+  "technical_evidence": "audit.json",
+  "customer_workflow": null,
+  "external_first_use_minutes": null,
+  "plain_go_change_minutes": null,
+  "gooo_change_minutes": null,
+  "production_outcome_success_rate": null,
+  "production_latency_p50_ms": null,
+  "production_latency_p95_ms": null,
+  "total_cost_per_correct_outcome": null,
+  "currency": null,
+  "support_minutes": null,
+  "repeat_external_users": null,
+  "paid_continued_use": null,
+  "reason": "No external customer, controlled change-cost comparison or production observation has been collected."
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "batch16-deterministic",
+    "native_passed": 10,
+    "native_total": 10,
+    "recorded_local_attempts": 3,
+    "new_model_calls": 0,
+    "new_prediction_ns": 0,
+    "process_real_seconds": 1.68,
+    "process_cpu_seconds": 0.64,
+    "max_rss_bytes": 87408640
+  },
+  {
+    "name": "batch16-model",
+    "native_passed": 10,
+    "native_total": 10,
+    "recorded_local_attempts": 2,
+    "new_model_calls": 1,
+    "new_prediction_ns": 66625,
+    "process_real_seconds": 0.64,
+    "process_cpu_seconds": 0.51,
+    "max_rss_bytes": 87752704
+  },
+  {
+    "name": "batch16-replay",
+    "native_passed": 10,
+    "native_total": 10,
+    "recorded_local_attempts": 2,
+    "new_model_calls": 0,
+    "new_prediction_ns": 0,
+    "process_real_seconds": 0.35,
+    "process_cpu_seconds": 0.3,
+    "max_rss_bytes": 88129536
+  },
+  {
+    "name": "batch32-deterministic",
+    "native_passed": 10,
+    "native_total": 10,
+    "recorded_local_attempts": 3,
+    "new_model_calls": 0,
+    "new_prediction_ns": 0,
+    "process_real_seconds": 0.83,
+    "process_cpu_seconds": 0.53,
+    "max_rss_bytes": 86900736
+  },
+  {
+    "name": "batch32-model",
+    "native_passed": 10,
+    "native_total": 10,
+    "recorded_local_attempts": 2,
+    "new_model_calls": 1,
+    "new_prediction_ns": 52458,
+    "process_real_seconds": 0.62,
+    "process_cpu_seconds": 0.5,
+    "max_rss_bytes": 86671360
+  },
+  {
+    "name": "batch32-replay",
+    "native_passed": 10,
+    "native_total": 10,
+    "recorded_local_attempts": 2,
+    "new_model_calls": 0,
+    "new_prediction_ns": 0,
+    "process_real_seconds": 0.35,
+    "process_cpu_seconds": 0.29000000000000004,
+    "max_rss_bytes": 86884352
+  }
+]

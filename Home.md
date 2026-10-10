@@ -1,6 +1,6 @@
 # Gooo: 작은 프로그램을 조립하고 이어 쓰기
 
-업데이트: 2026-10-10 KST.
+업데이트: 2026-10-11 KST.
 
 Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적는 실험적
 메타프로그래밍 언어**입니다. 조건문, 변수 계산, 함수 호출과 기록값을 표현하고,
@@ -15,32 +15,26 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | 하고 싶은 일 | 시작할 곳 |
 | --- | --- |
 | 설치해서 작은 예제 실행하기 | [시작하기](Getting-Started) |
+| 기존 업무 규칙 하나를 바꾸고 결과 확인하기 | [배치 처리량 예제와 도입 기준](Small-Workflow-Pilot) |
 | 조건식·변수·함수 표현 둘러보기 | [언어 둘러보기](Language-Tour) |
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 실제 입력을 넣고, 기대값은 나중에 검사하기 | [입력부터 실행하기](Input-Only-Composition) |
 | 일부 결과가 틀릴 때 같은 폴더로 조립 이어가기 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 분기 확인·구성·재실행의 새 배포 흐름 보기 | [0.6.24 개발 후보](Typed-Construction-Release-0.6.24) |
+| 작은 모델로 조립하고 저장 재실행하기 | [공개 0.6.26 사용법](Typed-Construction-Release-0.6.26) |
 | Gooo로 작은 개발 도구 만들기 | [진단 도구 만들고 재사용하기](Reusable-Diagnostic-Tools) |
 | 우리 PC의 작은 모델로 경로 판단하기 | [자체 경로 decision 모델](Per-Choice-Decision-Model) |
 
 ## 지금 쓸 수 있는 버전
 
-[공개 0.6.23 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)은
-Go 1.27.2로 빌드했습니다. `body-plan`으로 입력과 연결을 먼저 읽고,
-같은 생성물에 실제 입력과 기대값 검사를 이어 붙입니다. 여러 본문의 조립과
-저장한 실패 입력을 재사용하는 작업장도 이 공개판에 연결됩니다.
-[공개·설치 기록과 사용 흐름](Native-Input-Planning).
+[공개 0.6.26 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.26-dev)은
+Go 1.27.2로 빌드했습니다. 모델 입력 확인, 조건·분기·변수 조립, 실제 Go 실행,
+저장된 구성의 모델 없는 재실행을 제공합니다. `gooo help models`에서 순서를 볼 수 있습니다.
+실제 공개 macOS arm64 파일의 식별값과 실행을 확인했습니다.
+[설치·모델 준비·명령 안내](Typed-Construction-Release-0.6.26).
 
-개발 소스에는 [분기를 실제 호출 결과로 다시 고르기](Typed-Path-Caller-Construction)와
-변수 음수 표현을 dev `035e4447`에 반영했습니다. 별도 개발 실행 파일과
-[최신 작업장](Typed-Graph-Feedback)을 실제로 이어 썼습니다.
-
-[분기·변수의 모델 사전 확인](Typed-Model-Preflight)도 원본 검사·증거를 통과해
-dev `426caecb`에 병합·설치했습니다. 처음 전체 호출0/1에서 조합을 다시 골라
-마지막 별도 입력3/3·저장 재생3/3을 확인했습니다. 첫 CI의 실패와 후속 원본을 함께 보존합니다.
-현재 배포 파일과 개발 기능의 범위는 [현재 상태](Current-Status)에서 확인합니다.
-[0.6.24 후보 PR1434](Typed-Construction-Release-0.6.24)는 위 기능을 네 플랫폼
-실행 검사와 새 공개 배포 버전에 연결합니다. 원본 검사가 진행 중입니다.
+공개판의 선택별 사례 모델과 SDK에서 개발하는 새 상호작용 모델은 적용 범위가 다릅니다.
+후자의 일반 컴파일러 연결은 후속 작업입니다. [현재 상태](Current-Status)와
+[모델별 실측](Condition-Candidate-Decision-Model)에 지원 범위와 실패를 함께 정리합니다.
 
 ## 모델과 결과를 읽는 방법
 

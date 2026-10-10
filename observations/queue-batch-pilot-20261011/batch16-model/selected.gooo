@@ -1,0 +1,9 @@
+package queuebatch
+namespace queuebatch
+entity Integer id "queuebatch://integer"
+
+activity Normalize(Integer) -> Integer computes "if input < 0 { return 0 } else { return input }"
+
+activity BatchSize(Integer) -> Integer computes "if (input < 16) {\n\treturn input\n} else {\n\treturn 16\n}" 
+
+activity Main(Integer) -> Integer computes "let pending = Normalize(input); return BatchSize(pending)"
