@@ -14,7 +14,7 @@
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
 | PC용 자체 판단 모델 | 공개 선택별 사례 모델51,272B·SDK0.2.39 상호작용 모델76,136B, 로컬 Go 학습·판단과 실측 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
-| 변수 표현을 정리하는 모델 입력 | SDK PR57: 96쌍 입력 일치, 별도 형식·조회·로컬 학습·탐색 연결. 학습 품질 평가는 별도 필요 | [같은 계산을 같은 입력으로 읽기](Canonical-Branch-Inputs) |
+| 변수 표현을 정리하는 모델 입력 | SDK main0ac7eae9: 96쌍 입력 일치, 별도 형식·조회·로컬 학습·탐색 연결. 학습 품질 평가는 별도 필요 | [같은 계산을 같은 입력으로 읽기](Canonical-Branch-Inputs) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
