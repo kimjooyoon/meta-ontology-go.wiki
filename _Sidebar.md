@@ -13,6 +13,7 @@
 - [사용 흐름](Working-with-Gooo)
 - [작은 모델과 메타프로그래밍](Models-and-Metaprogramming)
 - [우리 PC의 자체 경로 decision 모델](Per-Choice-Decision-Model)
+- [조건을 읽는 자체 모델과 실제 탐색](Condition-Candidate-Decision-Model)
 - [소스에 적는 중간 조건과 선택](Source-Condition-Cases)
 - [지표와 증거](Metrics-and-Evidence)
 - [참고하고 감사하는 연구](Research-Connections)

@@ -36,6 +36,13 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [자체 모델과 후보 탐색 연결 SDK PR19](https://github.com/kimjooyoon/gooo-decision-runtime/pull/19):
+  같은 가중치로 실제 검사 실패를 받아 다음 후보 순서를 정하도록 연결했습니다.
+  소스24개를 세 방식으로 실행했으며, 모두 선언 사례를 만족했습니다. 경로 시도는 기본60개,
+  첫 판단만 사용35개, 조건 피드백28개였습니다. 재학습은 없고 같은 절댓값 변형 자료입니다.
+  로컬 전체 SDK race·정적 검사 통과, 원래 push·PR CI 진행 중입니다.
+  [동작과 실제 비용](Condition-Candidate-Decision-Model#모델을-실제-탐색-순서에-쓰면).
+
 - [새 입력으로 학습한 자체 결정 모델 SDK PR18](https://github.com/kimjooyoon/gooo-decision-runtime/pull/18):
   Gooo 소스24개에서 유효한 후보 조합을 구하고,8개 소스의40개 입력으로 Go CPU 학습을 했습니다.
   모델 선택 직후 본문을 생성하고 사례를 재확인한120개 기록과 가중치를 공개했습니다.
