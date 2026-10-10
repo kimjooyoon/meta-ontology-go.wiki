@@ -105,7 +105,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-decision-runtime/pull/59)에서 갱신해
 원래 push·PR 검사 통과 후 병합했습니다. 병합된 소스의 CI도 통과했습니다.
 새 배포를 첫 화면에서 찾을 수 있게 한 [SDK PR60](https://github.com/kimjooyoon/gooo-decision-runtime/pull/60)도
-원래 push·PR 검사 통과 후 `d3bab76`에 병합했습니다. 이 문서 변경의 병합 후 CI는 진행 중입니다.
+원래 push·PR 검사 통과 후 `d3bab76`에 병합했습니다. 병합 후 CI38086319865도 통과했습니다.
 
 - [SDK 0.2.40 연구 모델 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.40-experimental)를 공개했습니다.
   같은 계산의 직접 반환·변수 대입을 같은 모델 입력으로 읽는 Go API와 두 연구 모델을 제공합니다.
