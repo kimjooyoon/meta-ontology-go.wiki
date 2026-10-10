@@ -88,7 +88,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 입력 배열과 실제 모델 판단을 대조하고, 지원하지 않는 소스는 이유를 표시해 고정 순서로 진행합니다.
 원래 CI·호환성·준비 검사를 통과해 `dev`의 `c8a68c51`에 병합했습니다.
 병합 후 준비 검사와 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38081724037)는
-통과했고, 독립 호환성 검사는 진행 중입니다.
+통과했고, [독립 호환성 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38081724020)도 통과했습니다.
 [자동 승격](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38083157399)은 App 설정 누락으로 실패했습니다.
 [복구 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38083157407)도 실패했습니다.
 원본 기록의 조건 10개 중 8개가 충족됐고, 임시 작업공간의 변환 2개는 성공했습니다.
@@ -96,10 +96,17 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 못했습니다. 소스 작업공간은 보존됐고 승격 권한은 부여되지 않았습니다.
 현재 설치된 공개0.6.27의 지원 범위와 구분합니다.
 
+[결과 보고서 PR1451](https://github.com/kimjooyoon/meta-ontology-go/pull/1451)은 조립에 사용한 사례와
+이후 평가의 통과 수·실패·미관측 범위를 텍스트와 Markdown으로 보여줍니다.
+로컬 전체 검사와 관련 race 검사를 통과했고 원래 PR의 CI가 진행 중입니다.
+[보고서 사용법과 분모 읽기](Reading-Construction-Results)에 현재 개발 소스 기준 명령을 정리했습니다.
+SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-decision-runtime/pull/59)에서 갱신해
+원래 push·PR 검사 통과 후 병합했습니다. 병합된 소스의 CI도 통과했습니다.
+
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
   원래 태그 CI를 통과했고 공개 파일 6개를 원본과 대조했습니다. 새 학습이나 성적 추가는
-  없으며, 일반 컴파일러 연결은 후속 작업입니다. SDK의 버전 고정 명령으로 사용할 수 있습니다.
+  없으며, 일반 컴파일러 연결은 PR1450으로 개발 브랜치에 병합됐습니다. SDK의 버전 고정 명령으로 사용할 수 있습니다.
 
 - [변경 전후 결과 비교 PR1447](https://github.com/kimjooyoon/meta-ontology-go/pull/1447)을 `dev`의 `59cc5c64`에 병합했습니다.
   `body-outcomes-delta`가 저장된 결과를 같은 전체 입력과 활동 ID로 맞추고, 실제 결과 변화와
