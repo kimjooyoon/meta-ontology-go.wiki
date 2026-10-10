@@ -59,13 +59,23 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [조건 입력·조회 명령 PR48](https://github.com/kimjooyoon/gooo-decision-runtime/pull/48)에
+  중간 조건의 대상, 정확한 정수 입력, 기대하는 참·거짓 값을 담는 별도 입력을 추가했습니다.
+  `contract-model inspect`로 모델 파일 없이 소스 선택지·출력 사례·조건 사례를 확인할 수 있습니다.
+  포함된 실제 문서에서 선택지 2개·출력 사례 8개·조건 3개를 원본과 대조했고,
+  예측·후보 실행·학습은 모두 0회였습니다. 전체 SDK race·정적 검사와 128개 조건·큰 정수·
+  동시 조회 검사는 통과했고 원래 PR·push CI가 진행 중입니다. 기존 공개 모델은 아직
+  소스·출력 입력을 사용합니다. 새 조건 입력을 학습하는 모델과 실제 조립 비교가 다음 작업입니다.
+  [사용법과 32칸 입력의 구성](https://github.com/kimjooyoon/gooo-decision-runtime/blob/3e5044b2dba8db622f0b1e1a4d92d5672c3dcfda/docs/declared-condition-input.md).
+
 - [모델 입력 진단 PR47](https://github.com/kimjooyoon/gooo-decision-runtime/pull/47)에
   서로 다른 요구가 모델에는 같은 입력으로 전달되는지를 계산하는 기능을 올렸습니다.
   최종 출력은 같고 중간 조건만 반대인 두 사례에서 현재 입력 배열이 같다는 것을 재현했습니다.
   이 묶음에서 같은 입력으로 같은 결정을 내리는 모델의 첫 선택 성공 상한은 1/2입니다.
   Gooo는 이후 후보의 조건을 검사해 두 요구를 구분할 수 있습니다. 학습 결과에 입력 충돌과
   피할 수 없는 첫 선택 실패 수를 함께 기록하며, 충돌이 있어도 학습은 진행합니다.
-  로컬 전체 SDK race·정적 검사는 통과했고 원래 원격 CI는 대기 중입니다.
+  로컬 전체 SDK race·정적 검사와 원래 PR·push CI를 통과해 main `32ffd21a`에
+  병합했습니다. 병합된 소스의 원래 CI도 통과했습니다.
   [지표의 정의와 재현 테스트](https://github.com/kimjooyoon/gooo-decision-runtime/blob/866158421c397d1e09863d2695e744958b5ce76e/docs/decision-input-audit.md).
 
 - [SDK0.2.38](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.38-experimental)에
