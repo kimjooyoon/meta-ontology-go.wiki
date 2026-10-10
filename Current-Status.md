@@ -36,11 +36,18 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [조합 학습 모델 PR60](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/60):
+  자체 소형 모델을 Gooo에 직접 연결했습니다. 같은 함수의 새 입력은 이전·문장 추가 모델6/11,
+  조합 학습 모델11/11이고 저장 재실행도 동일했습니다. 기존 문장 성적은15→13/24로 낮아졌습니다.
+  내부 비교 조건과 문장 힌트의 불일치도 별도 진단에 남겼습니다.
+  [가중치·측정·다음 언어 작업](Per-Choice-Decision-Model)을 공개했고 원본 CI 진행 중입니다.
+
 - [정답 조합 자료 PR59](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/59):
   자체 decision 모델이 여러 선택의 관계를 배울 수 있도록 소스 후보별 실행 자료를 만드는 Go 도구를 공개했습니다.
   한 함수의8개 조합 중2개가 소비한9개 사례를 만족했고, 총72개 결과가 네이티브 실행과 일치했습니다.
   각 지점의 선택을 따로 합치면 잘못된 조합2개가 추가되는 것도 확인했습니다.
-  전체0.96초, 최대 RSS 약71.5MiB였고 새 가중치 학습은 다음 단계입니다. 원본 push·PR CI는 진행 중입니다.
+  전체0.96초, 최대 RSS 약71.5MiB였습니다. 원본 push·PR CI 통과 후 main5e4256ac에 정상 병합했고,
+  병합 뒤 원본 CI38009845812도 통과했습니다. 후속 학습은 PR60에 기록했습니다.
 
 - [자체 모델 PR57](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/57):
   원본 push·PR CI 통과 후 main0aa566b9에 정상 병합했습니다.
