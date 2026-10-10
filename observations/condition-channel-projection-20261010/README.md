@@ -51,4 +51,5 @@ gzip -dc original/result.json.gz
 이번18회 특징 추출은 서로 다른 관측입니다.
 
 [배열의 전체 항목과 다음 학습 기준](https://github.com/kimjooyoon/gooo-decision-runtime/blob/13d7f010ed3d69735e59d3abb58fbd5d19a72881/docs/condition-feature-channels.md).
-병합 후 SDK CI38017911450은 이 자료를 처음 공개하는 시점에 진행 중입니다.
+병합 후 [SDK CI38017911450](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38017911450)도
+같은 소스에서 통과했습니다. 최초 공개 뒤 확인한 완료 응답과 작업 결과를 원본에 추가했습니다.

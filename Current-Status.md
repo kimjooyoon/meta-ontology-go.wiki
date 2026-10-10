@@ -38,7 +38,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 - [자체 결정 모델 입력 분리 SDK PR16](https://github.com/kimjooyoon/gooo-decision-runtime/pull/16):
   소스·한영 의도·관측 조건을 독립 배열 구간에 담는 함수를 main `13d7f010`에 병합했습니다.
-  전체 SDK race·정적 검사와 원래 push·PR CI를 통과했습니다. 실제 기록 여섯 개로 관측값이
+  전체 SDK race·정적 검사, 원래 push·PR CI와 병합 후 CI38017911450을 통과했습니다. 실제 기록 여섯 개로 관측값이
   바뀌어도 소스·의도 부분이 보존되는 것을 확인했습니다. 새 가중치 학습은 후속 단계입니다.
   [원본과 범위](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/condition-channel-projection-20261010/README.md).
 
