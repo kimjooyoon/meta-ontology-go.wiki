@@ -16,6 +16,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | --- | --- |
 | 설치해서 작은 예제 실행하기 | [시작하기](Getting-Started) |
 | 기존 업무 규칙 하나를 바꾸고 결과 확인하기 | [배치 처리량 예제와 도입 기준](Small-Workflow-Pilot) |
+| 저장한 실행 결과에서 요구 변경과 회귀 구분하기 | [변경 전후 비교 — 개발 소스](Workflow-Outcome-Delta) |
 | 조건식·변수·함수 표현 둘러보기 | [언어 둘러보기](Language-Tour) |
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 실제 입력을 넣고, 기대값은 나중에 검사하기 | [입력부터 실행하기](Input-Only-Composition) |
