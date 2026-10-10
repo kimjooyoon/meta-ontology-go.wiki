@@ -4,7 +4,7 @@
 
 [PR1447](https://github.com/kimjooyoon/meta-ontology-go/pull/1447)의
 `gooo body-outcomes-delta`를 개발 브랜치의 `59cc5c64`에 병합했습니다.
-원래 PR의 핵심 CI와 네 플랫폼 검사가 통과했고, 병합된 소스의 검사를 진행 중입니다.
+원래 PR과 병합된 소스의 핵심 CI·네 플랫폼 검사가 통과했습니다.
 공개 0.6.26에는 아직 이 명령이 포함되지 않습니다.
 
 예를 들어 배치 상한을16에서32로 바꾸면 입력17의 결과도16에서17로 바뀝니다.
@@ -76,5 +76,11 @@ gooo body-outcomes-delta --before before.json --after after.json --json
 
 검사한 소스와 동일한 내용을 `dev`의 `59cc5c64`에 병합했습니다.
 [병합 후 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38069770572)와
-[병합 후 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38069770455)는 진행 중입니다.
-0.6.27 배포를 준비하고 있으며 새 공개 설치판은 아직 나오지 않았습니다.
+[병합 후 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38069770455)가 통과했습니다.
+보조 자동 승격은 App 설정 누락, 변환 효과 기록의 롤백 판정은
+`ROLLBACK_FIXED_POINT_REJECTED`로 실패한 상태를 따로 남겼습니다.
+
+[0.6.27 배포 준비 PR1448](https://github.com/kimjooyoon/meta-ontology-go/pull/1448)을 공개했습니다.
+저장 원본으로 두 비교 결과를 확인하는 명령을 네 플랫폼의 배포 준비 과정에 넣었습니다.
+로컬 실행 파일의 두 결과는 원래 보관한 JSON과 같았습니다. 이 PR의 원래 검사들을 진행
+중이며, 새 공개 설치판은 아직 나오지 않았습니다.
