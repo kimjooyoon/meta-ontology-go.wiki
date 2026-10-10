@@ -6,10 +6,30 @@ Go로 만들고 있습니다. 경로와 요구사항은 Gooo에 적고, 컴파�
 
 현재 [SDK0.2.37](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.37-experimental)에
 선택별 사례 모델과 비교용 모델을 공개했습니다. 새 모델의 가중치 배열은 51,272바이트이며
-CPU에서 학습과 판단을 수행합니다. 개발 컴파일러 연결은 [PR1445](https://github.com/kimjooyoon/meta-ontology-go/pull/1445)에서
+CPU에서 학습과 판단을 수행합니다. [SDK0.2.38](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.38-experimental)은
+이 가중치를 사용해 선택별 계산값을 읽는 API와 명령을 제공합니다. 개발 컴파일러 연결은 [PR1445](https://github.com/kimjooyoon/meta-ontology-go/pull/1445)에서
 검사 중입니다. 설치된 공개 컴파일러 0.6.25에 포함된 범위는 [현재 상태](Current-Status)에 정리했습니다.
 
 ## 이번 구성
+
+### 모델의 선택 과정을 읽기
+
+SDK0.2.38의 `ExplainChoicesInto`는 한 번 판단하면서 선택 지점별 사례 요약값,
+요약에 남은 사례 번호, 중간 계산값과 두 경로의 점수를 함께 기록합니다. 가장 큰 신호를
+남기는 집계에서는 128개 사례 중 마지막 사례의 번호가 남았는지 볼 수 있고, 평균 집계에서는
+전체를 합친 요약값을 봅니다. 같은 사례를 서로 다른 선택 지점에서 어떻게 읽었는지도
+확인할 수 있습니다. 여러 요약값과 후속 가중치가 함께 최종 점수를 만듭니다.
+
+`examples/contract-model explain -model MODEL DOCUMENT` 명령은 Gooo에서 얻은
+문서의 정확한 정수 사례와 선택 ID·이름을 이 기록에 연결합니다. 모델 호출은 1회,
+후보 실행·후보 조합 나열·학습은 각각 0회입니다. 서로 모순되는 요구도 원래 값으로
+조회할 수 있습니다. 이 기록은 요구 구분이 약한 지점을 살피는 자료이며, 구성된 프로그램의
+성공 여부는 Gooo의 출력·조건 검사로 확인합니다.
+
+61개 SDK 패키지의 전체 race·정적 검사, 별도 계산식과의 비교, 128개 사례·16개 선택,
+동시 조회와 오류 시 결과 보존을 검사했습니다. 원래 PR·push, 병합 후·태그 CI를 통과해
+공개했고, 공개 모듈의 소스도 대조했습니다. 가중치와 기존 실험 결과는 그대로입니다.
+[API·명령·값을 읽는 방법](https://github.com/kimjooyoon/gooo-decision-runtime/blob/3b817750a0725e0499bf71febaf4abec8e85958d/docs/choice-conditioned-contract.md#inspect-one-decision).
 
 ### 실제 컴파일러에서 구성하고 저장한 결과
 
@@ -33,7 +53,8 @@ CPU에서 학습과 판단을 수행합니다. 개발 컴파일러 연결은 [PR
 15개 명령 전체는 4.08초, 최대 RSS 84.23MiB였습니다. Go 실행 도구를 포함한 수치이며,
 모델 가중치 배열의 크기와 구분합니다. CPU 시간은 평균 약 0.64개 코어 분량이고 PC 전체
 이용률 증가분은 측정하지 않았습니다. 이미 관찰한 예제를 이용한 컴파일러 연결 검사입니다.
-로컬 전체 425개 패키지 순차 race·정적·의미 검사는 통과했고 원래 CI는 진행 중입니다.
+로컬 전체 425개 패키지 순차 race·정적·의미 검사와 원래 필수 CI·배포 준비 검사는 통과했습니다.
+원래 CI의 검증 기록을 대조했고 독립 호환성 검사가 진행 중입니다.
 [원본 기록·정확한 정수 검산·실행 방법](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 ### 선택 지점마다 목표를 먼저 읽는 구조
@@ -380,7 +401,7 @@ CPU 학습 514.836ms, 진단 복사를 포함한 판단 중앙값 14.875µs·p95
 v6 학습은약102ms, 판단 중앙값13.9µs, 전체 실험 최대 RSS20.6MiB였습니다. CPU 시간은
 0.28초 사용자·0.03초 시스템, 전체0.72초 동안 평균약0.43개 코어 사용에 해당합니다.
 PC 전체 이용률 상승분은 측정하지 않았습니다. PR30은 원래 두 CI와 병합 후 CI를 통과해
-main `084555d4`에 병합됐습니다. 현재 [SDK0.2.35](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.35-experimental)에
+main `084555d4`에 병합됐습니다. [SDK0.2.35](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.35-experimental)에
 기존 ReLU v6와 아래 새 모델을 함께 배포했으며, 사용할 파일을 명시적으로 선택합니다.
 [결과·가중치·모든 실패](https://github.com/kimjooyoon/gooo-decision-runtime/tree/58ea42a9c19ca6f34124160c7ac45e059dd148dd/studies/relational-flow-learning-20261010).
 
