@@ -7,10 +7,31 @@ Go로 만들고 있습니다. 경로와 요구사항은 Gooo에 적고, 컴파�
 현재 [SDK0.2.37](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.37-experimental)에
 선택별 사례 모델과 비교용 모델을 공개했습니다. 새 모델의 가중치 배열은 51,272바이트이며
 CPU에서 학습과 판단을 수행합니다. [SDK0.2.38](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.38-experimental)은
-이 가중치를 사용해 선택별 계산값을 읽는 API와 명령을 제공합니다. 개발 컴파일러 연결은 [PR1445](https://github.com/kimjooyoon/meta-ontology-go/pull/1445)에서
-검사 중입니다. 설치된 공개 컴파일러 0.6.25에 포함된 범위는 [현재 상태](Current-Status)에 정리했습니다.
+이 가중치를 사용해 선택별 계산값을 읽는 API와 명령을 제공합니다. 개발 컴파일러 연결은 [PR1445](https://github.com/kimjooyoon/meta-ontology-go/pull/1445)의
+원래 CI·배포 준비·호환성 검사 통과 후 `dev`의 `deff13a2`에 병합했습니다. 병합된 소스의 CI가 진행 중입니다.
+설치된 공개 컴파일러 0.6.25에 포함된 범위는 [현재 상태](Current-Status)에 정리했습니다.
 
 ## 이번 구성
+
+### 모델에게 서로 다른 요구가 전달되는지 확인하기
+
+학습을 늘리기 전에 입력에서 구분할 수 없는 요구를 찾고 있습니다.
+예를 들어 최종 결과는 둘 다0이지만, 음수 입력에서 중간 조건이 각각 참·거짓이어야 하는
+두 Gooo 계약을 만들었습니다. 컴파일러가 검사한 정답 경로는 서로 반대였지만 현재 모델에
+전달되는 소스 배열과 출력 사례 배열은 같았습니다. 이 두 행만 놓고 보면 같은 입력에
+같은 결정을 내리는 모델이 첫 선택으로 만족시킬 수 있는 상한은 1/2입니다.
+
+[입력 진단 PR47](https://github.com/kimjooyoon/gooo-decision-runtime/pull/47)은 실제 입력 칸을
+비트 단위로 비교해 이런 묶음을 찾습니다. 묶음 안에서 공통으로 가능한 후보와 피할 수 없는
+첫 선택 실패 수를 계산하고 학습 보고서에 넣습니다. Gooo의 최종 탐색 완전성은 별도로
+측정합니다. 입력 충돌이 있어도 학습은 진행하며, 진단 자체는 학습·판단·후보 실행을 하지 않습니다.
+로컬 전체 race·정적 검사와 실제 Gooo 조건 검사로 정답을 만드는 회귀 테스트가 통과했습니다.
+원래 원격 CI는 대기 중이며 새로운 학습 가중치나 기존 실험의 재측정은 포함하지 않습니다.
+
+이 결과에 따라 다음 표현에는 조건을 관측할 선택 지점, 정확한 정수 입력, 기대 Boolean을
+명시적으로 담으려 합니다. 현재 소스의 조건 검사와 모델이 받는 정보 사이의 차이를
+좁히는 작업이며, 새 조건 입력 표현은 아직 구현 전입니다.
+[계산식·상한의 범위·코드](https://github.com/kimjooyoon/gooo-decision-runtime/blob/866158421c397d1e09863d2695e744958b5ce76e/docs/decision-input-audit.md).
 
 ### 모델의 선택 과정을 읽기
 
@@ -54,7 +75,8 @@ SDK0.2.38의 `ExplainChoicesInto`는 한 번 판단하면서 선택 지점별 �
 모델 가중치 배열의 크기와 구분합니다. CPU 시간은 평균 약 0.64개 코어 분량이고 PC 전체
 이용률 증가분은 측정하지 않았습니다. 이미 관찰한 예제를 이용한 컴파일러 연결 검사입니다.
 로컬 전체 425개 패키지 순차 race·정적·의미 검사와 원래 필수 CI·배포 준비 검사는 통과했습니다.
-원래 CI의 검증 기록을 대조했고 독립 호환성 검사가 진행 중입니다.
+원래 CI의 검증 기록을 대조하고 독립 호환성 검사를 통과해 `dev`의 `deff13a2`에 병합했습니다.
+병합된 소스의 CI가 진행 중이며, 공개 설치본에는 아직 반영되지 않았습니다.
 [원본 기록·정확한 정수 검산·실행 방법](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 ### 선택 지점마다 목표를 먼저 읽는 구조
@@ -114,7 +136,7 @@ PC 전체 이용률 변화는 측정하지 않았습니다. 전체 탐색 시간
 병합 후·태그 CI도 통과해 [SDK0.2.37](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.37-experimental)에
 `model-choice-v1.json`과 비교용 `model-global-v2.json`, 체크섬을 공개했습니다.
 공개 파일3개를 원본 바이트·크기·체크섬과 대조했습니다. 새 모델은 연구용으로 직접
-선택하며 일반 컴파일러 연결은 위 PR1445에서 검사 중입니다. 설치본과 기본 모델은 그대로입니다.
+선택하며 일반 컴파일러 연결은 위 PR1445를 통해 개발 브랜치에 반영했습니다. 공개 설치본은 아직0.6.25입니다.
 [고정 방법·원자료·재현 명령](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 
 ### 소스 상수와 목표의 관계를 직접 알려주기

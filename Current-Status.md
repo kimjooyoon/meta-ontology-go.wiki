@@ -59,6 +59,15 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [모델 입력 진단 PR47](https://github.com/kimjooyoon/gooo-decision-runtime/pull/47)에
+  서로 다른 요구가 모델에는 같은 입력으로 전달되는지를 계산하는 기능을 올렸습니다.
+  최종 출력은 같고 중간 조건만 반대인 두 사례에서 현재 입력 배열이 같다는 것을 재현했습니다.
+  이 묶음에서 같은 입력으로 같은 결정을 내리는 모델의 첫 선택 성공 상한은 1/2입니다.
+  Gooo는 이후 후보의 조건을 검사해 두 요구를 구분할 수 있습니다. 학습 결과에 입력 충돌과
+  피할 수 없는 첫 선택 실패 수를 함께 기록하며, 충돌이 있어도 학습은 진행합니다.
+  로컬 전체 SDK race·정적 검사는 통과했고 원래 원격 CI는 대기 중입니다.
+  [지표의 정의와 재현 테스트](https://github.com/kimjooyoon/gooo-decision-runtime/blob/866158421c397d1e09863d2695e744958b5ce76e/docs/decision-input-audit.md).
+
 - [SDK0.2.38](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.38-experimental)에
   각 선택 지점의 사례 요약과 점수를 읽는 기능을 공개했습니다. 기존 가중치로 한 번 판단하면서
   요약에 남은 사례 번호와 중간 계산값을 기록합니다. 최대128개 사례·16개 선택 지점을 지원하며
@@ -75,8 +84,9 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   4.26~5.20ms로 고정 순서보다 길었습니다. 전체 15개 명령의 최대 RSS는 84.23MiB였습니다.
   로컬 425개 패키지 순차 race 검사와 정적 검사·billing 예제는 통과했습니다.
   최초 병렬 검사에서 기존 네이티브 2초 제한에 걸린 기록도 보관했습니다. 원래 필수 CI와
-  배포 준비 검사가 통과했고 CI의 소스·PR·실행 기록을 대조했습니다. 독립 호환성 검사는
-  진행 중이며, 설치된 공개0.6.25는 그대로입니다.
+  배포 준비와 독립 호환성 검사가 통과했고 CI의 소스·PR·실행 기록을 대조했습니다.
+  `dev`의 `deff13a2`에 병합했으며 병합된 소스의 CI가 진행 중입니다. 설치된 공개0.6.25는
+  그대로이고, 다음0.6.26의 버전·배포 안내를 로컬에서 준비했습니다.
   [원본 관측·검산·사용 범위](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 - [196개 Gooo 문서 실험 PR37](https://github.com/kimjooyoon/gooo-decision-runtime/pull/37)에
@@ -114,7 +124,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   통과했고 원래 PR·push CI도 통과해 main `3f032abf`에 병합했습니다. 병합 후·태그 CI도
   통과해 [SDK0.2.37과 두 모델](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.37-experimental)을
   배포했습니다. 공개 파일3개를 내려받아 원본 바이트·크기·체크섬과 대조했습니다.
-  기본 모델은 유지하며 새 형식의 일반 컴파일러 연결은 위 PR1445에서 검사 중입니다.
+  새 형식의 일반 컴파일러 연결은 위 PR1445를 통해 개발 브랜치에 반영했습니다.
   [원자료·두 모델·실패 사례·사용 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 
 - [소스 상수와 목표를 연결한 PR41](https://github.com/kimjooyoon/gooo-decision-runtime/pull/41)을
