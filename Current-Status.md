@@ -59,6 +59,15 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [선언 사례 입력 SDK PR35](https://github.com/kimjooyoon/gooo-decision-runtime/pull/35)을
+  공개했습니다. 지금 모델의 첫 입력에는 소스 구조와 의도가 들어가지만, Gooo에 적은
+  기대 출력 사례는 실행 실패 뒤에야 전달됩니다. 새 API는 선언한 요구와 실제 실행
+  관측을 구분해 읽도록 준비합니다. 최대 128개 정수 쌍을 모두 보관하고 한 사례씩
+  128바이트 작업 공간으로 변환합니다. 큰 정수·호출자 변경·동시 읽기·범위 검사를
+  포함한 로컬 테스트가 통과했고 원래 PR·push CI가 진행 중입니다. 이 입력을 쓰는
+  새 모델 학습과 컴파일러 연결은 다음 단계입니다.
+  [현재 API와 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/a978d8523a394abac3e3f11bfb909e621eac6d51/docs/declared-contract-input.md).
+
 - [실패 뒤 선택을 확인한 SDK PR34](https://github.com/kimjooyoon/gooo-decision-runtime/pull/34)을
   공개했습니다. 학습 소스를 뺀 146개 소스에서 잘못된 시작 438개를 실행했습니다.
   두 모델에 같은 관측을 전달한 뒤 다음 후보를 실제로 확인했습니다. 이전 모델은
@@ -68,7 +77,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   이번 결과는 실패 관측을 받아도 선택을 유지한 범위를 보여 줍니다. 추가적인 교정
   효과는 여러 동작이 가능한 새 과제로 확인해야 합니다. 재학습 0회, 전체 0.58초,
   최대 RSS 19.27MiB였습니다. 원래 PR·push CI 통과 후 main `81fec839`에 병합했고
-  병합 후 CI가 진행 중입니다.
+  병합 후 CI도 통과했습니다.
   [원자료와 비교 기준](https://github.com/kimjooyoon/gooo-decision-runtime/tree/69f8ad5ba5728ed9fa202871f7afaf5f41897b0f/studies/heldout-repair-20261010).
 
 - [실행 실패를 학습에 넣은 SDK PR33](https://github.com/kimjooyoon/gooo-decision-runtime/pull/33)을
