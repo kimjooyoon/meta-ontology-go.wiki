@@ -45,13 +45,23 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [출력 피드백 모델의 Gooo 학습 실험 PR24](https://github.com/kimjooyoon/gooo-decision-runtime/pull/24):
+  128개 소스 변형 중 32개로 세 모델을 각각 한 번 학습했습니다.
+  새 네 구간 분류에서 같은 모델의 피드백을 켜면 경로 시도가 62→54회로 줄었습니다.
+  전체에서는 4개 소스가 개선되고 124개는 같았습니다. 첫 선택과 변수 대입 과제는 개선되지 않았습니다.
+  피드백을 포함한 전체 탐색 시간은 16.138→20.855ms로 늘었습니다.
+  세 학습·2,112회 선택·896회 탐색을 합쳐 3.08초, 최대 RSS 약 35.7MB였습니다.
+  모든 가중치와 실패 기록을 공개했고, 원래 PR·push CI를 통과해 main `53b13f4f`에 병합했습니다.
+  병합 후 CI38026300040도 통과했습니다.
+  [측정 범위와 다음 과제](Condition-Candidate-Decision-Model#gooo로-학습한-출력-피드백-모델).
+
 - [출력 실패를 다음 판단에 연결하는 SDK PR23](https://github.com/kimjooyoon/gooo-decision-runtime/pull/23):
   실패한 입력·기대 출력·실제 출력을 정확한 정수 바이트로 담는 320칸 입력과
   7,754개 매개변수의 소형 모델을 추가했습니다. 가중치 값은 31,016바이트입니다.
   조건은 통과했지만 출력이 틀린 경우에도 다음 본문의 선택 순서를 바꾸도록 연결했습니다.
   전체 로컬 race·정적 검사와 원래 PR·push CI를 통과해 main `2c123a14`에 병합했습니다.
-  병합 후 CI와 다음 SDK 릴리스는 진행 중입니다.
-  Gooo 소스로 새 모델을 학습한 성적과 컴파일러 릴리스 연결은 후속 단계입니다.
+  병합 후·태그 CI를 통과해 [SDK0.2.32](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.32-experimental)를 공개했습니다.
+  Gooo 소스로 새 모델을 학습한 성적은 후속 PR24에 공개했습니다. 컴파일러 릴리스 연결은 진행할 일입니다.
   [출력 피드백과 현재 범위](Condition-Candidate-Decision-Model#출력-실패를-담는-v3-연결).
 
 - [Gooo 소스로 새 판단 모델을 학습한 SDK PR22](https://github.com/kimjooyoon/gooo-decision-runtime/pull/22):
