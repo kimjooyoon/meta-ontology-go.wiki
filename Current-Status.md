@@ -36,6 +36,12 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [정답 조합 자료 PR59](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/59):
+  자체 decision 모델이 여러 선택의 관계를 배울 수 있도록 소스 후보별 실행 자료를 만드는 Go 도구를 공개했습니다.
+  한 함수의8개 조합 중2개가 소비한9개 사례를 만족했고, 총72개 결과가 네이티브 실행과 일치했습니다.
+  각 지점의 선택을 따로 합치면 잘못된 조합2개가 추가되는 것도 확인했습니다.
+  전체0.96초, 최대 RSS 약71.5MiB였고 새 가중치 학습은 다음 단계입니다. 원본 push·PR CI는 진행 중입니다.
+
 - [자체 모델 PR57](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/57):
   원본 push·PR CI 통과 후 main0aa566b9에 정상 병합했습니다.
   CPU 학습 전체0.86초, SDK 판단 약10µs/선택이며 같은 소스 특징의 새 문장24개 중15개를 맞혔습니다.
