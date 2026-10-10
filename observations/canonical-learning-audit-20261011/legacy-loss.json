@@ -1,0 +1,30 @@
+{
+  "epochs": 2000,
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "pre_update_mean_loss": 1.5454850270877099
+    },
+    {
+      "epoch": 10,
+      "pre_update_mean_loss": 1.3878396809882882
+    },
+    {
+      "epoch": 100,
+      "pre_update_mean_loss": 1.3864288171884942
+    },
+    {
+      "epoch": 500,
+      "pre_update_mean_loss": 1.386243959023042
+    },
+    {
+      "epoch": 1000,
+      "pre_update_mean_loss": 1.3861913215653912
+    },
+    {
+      "epoch": 2000,
+      "pre_update_mean_loss": 1.3860635020161287
+    }
+  ],
+  "last_1000_improvement": 0.00012781954926244232
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "read-only exact-array grouping of the 64 retained training documents; no model calls or training; group capacity is not learned accuracy",
+  "label_counts": [
+    {
+      "acceptable": 1,
+      "documents": 16
+    },
+    {
+      "acceptable": 2,
+      "documents": 16
+    },
+    {
+      "acceptable": 4,
+      "documents": 16
+    },
+    {
+      "acceptable": 8,
+      "documents": 16
+    }
+  ],
+  "views": [
+    {
+      "view": "source only",
+      "groups": 16,
+      "contradictory_groups": 16,
+      "best_group_constant_correct": 16,
+      "documents": 64
+    },
+    {
+      "view": "source and outputs",
+      "groups": 32,
+      "contradictory_groups": 32,
+      "best_group_constant_correct": 32,
+      "documents": 64
+    },
+    {
+      "view": "source and conditions",
+      "groups": 32,
+      "contradictory_groups": 32,
+      "best_group_constant_correct": 32,
+      "documents": 64
+    },
+    {
+      "view": "full canonical input",
+      "groups": 64,
+      "contradictory_groups": 0,
+      "best_group_constant_correct": 64,
+      "documents": 64
+    }
+  ]
+}
