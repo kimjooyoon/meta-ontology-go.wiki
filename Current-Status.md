@@ -39,14 +39,15 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 - [중간 조건 관측 SDK PR13](https://github.com/kimjooyoon/gooo-decision-runtime/pull/13):
   실제 `if`의 참·거짓과 미실행 분기를 구분하는 Go API를 공개했습니다.
   기존 세 모델의 선택 바디에서 중간 조건은 각각 1/3이며, 이전 Go AST 진단과 일치했습니다.
-  새 모델 호출은 0회입니다. 로컬 전체 테스트·race·vet 통과, 원본 CI 진행 중입니다.
+  새 모델 호출은 0회입니다. 로컬 전체 테스트·race·vet와 원본 push·PR CI 통과 후 main `d7d92dea`에 병합했습니다.
+  병합 뒤 원본 CI `38011805699`는 진행 중입니다.
   Gooo 문법·선택 제약·저장 재실행 연결은 다음 작업입니다. [현재 범위](Per-Choice-Decision-Model).
 
 - [조합 학습 모델 PR60](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/60):
   자체 소형 모델을 Gooo에 직접 연결했습니다. 같은 함수의 새 입력은 이전·문장 추가 모델6/11,
   조합 학습 모델11/11이고 저장 재실행도 동일했습니다. 기존 문장 성적은15→13/24로 낮아졌습니다.
   내부 비교 조건과 문장 힌트의 불일치도 별도 진단에 남겼습니다.
-  원본 push·PR CI 통과 후 main `b63ea6d7`에 병합했고, 병합 뒤 원본 CI `38011150089`가 진행 중입니다.
+  원본 push·PR CI 통과 후 main `b63ea6d7`에 병합했고, 병합 뒤 원본 CI `38011150089`도 같은 소스에서 통과했습니다.
   [가중치·측정·다음 언어 작업](Per-Choice-Decision-Model)에 범위와 원본을 정리했습니다.
 
 - [정답 조합 자료 PR59](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/59):

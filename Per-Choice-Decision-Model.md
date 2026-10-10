@@ -108,7 +108,7 @@ Gooo는 로컬 사례1/1, 호출자 사례1/1, 별도 입력3/3을 통과한 프
 [가중치·사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c3a460f690bfdacbbf23554daefcdb20cf76b15c/models/joint-path-20261010) ·
 [학습·원본 실행·힌트 진단](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c3a460f690bfdacbbf23554daefcdb20cf76b15c/publication/joint-path-learning-20261010).
 PR60의 원본 push·PR CI가 통과해 main `b63ea6d7`에 정상 병합했습니다.
-병합 뒤 원본 CI `38011150089`는 진행 중입니다.
+병합 뒤 원본 CI `38011150089`도 같은 소스에서 통과했습니다.
 Hugging Face CLI 로그인은 현재 없어 이번 가중치는 GitHub에 공개했습니다.
 
 ## 중간 조건을 실제 실행 위치에서 관측
@@ -130,8 +130,8 @@ Hugging Face CLI 로그인은 현재 없어 이번 가중치는 GitHub에 공개
 
 지금 구현된 범위는 SDK의 관측 API입니다. Gooo 소스 문법, 후보 선택 중 제약 검사,
 호출자 대체 경로와 저장 재실행의 검사는 다음 연결 작업입니다. 기존 검색은 계속
-최종 출력 사례로 선택합니다. SDK의 전체 로컬 테스트·race·vet는 통과했고 PR의
-원본 CI가 진행 중입니다. 단순 조건 관측은 Apple M4에서 82.52ns/op, 0 B/op,
+최종 출력 사례로 선택합니다. SDK의 전체 로컬 테스트·race·vet와 원본 push·PR CI가 통과해
+main `d7d92dea`에 정상 병합했습니다. 병합 뒤 원본 CI `38011805699`는 진행 중입니다. 단순 조건 관측은 Apple M4에서 82.52ns/op, 0 B/op,
 0 heap allocs/op였으며 컴파일·추론·프로세스 실행·JSON은 이 측정에 포함되지 않습니다.
 
 ## 다음 모델을 만드는 기준
