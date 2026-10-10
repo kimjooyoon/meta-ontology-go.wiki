@@ -1,0 +1,38 @@
+Gooo queue-batch adoption example, 2026-10-11 KST
+
+Purpose: exercise a small rule change and saved replay using public compiler
+0.6.26. This is a synthetic runnable example; customer adoption, developer time,
+service throughput, outages and financial savings are unmeasured.
+
+Sources: batch16.gooo and batch32.gooo; stable semantic IDs, same intent text,
+same two binary choice sites. Normalize negative counts to zero, then return
+min(pending, limit). The initial recipe deliberately describes max; case checks
+must select the allowed branch layout that meets the declared requirements.
+
+Before execution: commit sources, caller construction/evaluation files and this
+protocol. No new fitting or historical study replay. Read existing released
+choice-model weights with SHA256
+aa81790884cd21ac9dd435fe5cf14b604cdd658f514f6460a526fc858ae07ab1.
+The newer interaction model is SDK-only and is not used in this compiler demo.
+
+For limit16 followed by limit32, run exactly once per command:
+1. body-construct without a model, own new output directory, attempts4;
+2. body-construct with the fixed choice-model file, own directory, attempts4;
+3. body-construct saved replay of step2 without a model argument.
+Use the same separate evaluation file for all three modes at each limit.
+Each file has10 output checks. Some overlap source cases; they are not an
+independent held-out accuracy benchmark. Construction caller inputs are -1,1.
+Record stdout, stderr, exit code and process elapsed/CPU/RSS for every command.
+Keep failures. Do not change examples or weights after observing the results.
+
+Report local candidate attempts, initial/later/replay model calls, declared
+case counts and separate native output results. Count outputs per mode (20),
+not60 independent cases. Verify exact int64 JSON with Go or integer-preserving
+decoding. Retain model identity, source hashes and immutable producer version.
+No concurrent load, queue delivery, persistent service, middleware integration,
+tail-latency benchmark or unseen integer proof is exercised. Native compilation
+is included in process times; fixed order and toolchain cache can affect them.
+
+Business follow-up: observe one actual workflow with a plain Go/rule baseline;
+measure change effort, correct outcomes, missing requirements, p50/p95 runtime,
+support time and paid continued use. Keep unobserved entries null, never zero.
