@@ -13,7 +13,7 @@
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
-| PC용 자체 판단 모델 | SDK0.2.34, 새 모델9,290개 매개변수·FP32 가중치37,160B, 소스 후보 판단·사례 검사 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
+| PC용 자체 판단 모델 | SDK0.2.35, 9,290개 매개변수·FP32 가중치37,160B, 소스 후보 판단·사례 검사 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
@@ -66,8 +66,11 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   두 탐색 방식은 모두 162/162개 선언 사례를 마쳤고, 후보 시도는 각각 242 → 183회였습니다.
   CPU 학습 133ms, 진단 복사를 포함한 판단 중앙값 14.5µs, 전체 최대 RSS 20.41MiB입니다.
   관련된 작은 사례 집합에서 한 번 학습한 결과이며, 일반적인 한글·영문 이해 정확도는 아닙니다.
-  원래 PR·push CI를 통과해 main `d047005b`에 병합했습니다. 병합 후 검사를 확인하고 있으며,
-  새 모델 형식을 읽는 컴파일러 연결은 로컬에서 검사 중입니다.
+  원래 PR·push·병합 후·태그 CI를 통과해 main `d047005b` 기준
+  [SDK0.2.35](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.35-experimental)를
+  공개했습니다. 새 모델 형식을 읽는 컴파일러 연결은 로컬 `c24fff9f`에서 공개 SDK로
+  사전 확인·실제 조립 입력·동시 조립·모델 없는 저장 재실행 검사를 통과했습니다.
+  컴파일러 후속 PR과 실제 학습 가중치의 CLI 측정은 남아 있습니다.
   [가중치·실패·실행 원본](https://github.com/kimjooyoon/gooo-decision-runtime/tree/eb34096e6cb4003eb548919c250cc2ca7ace4f9b/studies/leaky-flow-learning-20261010).
 
 - [관계 입력 실험 PR30](https://github.com/kimjooyoon/gooo-decision-runtime/pull/30)은

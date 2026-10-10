@@ -21,8 +21,8 @@ main `11356f6b6fbed99ca098d7813ef47ff280e5783e`에 병합됐습니다. 병합 �
 v6 학습은약102ms, 판단 중앙값13.9µs, 전체 실험 최대 RSS20.6MiB였습니다. CPU 시간은
 0.28초 사용자·0.03초 시스템, 전체0.72초 동안 평균약0.43개 코어 사용에 해당합니다.
 PC 전체 이용률 상승분은 측정하지 않았습니다. PR30은 원래 두 CI와 병합 후 CI를 통과해
-main `084555d4`에 병합됐습니다. 최신 버전으로 배포한 모델 파일은 여전히SDK0.2.34이며,
-v6 실험 가중치는 저장소에서 명시적으로 선택할 수 있습니다.
+main `084555d4`에 병합됐습니다. 현재 [SDK0.2.35](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.35-experimental)에
+기존 ReLU v6와 아래 새 모델을 함께 배포했으며, 사용할 파일을 명시적으로 선택합니다.
 [결과·가중치·모든 실패](https://github.com/kimjooyoon/gooo-decision-runtime/tree/58ea42a9c19ca6f34124160c7ac45e059dd148dd/studies/relational-flow-learning-20261010).
 
 [후속 진단 PR31](https://github.com/kimjooyoon/gooo-decision-runtime/pull/31)에서는 같은 코드에
@@ -63,8 +63,9 @@ CPU로 한 번 학습했습니다. 가중치 자체는 37,160바이트, 배포�
 RSS는 20.41MiB입니다. PC 전체 CPU 이용률 증가분은 측정하지 않았습니다. 관련된
 작은 과제와 한 가지 학습 설정의 결과이므로, 새로운 자연어 요청 전반의 정확도를 말해 주지는 않습니다.
 새 계산은 모델 형식 `gooo/flow-candidate-decision/v2`에 명시했습니다. 원래 PR·push CI를
-통과해 main `d047005b`에 병합했습니다. 병합 후 검사를 확인하고 있으며, 컴파일러에서
-이 파일을 읽는 연결은 로컬에서 검사 중입니다.
+통과해 main `d047005b`에 병합했고, 병합 후·태그 CI도 통과해 SDK0.2.35로 공개했습니다.
+컴파일러 연결은 로컬 `c24fff9f`에서 공개 SDK로 입력 일치·동시 조립·저장 재실행 검사를
+통과했습니다. 새 학습 가중치를 넣은 실제 CLI 측정과 컴파일러 후속 PR은 남아 있습니다.
 [정해 둔 실험 방법·가중치·모든 실패·검산](https://github.com/kimjooyoon/gooo-decision-runtime/tree/eb34096e6cb4003eb548919c250cc2ca7ace4f9b/studies/leaky-flow-learning-20261010).
 
 ### 같은 기능의 표현 차이를 줄인 뒤 실제로 학습
