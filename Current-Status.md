@@ -13,7 +13,7 @@
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
-| PC용 자체 판단 모델 | SDK0.2.36, 선언 사례를 읽는 9,746개 매개변수·FP32 가중치38,984B | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
+| PC용 자체 판단 모델 | SDK0.2.37, 선택별 사례 모델12,818개 매개변수·FP32 가중치51,272B와 비교 모델 공개 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
@@ -91,8 +91,10 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   같은 경로를 골랐습니다. 새 모델 학습1.725초·판단 중앙값37.584µs, 두 모델을 합친
   실험 전체3.20초·최대 RSS72.27MiB였습니다. 경로 시도는 줄었지만 이 작은 본문들의
   전체 탐색 시간은 늘었습니다. 61개 SDK 패키지의 로컬 race·정적 검사와 독립 정수 검산을
-  통과했고 원래 PR·push CI도 통과해 main `3f032abf`에 병합했습니다. 병합 후 CI는
-  진행 중입니다. 새 기본 모델·컴파일러 배포는 아직입니다.
+  통과했고 원래 PR·push CI도 통과해 main `3f032abf`에 병합했습니다. 병합 후·태그 CI도
+  통과해 [SDK0.2.37과 두 모델](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.37-experimental)을
+  배포했습니다. 공개 파일3개를 내려받아 원본 바이트·크기·체크섬과 대조했습니다.
+  기본 모델은 유지하며 새 형식의 일반 컴파일러 연결은 개발 중입니다.
   [원자료·두 모델·실패 사례·사용 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 
 - [소스 상수와 목표를 연결한 PR41](https://github.com/kimjooyoon/gooo-decision-runtime/pull/41)을
@@ -159,7 +161,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   구성 전체는 3.53~4.18ms로 기본 0.83~1.74ms보다 길었습니다. Mac에서 발견한 경로·운영체제
   차이의 테스트 네 곳도 보완했습니다. 로컬 전체 검사는 패키지를 순서대로 실행해 통과했고,
   원래 핵심 CI·네 플랫폼 준비·독립 호환성 검사를 통과해 `dev`의 `93566df0`에 병합했습니다.
-  병합 후 네 플랫폼 준비와 일반 CI는 통과했고 독립 호환성 검사가 진행 중입니다. 설치본은 아직0.6.25입니다.
+  병합 후 네 플랫폼 준비·일반 CI·독립 호환성 검사도 통과했습니다. 자동 승격의 App 설정
+  누락과 변환 효과 기록의 실패는 남아 있으며 설치본은 아직0.6.25입니다.
   [구조·로컬 사용법·한계](https://github.com/kimjooyoon/gooo-decision-runtime/blob/156238b1310ad2ada4aab768dfd918faebe2b39f/contractdecision/README.md).
 
 - [선언 사례 입력 SDK PR35](https://github.com/kimjooyoon/gooo-decision-runtime/pull/35)을
