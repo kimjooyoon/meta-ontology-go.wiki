@@ -2,9 +2,9 @@
 
 업데이트: **2026-10-11 KST**.
 
-[개발 PR1447](https://github.com/kimjooyoon/meta-ontology-go/pull/1447)에
-`gooo body-outcomes-delta`를 추가했습니다. 지금은 해당 개발 소스에서 사용할 수 있고,
-수정 소스 `9e3a2d50`의 CI와 플랫폼별 검사를 진행 중입니다.
+[PR1447](https://github.com/kimjooyoon/meta-ontology-go/pull/1447)의
+`gooo body-outcomes-delta`를 개발 브랜치의 `59cc5c64`에 병합했습니다.
+원래 PR의 핵심 CI와 네 플랫폼 검사가 통과했고, 병합된 소스의 검사를 진행 중입니다.
 공개 0.6.26에는 아직 이 명령이 포함되지 않습니다.
 
 예를 들어 배치 상한을16에서32로 바꾸면 입력17의 결과도16에서17로 바뀝니다.
@@ -71,5 +71,10 @@ gooo body-outcomes-delta --before before.json --after after.json --json
 여러 네이티브 실행이 2초 제한에 걸렸고, 이 실패도 기록에 남겼습니다. 깨끗한 수정 소스로
 만든 비교 명령의 출력은 공개한 비교 결과와 바이트 단위로 같았습니다.
 [수정본 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38067892471)와
-[네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38067892427)는 진행 중이며,
-병합과 새 설치판 배포는 아직 완료하지 않았습니다.
+[네 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38067892427)가 통과했습니다.
+별도 AI 스캔은 서비스 사용량 한도 오류로 실패한 상태를 그대로 남겼습니다.
+
+검사한 소스와 동일한 내용을 `dev`의 `59cc5c64`에 병합했습니다.
+[병합 후 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38069770572)와
+[병합 후 플랫폼 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38069770455)는 진행 중입니다.
+0.6.27 배포를 준비하고 있으며 새 공개 설치판은 아직 나오지 않았습니다.
