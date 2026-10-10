@@ -33,7 +33,7 @@ Go 1.27.2로 빌드했습니다. 모델 입력 확인, 조건·분기·변수 �
 실제 공개 macOS arm64 파일의 식별값과 실행을 확인했습니다.
 [설치·모델 준비·명령 안내](Typed-Construction-Release-0.6.26).
 
-공개판의 선택별 사례 모델과 SDK에서 개발하는 새 상호작용 모델은 적용 범위가 다릅니다.
+공개판의 선택별 사례 모델과 [SDK 0.2.39의 상호작용 모델](Interaction-Model-Release-0.2.39)은 적용 범위가 다릅니다.
 후자의 일반 컴파일러 연결은 후속 작업입니다. [현재 상태](Current-Status)와
 [모델별 실측](Condition-Candidate-Decision-Model)에 지원 범위와 실패를 함께 정리합니다.
 

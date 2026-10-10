@@ -13,7 +13,7 @@
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
-| PC용 자체 판단 모델 | 공개 선택별 사례 모델51,272B·개발 상호작용 모델76,136B, 로컬 Go 학습·판단과 실측 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
+| PC용 자체 판단 모델 | 공개 선택별 사례 모델51,272B·SDK0.2.39 상호작용 모델76,136B, 로컬 Go 학습·판단과 실측 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
@@ -65,6 +65,11 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
+  기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
+  원래 태그 CI를 통과했고 공개 파일 6개를 원본과 대조했습니다. 새 학습이나 성적 추가는
+  없으며, 일반 컴파일러 연결은 후속 작업입니다. SDK의 버전 고정 명령으로 사용할 수 있습니다.
 
 - [변경 전후 결과 비교 PR1447](https://github.com/kimjooyoon/meta-ontology-go/pull/1447)을 공개했습니다.
   `body-outcomes-delta`가 저장된 결과를 같은 전체 입력과 활동 ID로 맞추고, 실제 결과 변화와

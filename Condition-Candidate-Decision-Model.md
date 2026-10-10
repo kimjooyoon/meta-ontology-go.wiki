@@ -12,7 +12,8 @@ CPU에서 학습과 판단을 수행합니다. [SDK0.2.38](https://github.com/ki
 공개 컴파일러 [0.6.26](Typed-Construction-Release-0.6.26)에 연결했고 실제 공개 파일을 설치했습니다.
 `gooo help models`에서 다운로드·입력 사전 확인·조립·저장 재실행 순서를 볼 수 있습니다.
 이후 개발한 상호작용 모델은 76,136바이트의 가중치를 사용하며, 실제 모델 파일과
-새 문서 평가 결과를 아래에 정리했습니다. 현재 SDK에서 사용할 수 있습니다.
+새 문서 평가 결과를 아래에 정리했습니다. [SDK 0.2.39 버전과 모델 파일](Interaction-Model-Release-0.2.39)을
+공개했으며 현재 SDK에서 사용할 수 있습니다.
 
 ## 이번 구성
 
@@ -52,7 +53,7 @@ M4 PC에서 새 모델 학습은 약 2.024초, 판단 중앙값은 98.458µs였�
 [모델 두 개·체크섬·전체 실패·사용법](https://github.com/kimjooyoon/gooo-decision-runtime/tree/01dc72229552260f0e2da10a0a312865a8b9ed32/studies/interaction-requirement-learning-20261011).
 PR55는 `main`의 `142c3293`에 병합했고,
 [병합 후 CI](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38064594907)도 통과했습니다.
-이 파일은 SDK에서 사용하는 개발 모델입니다. 공개 컴파일러 0.6.26에서 사용할 수 있는
+이 파일은 SDK 0.2.39에 고정한 실험 모델입니다. 공개 컴파일러 0.6.26에서 사용할 수 있는
 모델은 위에서 안내한 선택별 사례 모델이며, 상호작용 모델의 컴파일러 연결은 후속 작업입니다.
 
 ### 입력과 원하는 결과를 함께 읽는 실험
