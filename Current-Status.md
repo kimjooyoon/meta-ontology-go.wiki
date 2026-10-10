@@ -28,7 +28,15 @@
 SDK0.2.30의 조건 모델을 일반 CLI에 연결한 [PR1441](https://github.com/kimjooyoon/meta-ontology-go/pull/1441)을
 원래 CI·네 플랫폼 빌드·호환성 검사 통과 후 `dev`의 `94345d07`에 병합했습니다.
 모델 로더의 파일 분리, 보관용 소스의 검사 목록 혼입, 기존 정책과 생성 파일의 식별값
-불일치를 함께 수정했습니다. 병합 후 검사들을 확인 중이며 공개0.6.25에는 아직 포함되지 않습니다.
+불일치를 함께 수정했습니다. 병합 후 일반 CI·네 플랫폼 준비·독립 호환성 검사가 통과했습니다.
+자동 승격의 App 설정 누락과 변환 효과 기록의 기존 실패는 남아 있습니다. 공개0.6.25에는 아직 포함되지 않습니다.
+
+출력·값 흐름 모델을 연결한 [PR1442](https://github.com/kimjooyoon/meta-ontology-go/pull/1442)도 공개했습니다.
+개발 소스는 SDK0.2.33의384칸 입력을 실제 조립과 저장 재실행에 사용합니다. 대입문 예제에서
+기본3개·모델2개 후보를 검사했고, 추가 피드백을 줘도2개였습니다. 첫 모델 선택은 틀렸으며
+모델 읽기를 포함한 조립은 기본1.068ms·모델3.437ms였습니다. 모델 파일 없이 저장 구성을
+재실행하는 것까지 별도 네이티브8/8개 사례를 확인했습니다. PR의 원래 CI가 진행 중입니다.
+[실제 코드·한계·원본 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c6784f34e4ce9e208e53c361c757e04961233196/docs/research/flow-model-cli-20261010).
 
 이전 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
 원본 push CI38003560790·네 플랫폼 준비38003560817·공개 배포38005402704가 통과했습니다.
@@ -54,7 +62,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   원래 PR·push CI 통과 후 main `1a88431c`에 병합했습니다. 병합 후·태그 CI도 통과해
   [SDK0.2.33 실험 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.33-experimental)에
   두 가중치와 체크섬을 올렸습니다. 공개 파일과 Go 모듈을 내려받아 원본과 같은지 확인했습니다.
-  이 배포는 SDK의 v4 모델이며, 현재 설치된 컴파일러의 v4 CLI 연결은 후속 작업입니다.
+  개발 컴파일러의 v4 CLI 연결은 PR1442에 공개했습니다. 설치된0.6.25는 다음 배포를 기다립니다.
   [상세 결과와 한계](https://github.com/kimjooyoon/gooo-decision-runtime/blob/4f36c3499b7fd4ead19aab7c1589a00316d892b4/studies/value-flow-learning-20261010/README.md).
 
 - [값의 흐름을 받는 소형 결정 모델 SDK PR26](https://github.com/kimjooyoon/gooo-decision-runtime/pull/26):
