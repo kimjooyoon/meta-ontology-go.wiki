@@ -1,0 +1,590 @@
+{
+  "Scope": "Post-hoc descriptive read of retained canonical-pooling records. No independent oracle rerun, new data or causal diagnosis.",
+  "InputSHA256": {
+    "searches.jsonl.gz": "b4b16d4600c24723d85e7dbe84dfac1ebe8a280debc2e3a72b0c1a875fd370ae",
+    "sources.jsonl.gz": "a0a1fdd9f1543fcb7a510d900a5657114709b693f18240cc7e03ea7e8606b11b"
+  },
+  "Sources": 256,
+  "Searches": 768,
+  "NewFits": 0,
+  "NewPredictions": 0,
+  "NewCandidateExecutions": 0,
+  "Rows": [
+    {
+      "Group": "in_family/bound/extreme",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 18,
+        "FirstOutputComplete": 36,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          8,
+          20,
+          8,
+          28
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "in_family/bound/fixed",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 32,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          64,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "in_family/bound/mean",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 32,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          0,
+          36,
+          4,
+          24
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "in_family/distance/extreme",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 18,
+        "FirstOutputComplete": 36,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          16,
+          16,
+          4,
+          28
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "in_family/distance/fixed",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 32,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          64,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "in_family/distance/mean",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 32,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          0,
+          32,
+          0,
+          32
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "in_family/extreme",
+      "Counts": {
+        "Documents": 128,
+        "FirstComplete": 36,
+        "FirstOutputComplete": 72,
+        "FirstConditionComplete": 64,
+        "UniqueAnswerDocuments": 128,
+        "ComparisonBitMatches": 64,
+        "BranchBitMatches": 64,
+        "ProposedMasks": [
+          24,
+          36,
+          12,
+          56
+        ],
+        "AcceptableMasks": [
+          32,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "Group": "in_family/fixed",
+      "Counts": {
+        "Documents": 128,
+        "FirstComplete": 32,
+        "FirstOutputComplete": 64,
+        "FirstConditionComplete": 64,
+        "UniqueAnswerDocuments": 128,
+        "ComparisonBitMatches": 64,
+        "BranchBitMatches": 64,
+        "ProposedMasks": [
+          128,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          32,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "Group": "in_family/mean",
+      "Counts": {
+        "Documents": 128,
+        "FirstComplete": 32,
+        "FirstOutputComplete": 64,
+        "FirstConditionComplete": 64,
+        "UniqueAnswerDocuments": 128,
+        "ComparisonBitMatches": 64,
+        "BranchBitMatches": 64,
+        "ProposedMasks": [
+          0,
+          68,
+          4,
+          56
+        ],
+        "AcceptableMasks": [
+          32,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "Group": "train/bound/extreme",
+      "Counts": {
+        "Documents": 32,
+        "FirstComplete": 14,
+        "FirstOutputComplete": 20,
+        "FirstConditionComplete": 16,
+        "UniqueAnswerDocuments": 32,
+        "ComparisonBitMatches": 16,
+        "BranchBitMatches": 24,
+        "ProposedMasks": [
+          12,
+          2,
+          10,
+          8
+        ],
+        "AcceptableMasks": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "Group": "train/bound/fixed",
+      "Counts": {
+        "Documents": 32,
+        "FirstComplete": 8,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 16,
+        "UniqueAnswerDocuments": 32,
+        "ComparisonBitMatches": 16,
+        "BranchBitMatches": 16,
+        "ProposedMasks": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "Group": "train/bound/mean",
+      "Counts": {
+        "Documents": 32,
+        "FirstComplete": 7,
+        "FirstOutputComplete": 14,
+        "FirstConditionComplete": 16,
+        "UniqueAnswerDocuments": 32,
+        "ComparisonBitMatches": 16,
+        "BranchBitMatches": 16,
+        "ProposedMasks": [
+          8,
+          4,
+          12,
+          8
+        ],
+        "AcceptableMasks": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "Group": "train/distance/extreme",
+      "Counts": {
+        "Documents": 32,
+        "FirstComplete": 15,
+        "FirstOutputComplete": 21,
+        "FirstConditionComplete": 17,
+        "UniqueAnswerDocuments": 32,
+        "ComparisonBitMatches": 17,
+        "BranchBitMatches": 24,
+        "ProposedMasks": [
+          9,
+          3,
+          8,
+          12
+        ],
+        "AcceptableMasks": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "Group": "train/distance/fixed",
+      "Counts": {
+        "Documents": 32,
+        "FirstComplete": 8,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 16,
+        "UniqueAnswerDocuments": 32,
+        "ComparisonBitMatches": 16,
+        "BranchBitMatches": 16,
+        "ProposedMasks": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "Group": "train/distance/mean",
+      "Counts": {
+        "Documents": 32,
+        "FirstComplete": 7,
+        "FirstOutputComplete": 13,
+        "FirstConditionComplete": 17,
+        "UniqueAnswerDocuments": 32,
+        "ComparisonBitMatches": 17,
+        "BranchBitMatches": 16,
+        "ProposedMasks": [
+          8,
+          10,
+          5,
+          9
+        ],
+        "AcceptableMasks": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "Group": "train/extreme",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 29,
+        "FirstOutputComplete": 41,
+        "FirstConditionComplete": 33,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 33,
+        "BranchBitMatches": 48,
+        "ProposedMasks": [
+          21,
+          5,
+          18,
+          20
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "train/fixed",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 32,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          64,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "train/mean",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 14,
+        "FirstOutputComplete": 27,
+        "FirstConditionComplete": 33,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 33,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          16,
+          14,
+          17,
+          17
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "unseen_family/affine/extreme",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          28,
+          8,
+          16,
+          12
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "unseen_family/affine/fixed",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          64,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "unseen_family/affine/mean",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          0,
+          32,
+          8,
+          24
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "unseen_family/extreme",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          28,
+          8,
+          16,
+          12
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "unseen_family/fixed",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          64,
+          0,
+          0,
+          0
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "Group": "unseen_family/mean",
+      "Counts": {
+        "Documents": 64,
+        "FirstComplete": 16,
+        "FirstOutputComplete": 16,
+        "FirstConditionComplete": 32,
+        "UniqueAnswerDocuments": 64,
+        "ComparisonBitMatches": 32,
+        "BranchBitMatches": 32,
+        "ProposedMasks": [
+          0,
+          32,
+          8,
+          24
+        ],
+        "AcceptableMasks": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    }
+  ]
+}
