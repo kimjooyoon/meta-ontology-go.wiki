@@ -48,7 +48,8 @@ CPU 시간/벽시계 시간은 평균 약0.33코어 분량이며 전체 PC 사�
 
 Go API와 실험 도구에서 모델 선택→Gooo·Go 본문 생성→typed interpreter 확인까지 연결했습니다.
 120개 모델 판단 직후120개 선택 본문을 확인했으며, native 실행 파일 실행은0회입니다.
-일반 컴파일러 CLI 제공자 연결, 출력 실패까지 포함한 입력, 새 문제군과 압축 후 비교가 남았습니다.
+이 최초 학습 실험 뒤 일반 컴파일러 CLI 연결을 구현했습니다. 아래에 별도 관측을 기록합니다.
+출력 실패까지 포함한 입력, 새 문제군과 압축 후 비교가 남았습니다.
 Hugging Face는 로컬 로그인이 없어 GitHub에 먼저 공개했습니다.
 
 ## 모델을 실제 탐색 순서에 쓰면
@@ -60,7 +61,7 @@ Hugging Face는 로컬 로그인이 없어 GitHub에 먼저 공개했습니다.
 병합 후 CI38020841075와 태그 CI38020967141도 통과해
 [SDK0.2.30 실험 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.30-experimental)를 공개했습니다.
 공개 Go 모듈이 병합 소스와 같은 것을 확인했습니다. 가중치는0.2.29의 파일을 그대로 사용합니다.
-일반 CLI 제공자 연결은 다음 단계입니다.
+일반 CLI 제공자 연결은 아래 PR1441에서 실제로 사용했습니다.
 
 앞서 공개한 가중치와 소스24개를 그대로 사용해 세 방식으로 새로 실행했습니다.
 
@@ -80,6 +81,34 @@ Hugging Face는 로컬 로그인이 없어 GitHub에 먼저 공개했습니다.
 
 [72개 실행 원본과 재집계](https://github.com/kimjooyoon/gooo-decision-runtime/tree/7613e4e9f1705f16b78d99744647c939f878fee9/studies/condition-search-20261010) ·
 [입력·동작·제한](https://github.com/kimjooyoon/gooo-decision-runtime/blob/7613e4e9f1705f16b78d99744647c939f878fee9/docs/condition-search.md).
+
+## Gooo CLI에서 직접 사용한 결과
+
+[컴파일러 PR1441](https://github.com/kimjooyoon/meta-ontology-go/pull/1441)에 `body-context`,
+`body-codegen`, `body-construct` 연결을 구현했습니다. 원래 CI는 진행 중입니다.
+공개0.6.25/SDK28과 이 개발 소스/SDK30을 구분해서 사용해야 합니다.
+
+같은 가중치를 새로 학습하지 않고, Gooo 소스에 선언한 비교·분기 선택에 직접 사용했습니다.
+첫 모델 제안은 출력9개를 모두 맞혔지만 중간 조건은1/3이었습니다. 실제 실패 조건을
+전달한 다음 제안이 출력9/9·조건3/3을 통과했습니다. 기본 탐색은4개 경로, 조건 모델은
+2개 경로와2회 판단을 사용했습니다. 초기 특징 배열과 실제 판단 입력의 해시도 같았습니다.
+
+실험용 모델 사본을 지우고 저장된 본문을 네이티브 실행 파일로 만들었습니다.
+실제 프로세스 두 번으로 별도10개 사례를 모두 통과했고, 그 중4개 입력은 소스의 출력
+사례에 없던 값입니다. 큰 정수 `9007199254740993`, `±9007199254740995`,
+`18014398509481990`도 그대로 확인했습니다.
+
+첫 판단10.708µs·피드백10.625µs였으며, 조립 단계 전체는 기본1.153ms·모델3.344ms였습니다.
+모델 로딩1.869ms가 포함돼 있습니다. 경로가 줄어도 작은 문제의 전체 조립은 더 오래 걸렸습니다.
+모델 사용 명령의 최대 RSS는21,970,944바이트, 저장 본문의 빌드·실행 명령은86,589,440바이트였습니다.
+전체 PC CPU 사용률 변화는 측정하지 않았습니다.
+
+생산자 `35851648`, 공개 기록 `a263a263`에서 한 번 수행했습니다. 같은 절댓값 계열의
+유한 사례 관측이고 범용 자연어 이해를 측정한 것은 아닙니다. 원본 생성 기록과 정확한
+정수 재집계 도구를 공개했습니다. 네이티브 관측은 로컬 경로와 부모 영수증을 제외한 발췌임을 표시했습니다.
+
+[CLI 실행 원본·재집계](https://github.com/kimjooyoon/meta-ontology-go/tree/a263a263c961cf1671df7c21661d1db9018d8b90/docs/research/condition-model-cli-20261010) ·
+[사용법과 현재 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/a263a263c961cf1671df7c21661d1db9018d8b90/docs/condition-decision-model.md).
 
 [원본 소스·가중치·120행 결과·재집계 코드](https://github.com/kimjooyoon/gooo-decision-runtime/tree/01466c5e1c6e0105b2aed921ec381542677163b9/studies/condition-candidate-20261010).
 생산자 코드는`db691ac8`, 공개 기록 커밋은`01466c5e`입니다. 재집계는 새 모델 판단이나 학습 없이
