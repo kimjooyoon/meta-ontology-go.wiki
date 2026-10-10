@@ -41,7 +41,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   모델 선택 직후 본문을 생성하고 사례를 재확인한120개 기록과 가중치를 공개했습니다.
   새 한영 표현은 첫 판단2/4·관측 뒤12/16이며, 지역 변수 구조는8/8·32/32입니다.
   학습0.172초·후보 조합 판단 중앙값7.667µs·최대 프로세스 RAM15.6MB를 관측했습니다.
-  원래 push·PR CI 통과 후 main `11356f6b`에 병합했습니다. 병합 후 CI는 진행 중입니다.
+  원래 push·PR CI 통과 후 main `11356f6b`에 병합하고, 병합 후·태그 CI도 통과했습니다.
+  [SDK0.2.29와 가중치 파일](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.29-experimental)을 공개했습니다.
   [방법·실패·수치의 범위](Condition-Candidate-Decision-Model).
 
 - [Gooo 실행과 새 모델 입력 연결 SDK PR17](https://github.com/kimjooyoon/gooo-decision-runtime/pull/17):
@@ -54,7 +55,9 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 - [0.6.25 준비 PR1440](https://github.com/kimjooyoon/meta-ontology-go/pull/1440):
   중간 조건 기능을 다음 배포에 포함하도록 릴리스 정보를 갱신했습니다.
   실행 중단 시 시간 초과·취소 원인과 운영체제 오류를 함께 전달하도록 수정했습니다.
-  로컬 전체 실행부 race·정적 검사와 관련 CLI 검사는 통과했고 PR CI가 진행 중입니다.
+  로컬 전체 실행부 race·정적 검사·관련 CLI 검사와 원래 전체 CI·네 플랫폼 준비 검사를 통과해
+  dev `66895f12`에 병합했습니다. 병합 후 검사가 진행 중입니다.
+  [병합과 원본 증거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release25-merged-20261010/README.md).
   새 버전의 공개 배포와 설치는 아직 진행하지 않았습니다.
 
 - [자체 결정 모델 입력 분리 SDK PR16](https://github.com/kimjooyoon/gooo-decision-runtime/pull/16):
