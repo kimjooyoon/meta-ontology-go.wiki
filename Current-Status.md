@@ -41,7 +41,7 @@ SDK0.2.30의 조건 모델을 일반 CLI에 연결한 [PR1441](https://github.co
 앞선 호환성 검사 종료 후 수정분 `a4eec64c`를 올렸고, 새 원래 실행의 의미 검사와
 네 플랫폼 배포 준비·전체 CI·독립 호환성 검사가 통과했습니다. 원래 실행의 증거 파일을
 확인한 뒤 `dev`의 `6848e6ce`에 병합했습니다. 병합 후 네 플랫폼 준비도 통과했고,
-병합 후 전체 CI와 독립 호환성 검사는 진행 중입니다. 공개 설치본은 아직 0.6.25입니다.
+병합 후 전체 CI와 독립 호환성 검사도 통과했습니다. 공개 설치본은 아직 0.6.25입니다.
 [실제 코드·한계·원본 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c6784f34e4ce9e208e53c361c757e04961233196/docs/research/flow-model-cli-20261010).
 
 이전 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
@@ -59,6 +59,25 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [실행 실패를 학습에 넣은 SDK PR33](https://github.com/kimjooyoon/gooo-decision-runtime/pull/33)을
+  공개했습니다. 기존 16개 소스에서 잘못된 선택 48개를 실제로 실행하고, 그 관측을 학습에
+  추가했습니다. 모델 크기는 9,290개 매개변수로 같습니다. 첫 선택에서 선언 사례를 모두
+  만족한 소스가 141/162 → 162/162로 늘었고, 21개 개선·새 실패 0개였습니다.
+  CPU 학습 515ms, 판단 중앙값 14.9µs, 전체 최대 RSS 21.03MiB입니다.
+  첫 선택이 모두 맞아 이번 탐색에서는 실패 뒤 재판단이 발생하지 않았습니다. 그 능력은
+  잘못된 후보에서 시작하는 별도 실험으로 확인할 예정입니다. 서로 비슷한 작은 과제의
+  유한 사례 결과이며, 익숙하지 않은 과제와 더 넓은 한영 표현에 대한 검증은 남아 있습니다.
+  원자료·가중치·검산을 공개했고 원래 PR·push CI가 진행 중입니다.
+  [실험 방법과 기록](https://github.com/kimjooyoon/gooo-decision-runtime/tree/55f31b2bcb2ddddfd00a6b86a7b7ba3ff1e9cb22/studies/feedback-flow-learning-20261010).
+
+- [컴파일러 PR1443](https://github.com/kimjooyoon/meta-ontology-go/pull/1443)은 공개 SDK35의
+  입력과 모델 형식을 일반 CLI에 연결합니다. 원래 CI가 진행 중입니다. 별도 개발판으로
+  실제 학습 가중치를 쓴 CLI 명령 30개를 한 번 실행했습니다. 성공·실패를 골라 넣은
+  5개 소스에서 기본·모델·피드백의 총 후보 시도는 7/8/8회였습니다. 최종 출력 사례는
+  각각 40/40, 조건은 15/15였고, 네이티브 조립과 모델 파일 없는 저장 재실행도 각각
+  40/40개를 통과했습니다. 모델 읽기를 포함한 시간은 작은 예제에서 더 길었습니다.
+  [실제 CLI 관측과 한계](https://github.com/kimjooyoon/meta-ontology-go/tree/3a004742c0365cb9c637194a212ee7ef3a74c049/docs/research/leaky-flow-cli-20261010).
+
 - [음수 신호를 보존한 모델 PR32](https://github.com/kimjooyoon/gooo-decision-runtime/pull/32)를
   공개했습니다. 입력·16개 학습 자료·모델 크기를 유지하고, 음수 신호를 0.01배로 남겼습니다.
   첫 선택에서 선언 사례를 모두 만족한 소스는 82/162 → 141/162였습니다. 80개는 개선됐고
@@ -68,9 +87,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   관련된 작은 사례 집합에서 한 번 학습한 결과이며, 일반적인 한글·영문 이해 정확도는 아닙니다.
   원래 PR·push·병합 후·태그 CI를 통과해 main `d047005b` 기준
   [SDK0.2.35](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.35-experimental)를
-  공개했습니다. 새 모델 형식을 읽는 컴파일러 연결은 로컬 `c24fff9f`에서 공개 SDK로
-  사전 확인·실제 조립 입력·동시 조립·모델 없는 저장 재실행 검사를 통과했습니다.
-  컴파일러 후속 PR과 실제 학습 가중치의 CLI 측정은 남아 있습니다.
+  공개했습니다. 새 모델 형식의 컴파일러 연결과 실제 CLI 측정은 위 PR1443에 공개했습니다.
   [가중치·실패·실행 원본](https://github.com/kimjooyoon/gooo-decision-runtime/tree/eb34096e6cb4003eb548919c250cc2ca7ace4f9b/studies/leaky-flow-learning-20261010).
 
 - [관계 입력 실험 PR30](https://github.com/kimjooyoon/gooo-decision-runtime/pull/30)은
