@@ -169,7 +169,10 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [SDK PR63](https://github.com/kimjooyoon/gooo-decision-runtime/pull/63)에 결과와 읽기 전용 검산기를 공개했고,
   [Hugging Face 후속 폴더](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/tree/d578338c629b07ec21b6c341288fc49a1360b1eb/research/role-learning-20261011)에도
   원본 가중치·실패·비용을 추가했습니다. 원래 push·PR CI를 통과해 `main`의 `ebae7adf`에
-  병합했습니다. 병합 뒤 검사는 진행 중이며 기본 모델은 유지합니다.
+  병합했습니다. [병합 뒤 CI38095948164](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38095948164)도
+  통과했고 기본 모델은 유지합니다. 원래 조건 입력을 읽은 후속 분석에서는 관련 64쌍의
+  원시 열 평균이 같고 기존 부호 결합 필드의 평균은 달라지는 점을 확인했습니다.
+  학습된 내부 상태의 충돌이나 실패 원인으로 단정하지 않으며 [계산과 범위](Separate-Role-Learning)를 공개했습니다.
 
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
