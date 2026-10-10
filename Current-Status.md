@@ -51,7 +51,10 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   모든 탐색 방식이 128개 소스의 선언 사례를 마쳤고, 새 정보가 있는 모델의 초기 탐색은
   224→151회로 줄었습니다. 다만 2개 소스에서는 시도가 늘었고, 피드백 호출 23회는 이득이 없었습니다.
   전체 학습·1,408회 판단·512회 탐색은 3.11초, 최대 RSS 약45.5MB였습니다.
-  두 가중치와 성공·실패 원본을 공개했으며 원래 PR·push CI를 확인 중입니다.
+  원래 PR·push CI 통과 후 main `1a88431c`에 병합했습니다. 병합 후·태그 CI도 통과해
+  [SDK0.2.33 실험 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.33-experimental)에
+  두 가중치와 체크섬을 올렸습니다. 공개 파일과 Go 모듈을 내려받아 원본과 같은지 확인했습니다.
+  이 배포는 SDK의 v4 모델이며, 현재 설치된 컴파일러의 v4 CLI 연결은 후속 작업입니다.
   [상세 결과와 한계](https://github.com/kimjooyoon/gooo-decision-runtime/blob/4f36c3499b7fd4ead19aab7c1589a00316d892b4/studies/value-flow-learning-20261010/README.md).
 
 - [값의 흐름을 받는 소형 결정 모델 SDK PR26](https://github.com/kimjooyoon/gooo-decision-runtime/pull/26):

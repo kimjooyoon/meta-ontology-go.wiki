@@ -14,6 +14,10 @@ main `11356f6b6fbed99ca098d7813ef47ff280e5783e`에 병합됐습니다. 병합 �
 [공개 PR27](https://github.com/kimjooyoon/gooo-decision-runtime/pull/27)에서 변수 흐름 정보를 켠 모델과
 끈 모델을 같은 조건으로 비교했습니다. 두 모델 모두 Gooo 소스 32개에서 만든 입력 160개만 학습했습니다.
 각각 한 번, 400번의 학습 갱신을 했으며 결과를 본 뒤 설정을 바꾸지 않았습니다.
+PR27은 main `1a88431c`에 병합됐습니다. 원래 PR·push, 병합 후·태그 CI를 통과해
+[SDK0.2.33](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.33-experimental)으로 공개했고,
+배포한 두 모델 파일과 Go 모듈의 바이트를 확인했습니다. v4 모델은 SDK에서 사용할 수 있으며
+설치된 컴파일러의 v4 CLI 연결은 후속 작업입니다.
 
 | 첫 선택에서 선언 사례를 모두 통과한 소스 | 흐름 끔 | 흐름 켬 |
 | --- | ---: | ---: |
@@ -42,7 +46,7 @@ CPU 시간으로는 평균 약0.87개 코어를 사용한 셈이며, 컴퓨터 �
 
 ### 학습 전 입력 표현을 확인한 과정
 
-최신 작업은 [변수의 값 전달을 읽는 입력 PR25](https://github.com/kimjooyoon/gooo-decision-runtime/pull/25)입니다.
+학습 전에 [변수의 값 전달을 읽는 입력 PR25](https://github.com/kimjooyoon/gooo-decision-runtime/pull/25)에서 표현을 확인했습니다.
 예를 들어 두 분기가 모두 `return result`로 끝나도, 앞에서 `result`에 무엇을 넣었는지에 따라
 다른 기능이 됩니다. 새 분석은 그 대입과 복사를 따라가 최종 반환값을 입력에 담습니다.
 다른 분기에서 값이 갈리거나 계산식을 아직 해석하지 못하는 경우에는 모르는 값으로 남깁니다.
