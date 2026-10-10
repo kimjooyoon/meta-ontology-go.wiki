@@ -13,7 +13,7 @@
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
-| PC용 자체 판단 모델 |12,728개 매개변수, QAT 가중치2,759B, 기존 후보 선택·보류 | [모델과 실제 반례](Per-Choice-Decision-Model) |
+| PC용 자체 판단 모델 | SDK0.2.34, 새 모델9,290개 매개변수·FP32 가중치37,160B, 소스 후보 판단·사례 검사 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
@@ -63,7 +63,11 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   16개만 배운 v4·v5 모델을 비교합니다. 같은 과제의 다른 표현은 첫 선택 32/64→40/64로
   늘었지만 학습 사례는 16/16→10/16으로 떨어졌습니다. 다섯 탐색 방식은 모두 선언 사례
   162/162개를 마쳤습니다. v5 학습 0.107초, 판단 중앙값14µs, 전체 실험 최대 RSS 약21.3MB입니다.
-  새 가중치와 모든 실패를 공개했으며 CLI의 v5 연결은 후속 작업입니다.
+  PR29는 main `ed84d95c`에 병합했고 병합 후·태그 CI도 통과했습니다.
+  [SDK0.2.34](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.34-experimental)로
+  새 가중치 두 개와 체크섬을 공개했습니다. 실제 공개 파일과 Go 모듈의 바이트·소스를 확인했습니다.
+  CLI의 v5 연결은 로컬 후속 변경에서 사전 조회·실제 입력·모델 없는 저장 재실행 검사를
+  통과했습니다. 공개 컴파일러 배포에는 아직 들어가지 않았습니다.
   [원본·실패·완전성과 자원 사용](https://github.com/kimjooyoon/gooo-decision-runtime/blob/a8c6eb5d593bf8254d2961d799b29cbff5cd0a0a/studies/semantic-flow-learning-20261010/README.md).
 
 - [변수 흐름을 켜고 끈 두 모델의 학습 PR27](https://github.com/kimjooyoon/gooo-decision-runtime/pull/27):
