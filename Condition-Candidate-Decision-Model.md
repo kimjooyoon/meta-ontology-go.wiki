@@ -62,7 +62,8 @@ PC 전체 이용률 변화는 측정하지 않았습니다. 전체 탐색 시간
 
 공개 자료에는 두 가중치, 모든 정수 출력·조건, 개선과 악화 목록, 읽기 쉬운 Gooo 예제,
 재학습·재실행 없이 기록을 대조하는 검산 코드가 들어 있습니다. 로컬 전체 race·정적
-검사와 독립 검산을 통과했고, 원래 PR·push CI는 진행 중입니다. 새 모델은 연구용으로
+검사와 독립 검산, 원래 PR·push CI를 통과해 main `3f032abf`에 병합했습니다.
+병합 후 CI는 진행 중입니다. 새 모델은 연구용으로
 직접 선택하며 공개 컴파일러·기본 모델은 그대로입니다.
 [고정 방법·원자료·재현 명령](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 

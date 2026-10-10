@@ -91,7 +91,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   같은 경로를 골랐습니다. 새 모델 학습1.725초·판단 중앙값37.584µs, 두 모델을 합친
   실험 전체3.20초·최대 RSS72.27MiB였습니다. 경로 시도는 줄었지만 이 작은 본문들의
   전체 탐색 시간은 늘었습니다. 61개 SDK 패키지의 로컬 race·정적 검사와 독립 정수 검산을
-  통과했고 원래 PR·push CI는 진행 중입니다. 새 기본 모델·컴파일러 배포는 아직입니다.
+  통과했고 원래 PR·push CI도 통과해 main `3f032abf`에 병합했습니다. 병합 후 CI는
+  진행 중입니다. 새 기본 모델·컴파일러 배포는 아직입니다.
   [원자료·두 모델·실패 사례·사용 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 
 - [소스 상수와 목표를 연결한 PR41](https://github.com/kimjooyoon/gooo-decision-runtime/pull/41)을
