@@ -106,6 +106,20 @@ condition_case "comparison" input "1" -> "false"
 
 [원본 입력·출력·측정과 Go 재집계](https://github.com/kimjooyoon/meta-ontology-go/tree/a63be8ed36bdfe38b640ccfce9114db4514453ee/docs/research/condition-feedback-20261010).
 
+### 조건 메모의 의미까지 구분했는가
+
+같은 가중치와 실제 재판단 입력 여섯 개로 추가 점수 비교를 했습니다.
+조건 메모를 삭제하면 비교식 선택이 두 입력에서 뒤집혔습니다. 같은 길이 공백으로
+바꾸거나 기대·관측의 참과 거짓을 교환하면 여섯 입력 모두 선택은 그대로였습니다.
+현재 모델은 의도와 메모의 글자 조각을 위치별로 읽어, 내용과 길이의 효과가 섞입니다.
+조건의 의미를 안정적으로 이해한다고 보기에는 근거가 부족합니다.
+
+추가 학습 없이24회 로컬 판단을 했고 원래 확률은 모두 재현됐습니다.
+가상으로 바꾼 조건은 실제 소스나 실행 증거에 반영하지 않았습니다.
+다음 모델에서는 의도와 관측값을 별도로 읽고, Gooo가 확인한 후보 집합으로 학습해
+반대 조건 쌍과 새 코드 구조에서 평가하려고 합니다.
+[원본24행·Go 재집계·구체적인 한계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/condition-feedback-ablation-20261010/README.md).
+
 ### 현재 문법과 학습 자료
 
 지금은 정수 하나를 받아 정수 하나를 돌려주는 typed-path 본문의 `if` 조건을

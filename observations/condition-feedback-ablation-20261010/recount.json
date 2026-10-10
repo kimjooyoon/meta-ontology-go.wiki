@@ -1,0 +1,31 @@
+{
+  "schema": "gooo/condition-feedback-ablation-recount/v1",
+  "new_predictions": 0,
+  "retained_predictions": 24,
+  "summaries": [
+    {
+      "variant": "observed",
+      "inputs": 6,
+      "changed_eligible_labels": 0,
+      "max_absolute_probability_change": 0
+    },
+    {
+      "variant": "without_condition",
+      "inputs": 6,
+      "changed_eligible_labels": 2,
+      "max_absolute_probability_change": 0.7494908
+    },
+    {
+      "variant": "blank_condition",
+      "inputs": 6,
+      "changed_eligible_labels": 0,
+      "max_absolute_probability_change": 0.2782458
+    },
+    {
+      "variant": "reversed_counterexample",
+      "inputs": 6,
+      "changed_eligible_labels": 0,
+      "max_absolute_probability_change": 0.0063139424
+    }
+  ]
+}

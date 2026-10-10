@@ -36,6 +36,12 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- 조건 피드백의 의미 구분을 추가로 살펴봤습니다. 고정된 여섯 입력에 네 변형을 적용한
+  로컬24회 판단에서, 메모 삭제는 비교식 선택 두 건을 바꿨지만 참·거짓 교환은 선택을
+  바꾸지 않았습니다. 현재 모델의 글자 위치 표현이 함께 영향을 줍니다.
+  새 학습이나 기능 정답률 측정은 없으며, 다음 모델의 입력 분리와 평가 기준에 반영합니다.
+  [원본과 재집계](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/condition-feedback-ablation-20261010/README.md).
+
 - [조건 실패를 모델 재판단에 연결하는 SDK PR15](https://github.com/kimjooyoon/gooo-decision-runtime/pull/15):
   출력이 맞아도 조건 때문에 탈락한 후보의 구체적인 반례를 다음 모델 입력에 전달합니다.
   첫 반례 한 건을 보관하며 미실행 분기와 정확한 큰 정수를 구분합니다.
