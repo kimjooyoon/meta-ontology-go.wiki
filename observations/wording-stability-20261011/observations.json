@@ -1,0 +1,2768 @@
+{
+  "rows": [
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-direct-deterministic",
+        "index": 0,
+        "policy": "deterministic",
+        "source_sha256": "fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab",
+        "started_at": "2026-10-10T18:44:58.507038Z",
+        "stderr_sha256": "18fdef49a15b885d877c27523a74d8ac2f47b2f712d1651379d412a849cb9ae6",
+        "stdout_sha256": "4ab5b3ffebb0f4ef711c4a05f0ee4e4d7ea9f4375fc9f65516951f0b3f27fe7c",
+        "wall_ns": 1529789541
+      },
+      "id": "en-direct-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.063834,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.236875,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.090208,
+          "source_binding_ms": 0.303125,
+          "total_ms": 0.736042
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000042
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab"
+      },
+      "policy": "deterministic",
+      "source": "en-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87687168,
+        "real_seconds": 1.52,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-direct-ordered",
+        "index": 1,
+        "policy": "ordered",
+        "source_sha256": "fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab",
+        "started_at": "2026-10-10T18:45:00.037263Z",
+        "stderr_sha256": "d54e7dac04824151835d464999b1fbf81157ff164876380caec719443aa10df4",
+        "stdout_sha256": "47226ed83bd510905b569656f8fb3c1a0a6851ea84fba999f853b9f2542494bf",
+        "wall_ns": 749990625
+      },
+      "id": "en-direct-ordered",
+      "observation": {
+        "candidate_attempts": 4,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 1,
+        "first_output_passed": 5,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.413875,
+          "context_prepare_ms": 0.159917,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.22075,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.403875,
+          "source_binding_ms": 0.338417,
+          "total_ms": 1.5555
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 4.316625
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              0.008589614,
+              0.029731302
+            ],
+            [
+              0.028896626,
+              -0.060235064
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 50084,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "13dc88f5aa36d0083aadb790309eaf5a38975f737bd552f25354d715c3569b11",
+            "4ce9bceadbdc326265e5f76faf70d7974545f761a798f94bb36ca32c76838c8b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab"
+      },
+      "policy": "ordered",
+      "source": "en-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87703552,
+        "real_seconds": 0.74,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-direct-interaction",
+        "index": 2,
+        "policy": "interaction",
+        "source_sha256": "fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab",
+        "started_at": "2026-10-10T18:45:00.787636Z",
+        "stderr_sha256": "110ca030eb435d3f223cfed89dafd6aa65d2af71b0d48924e4596a322a9171ee",
+        "stdout_sha256": "e6429b300a3f0ca72563715fb25c4c7ce5bf936c5ab1373e673b06fd805fcf7a",
+        "wall_ns": 1109993042
+      },
+      "id": "en-direct-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.374583,
+          "context_prepare_ms": 0.107833,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.195125,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.0945,
+          "source_binding_ms": 0.303791,
+          "total_ms": 1.093792
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.672417
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -1.1800036,
+              0.9714123
+            ],
+            [
+              -1.1953307,
+              1.0756868
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 96459,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "13dc88f5aa36d0083aadb790309eaf5a38975f737bd552f25354d715c3569b11",
+            "4ce9bceadbdc326265e5f76faf70d7974545f761a798f94bb36ca32c76838c8b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab"
+      },
+      "policy": "interaction",
+      "source": "en-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86884352,
+        "real_seconds": 1.1,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-descriptive-ordered",
+        "index": 3,
+        "policy": "ordered",
+        "source_sha256": "2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c",
+        "started_at": "2026-10-10T18:45:01.89796Z",
+        "stderr_sha256": "c344f91490dca6cfab692b6ef3f728969fb04dba5040612a7ed5b720d0b4b6ae",
+        "stdout_sha256": "7159ab51e6d24f32c8bfee1398eadfe7c4289ab0251b2961ac39aa5c19a27196",
+        "wall_ns": 779034458
+      },
+      "id": "en-descriptive-ordered",
+      "observation": {
+        "candidate_attempts": 4,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 1,
+        "first_output_passed": 5,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.378083,
+          "context_prepare_ms": 0.10725,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.472291,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.10225,
+          "source_binding_ms": 0.355417,
+          "total_ms": 1.434291
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.758333
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              0.008589614,
+              0.029731302
+            ],
+            [
+              0.028896626,
+              -0.060235064
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 35917,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "13dc88f5aa36d0083aadb790309eaf5a38975f737bd552f25354d715c3569b11",
+            "4ce9bceadbdc326265e5f76faf70d7974545f761a798f94bb36ca32c76838c8b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c"
+      },
+      "policy": "ordered",
+      "source": "en-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86622208,
+        "real_seconds": 0.77,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.29
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-descriptive-interaction",
+        "index": 4,
+        "policy": "interaction",
+        "source_sha256": "2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c",
+        "started_at": "2026-10-10T18:45:02.67738Z",
+        "stderr_sha256": "8477c455f611de677ced91a648cbcd507f6c3bf9bfea2fb382ae4d2e61203f01",
+        "stdout_sha256": "a02ecb3d9638b5431b4c9d0914913b6b6710b107da7ff484f01cb10e3388e9a1",
+        "wall_ns": 763959458
+      },
+      "id": "en-descriptive-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.399042,
+          "context_prepare_ms": 0.123083,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.501917,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.110041,
+          "source_binding_ms": 0.376625,
+          "total_ms": 1.529459
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.005792
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -1.1800036,
+              0.9714123
+            ],
+            [
+              -1.1953307,
+              1.0756868
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 109458,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "13dc88f5aa36d0083aadb790309eaf5a38975f737bd552f25354d715c3569b11",
+            "4ce9bceadbdc326265e5f76faf70d7974545f761a798f94bb36ca32c76838c8b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c"
+      },
+      "policy": "interaction",
+      "source": "en-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87719936,
+        "real_seconds": 0.76,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-descriptive-deterministic",
+        "index": 5,
+        "policy": "deterministic",
+        "source_sha256": "2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c",
+        "started_at": "2026-10-10T18:45:03.441675Z",
+        "stderr_sha256": "a8cc860d4899f6f71fd3a3e9923756f5f82d27065476fd899a11071a4c5fb775",
+        "stdout_sha256": "b35262757c5bf96ea853c7bc26bf186bf7327fbdab739c5f07cc9436e695f65a",
+        "wall_ns": 769917667
+      },
+      "id": "en-descriptive-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.054458,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.226291,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.103167,
+          "source_binding_ms": 0.374375,
+          "total_ms": 0.7785
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000167
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:2f449b8004f0cd192e412330141746f087b7a68cb78002fc4b8f61564f600d5c"
+      },
+      "policy": "deterministic",
+      "source": "en-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87179264,
+        "real_seconds": 0.76,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-short-interaction",
+        "index": 6,
+        "policy": "interaction",
+        "source_sha256": "a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba",
+        "started_at": "2026-10-10T18:45:04.211951Z",
+        "stderr_sha256": "48ef325c0d4a9ea7f9b72fa946439c48f46a8c7a19ddb76e6a0786169bbd8c90",
+        "stdout_sha256": "f25911963a5a678e1125fbf97779496da7abde9dcf2d4542ca7e5efdeb07bbb7",
+        "wall_ns": 1039224042
+      },
+      "id": "en-short-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.367375,
+          "context_prepare_ms": 0.12275,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.497167,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.0985,
+          "source_binding_ms": 0.359542,
+          "total_ms": 1.46625
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.023083
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -1.1800036,
+              0.9714123
+            ],
+            [
+              -1.1953307,
+              1.0756868
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 94625,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "13dc88f5aa36d0083aadb790309eaf5a38975f737bd552f25354d715c3569b11",
+            "4ce9bceadbdc326265e5f76faf70d7974545f761a798f94bb36ca32c76838c8b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba"
+      },
+      "policy": "interaction",
+      "source": "en-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87654400,
+        "real_seconds": 1.03,
+        "sys_seconds": 0.22,
+        "user_seconds": 0.29
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-short-deterministic",
+        "index": 7,
+        "policy": "deterministic",
+        "source_sha256": "a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba",
+        "started_at": "2026-10-10T18:45:05.251534Z",
+        "stderr_sha256": "2022ef2c492ea10149c5527b10506cfb2d5229ca5e2bd83f12a3b1666a88c287",
+        "stdout_sha256": "5fb0c1acddaa7986432aec95f3b60936d362fb09752ba3197f1a77e6631a9e7e",
+        "wall_ns": 772897167
+      },
+      "id": "en-short-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.06125,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.27425,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.102375,
+          "source_binding_ms": 0.389958,
+          "total_ms": 0.849834
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000125
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba"
+      },
+      "policy": "deterministic",
+      "source": "en-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87687168,
+        "real_seconds": 0.77,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "en-short-ordered",
+        "index": 8,
+        "policy": "ordered",
+        "source_sha256": "a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba",
+        "started_at": "2026-10-10T18:45:06.024868Z",
+        "stderr_sha256": "d898ab3a83510eda0a5056b30610a8e457ef1cbd8a4c049d1d6b3e3592b1f72a",
+        "stdout_sha256": "66fab9e5351d3de5142a1a47e826ff438a7d76e611b5df0440acc52c1d9d7e2c",
+        "wall_ns": 755659042
+      },
+      "id": "en-short-ordered",
+      "observation": {
+        "candidate_attempts": 4,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 1,
+        "first_output_passed": 5,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.366792,
+          "context_prepare_ms": 0.108292,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.225417,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.1175,
+          "source_binding_ms": 0.371917,
+          "total_ms": 1.209791
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.809917
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              0.008589614,
+              0.029731302
+            ],
+            [
+              0.028896626,
+              -0.060235064
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 35917,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "13dc88f5aa36d0083aadb790309eaf5a38975f737bd552f25354d715c3569b11",
+            "4ce9bceadbdc326265e5f76faf70d7974545f761a798f94bb36ca32c76838c8b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba"
+      },
+      "policy": "ordered",
+      "source": "en-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 88178688,
+        "real_seconds": 0.75,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-direct-deterministic",
+        "index": 9,
+        "policy": "deterministic",
+        "source_sha256": "b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8",
+        "started_at": "2026-10-10T18:45:06.780903Z",
+        "stderr_sha256": "7ea863ad51e7658d81acb7961d3557eb349bfb67b003010630c75e0e5db464dd",
+        "stdout_sha256": "112a25e8d2b45d793d50abf46d3751e4759a7ca47f8492698e419008e680d394",
+        "wall_ns": 743948959
+      },
+      "id": "ko-direct-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.04525,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.2125,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.295584,
+          "source_binding_ms": 0.357292,
+          "total_ms": 0.954208
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000167
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8"
+      },
+      "policy": "deterministic",
+      "source": "ko-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87392256,
+        "real_seconds": 0.74,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-direct-ordered",
+        "index": 10,
+        "policy": "ordered",
+        "source_sha256": "b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8",
+        "started_at": "2026-10-10T18:45:07.525218Z",
+        "stderr_sha256": "c30d0629ffcbcde7b545123ca5f6f72ebde1cfdbbf760ea584a08d2740a52602",
+        "stdout_sha256": "9e7d9f8d7b38d1d1a42c2ca0a9cb990c6ac28709a2f71bd3b31738f116a644c4",
+        "wall_ns": 757314083
+      },
+      "id": "ko-direct-ordered",
+      "observation": {
+        "candidate_attempts": 1,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": true,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 2,
+        "first_output_passed": 5,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.300542,
+          "context_prepare_ms": 0.109791,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.217083,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.101166,
+          "source_binding_ms": 0.342167,
+          "total_ms": 1.092666
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.754125
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              0.022435108,
+              0.021639202
+            ],
+            [
+              -0.07099404,
+              0.05819132
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 57917,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "90c132ab01ae6c6906702de497ea244af8ce0ae87717f6fbb441966aa5daccb4",
+            "af54586788859e1cffa050dfd10b5df458e89d5d0b551daaf68898c6d57e5b4b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8"
+      },
+      "policy": "ordered",
+      "source": "ko-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87539712,
+        "real_seconds": 0.75,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-direct-interaction",
+        "index": 11,
+        "policy": "interaction",
+        "source_sha256": "b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8",
+        "started_at": "2026-10-10T18:45:08.282899Z",
+        "stderr_sha256": "6e59f3edf103ae94067dbc1c19e0984d73f4f43c590b6ac2dc5180e6de51a001",
+        "stdout_sha256": "5e74b8dc6dfb57f82c50c936910a3e079a1c92e6cb32de6dc6c29ed382cf029d",
+        "wall_ns": 789043083
+      },
+      "id": "ko-direct-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.355042,
+          "context_prepare_ms": 0.106875,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.194083,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.1045,
+          "source_binding_ms": 0.315,
+          "total_ms": 1.092666
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.289959
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.9139004,
+              0.74296147
+            ],
+            [
+              -1.2970233,
+              1.0973508
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 95125,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "90c132ab01ae6c6906702de497ea244af8ce0ae87717f6fbb441966aa5daccb4",
+            "af54586788859e1cffa050dfd10b5df458e89d5d0b551daaf68898c6d57e5b4b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8"
+      },
+      "policy": "interaction",
+      "source": "ko-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87015424,
+        "real_seconds": 0.78,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-descriptive-ordered",
+        "index": 12,
+        "policy": "ordered",
+        "source_sha256": "d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874",
+        "started_at": "2026-10-10T18:45:09.072267Z",
+        "stderr_sha256": "3a66e5038630688799548502504516acb8f4a69af43a2955f69a9f7093b435d2",
+        "stdout_sha256": "103b56f7605022dd0df47fc1672e6536ac063b538ccd5bee8e6d984408deb321",
+        "wall_ns": 760658417
+      },
+      "id": "ko-descriptive-ordered",
+      "observation": {
+        "candidate_attempts": 1,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": true,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 2,
+        "first_output_passed": 5,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.290958,
+          "context_prepare_ms": 0.119375,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.252291,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.132125,
+          "source_binding_ms": 0.393083,
+          "total_ms": 1.211791
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.789625
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              0.022435108,
+              0.021639202
+            ],
+            [
+              -0.07099404,
+              0.05819132
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 36917,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "90c132ab01ae6c6906702de497ea244af8ce0ae87717f6fbb441966aa5daccb4",
+            "af54586788859e1cffa050dfd10b5df458e89d5d0b551daaf68898c6d57e5b4b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874"
+      },
+      "policy": "ordered",
+      "source": "ko-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87228416,
+        "real_seconds": 0.75,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-descriptive-interaction",
+        "index": 13,
+        "policy": "interaction",
+        "source_sha256": "d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874",
+        "started_at": "2026-10-10T18:45:09.833273Z",
+        "stderr_sha256": "8019dd3cc7a4d0e840c59294b5fe18d2716de4d6d8e783a3bba8a6985de0f216",
+        "stdout_sha256": "3a5d63e84938d1774e6e51c69e03e1d1993a7bb7a6d116249f46e93d9e28d4fb",
+        "wall_ns": 971631000
+      },
+      "id": "ko-descriptive-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.392708,
+          "context_prepare_ms": 0.108625,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.527208,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.106333,
+          "source_binding_ms": 0.346583,
+          "total_ms": 1.503042
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.213042
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.9139004,
+              0.74296147
+            ],
+            [
+              -1.2970233,
+              1.0973508
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 97875,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "90c132ab01ae6c6906702de497ea244af8ce0ae87717f6fbb441966aa5daccb4",
+            "af54586788859e1cffa050dfd10b5df458e89d5d0b551daaf68898c6d57e5b4b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874"
+      },
+      "policy": "interaction",
+      "source": "ko-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87703552,
+        "real_seconds": 0.96,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-descriptive-deterministic",
+        "index": 14,
+        "policy": "deterministic",
+        "source_sha256": "d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874",
+        "started_at": "2026-10-10T18:45:10.805234Z",
+        "stderr_sha256": "f8e6b8734a34ea807fb0f07059fff38fb96ebfa96014eec36b8174affb593a79",
+        "stdout_sha256": "c4aeaf57a82723c69498b287f284452fc36170715f90f3845c7f17a3193ba06b",
+        "wall_ns": 554781791
+      },
+      "id": "ko-descriptive-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.053583,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.236333,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.122084,
+          "source_binding_ms": 0.397375,
+          "total_ms": 0.83025
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000125
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874"
+      },
+      "policy": "deterministic",
+      "source": "ko-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87261184,
+        "real_seconds": 0.55,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-short-interaction",
+        "index": 15,
+        "policy": "interaction",
+        "source_sha256": "d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed",
+        "started_at": "2026-10-10T18:45:11.360358Z",
+        "stderr_sha256": "52ac8351e7912b3bf0eea9a9326b6d3f58a6d26631b3b894c6caa7ac46384bba",
+        "stdout_sha256": "0482e3ac3005fe9cbcdc9511cd3a334a728b617ca2406ffd501e0fe3f625bcf4",
+        "wall_ns": 779400542
+      },
+      "id": "ko-short-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.618417,
+          "context_prepare_ms": 0.116625,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.287083,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.088917,
+          "source_binding_ms": 0.341083,
+          "total_ms": 1.470208
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.144459
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.9139004,
+              0.74296147
+            ],
+            [
+              -1.2970233,
+              1.0973508
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 107959,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "90c132ab01ae6c6906702de497ea244af8ce0ae87717f6fbb441966aa5daccb4",
+            "af54586788859e1cffa050dfd10b5df458e89d5d0b551daaf68898c6d57e5b4b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed"
+      },
+      "policy": "interaction",
+      "source": "ko-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87719936,
+        "real_seconds": 0.77,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-short-deterministic",
+        "index": 16,
+        "policy": "deterministic",
+        "source_sha256": "d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed",
+        "started_at": "2026-10-10T18:45:12.140121Z",
+        "stderr_sha256": "da3e047c1bc0d6e52f0a6f47ce7d051b437433a518de12ae55bcc2e3b06432f4",
+        "stdout_sha256": "863a6411c425f8c16a4446aad431790ddd7e9044e497b781bd4a20552382e456",
+        "wall_ns": 985773334
+      },
+      "id": "ko-short-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.061541,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.2735,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.109042,
+          "source_binding_ms": 0.422917,
+          "total_ms": 0.892
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.00025
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed"
+      },
+      "policy": "deterministic",
+      "source": "ko-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86753280,
+        "real_seconds": 0.98,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.25
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "ko-short-ordered",
+        "index": 17,
+        "policy": "ordered",
+        "source_sha256": "d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed",
+        "started_at": "2026-10-10T18:45:13.126248Z",
+        "stderr_sha256": "ae7cb7184d8dcd5c85e37d80f4faa15b54f7b89bd1c7aecddbd56b75d06f24b7",
+        "stdout_sha256": "76672497fb0ac601c15cdde865ebe25e39143162263cbd14aaa2b9452dcfa77a",
+        "wall_ns": 755722375
+      },
+      "id": "ko-short-ordered",
+      "observation": {
+        "candidate_attempts": 1,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": true,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 2,
+        "first_output_passed": 5,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.280875,
+          "context_prepare_ms": 0.105708,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.226584,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.104625,
+          "source_binding_ms": 0.396,
+          "total_ms": 1.134625
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.749917
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              0.022435108,
+              0.021639202
+            ],
+            [
+              -0.07099404,
+              0.05819132
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 36167,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "90c132ab01ae6c6906702de497ea244af8ce0ae87717f6fbb441966aa5daccb4",
+            "af54586788859e1cffa050dfd10b5df458e89d5d0b551daaf68898c6d57e5b4b"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:d25641bf0fd4dca1f83bc9080bae1d24dd0a999c3849a7408871c6b44ce434ed"
+      },
+      "policy": "ordered",
+      "source": "ko-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86425600,
+        "real_seconds": 0.75,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-direct-deterministic",
+        "index": 18,
+        "policy": "deterministic",
+        "source_sha256": "4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8",
+        "started_at": "2026-10-10T18:45:13.882344Z",
+        "stderr_sha256": "ebfecddf99e6435de29ec4668c34f8a12b0318a1cc8adaa29d6ec68678c9f6f3",
+        "stdout_sha256": "4825f7dc0229b83a0f9be4c547aa20adec711bc509402b65ced74a61d01d23d6",
+        "wall_ns": 549143500
+      },
+      "id": "paraphrase-direct-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.050875,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.204042,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.086,
+          "source_binding_ms": 0.276541,
+          "total_ms": 0.635375
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000125
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8"
+      },
+      "policy": "deterministic",
+      "source": "paraphrase-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87949312,
+        "real_seconds": 0.54,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-direct-ordered",
+        "index": 19,
+        "policy": "ordered",
+        "source_sha256": "4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8",
+        "started_at": "2026-10-10T18:45:14.431841Z",
+        "stderr_sha256": "63a3396ae63aaf9cf7e375509c7de4152f7a803886997df7d2f914e417522f20",
+        "stdout_sha256": "d7a9457517f5e0597dcb5ca034f0030a31593dca302e4d7da1c4ecbd2181547e",
+        "wall_ns": 556691167
+      },
+      "id": "paraphrase-direct-ordered",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.323083,
+          "context_prepare_ms": 0.110166,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.189125,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.354083,
+          "source_binding_ms": 0.30525,
+          "total_ms": 1.2965
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.75575
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.012581265,
+              0.019274749
+            ],
+            [
+              -0.113791965,
+              0.108207196
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 54334,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "d244eb4266bdb8c2d0faa8682d36050fd0eaca4de7f0e0d6ea567387d611e87b",
+            "bb9029ed0505e065719fe0a35fe5c9eafb1cc08e2dd1b2a2323852d136614123"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8"
+      },
+      "policy": "ordered",
+      "source": "paraphrase-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87130112,
+        "real_seconds": 0.55,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-direct-interaction",
+        "index": 20,
+        "policy": "interaction",
+        "source_sha256": "4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8",
+        "started_at": "2026-10-10T18:45:14.988994Z",
+        "stderr_sha256": "c002ec8026dffe34249494401a9d88501d51109752fcf0e27e5425819b9350d4",
+        "stdout_sha256": "5390e987b4199d23e84ad4074e5e7de9823c0601fc1a25adf5b87155240f4e85",
+        "wall_ns": 558677875
+      },
+      "id": "paraphrase-direct-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.355958,
+          "context_prepare_ms": 0.1145,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.204292,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.079167,
+          "source_binding_ms": 0.25725,
+          "total_ms": 1.027209
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 3.996833
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.8514346,
+              0.68668664
+            ],
+            [
+              -1.2738445,
+              1.1075583
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 94416,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "d244eb4266bdb8c2d0faa8682d36050fd0eaca4de7f0e0d6ea567387d611e87b",
+            "bb9029ed0505e065719fe0a35fe5c9eafb1cc08e2dd1b2a2323852d136614123"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:4a8150b1c60aadb2e27a270861694d8bc8a9b196be7ddc9ee9c9c72c02b0fff8"
+      },
+      "policy": "interaction",
+      "source": "paraphrase-direct.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 88309760,
+        "real_seconds": 0.55,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-descriptive-ordered",
+        "index": 21,
+        "policy": "ordered",
+        "source_sha256": "3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b",
+        "started_at": "2026-10-10T18:45:15.54806Z",
+        "stderr_sha256": "66c1cc8d1727ce033ee45767e822e6f95b9215b655e35ccc3325c8829b25bb8b",
+        "stdout_sha256": "fc6ce7ad880642f8b40512ad637353c723c77dfbdcef667698f1496275f03957",
+        "wall_ns": 757324875
+      },
+      "id": "paraphrase-descriptive-ordered",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.312584,
+          "context_prepare_ms": 0.104125,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.2355,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.098584,
+          "source_binding_ms": 0.353625,
+          "total_ms": 1.121292
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.848917
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.012581265,
+              0.019274749
+            ],
+            [
+              -0.113791965,
+              0.108207196
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 35750,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "d244eb4266bdb8c2d0faa8682d36050fd0eaca4de7f0e0d6ea567387d611e87b",
+            "bb9029ed0505e065719fe0a35fe5c9eafb1cc08e2dd1b2a2323852d136614123"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b"
+      },
+      "policy": "ordered",
+      "source": "paraphrase-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86933504,
+        "real_seconds": 0.75,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-descriptive-interaction",
+        "index": 22,
+        "policy": "interaction",
+        "source_sha256": "3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b",
+        "started_at": "2026-10-10T18:45:16.305778Z",
+        "stderr_sha256": "0d5a0656c077fd861c08a6fb9c52f69b6fa9b31a8af8fdeeb3b40a99fa6c2cf0",
+        "stdout_sha256": "d9998cdace6080182169df9b70564717637b9f9eebd58e6e5c10ba2ce0b5d23f",
+        "wall_ns": 556180792
+      },
+      "id": "paraphrase-descriptive-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.375125,
+          "context_prepare_ms": 0.119834,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.4575,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.108792,
+          "source_binding_ms": 0.336375,
+          "total_ms": 1.4155
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.135333
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.8514346,
+              0.68668664
+            ],
+            [
+              -1.2738445,
+              1.1075583
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 94625,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "d244eb4266bdb8c2d0faa8682d36050fd0eaca4de7f0e0d6ea567387d611e87b",
+            "bb9029ed0505e065719fe0a35fe5c9eafb1cc08e2dd1b2a2323852d136614123"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b"
+      },
+      "policy": "interaction",
+      "source": "paraphrase-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86966272,
+        "real_seconds": 0.55,
+        "sys_seconds": 0.19,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-descriptive-deterministic",
+        "index": 23,
+        "policy": "deterministic",
+        "source_sha256": "3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b",
+        "started_at": "2026-10-10T18:45:16.86233Z",
+        "stderr_sha256": "b19c9f4646c5b7a34fe26a07f3976c284b7dac65b5e3d2d7810ac49ebd0cce52",
+        "stdout_sha256": "e8e63216391283dc69f150f11a10276a64e57bb0cda72aed963925e01dcfeefd",
+        "wall_ns": 551741292
+      },
+      "id": "paraphrase-descriptive-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.061375,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.263917,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.121083,
+          "source_binding_ms": 0.393167,
+          "total_ms": 0.862667
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000125
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b"
+      },
+      "policy": "deterministic",
+      "source": "paraphrase-descriptive.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86048768,
+        "real_seconds": 0.54,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-short-interaction",
+        "index": 24,
+        "policy": "interaction",
+        "source_sha256": "08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85",
+        "started_at": "2026-10-10T18:45:17.414471Z",
+        "stderr_sha256": "d2265731f9884390a4912f10c5545bcc3538fb651549409b68b348a5fd61fd0c",
+        "stdout_sha256": "857f58cab8199e93720cefc39705c4f6ec8ea507dcf97163c582398d745518e5",
+        "wall_ns": 569483708
+      },
+      "id": "paraphrase-short-interaction",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.380417,
+          "context_prepare_ms": 0.135333,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.570084,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.098375,
+          "source_binding_ms": 0.347166,
+          "total_ms": 1.549792
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:4b61fe8d84df77c8dfac6a880eedcddfd8f5f903fa538d1e80532dd77f74b1ac",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "model_schema": "gooo/interaction-requirement-contract/v1",
+          "resident_tensor_bytes": 76136,
+          "setup_ms": 4.105667
+        },
+        "model_variant": "interaction_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.8514346,
+              0.68668664
+            ],
+            [
+              -1.2738445,
+              1.1075583
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "5c533361c24157d06b22ac722379c7c576f98b0a554a38bad49c46bdbbd97938",
+          "predict_ns": 101583,
+          "schema": "gooo/interaction-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "d244eb4266bdb8c2d0faa8682d36050fd0eaca4de7f0e0d6ea567387d611e87b",
+            "bb9029ed0505e065719fe0a35fe5c9eafb1cc08e2dd1b2a2323852d136614123"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85"
+      },
+      "policy": "interaction",
+      "source": "paraphrase-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86294528,
+        "real_seconds": 0.56,
+        "sys_seconds": 0.21,
+        "user_seconds": 0.27
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-short-deterministic",
+        "index": 25,
+        "policy": "deterministic",
+        "source_sha256": "08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85",
+        "started_at": "2026-10-10T18:45:17.984296Z",
+        "stderr_sha256": "f9a2799d9dd948dae001395e3df6b8760d9dccb91577a2570e2b6dce61b1bd0d",
+        "stdout_sha256": "0b840411e7d0f6576b9114f322d949a9683177d785f5b0b347591b0f2cf5d1e9",
+        "wall_ns": 758302500
+      },
+      "id": "paraphrase-short-deterministic",
+      "observation": {
+        "candidate_attempts": 3,
+        "completeness_percent": 100,
+        "context_status": null,
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 2,
+          "total": 2
+        },
+        "first_mask": 0,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.054708,
+          "decision_stage": "all_local_predictions_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.279958,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.10375,
+          "source_binding_ms": 0.373084,
+          "total_ms": 0.836458
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 0,
+        "model_identity": {
+          "artifact_sha256": null,
+          "feature_version": null,
+          "loaded": false,
+          "model_fingerprint": null,
+          "model_schema": null,
+          "resident_tensor_bytes": 0,
+          "setup_ms": 0.000125
+        },
+        "model_variant": null,
+        "ranking": null,
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85"
+      },
+      "policy": "deterministic",
+      "source": "paraphrase-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 86081536,
+        "real_seconds": 0.75,
+        "sys_seconds": 0.2,
+        "user_seconds": 0.26
+      }
+    },
+    {
+      "execution": {
+        "exit_code": 0,
+        "id": "paraphrase-short-ordered",
+        "index": 26,
+        "policy": "ordered",
+        "source_sha256": "08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85",
+        "started_at": "2026-10-10T18:45:18.743Z",
+        "stderr_sha256": "a08432bba73b1e43b85a1567179b151f59224d5d487b4cf4dbc0f30bce8358a7",
+        "stdout_sha256": "6c36495d352727c4e68bb201a88ecb467242998c9478723896b4e19eb6434fa6",
+        "wall_ns": 767428917
+      },
+      "id": "paraphrase-short-ordered",
+      "observation": {
+        "candidate_attempts": 2,
+        "completeness_percent": 100,
+        "context_status": "ENCODED",
+        "decline_reason": null,
+        "first_complete": false,
+        "first_conditions": {
+          "passed": 1,
+          "total": 2
+        },
+        "first_mask": 3,
+        "first_output_passed": 1,
+        "first_output_total": 5,
+        "generated_now": true,
+        "generation_timing": {
+          "bounded_search_ms": 0.331208,
+          "context_prepare_ms": 0.12725,
+          "decision_stage": "declared_cases_ranked_once_before_candidate_tests_and_final_native_emission",
+          "execution_model": "single_process_source_bind_then_rank_then_finite_tdd_then_native_emit",
+          "final_emission_ms": 0.230084,
+          "model_load_ms": 0,
+          "plan_prepare_ms": 0.111291,
+          "source_binding_ms": 0.382083,
+          "total_ms": 1.202667
+        },
+        "input_separation": {
+          "disjoint_cases_passed": 0,
+          "disjoint_inputs": 0,
+          "duplicate_rows": 0,
+          "overlapping_inputs": 0,
+          "reason": "UNCLASSIFIED_INPUTS",
+          "scope": "unique root-input tuples; actual inputs at graph activities and constructed helper calls compared with source selection/holdout cases and recorded probes; all supplied expectations across duplicate rows must match; model-training exposure is unknown",
+          "status": "UNKNOWN",
+          "unique_inputs": 10,
+          "unknown_inputs": 10
+        },
+        "model_calls": 1,
+        "model_identity": {
+          "artifact_sha256": "sha256:9f2901905b0cd663ea61d678a0993e6f6c2abee3aef7689b1d00faa91e3f857d",
+          "feature_version": "source_intent_condition_output_relational_flow_v6+ordered_predicate_return_expressions_v1",
+          "loaded": true,
+          "model_fingerprint": "sha256:46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "model_schema": "gooo/ordered-requirement-contract/v1",
+          "resident_tensor_bytes": 71560,
+          "setup_ms": 3.761208
+        },
+        "model_variant": "ordered_requirement_contract_fp32",
+        "ranking": {
+          "calls": 1,
+          "case_sha256": "995254757f46f37f0c4c6e83b647f9856f6ec1a433eae65f5aaee8aef07a10a0",
+          "choice_count": 2,
+          "choice_logits": [
+            [
+              -0.012581265,
+              0.019274749
+            ],
+            [
+              -0.113791965,
+              0.108207196
+            ]
+          ],
+          "condition_feature_sha256": "2efe0dcc1ad69e32a352f6e35960b8b234d4c31e62d4826274d97cbe505505f3",
+          "model_fingerprint": "46127c1d0fc85c735f2ad1bcaf2989b410ee6ee7b6bc512a44e4b4111bc12894",
+          "predict_ns": 39583,
+          "schema": "gooo/ordered-requirement-path-ranking/v1",
+          "source_feature_sha256": [
+            "d244eb4266bdb8c2d0faa8682d36050fd0eaca4de7f0e0d6ea567387d611e87b",
+            "bb9029ed0505e065719fe0a35fe5c9eafb1cc08e2dd1b2a2323852d136614123"
+          ]
+        },
+        "runtime_passed": 10,
+        "runtime_stage": "COMPLETE",
+        "runtime_total": 10,
+        "search_status": "TRAINING_COMPLETE",
+        "selected_choices": {
+          "batch": "layout_reverse",
+          "limit": "layout_forward"
+        },
+        "selected_conditions": {
+          "declared": 2,
+          "not_reached": 0,
+          "passed": 2,
+          "status": "MATCHED"
+        },
+        "selected_output_passed": 5,
+        "selected_output_total": 5,
+        "source_sha256": "sha256:08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85"
+      },
+      "policy": "ordered",
+      "source": "paraphrase-short.gooo",
+      "whole_command_time": {
+        "peak_rss_bytes": 87195648,
+        "real_seconds": 0.76,
+        "sys_seconds": 0.21,
+        "user_seconds": 0.27
+      }
+    }
+  ],
+  "schema": "gooo/wording-stability-observations/v1"
+}

@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "ko-direct-ordered",
+  "index": 10,
+  "policy": "ordered",
+  "source_sha256": "b16b4713d227af31945a9159be6cfbe299795138fe176aa88d0195302d084ff8",
+  "started_at": "2026-10-10T18:45:07.525218Z",
+  "stderr_sha256": "c30d0629ffcbcde7b545123ca5f6f72ebde1cfdbbf760ea584a08d2740a52602",
+  "stdout_sha256": "9e7d9f8d7b38d1d1a42c2ca0a9cb990c6ac28709a2f71bd3b31738f116a644c4",
+  "wall_ns": 757314083
+}

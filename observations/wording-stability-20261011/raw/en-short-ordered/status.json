@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "en-short-ordered",
+  "index": 8,
+  "policy": "ordered",
+  "source_sha256": "a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba",
+  "started_at": "2026-10-10T18:45:06.024868Z",
+  "stderr_sha256": "d898ab3a83510eda0a5056b30610a8e457ef1cbd8a4c049d1d6b3e3592b1f72a",
+  "stdout_sha256": "66fab9e5351d3de5142a1a47e826ff438a7d76e611b5df0440acc52c1d9d7e2c",
+  "wall_ns": 755659042
+}

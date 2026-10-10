@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "en-direct-interaction",
+  "index": 2,
+  "policy": "interaction",
+  "source_sha256": "fd66fe83c91a74f47de35d5d1d0aba1ccd0e4a6f858b31c5f8d98172dbafdfab",
+  "started_at": "2026-10-10T18:45:00.787636Z",
+  "stderr_sha256": "110ca030eb435d3f223cfed89dafd6aa65d2af71b0d48924e4596a322a9171ee",
+  "stdout_sha256": "e6429b300a3f0ca72563715fb25c4c7ce5bf936c5ab1373e673b06fd805fcf7a",
+  "wall_ns": 1109993042
+}

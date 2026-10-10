@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "ko-descriptive-interaction",
+  "index": 13,
+  "policy": "interaction",
+  "source_sha256": "d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874",
+  "started_at": "2026-10-10T18:45:09.833273Z",
+  "stderr_sha256": "8019dd3cc7a4d0e840c59294b5fe18d2716de4d6d8e783a3bba8a6985de0f216",
+  "stdout_sha256": "3a5d63e84938d1774e6e51c69e03e1d1993a7bb7a6d116249f46e93d9e28d4fb",
+  "wall_ns": 971631000
+}

@@ -91,5 +91,6 @@ gooo body-outcomes-delta --before before.json --after after.json --json
 [원래 배포 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38074993548)에서 0.6.27을 공개했고,
 실제 설치 파일의 비교 JSON도 원래 보관한 값과 같았습니다. 별도 AI 스캔의 사용량 한도 실패는 원래 기록에 남깁니다.
 
-팀 공유용 Markdown 보고서와 Go 비교 구현은 [후속 PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)에서
-검사 중입니다. 공개 0.6.27은 기본 텍스트와 JSON 비교를 지원합니다.
+팀 공유용 Markdown 보고서와 Go 비교 구현은 [후속 PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)의
+원래 검사를 통과해 개발 브랜치 `22ac71e0`에 병합했습니다. 병합된 소스의 별도 검사가 진행 중이며,
+공개 0.6.27은 기본 텍스트와 JSON 비교를 지원합니다.

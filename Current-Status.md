@@ -19,13 +19,14 @@
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 요구 변경 전후의 결과 비교 | 공개 0.6.27 텍스트·JSON 비교, Markdown 후속 PR1449 검사 중 | [같은 입력의 결과 비교](Workflow-Outcome-Delta) |
+| 요구 변경 전후의 결과 비교 | 공개 0.6.27 텍스트·JSON 비교, Markdown 후속 PR1449 개발 브랜치 병합 | [같은 입력의 결과 비교](Workflow-Outcome-Delta) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
 현재 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
 핵심 CI38073304679·네 플랫폼 준비38073304694·공개38074993548이 통과했습니다.
 파일9/9·준비 조건7/7과 실제 macOS arm64 설치를 확인했고, 설치 파일의 결과 비교는 원래 보고서와 같았습니다.
-Markdown 보고서·동일한 Go 규칙 비교·설치 문서 갱신은 [PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)에서 검사 중입니다.
+Markdown 보고서·동일한 Go 규칙 비교·설치 문서 갱신은 [PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)의
+원래 검사를 통과해 `22ac71e0`에 병합했습니다. 병합된 소스의 별도 CI와 준비 검사가 진행 중입니다.
 [0.6.27 사용 안내와 남은 자동 승격·롤백 복구 문제](Workflow-Comparison-Release-0.6.27).
 
 이전 공개0.6.26의 소스는 `8a759cba557b6c6e22aeea57040e8e1c69e6ec68`입니다.

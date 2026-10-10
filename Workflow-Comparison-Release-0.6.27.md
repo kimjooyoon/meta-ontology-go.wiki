@@ -33,7 +33,8 @@ gooo body-outcomes-delta --before before.json --after after.json --json
 ## 이후 변경과 남은 부분
 
 [PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)에 팀 공유용 Markdown 보고서와
-동일한 입력 20개를 쓰는 짧은 Go 비교 구현을 올렸습니다. 원래 CI가 진행 중이며,
+동일한 입력 20개를 쓰는 짧은 Go 비교 구현을 올렸습니다. 원래 핵심 CI와 준비 검사를 통과해
+개발 브랜치 `22ac71e0`에 병합했고, 병합된 소스의 별도 검사가 진행 중입니다.
 이 기능은 공개 0.6.27 파일에 포함되지 않습니다. 자체 상호작용 모델의 일반 컴파일러 연결도
 별도 후속 소스로 개발 중입니다. [공개 SDK 모델](Interaction-Model-Release-0.2.39)은 따로 사용할 수 있습니다.
 

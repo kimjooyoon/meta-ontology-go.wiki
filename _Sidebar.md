@@ -21,7 +21,7 @@
 - [조건을 읽는 자체 모델과 실제 탐색](Condition-Candidate-Decision-Model)
 - [SDK 0.2.39 자체 모델 받기](Interaction-Model-Release-0.2.39)
 - [모델 선택 점수와 실제 실패](Interaction-Score-Inspection)
-- [설명·변수 이름 변화 실험 계획](Wording-and-Variable-Stability)
+- [설명·변수 이름 변화의 27회 관측](Wording-and-Variable-Stability)
 - [소스에 적는 중간 조건과 선택](Source-Condition-Cases)
 - [지표와 증거](Metrics-and-Evidence)
 - [참고하고 감사하는 연구](Research-Connections)

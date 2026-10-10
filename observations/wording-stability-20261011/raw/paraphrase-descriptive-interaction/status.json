@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "paraphrase-descriptive-interaction",
+  "index": 22,
+  "policy": "interaction",
+  "source_sha256": "3bb7ed704d0e2bc317361ba7df4822279fe2b352bbd1531d56b74e61030cd56b",
+  "started_at": "2026-10-10T18:45:16.305778Z",
+  "stderr_sha256": "0d5a0656c077fd861c08a6fb9c52f69b6fa9b31a8af8fdeeb3b40a99fa6c2cf0",
+  "stdout_sha256": "d9998cdace6080182169df9b70564717637b9f9eebd58e6e5c10ba2ce0b5d23f",
+  "wall_ns": 556180792
+}

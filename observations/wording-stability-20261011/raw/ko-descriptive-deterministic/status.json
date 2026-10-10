@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "ko-descriptive-deterministic",
+  "index": 14,
+  "policy": "deterministic",
+  "source_sha256": "d89a6fb6c17fcd449b47b759778f31507e90d1fb8a2487e0e75cd1ecd9fdf874",
+  "started_at": "2026-10-10T18:45:10.805234Z",
+  "stderr_sha256": "f8e6b8734a34ea807fb0f07059fff38fb96ebfa96014eec36b8174affb593a79",
+  "stdout_sha256": "c4aeaf57a82723c69498b287f284452fc36170715f90f3845c7f17a3193ba06b",
+  "wall_ns": 554781791
+}

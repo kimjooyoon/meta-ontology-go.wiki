@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "en-short-deterministic",
+  "index": 7,
+  "policy": "deterministic",
+  "source_sha256": "a0f8ee09070ea3a18bca99bae4ad3b7af672ccc92ccf3244a00e18b07feba6ba",
+  "started_at": "2026-10-10T18:45:05.251534Z",
+  "stderr_sha256": "2022ef2c492ea10149c5527b10506cfb2d5229ca5e2bd83f12a3b1666a88c287",
+  "stdout_sha256": "5fb0c1acddaa7986432aec95f3b60936d362fb09752ba3197f1a77e6631a9e7e",
+  "wall_ns": 772897167
+}

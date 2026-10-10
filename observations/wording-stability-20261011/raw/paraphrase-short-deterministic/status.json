@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "id": "paraphrase-short-deterministic",
+  "index": 25,
+  "policy": "deterministic",
+  "source_sha256": "08a544c01602f1af9f8996c19f9a647f75febd22b700b0ea4adc475fe8caae85",
+  "started_at": "2026-10-10T18:45:17.984296Z",
+  "stderr_sha256": "f9a2799d9dd948dae001395e3df6b8760d9dccb91577a2570e2b6dce61b1bd0d",
+  "stdout_sha256": "0b840411e7d0f6576b9114f322d949a9683177d785f5b0b347591b0f2cf5d1e9",
+  "wall_ns": 758302500
+}

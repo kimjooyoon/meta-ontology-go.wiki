@@ -1,0 +1,226 @@
+{
+  "schema": "gooo/wording-stability-summary/v1",
+  "rows": 27,
+  "invocation_failures": 0,
+  "unreadable_outputs": 0,
+  "policies": [
+    {
+      "policy": "deterministic",
+      "presentations": 9,
+      "first_complete": 0,
+      "first_incomplete": 9,
+      "first_unobserved": 0,
+      "total_candidate_attempts": 27,
+      "model_calls": 0,
+      "native_complete_invocations": 9,
+      "native_cases_per_invocation": [
+        10
+      ],
+      "whole_wall_seconds": {
+        "count": 9,
+        "min": 0.5491435,
+        "median": 0.7583025,
+        "max": 1.529789541
+      },
+      "whole_cpu_seconds": {
+        "count": 9,
+        "min": 0.44,
+        "median": 0.46,
+        "max": 0.47000000000000003
+      },
+      "peak_rss_mib": {
+        "count": 9,
+        "min": 82.0625,
+        "median": 83.21875,
+        "max": 83.875
+      },
+      "prediction_microseconds": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      }
+    },
+    {
+      "policy": "interaction",
+      "presentations": 9,
+      "first_complete": 0,
+      "first_incomplete": 9,
+      "first_unobserved": 0,
+      "total_candidate_attempts": 18,
+      "model_calls": 9,
+      "native_complete_invocations": 9,
+      "native_cases_per_invocation": [
+        10
+      ],
+      "whole_wall_seconds": {
+        "count": 9,
+        "min": 0.556180792,
+        "median": 0.779400542,
+        "max": 1.109993042
+      },
+      "whole_cpu_seconds": {
+        "count": 9,
+        "min": 0.45,
+        "median": 0.46,
+        "max": 0.51
+      },
+      "peak_rss_mib": {
+        "count": 9,
+        "min": 82.296875,
+        "median": 83.59375,
+        "max": 84.21875
+      },
+      "prediction_microseconds": {
+        "count": 9,
+        "min": 94.416,
+        "median": 96.459,
+        "max": 109.458
+      }
+    },
+    {
+      "policy": "ordered",
+      "presentations": 9,
+      "first_complete": 3,
+      "first_incomplete": 6,
+      "first_unobserved": 0,
+      "total_candidate_attempts": 21,
+      "model_calls": 9,
+      "native_complete_invocations": 9,
+      "native_cases_per_invocation": [
+        10
+      ],
+      "whole_wall_seconds": {
+        "count": 9,
+        "min": 0.556691167,
+        "median": 0.757314083,
+        "max": 0.779034458
+      },
+      "whole_cpu_seconds": {
+        "count": 9,
+        "min": 0.46,
+        "median": 0.47000000000000003,
+        "max": 0.49
+      },
+      "peak_rss_mib": {
+        "count": 9,
+        "min": 82.421875,
+        "median": 83.15625,
+        "max": 84.09375
+      },
+      "prediction_microseconds": {
+        "count": 9,
+        "min": 35.75,
+        "median": 36.917,
+        "max": 57.917
+      }
+    }
+  ],
+  "equivalent_forms": [
+    {
+      "policy": "interaction",
+      "wording": "en",
+      "presentations": 3,
+      "feature_variants": 1,
+      "logit_variants": 1,
+      "first_mask": 3,
+      "first_output_passed": 1,
+      "first_output_total": 5,
+      "first_conditions": {
+        "passed": 1,
+        "total": 2
+      }
+    },
+    {
+      "policy": "interaction",
+      "wording": "ko",
+      "presentations": 3,
+      "feature_variants": 1,
+      "logit_variants": 1,
+      "first_mask": 3,
+      "first_output_passed": 1,
+      "first_output_total": 5,
+      "first_conditions": {
+        "passed": 1,
+        "total": 2
+      }
+    },
+    {
+      "policy": "interaction",
+      "wording": "paraphrase",
+      "presentations": 3,
+      "feature_variants": 1,
+      "logit_variants": 1,
+      "first_mask": 3,
+      "first_output_passed": 1,
+      "first_output_total": 5,
+      "first_conditions": {
+        "passed": 1,
+        "total": 2
+      }
+    },
+    {
+      "policy": "ordered",
+      "wording": "en",
+      "presentations": 3,
+      "feature_variants": 1,
+      "logit_variants": 1,
+      "first_mask": 1,
+      "first_output_passed": 5,
+      "first_output_total": 5,
+      "first_conditions": {
+        "passed": 1,
+        "total": 2
+      }
+    },
+    {
+      "policy": "ordered",
+      "wording": "ko",
+      "presentations": 3,
+      "feature_variants": 1,
+      "logit_variants": 1,
+      "first_mask": 2,
+      "first_output_passed": 5,
+      "first_output_total": 5,
+      "first_conditions": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    {
+      "policy": "ordered",
+      "wording": "paraphrase",
+      "presentations": 3,
+      "feature_variants": 1,
+      "logit_variants": 1,
+      "first_mask": 3,
+      "first_output_passed": 1,
+      "first_output_total": 5,
+      "first_conditions": {
+        "passed": 1,
+        "total": 2
+      }
+    }
+  ],
+  "wording_variants": [
+    {
+      "policy": "interaction",
+      "feature_variants": 3,
+      "logit_variants": 3,
+      "first_masks": [
+        3
+      ]
+    },
+    {
+      "policy": "ordered",
+      "feature_variants": 3,
+      "logit_variants": 3,
+      "first_masks": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "scope": "One rule family, nine equivalent presentations, three paired policies. Repeated caller cases; training exposure unknown; concurrent host regression work. No general accuracy or causal speedup claim."
+}

@@ -1,0 +1,1 @@
+The local full-repository regression process (session 6657) was active when this original cohort began. Compiler source was clean 2e0e34f880baa2681ec48e22a5318e62739dcff9. Whole-command wall/CPU/RSS observations include host contention and are not a controlled speed benchmark. GitHub CI ran remotely.
