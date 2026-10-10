@@ -13,7 +13,7 @@
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
-| PC용 자체 판단 모델 | 공개 선택별 사례 모델51,272B·SDK0.2.39 상호작용 모델76,136B, 로컬 Go 학습·판단과 실측 | [현재 모델과 실측](Condition-Candidate-Decision-Model) |
+| PC용 자체 판단 모델 | 공개 선택별 사례 모델51,272B·SDK0.2.40 연구 모델76,136B, 로컬 Go 학습·판단과 실측 | [현재 모델과 실측](Canonical-Branch-Inputs) |
 | 변수 표현을 정리하는 모델 입력 | SDK main0ac7eae9, 후속 새 입력 모델36/128·기존33/128 첫 선택 통과, 실패·비용 공개 | [같은 계산을 같은 입력으로 읽기](Canonical-Branch-Inputs) |
 | 부족한 사례의 자동 보완 실험 | 64개 소스의 별도 검사16/64→반례 추가 뒤 같은 검사64/64, 고정 순서도 동일 | [사례와 반례](Examples-and-Counterexamples) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
@@ -115,10 +115,17 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   같은 계산의 직접 반환·변수 대입을 같은 모델 입력으로 읽는 Go API와 두 연구 모델을 제공합니다.
   원래 태그 CI38085203437이 통과했고 공개 파일 8개를 내려받아 원본 체크섬과 대조했습니다.
   새 학습·성적 측정은 없으며 기본 모델도 유지합니다. 일반 컴파일러 연결은 개발 소스에 구현했고
-  [PR1452](https://github.com/kimjooyoon/meta-ontology-go/pull/1452)에 공개해 CI가 진행 중입니다.
+  [PR1452](https://github.com/kimjooyoon/meta-ontology-go/pull/1452)의 원래 필수·독립 호환성 검사를 통과해
+  개발 브랜치 `88a2386d`에 병합했습니다. 병합된 소스의 준비38090054303도 통과했고 핵심 CI는 진행 중입니다.
   공개 바이너리에는 아직 포함되지 않았습니다. 실제 기존 예제에서 모델은 후보 4개, 고정 순서는
   1개를 검사해 같은 출력 8/8과 중간 조건 3/3을 만족했습니다. 새 평가 입력은 없었습니다.
   [지원 범위와 낮게 나온 성적](Canonical-Branch-Inputs)을 함께 읽을 수 있습니다.
+
+- [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
+  [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)에 원본을 공개했습니다.
+  같은 크기의 평균·극값 모델은 학습에서14/64·29/64, 관련 평가에서32/128·36/128을 처음 맞혔습니다.
+  제외한 계산 유형에서는 둘 다16/64였습니다. 전체 한 번의 관측은31.29초·최대77.031MiB였고,
+  고정 순서도 네 후보 안에서 같은 최종 검사를 모두 통과했습니다. 기본 모델은 유지합니다.
 
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.

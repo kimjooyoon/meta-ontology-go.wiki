@@ -25,6 +25,7 @@
 - [작은 모델의 학습 범위를 넓힌 결과](Broader-Small-Model-Learning)
 - [같은 계산을 같은 모델 입력으로 읽기](Canonical-Branch-Inputs)
 - [사례를 통과해도 의도가 다를 때](Examples-and-Counterexamples)
+- [사례를 모아 읽는 방식을 바꿔 보기](Case-Pooling-Comparison)
 - [소스에 적는 중간 조건과 선택](Source-Condition-Cases)
 - [지표와 증거](Metrics-and-Evidence)
 - [참고하고 감사하는 연구](Research-Connections)
