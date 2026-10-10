@@ -6,9 +6,10 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 `body-construct`의 짧은 표는 조립에 사용한 요구와 이후 실행 결과를 나란히 보여줍니다.
 팀원에게 결과를 공유하거나 다음에 보완할 사례를 찾는 데 쓰려는 기능입니다.
 
-현재 [PR1451](https://github.com/kimjooyoon/meta-ontology-go/pull/1451)에 공개했으며 CI가 진행 중입니다.
+[PR1451](https://github.com/kimjooyoon/meta-ontology-go/pull/1451)의 원래 필수 검사·준비 검사와
+증거 검증을 통과해 개발 브랜치 `949fe887`에 병합했습니다. 병합된 소스의 CI가 진행 중입니다.
 공개 0.6.27 실행 파일에는 아직 포함되지 않습니다.
-[구현과 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/671ec32176cf7490c44a0e7f56fb6c75b311b905/docs/construction-results.md)를
+[구현과 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/949fe887c2074d8842f7122f87546bbecb1e5530/docs/construction-results.md)를
 해당 소스 기준으로 읽을 수 있습니다.
 
 ## 표에 나오는 세 가지 비율

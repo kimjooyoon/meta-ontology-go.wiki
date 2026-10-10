@@ -98,10 +98,14 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 [결과 보고서 PR1451](https://github.com/kimjooyoon/meta-ontology-go/pull/1451)은 조립에 사용한 사례와
 이후 평가의 통과 수·실패·미관측 범위를 텍스트와 Markdown으로 보여줍니다.
-로컬 전체 검사와 관련 race 검사를 통과했고 원래 PR의 CI가 진행 중입니다.
+로컬 전체 검사와 관련 race 검사, 원래 PR의 핵심 CI38084569400·준비38084569566을 통과했습니다.
+해당 실행의 증거를 확인한 뒤 개발 브랜치 `949fe887`에 병합했습니다. 병합 후 검사가 진행 중입니다.
+선택적인 AI 리뷰 작업은 월간 사용량 한도로 실패했으며 코드 진단 결과를 제공하지 못했습니다.
 [보고서 사용법과 분모 읽기](Reading-Construction-Results)에 현재 개발 소스 기준 명령을 정리했습니다.
 SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-decision-runtime/pull/59)에서 갱신해
 원래 push·PR 검사 통과 후 병합했습니다. 병합된 소스의 CI도 통과했습니다.
+새 배포를 첫 화면에서 찾을 수 있게 한 [SDK PR60](https://github.com/kimjooyoon/gooo-decision-runtime/pull/60)도
+원래 push·PR 검사 통과 후 `d3bab76`에 병합했습니다. 이 문서 변경의 병합 후 CI는 진행 중입니다.
 
 - [SDK 0.2.40 연구 모델 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.40-experimental)를 공개했습니다.
   같은 계산의 직접 반환·변수 대입을 같은 모델 입력으로 읽는 Go API와 두 연구 모델을 제공합니다.
