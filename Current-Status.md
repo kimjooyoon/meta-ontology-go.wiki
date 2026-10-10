@@ -67,7 +67,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   모델에는 피드백 때문에 선택이 나빠진 경우가 54개 있었고 새 모델에는 없었습니다.
   이번 결과는 실패 관측을 받아도 선택을 유지한 범위를 보여 줍니다. 추가적인 교정
   효과는 여러 동작이 가능한 새 과제로 확인해야 합니다. 재학습 0회, 전체 0.58초,
-  최대 RSS 19.27MiB였고 원래 PR·push CI가 진행 중입니다.
+  최대 RSS 19.27MiB였습니다. 원래 PR·push CI 통과 후 main `81fec839`에 병합했고
+  병합 후 CI가 진행 중입니다.
   [원자료와 비교 기준](https://github.com/kimjooyoon/gooo-decision-runtime/tree/69f8ad5ba5728ed9fa202871f7afaf5f41897b0f/studies/heldout-repair-20261010).
 
 - [실행 실패를 학습에 넣은 SDK PR33](https://github.com/kimjooyoon/gooo-decision-runtime/pull/33)을
