@@ -103,6 +103,12 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-decision-runtime/pull/59)에서 갱신해
 원래 push·PR 검사 통과 후 병합했습니다. 병합된 소스의 CI도 통과했습니다.
 
+- [SDK 0.2.40 연구 모델 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.40-experimental)를 공개했습니다.
+  같은 계산의 직접 반환·변수 대입을 같은 모델 입력으로 읽는 Go API와 두 연구 모델을 제공합니다.
+  원래 태그 CI38085203437이 통과했고 공개 파일 8개를 내려받아 원본 체크섬과 대조했습니다.
+  새 학습·성적 측정은 없으며 기본 모델도 유지합니다. 일반 컴파일러 연결은 후속 범위입니다.
+  [지원 범위와 낮게 나온 성적](Canonical-Branch-Inputs)을 함께 읽을 수 있습니다.
+
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
   원래 태그 CI를 통과했고 공개 파일 6개를 원본과 대조했습니다. 새 학습이나 성적 추가는
