@@ -7,7 +7,7 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.24-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.24-dev), Go 1.27.2, 실제 공개 파일 설치 | [새 릴리스](Typed-Construction-Release-0.6.24) |
+| 공개 컴파일러 | [0.6.25-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.25-dev), Go 1.27.2, 실제 공개 파일 설치 | [새 릴리스](Typed-Construction-Release-0.6.25) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -21,7 +21,13 @@
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
+현재 공개0.6.25의 소스는 `66895f128a31ae8515d960e413f62fb1adda6395`입니다.
+병합 후 CI38019779559·네 플랫폼 준비38019779639·배포38021172532가 통과했습니다.
+공개 파일9/9·준비 조건7/7을 확인하고, 실제 macOS arm64 파일을 설치했습니다.
+중간 조건 선언과 취소 원인 보존이 포함됐습니다. [0.6.25 배포·설치 기록](Typed-Construction-Release-0.6.25).
+SDK0.2.30의 새 조건 모델 파일을 일반 CLI에 직접 연결하는 작업은 로컬 개발 소스에서 검증 중입니다.
+
+이전 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
 원본 push CI38003560790·네 플랫폼 준비38003560817·공개 배포38005402704가 통과했습니다.
 macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했습니다.
 새 자체 판단 모델의 세 입력 사전 확인은 실제 개발판 생성 입력과 같습니다.
@@ -65,9 +71,9 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   중간 조건 기능을 다음 배포에 포함하도록 릴리스 정보를 갱신했습니다.
   실행 중단 시 시간 초과·취소 원인과 운영체제 오류를 함께 전달하도록 수정했습니다.
   로컬 전체 실행부 race·정적 검사·관련 CLI 검사와 원래 전체 CI·네 플랫폼 준비 검사를 통과해
-  dev `66895f12`에 병합했습니다. 병합 후 검사가 진행 중입니다.
+  dev `66895f12`에 병합했습니다. 병합 후 CI·네 플랫폼 준비·배포도 통과했습니다.
   [병합과 원본 증거](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release25-merged-20261010/README.md).
-  새 버전의 공개 배포와 설치는 아직 진행하지 않았습니다.
+  [0.6.25 공개 배포와 실제 설치](Typed-Construction-Release-0.6.25)를 완료했습니다.
 
 - [자체 결정 모델 입력 분리 SDK PR16](https://github.com/kimjooyoon/gooo-decision-runtime/pull/16):
   소스·한영 의도·관측 조건을 독립 배열 구간에 담는 함수를 main `13d7f010`에 병합했습니다.

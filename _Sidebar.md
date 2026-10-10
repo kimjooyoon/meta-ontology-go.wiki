@@ -2,6 +2,7 @@
 
 - [문서 홈](Home)
 - [현재 상태와 지원 범위](Current-Status)
+- [중간 조건을 확인하는 0.6.25 배포](Typed-Construction-Release-0.6.25)
 - [분기 구성·재실행의 0.6.24 개발 후보](Typed-Construction-Release-0.6.24)
 - [작은 도구로 발전시키는 Gooo](Growing-Gooo-Through-Useful-Tools)
 
