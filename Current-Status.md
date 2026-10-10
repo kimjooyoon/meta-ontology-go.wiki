@@ -41,7 +41,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   모델 선택 직후 본문을 생성하고 사례를 재확인한120개 기록과 가중치를 공개했습니다.
   새 한영 표현은 첫 판단2/4·관측 뒤12/16이며, 지역 변수 구조는8/8·32/32입니다.
   학습0.172초·후보 조합 판단 중앙값7.667µs·최대 프로세스 RAM15.6MB를 관측했습니다.
-  원래 PR CI가 진행 중입니다. [방법·실패·수치의 범위](Condition-Candidate-Decision-Model).
+  원래 push·PR CI 통과 후 main `11356f6b`에 병합했습니다. 병합 후 CI는 진행 중입니다.
+  [방법·실패·수치의 범위](Condition-Candidate-Decision-Model).
 
 - [Gooo 실행과 새 모델 입력 연결 SDK PR17](https://github.com/kimjooyoon/gooo-decision-runtime/pull/17):
   같은 Gooo 계획에서 선언 의도·소스 특징·후보 조건 실패를 읽어 입력을 만듭니다.

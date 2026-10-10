@@ -2,7 +2,8 @@
 
 2026-10-10. Gooo가 선언한 코드 조합에 점수를 주는 모델을 Go로 학습했습니다.
 새 소스·한영 의도·조건 입력을 받아 선택하고, 곧바로 해당 본문을 만든 뒤 사례를 확인했습니다.
-[공개 PR18](https://github.com/kimjooyoon/gooo-decision-runtime/pull/18)은 현재 원래 CI를 진행 중입니다.
+[공개 PR18](https://github.com/kimjooyoon/gooo-decision-runtime/pull/18)은 원래 push·PR CI 통과 후
+main `11356f6b6fbed99ca098d7813ef47ff280e5783e`에 병합됐습니다. 병합 후 CI38019523600은 진행 중입니다.
 
 ## 이번 구성
 

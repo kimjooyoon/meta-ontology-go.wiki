@@ -18,7 +18,7 @@
 [SDK PR16](https://github.com/kimjooyoon/gooo-decision-runtime/pull/16)으로 소스 구조·한영 의도·
 조건 관측을 별도 구간에 넣는 함수를 구현해 main `13d7f010`에 병합했습니다.
 실제 기록 여섯 개에서 관측값을 바꿔도 소스·의도 구간은 그대로였고, 기대·실제 참거짓은
-전용 칸에서 구분됐습니다. 새 가중치의 학습과 정답률 평가는 이어질 단계입니다.
+전용 칸에서 구분됐습니다. 이 입력으로 학습한 첫 모델과 평가는 위 PR18의 별도 모델 계약으로 공개했습니다.
 [입력 구성과 확인 결과](Source-Condition-Cases#다음-자체-모델을-위한-입력-분리).
 
 후속 [SDK PR17](https://github.com/kimjooyoon/gooo-decision-runtime/pull/17)은 같은 Gooo 계획의
