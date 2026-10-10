@@ -45,6 +45,13 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [대입·반환 값의 흐름을 담는 SDK PR25](https://github.com/kimjooyoon/gooo-decision-runtime/pull/25):
+  변수에 넣은 값이 분기를 지나 최종 반환까지 어떻게 전달되는지 읽는 기능을 추가했습니다.
+  기존 128개 소스에서 정답 경로는 다른데 모델 입력이 같았던 72쌍을 새 입력으로 구분했습니다.
+  제외한 소스는 없습니다. 이번 작업은 입력 표현을 측정했으며, 새 모델의 학습 성적은 후속 과제입니다.
+  로컬 전체 race·정적 검사와 저장 결과 검산을 마치고 공개 PR의 원래 CI를 확인 중입니다.
+  [측정 원본과 해석](https://github.com/kimjooyoon/gooo-decision-runtime/blob/6df5978f8825c1ad1343ac4b4f766c6f8a489ef4/studies/flow-feature-projection-20261010/README.md).
+
 - [출력 피드백 모델의 Gooo 학습 실험 PR24](https://github.com/kimjooyoon/gooo-decision-runtime/pull/24):
   128개 소스 변형 중 32개로 세 모델을 각각 한 번 학습했습니다.
   새 네 구간 분류에서 같은 모델의 피드백을 켜면 경로 시도가 62→54회로 줄었습니다.
