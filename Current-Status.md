@@ -7,7 +7,7 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.25-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.25-dev), Go 1.27.2, 실제 공개 파일 설치 | [새 릴리스](Typed-Construction-Release-0.6.25) |
+| 공개 컴파일러 | [0.6.26-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.26-dev), Go 1.27.2, 실제 공개 파일 설치 | [모델과 조립 시작하기](Typed-Construction-Release-0.6.26) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -21,7 +21,14 @@
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.25의 소스는 `66895f128a31ae8515d960e413f62fb1adda6395`입니다.
+현재 공개0.6.26의 소스는 `8a759cba557b6c6e22aeea57040e8e1c69e6ec68`입니다.
+병합 후 CI38058289375·네 플랫폼 준비38058289407·배포38060037700이 통과했습니다.
+공개 파일9/9·준비 조건7/7을 확인하고 실제 macOS arm64 파일을 설치했습니다.
+`gooo help models`에서 모델 받기·입력 확인·조립·저장 재실행 순서를 볼 수 있습니다.
+일반 분기·변수 조립에 공개 SDK0.2.37 선택별 사례 모델을 사용할 수 있습니다.
+[0.6.26 사용 안내와 설치 기록](Typed-Construction-Release-0.6.26).
+
+이전 공개0.6.25의 소스는 `66895f128a31ae8515d960e413f62fb1adda6395`입니다.
 병합 후 CI38019779559·네 플랫폼 준비38019779639·배포38021172532가 통과했습니다.
 공개 파일9/9·준비 조건7/7을 확인하고, 실제 macOS arm64 파일을 설치했습니다.
 중간 조건 선언과 취소 원인 보존이 포함됐습니다. [0.6.25 배포·설치 기록](Typed-Construction-Release-0.6.25).
@@ -29,7 +36,7 @@ SDK0.2.30의 조건 모델을 일반 CLI에 연결한 [PR1441](https://github.co
 원래 CI·네 플랫폼 빌드·호환성 검사 통과 후 `dev`의 `94345d07`에 병합했습니다.
 모델 로더의 파일 분리, 보관용 소스의 검사 목록 혼입, 기존 정책과 생성 파일의 식별값
 불일치를 함께 수정했습니다. 병합 후 일반 CI·네 플랫폼 준비·독립 호환성 검사가 통과했습니다.
-자동 승격의 App 설정 누락과 변환 효과 기록의 기존 실패는 남아 있습니다. 공개0.6.25에는 아직 포함되지 않습니다.
+자동 승격의 App 설정 누락과 변환 효과 기록의 기존 실패는 남아 있습니다. 공개0.6.26에 포함됐습니다.
 
 출력·값 흐름 모델을 연결한 [PR1442](https://github.com/kimjooyoon/meta-ontology-go/pull/1442)도 공개했습니다.
 개발 소스는 SDK0.2.33의384칸 입력을 실제 조립과 저장 재실행에 사용합니다. 대입문 예제에서
@@ -41,7 +48,7 @@ SDK0.2.30의 조건 모델을 일반 CLI에 연결한 [PR1441](https://github.co
 앞선 호환성 검사 종료 후 수정분 `a4eec64c`를 올렸고, 새 원래 실행의 의미 검사와
 네 플랫폼 배포 준비·전체 CI·독립 호환성 검사가 통과했습니다. 원래 실행의 증거 파일을
 확인한 뒤 `dev`의 `6848e6ce`에 병합했습니다. 병합 후 네 플랫폼 준비도 통과했고,
-병합 후 전체 CI와 독립 호환성 검사도 통과했습니다. 공개 설치본은 아직 0.6.25입니다.
+병합 후 전체 CI와 독립 호환성 검사도 통과했고 공개0.6.26에 포함됐습니다.
 [실제 코드·한계·원본 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c6784f34e4ce9e208e53c361c757e04961233196/docs/research/flow-model-cli-20261010).
 
 이전 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
@@ -59,13 +66,23 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [계산 순서와 요구사항을 함께 학습하는 PR52](https://github.com/kimjooyoon/gooo-decision-runtime/pull/52)를
+  main `166abf15`에 병합했고 원래 PR·push CI와 병합 후 CI가 통과했습니다. 소스 528칸과
+  최대 128개 출력·128개 조건을 읽는 Go CPU 모델입니다. 가중치 17,890개·71,560바이트이며
+  `fit -ordered-requirements`와 `search -model`로 학습·저장·조립을 연결합니다.
+  좌우 계산만 반대인 두 학습 예제는 각각 첫 후보에서 완성했습니다. 지원 범위를 넘는
+  소스는 이유를 기록하고 모델 호출 없이 고정 순서로 진행합니다. SDK 전체 64개 패키지의
+  race·정적 검사, 독립 계산식·기울기 검사가 통과했습니다. 현재 결과는 연결 검사이며
+  새 가중치의 별도 문서 평가와 일반 컴파일러 로더 연결은 후속 작업입니다.
+  [사용법과 지원 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/dfa18e61eb1cb66989284029cda62ca86b84b7cd/docs/requirement-conditioned-contract.md).
+
 - [계산 순서 조회 PR51](https://github.com/kimjooyoon/gooo-decision-runtime/pull/51)에
   `inspect -ordered-source`를 추가했습니다. 조건식과 양쪽 반환문의 연산자·좌우 값을
   별도로 읽어, 기존 입력에서 같아졌던 40쌍을 모두 구별합니다. 대입 시점의 값과 큰 정수를
   보존하며 선택 지점당 576바이트 배열을 사용합니다. 추가 분기나 여러 겹의 연산에는
   지원 범위를 표시합니다. 실제 문서 조회, 전체 SDK race·정적 검사는 통과했습니다.
   원래 PR·push CI를 통과해 main `4e7e24e7`에 병합했고 병합 후 CI도 통과했습니다.
-  이 입력을 학습하는 새 모델과 정답률 평가는 다음 작업입니다.
+  이 입력을 학습하는 새 모델은 PR52에 구현했습니다. 별도 문서의 정답률 평가는 다음 작업입니다.
 
 - [출력·조건 모델의 새 문서 172개 실험 PR50](https://github.com/kimjooyoon/gooo-decision-runtime/pull/50)에
   두 가중치와 전체 결과를 공개했습니다. 32개를 학습하고, 별도의 충족 가능한 136개에서
@@ -130,12 +147,13 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   배포 준비와 독립 호환성 검사가 통과했고 CI의 소스·PR·실행 기록을 대조했습니다.
   `dev`의 `deff13a2`에 병합했고 병합 후 필수 CI·네 플랫폼 준비·독립 호환성 검사도
   통과했습니다. 자동 승격 설정과 변환 효과 기록의 보조 작업 두 실패는 남아 있습니다.
-  설치된 공개0.6.25는 유지하며, [0.6.26 준비 PR1446](https://github.com/kimjooyoon/meta-ontology-go/pull/1446)에
+  이어서 [0.6.26 준비 PR1446](https://github.com/kimjooyoon/meta-ontology-go/pull/1446)에
   버전과 모델 다운로드·입력 확인·조립·저장 재실행 안내를 올렸습니다. 최초 도움말 선언의
   길이가 의미 검사의 분리 한도를 넘어, 같은 문구를 별도 상수로 분리한 수정본 `0d613249`를
   올렸습니다. 수정본의 필수 CI·네 플랫폼 준비·배포 규약 검사와 원본 증거 확인 후
-  `dev`의 `8a759cba`에 병합했습니다. 병합 후 네 플랫폼 준비는 통과했고 필수 CI가 진행 중입니다.
-  원래 PR의 보조 AI 스캔 실패는 별도로 남겼습니다. 아직 새 릴리스를 게시하지 않았습니다.
+  `dev`의 `8a759cba`에 병합했습니다. 병합 후 필수 CI·네 플랫폼 준비와 배포가 통과했고
+  실제 공개0.6.26 파일을 설치했습니다. 원래 PR의 보조 AI 스캔 실패는 별도로 남겼습니다.
+  [공개·설치 결과와 시작하기](Typed-Construction-Release-0.6.26).
   [원본 관측·검산·사용 범위](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 - [196개 Gooo 문서 실험 PR37](https://github.com/kimjooyoon/gooo-decision-runtime/pull/37)에

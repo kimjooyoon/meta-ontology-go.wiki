@@ -9,7 +9,8 @@ Go로 만들고 있습니다. 경로와 요구사항은 Gooo에 적고, 컴파�
 CPU에서 학습과 판단을 수행합니다. [SDK0.2.38](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.38-experimental)은
 이 가중치를 사용해 선택별 계산값을 읽는 API와 명령을 제공합니다. 개발 컴파일러 연결은 [PR1445](https://github.com/kimjooyoon/meta-ontology-go/pull/1445)의
 원래 CI·배포 준비·호환성 검사 통과 후 `dev`의 `deff13a2`에 병합했습니다. 병합 후에도 세 검사를 통과했습니다.
-설치된 공개 컴파일러 0.6.25에 포함된 범위는 [현재 상태](Current-Status)에 정리했습니다.
+공개 컴파일러 [0.6.26](Typed-Construction-Release-0.6.26)에 연결했고 실제 공개 파일을 설치했습니다.
+`gooo help models`에서 다운로드·입력 사전 확인·조립·저장 재실행 순서를 볼 수 있습니다.
 
 ## 이번 구성
 
@@ -127,9 +128,36 @@ SDK에서 `go run ./examples/contract-model inspect -ordered-source DOCUMENT`로
 이유를 표시합니다. 이 조회에서 모델 호출·학습·후보 실행은 모두 0회입니다.
 
 기존 실험의 40쌍은 새 배열에서 모두 구별됐고, 기존 배열의 값은 유지됐습니다.
-현재 가중치는 여전히 원래 입력을 사용합니다. 이 정보로 학습했을 때의 성적은
-새 가중치와 별도 평가로 확인할 예정입니다. 전체 SDK race·정적 검사가 통과했고
+기존 공개 가중치는 원래 입력을 사용합니다. 새 입력을 학습하는 구현은 아래 PR52에
+추가했고, 별도 문서의 성적은 새 평가로 확인할 예정입니다. 전체 SDK race·정적 검사가 통과했고
 원래 PR·push CI를 통과해 main `4e7e24e7`에 병합했습니다. 병합 후 CI도 통과했습니다.
+
+### 계산 순서까지 함께 학습하는 구현
+
+[PR52](https://github.com/kimjooyoon/gooo-decision-runtime/pull/52)는 기존 소스 384칸에
+계산 순서 144칸을 연결해 학습합니다. 선택 지점마다 소스 전체와 출력 예시·중간 조건을
+함께 읽습니다. 최대 128개 출력과 128개 조건을 입력으로 받고, 가중치는 17,890개,
+FP32 배열 크기는 71,560바이트입니다. 프로세스 전체 메모리와는 구분하는 수치입니다.
+
+SDK 체크아웃에서 다음과 같이 사용합니다. `DOCUMENT`는 Gooo에서 얻은 경로 문서입니다.
+
+```sh
+go run ./examples/contract-model fit -ordered-requirements -out MODEL DOCUMENT...
+go run ./examples/contract-model search -model MODEL DOCUMENT
+```
+
+서로 좌우 계산이 반대인 두 학습 예제를 사용해 저장·재로딩·조립 연결을 검사했습니다.
+기존 소스 입력에서는 같던 두 문서가 새 모델에서는 각각 첫 후보로 완성됐습니다.
+한 번의 초기 판단이 곧바로 첫 후보에 연결되며, 실패 뒤에는 추가 판단 없이 다음 후보를
+확인합니다. 모델을 생략하면 고정 순서를 사용하고, 소스가 지원 범위를 벗어나면 이유와
+함께 모델 호출 0회를 남기고 같은 고정 순서로 진행합니다.
+
+독립 계산식·기울기, 입력 최대 크기·동시 읽기·저장 파일 오류, SDK 전체 64개 패키지의
+race·정적 검사를 통과했습니다. 원래 PR·push CI와 병합 후 CI도 통과해 main `166abf15`에
+반영됐습니다. 학습 예제의 성공과 새로운 문서의 성공률은 별도로 측정합니다. 아직 이
+새 형식의 평가 가중치나 일반 컴파일러 로더를 배포하지 않았으며, 공개0.6.26은 앞서
+설명한 SDK0.2.37 모델을 사용합니다.
+[계산 구조·명령·현재 제한](https://github.com/kimjooyoon/gooo-decision-runtime/blob/dfa18e61eb1cb66989284029cda62ca86b84b7cd/docs/requirement-conditioned-contract.md).
 
 ### 기존 선택 모델의 점수 조회
 
@@ -174,8 +202,9 @@ SDK0.2.38의 `ExplainChoicesInto`는 한 번 판단하면서 선택 지점별 �
 이용률 증가분은 측정하지 않았습니다. 이미 관찰한 예제를 이용한 컴파일러 연결 검사입니다.
 로컬 전체 425개 패키지 순차 race·정적·의미 검사와 원래 필수 CI·배포 준비 검사는 통과했습니다.
 원래 CI의 검증 기록을 대조하고 독립 호환성 검사를 통과해 `dev`의 `deff13a2`에 병합했습니다.
-병합 후 필수 CI·배포 준비·독립 호환성 검사도 통과했습니다. 공개 설치본에는 아직 반영되지 않았고,
-다음 0.6.26의 배포와 사용 안내는 [PR1446](https://github.com/kimjooyoon/meta-ontology-go/pull/1446)에서 준비 중입니다.
+병합 후 필수 CI·배포 준비·독립 호환성 검사도 통과했습니다. [PR1446](https://github.com/kimjooyoon/meta-ontology-go/pull/1446)의
+0.6.26 준비와 병합 후 CI·공개 배포를 마쳤고 실제 공개 파일을 설치했습니다.
+[사용 안내와 설치 관측](Typed-Construction-Release-0.6.26).
 [원본 기록·정확한 정수 검산·실행 방법](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 ### 선택 지점마다 목표를 먼저 읽는 구조
