@@ -1,0 +1,1 @@
+/tmp/gooo-canonical-native-20261011/native-observation/gooo body-context --activity Choose --model /tmp/gooo-canonical-release-20261011/downloaded/model-canonical-research-v1.json /tmp/gooo-canonical-release-20261011/downloaded/example.gooo 

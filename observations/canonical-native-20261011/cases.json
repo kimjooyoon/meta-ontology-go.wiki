@@ -1,0 +1,13 @@
+{
+  "schema": "gooo/body-composition-cases/v1",
+  "cases": [
+    {"inputs": {"Choose": -113}, "expected": {"Choose": -180}},
+    {"inputs": {"Choose": -1}, "expected": {"Choose": -68}},
+    {"inputs": {"Choose": 0}, "expected": {"Choose": -67}},
+    {"inputs": {"Choose": 66}, "expected": {"Choose": -1}},
+    {"inputs": {"Choose": 67}, "expected": {"Choose": 0}},
+    {"inputs": {"Choose": 68}, "expected": {"Choose": -1}},
+    {"inputs": {"Choose": 1}, "expected": {"Choose": -66}},
+    {"inputs": {"Choose": 127}, "expected": {"Choose": -60}}
+  ]
+}

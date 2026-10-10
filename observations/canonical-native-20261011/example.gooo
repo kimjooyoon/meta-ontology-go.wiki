@@ -1,0 +1,19 @@
+package canonicalstudy
+namespace canonicalstudy
+entity Integer id "canonicalstudy://integer"
+activity Choose(Integer) -> Integer computes "let quantity = input; let threshold = 67; let chosen = input; if quantity < threshold { chosen = quantity - threshold } else { chosen = threshold - quantity }; return chosen" assembling {
+ choice "comparison" operand_order at "0" intent "명시된 조건 결과를 보고 비교에 사용할 두 값의 배치를 정한다."
+ choice "branches" branch_layout at "0" intent "주어진 출력 사례와 조건 사례를 함께 지키도록 반환할 계산을 선택한다."
+ case "-113" -> "-180"
+ case "-1" -> "-68"
+ case "0" -> "-67"
+ case "66" -> "-1"
+ case "67" -> "0"
+ case "68" -> "-1"
+ case "1" -> "-66"
+ case "127" -> "-60"
+ condition_case "comparison" input "66" -> "true"
+ condition_case "comparison" input "67" -> "false"
+ condition_case "comparison" input "68" -> "false"
+ attempts "4"
+}

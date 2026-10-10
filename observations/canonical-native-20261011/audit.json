@@ -1,0 +1,46 @@
+{
+  "compiler_source_sha": "c96aaee02d35f50b591fd930309550f3d85d2691",
+  "first_model_conditions": "1/3",
+  "first_model_outputs": "8/8",
+  "local_candidates_fixed": 1,
+  "local_candidates_model": 4,
+  "model_calls": 1,
+  "model_predict_ns": 127208,
+  "rows": [
+    {
+      "mode": "model",
+      "native_passed": 8,
+      "native_total": 8,
+      "resources": {
+        "real_seconds": 0.81,
+        "sys_seconds": 0.23,
+        "time_reported_max_rss_bytes": 86802432,
+        "user_seconds": 0.3
+      }
+    },
+    {
+      "mode": "fixed",
+      "native_passed": 8,
+      "native_total": 8,
+      "resources": {
+        "real_seconds": 0.61,
+        "sys_seconds": 0.2,
+        "time_reported_max_rss_bytes": 87441408,
+        "user_seconds": 0.28
+      }
+    },
+    {
+      "mode": "replay",
+      "native_passed": 8,
+      "native_total": 8,
+      "resources": {
+        "real_seconds": 0.34,
+        "sys_seconds": 0.11,
+        "time_reported_max_rss_bytes": 87162880,
+        "user_seconds": 0.17
+      }
+    }
+  ],
+  "scope": "read-only consistency audit of one previously evaluated example; no fresh generalization or speedup evidence",
+  "status": "PASS"
+}

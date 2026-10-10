@@ -99,7 +99,11 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 [결과 보고서 PR1451](https://github.com/kimjooyoon/meta-ontology-go/pull/1451)은 조립에 사용한 사례와
 이후 평가의 통과 수·실패·미관측 범위를 텍스트와 Markdown으로 보여줍니다.
 로컬 전체 검사와 관련 race 검사, 원래 PR의 핵심 CI38084569400·준비38084569566을 통과했습니다.
-해당 실행의 증거를 확인한 뒤 개발 브랜치 `949fe887`에 병합했습니다. 병합 후 검사가 진행 중입니다.
+해당 실행의 증거를 확인한 뒤 개발 브랜치 `949fe887`에 병합했습니다.
+병합 후 핵심 CI38086278094와 준비 검사38086278126도 통과했습니다.
+[자동 main 승격](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38087847153)은 기존 App 설정 누락으로 실패했습니다.
+[후속 복구 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38087847061)에서도
+`ROLLBACK_FIXED_POINT_REJECTED`가 남아 있습니다. 핵심 검사 통과와 구분해 기록합니다.
 선택적인 AI 리뷰 작업은 월간 사용량 한도로 실패했으며 코드 진단 결과를 제공하지 못했습니다.
 [보고서 사용법과 분모 읽기](Reading-Construction-Results)에 현재 개발 소스 기준 명령을 정리했습니다.
 SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-decision-runtime/pull/59)에서 갱신해
@@ -110,7 +114,10 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
 - [SDK 0.2.40 연구 모델 배포](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.40-experimental)를 공개했습니다.
   같은 계산의 직접 반환·변수 대입을 같은 모델 입력으로 읽는 Go API와 두 연구 모델을 제공합니다.
   원래 태그 CI38085203437이 통과했고 공개 파일 8개를 내려받아 원본 체크섬과 대조했습니다.
-  새 학습·성적 측정은 없으며 기본 모델도 유지합니다. 일반 컴파일러 연결은 후속 범위입니다.
+  새 학습·성적 측정은 없으며 기본 모델도 유지합니다. 일반 컴파일러 연결은 개발 소스에 구현했고
+  [PR1452](https://github.com/kimjooyoon/meta-ontology-go/pull/1452)에 공개해 CI가 진행 중입니다.
+  공개 바이너리에는 아직 포함되지 않았습니다. 실제 기존 예제에서 모델은 후보 4개, 고정 순서는
+  1개를 검사해 같은 출력 8/8과 중간 조건 3/3을 만족했습니다. 새 평가 입력은 없었습니다.
   [지원 범위와 낮게 나온 성적](Canonical-Branch-Inputs)을 함께 읽을 수 있습니다.
 
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
