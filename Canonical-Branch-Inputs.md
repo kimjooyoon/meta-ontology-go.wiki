@@ -78,7 +78,9 @@ SDK `main`의 `0ac7eae9`에 병합했고 병합된 소스의 CI38080588257도 �
 개발 소스 `c96aaee0`에서 이 모델의 로드·입력 조회·본문 조립·저장 재실행을 연결했습니다.
 [PR1452](https://github.com/kimjooyoon/meta-ontology-go/pull/1452)의 원래 필수 검사와 독립 호환성 검사를
 통과하고 해당 실행의 증거를 확인해 개발 브랜치 `88a2386d`에 병합했습니다.
-병합된 소스의 배포 준비 검사38090054303도 통과했습니다. 일반 CI와 독립 호환성 검사는 진행 중입니다.
+병합된 소스의 배포 준비 검사38090054303과
+[핵심 CI38090054281](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38090054281)도
+원래 첫 실행에서 통과했습니다. 독립 호환성 검사와 CI 후속 작업은 진행 중입니다.
 [소스 기준 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/c96aaee02d35f50b591fd930309550f3d85d2691/docs/canonical-contract-model.md)에서
 모델 준비, 입력 확인, 조립·저장 재실행 명령을 볼 수 있습니다.
 전체 로컬 검사에서 테스트가 있는 239개 패키지와 정적 검사, 기본 Gooo 예제가 통과했습니다.
