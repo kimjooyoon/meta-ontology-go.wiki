@@ -85,7 +85,8 @@ Hugging Face는 로컬 로그인이 없어 GitHub에 먼저 공개했습니다.
 ## Gooo CLI에서 직접 사용한 결과
 
 [컴파일러 PR1441](https://github.com/kimjooyoon/meta-ontology-go/pull/1441)에 `body-context`,
-`body-codegen`, `body-construct` 연결을 구현했습니다. 원래 CI는 진행 중입니다.
+`body-codegen`, `body-construct` 연결을 구현했습니다. 네 플랫폼 빌드는 통과했고,
+원래 CI에서 발견한 모델 로더의 파일 분리 문제를 로컬에서 수정 중입니다.
 공개0.6.25/SDK28과 이 개발 소스/SDK30을 구분해서 사용해야 합니다.
 
 같은 가중치를 새로 학습하지 않고, Gooo 소스에 선언한 비교·분기 선택에 직접 사용했습니다.
@@ -109,6 +110,26 @@ Hugging Face는 로컬 로그인이 없어 GitHub에 먼저 공개했습니다.
 
 [CLI 실행 원본·재집계](https://github.com/kimjooyoon/meta-ontology-go/tree/a263a263c961cf1671df7c21661d1db9018d8b90/docs/research/condition-model-cli-20261010) ·
 [사용법과 현재 범위](https://github.com/kimjooyoon/meta-ontology-go/blob/a263a263c961cf1671df7c21661d1db9018d8b90/docs/condition-decision-model.md).
+
+## 다음 모델에서 먼저 보완할 입력
+
+CLI 연결 뒤 더 다양한 기능으로 넓히기 전에, 직접 반환하는 값의 역할을 확인했습니다.
+`if input < 10 { return 10 } else { return input }`와 반환 순서를 뒤집은 본문에
+똑같이 “입력과10 중 큰 값을 반환한다”는 의도를 적었습니다. 출력 사례6개도 같습니다.
+
+두 소스는 정답 분기 배치가 반대인데 현재 모델 입력256개 FP32 값은 완전히 같았습니다.
+실제 공개 모델도 같은 선택을 내어 한 본문은1/6, 다른 본문은6/6 사례를 통과했습니다.
+현재 표현에서 직접 반환하는 입력·상수의 역할이 빠지는 것이 원인입니다.
+
+이것은 일부러 만든 표현 충돌 반례입니다. 현재 모델의 전체 정답률 수치로 읽지는 않습니다.
+다음 표현에 분기 반환값과 지역 변수의 선언 관계를 담고, 이 두 프로그램을 구분할 수 있는지
+확인한 다음 학습을 진행하려 합니다. 새 입력 버전과 새 가중치는 아직 구현하지 않았습니다.
+
+[SDK PR20](https://github.com/kimjooyoon/gooo-decision-runtime/pull/20)에 원본을 공개했습니다.
+새 판단2회·학습0회·네이티브 실행0회이며, Go typed interpreter로 후보4개×사례6개를 확인했습니다.
+원래 push·PR CI를 통과해 main `8cd480a5`에 병합했습니다.
+병합 후 CI38022466082도 통과했습니다. 새 가중치나 모델 입력 버전은 이 연구에 포함되지 않습니다.
+[Gooo 소스·전체 특징·결과·재집계](https://github.com/kimjooyoon/gooo-decision-runtime/tree/82296325782c633af8639cbdf95e26ad50065247/studies/branch-feature-discrimination-20261010).
 
 [원본 소스·가중치·120행 결과·재집계 코드](https://github.com/kimjooyoon/gooo-decision-runtime/tree/01466c5e1c6e0105b2aed921ec381542677163b9/studies/condition-candidate-20261010).
 생산자 코드는`db691ac8`, 공개 기록 커밋은`01466c5e`입니다. 재집계는 새 모델 판단이나 학습 없이
