@@ -82,8 +82,9 @@ PC 전체의 순간 사용률 증가를 측정하지는 않았습니다. 최대 
 [고정된 원본·두 모델·검산기](https://github.com/kimjooyoon/gooo-decision-runtime/tree/8468dea5588a3f5f19167b17eec8e3fe91dd6a49/studies/canonical-contract-learning-20261011),
 [SDK PR58](https://github.com/kimjooyoon/gooo-decision-runtime/pull/58).
 전체 자료는 약 1.9MiB로 압축했습니다. 검산기는 저장된 기록만 읽으며 원래 학습·판단을
-다시 실행하지 않습니다. 로컬 SDK 전체 검사·정적 검사와 기록 검산 race 검사를 통과했고,
-원래 push·PR CI는 진행 중입니다.
+다시 실행하지 않습니다. 로컬 SDK 전체 검사·정적 검사와 기록 검산 race 검사를 통과했습니다.
+원래 push·PR CI도 통과해 SDK `main`의 `fdecc287`에 병합했습니다.
+병합된 소스의 원래 CI38082286944는 진행 중입니다.
 
 새 형식의 네이티브 컴파일러 연결과 Hugging Face 업로드는 아직 완료되지 않았습니다.
 공개 Gooo 0.6.27의 설치 파일은 그대로입니다. 이번 자료는 새로운 연구 결과로 공개했습니다.
