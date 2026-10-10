@@ -74,7 +74,8 @@ Go로 직접 학습했으며 Laya 가중치를 사용하지 않았습니다.
 [SDK PR56](https://github.com/kimjooyoon/gooo-decision-runtime/pull/56)에 소스·가중치·실패·시간 기록과
 검산기를 공개했습니다. [고정된 결과와 읽는 방법](https://github.com/kimjooyoon/gooo-decision-runtime/tree/7c7290ef099166783ef29a09ffeb72e4c5016632/studies/multifamily-requirement-learning-20261011).
 검산기는 저장된 자료만 읽고, 학습과 판단을 다시 실행하지 않습니다. 로컬 전체 SDK 검사와
-기록 검산 race 검사를 통과했습니다. 공개 PR의 CI는 별도로 진행합니다.
+기록 검산 race 검사를 통과했습니다. 원래 push·PR CI도 통과해 SDK `main`의
+`de95d555`에 병합했고, 병합된 소스의 CI를 별도로 진행합니다. 새 릴리스 태그는 만들지 않았습니다.
 
 이번 새 가중치의 네이티브 CLI 도입은 아직 관측하지 않았습니다. 공개 Gooo0.6.27은
 SDK0.2.37을 사용합니다. SDK0.2.39의 두 모델을 같은 소스·사례로 선택하고 네이티브 조립·저장
