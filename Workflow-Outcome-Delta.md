@@ -80,7 +80,12 @@ gooo body-outcomes-delta --before before.json --after after.json --json
 보조 자동 승격은 App 설정 누락, 변환 효과 기록의 롤백 판정은
 `ROLLBACK_FIXED_POINT_REJECTED`로 실패한 상태를 따로 남겼습니다.
 
-[0.6.27 배포 준비 PR1448](https://github.com/kimjooyoon/meta-ontology-go/pull/1448)을 공개했습니다.
+[0.6.27 배포 준비 PR1448](https://github.com/kimjooyoon/meta-ontology-go/pull/1448)을 `dev`의 `34eb72d6`에 병합했습니다.
 저장 원본으로 두 비교 결과를 확인하는 명령을 네 플랫폼의 배포 준비 과정에 넣었습니다.
-로컬 실행 파일의 두 결과는 원래 보관한 JSON과 같았습니다. 이 PR의 원래 검사들을 진행
-중이며, 새 공개 설치판은 아직 나오지 않았습니다.
+로컬 실행 파일의 두 결과는 원래 보관한 JSON과 같았습니다. PR의 원래
+[핵심 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38071707137),
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38071707057),
+[배포 계약 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38071707094)가 통과했습니다.
+병합된 소스의 [핵심 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38073304679)와
+[플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38073304694)가 진행 중입니다.
+새 공개 설치판은 아직 나오지 않았습니다. 별도 AI 스캔의 사용량 한도 실패는 원래 기록에 남깁니다.
