@@ -79,9 +79,20 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   지점이 사례 요약에 관여하도록 연결층을 추가했습니다. 전체12,818개 가중치·51,272바이트입니다.
   Go CPU 학습, 모델 저장·읽기, 한 번의 초기 판단과 Gooo 후보 조립을 연결했습니다.
   같은 소스와 반대 목표를 학습하는 작은 테스트에서 목표별 경로를 골라 한 번에 완성했습니다.
-  독립 계산식·기울기·전체 SDK race·정적 검사와 원래 PR·push CI를 통과해 main `825a7628`에 병합했습니다. 병합 후 CI가 진행 중입니다.
-  새 평가 문서에서의 품질과 전체 비용은 측정할 단계입니다. 기존 기본 모델은 유지합니다.
+  독립 계산식·기울기·전체 SDK race·정적 검사와 원래 PR·push CI를 통과해 main `825a7628`에 병합했습니다. 병합 후 CI도 통과했습니다.
+  새 평가 문서388개의 결과는 아래 PR43에 공개했습니다. 기존 기본 모델은 유지합니다.
   [구조·사용법·검증 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/8dc8e77b99c40277028227eca09df3b2746fec84/docs/choice-conditioned-contract.md).
+
+- [새 문서388개 비교 PR43](https://github.com/kimjooyoon/gooo-decision-runtime/pull/43)를
+  공개했습니다. 문서와 학습용32개를 먼저 고정하고 두 모델을 한 번씩 학습했습니다.
+  첫 선택 성공은 기존 모델197/388→선택별 모델221/388, 개선87개·악화63개였습니다.
+  두 모델과 모델 없는 방식 모두 충족 가능한386개를 완성하고 모순된2개는 받아들이지 않았습니다.
+  처음 보는 곱셈 유형은32/64→31/64로 낮아졌고, 반대 목표193쌍 중163쌍에는 여전히
+  같은 경로를 골랐습니다. 새 모델 학습1.725초·판단 중앙값37.584µs, 두 모델을 합친
+  실험 전체3.20초·최대 RSS72.27MiB였습니다. 경로 시도는 줄었지만 이 작은 본문들의
+  전체 탐색 시간은 늘었습니다. 61개 SDK 패키지의 로컬 race·정적 검사와 독립 정수 검산을
+  통과했고 원래 PR·push CI는 진행 중입니다. 새 기본 모델·컴파일러 배포는 아직입니다.
+  [원자료·두 모델·실패 사례·사용 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/1854690cfa84b67c2dfc41ab58bb73124eb2bdcc/studies/choice-context-learning-20261010).
 
 - [소스 상수와 목표를 연결한 PR41](https://github.com/kimjooyoon/gooo-decision-runtime/pull/41)을
   공개했습니다. 상수와 입출력 사이의 관계를 사례32칸에 표현했고, 모델 크기와 학습 문서24개는
@@ -147,7 +158,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   구성 전체는 3.53~4.18ms로 기본 0.83~1.74ms보다 길었습니다. Mac에서 발견한 경로·운영체제
   차이의 테스트 네 곳도 보완했습니다. 로컬 전체 검사는 패키지를 순서대로 실행해 통과했고,
   원래 핵심 CI·네 플랫폼 준비·독립 호환성 검사를 통과해 `dev`의 `93566df0`에 병합했습니다.
-  병합 후 네 플랫폼 준비 검사는 통과했고 일반 CI와 독립 호환성 검사가 진행 중입니다. 설치본은 아직0.6.25입니다.
+  병합 후 네 플랫폼 준비와 일반 CI는 통과했고 독립 호환성 검사가 진행 중입니다. 설치본은 아직0.6.25입니다.
   [구조·로컬 사용법·한계](https://github.com/kimjooyoon/gooo-decision-runtime/blob/156238b1310ad2ada4aab768dfd918faebe2b39f/contractdecision/README.md).
 
 - [선언 사례 입력 SDK PR35](https://github.com/kimjooyoon/gooo-decision-runtime/pull/35)을
