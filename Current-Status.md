@@ -59,13 +59,25 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [출력·조건을 함께 학습하는 PR49](https://github.com/kimjooyoon/gooo-decision-runtime/pull/49)를
+  SDK main `99597dd3`에 병합했습니다. Gooo의 소스 선택지, 출력 예시, 중간 조건을 함께
+  읽어 후보 순서를 정하는 Go CPU 모델입니다. 가중치는 13,282개·53,128바이트입니다.
+  `contract-model fit -requirements`로 학습하고 `search -model`로 조립에 사용할 수 있습니다.
+  출력은 같고 조건만 반대인 두 학습 예제는 각각 첫 후보에서 완성했습니다. 일부러 잘못된
+  경로를 제안해도 Gooo가 조건 실패를 기록하고 추가 추론 없이 다음 후보를 검사합니다.
+  전체 SDK race·정적 검사와 원래 PR·push CI, 병합 후 CI가 통과했습니다.
+  이 두 예제의 결과는 학습 연결 검사입니다. 학습 밖 새 문서의 성적, 배포용 가중치와
+  일반 컴파일러의 새 형식 로더는 후속 작업입니다.
+  [바로 써보는 명령·계산 구조·현재 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/5727ecb3d38f71bd9f5f26d53d844c3ebcd28f98/docs/requirement-conditioned-contract.md).
+
 - [조건 입력·조회 명령 PR48](https://github.com/kimjooyoon/gooo-decision-runtime/pull/48)에
   중간 조건의 대상, 정확한 정수 입력, 기대하는 참·거짓 값을 담는 별도 입력을 추가했습니다.
   `contract-model inspect`로 모델 파일 없이 소스 선택지·출력 사례·조건 사례를 확인할 수 있습니다.
   포함된 실제 문서에서 선택지 2개·출력 사례 8개·조건 3개를 원본과 대조했고,
   예측·후보 실행·학습은 모두 0회였습니다. 전체 SDK race·정적 검사와 128개 조건·큰 정수·
-  동시 조회 검사는 통과했고 원래 PR·push CI가 진행 중입니다. 기존 공개 모델은 아직
-  소스·출력 입력을 사용합니다. 새 조건 입력을 학습하는 모델과 실제 조립 비교가 다음 작업입니다.
+  동시 조회 검사와 원래 PR·push CI를 통과해 main `d382e41f`에 병합했습니다.
+  병합 후 CI도 통과했습니다. 기존 공개 모델은 소스·출력 입력을 사용하며,
+  세 입력을 함께 학습하는 새 구현은 위 PR49에 있습니다.
   [사용법과 32칸 입력의 구성](https://github.com/kimjooyoon/gooo-decision-runtime/blob/3e5044b2dba8db622f0b1e1a4d92d5672c3dcfda/docs/declared-condition-input.md).
 
 - [모델 입력 진단 PR47](https://github.com/kimjooyoon/gooo-decision-runtime/pull/47)에
@@ -95,8 +107,11 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   로컬 425개 패키지 순차 race 검사와 정적 검사·billing 예제는 통과했습니다.
   최초 병렬 검사에서 기존 네이티브 2초 제한에 걸린 기록도 보관했습니다. 원래 필수 CI와
   배포 준비와 독립 호환성 검사가 통과했고 CI의 소스·PR·실행 기록을 대조했습니다.
-  `dev`의 `deff13a2`에 병합했으며 병합된 소스의 CI가 진행 중입니다. 설치된 공개0.6.25는
-  그대로이고, 다음0.6.26의 버전·배포 안내를 로컬에서 준비했습니다.
+  `dev`의 `deff13a2`에 병합했고 병합 후 필수 CI·네 플랫폼 준비·독립 호환성 검사도
+  통과했습니다. 자동 승격 설정과 변환 효과 기록의 보조 작업 두 실패는 남아 있습니다.
+  설치된 공개0.6.25는 유지하며, [0.6.26 준비 PR1446](https://github.com/kimjooyoon/meta-ontology-go/pull/1446)에
+  버전과 모델 다운로드·입력 확인·조립·저장 재실행 안내를 올렸습니다. 새 도움말 선언의
+  길이가 의미 검사의 분리 한도를 넘어 수정 중이며, 아직 새 릴리스를 게시하지 않았습니다.
   [원본 관측·검산·사용 범위](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 - [196개 Gooo 문서 실험 PR37](https://github.com/kimjooyoon/gooo-decision-runtime/pull/37)에
