@@ -13,8 +13,10 @@ Pre/post merge PR bodies matched byte for byte.
 
 Normal expected-head squash merge acceptedmain389b5cf7031f14f021c4cb01171d2e66d30c81d3.
 Its sole parent isab4; its tree equals public dev366. Public release0.6.24 remains
-source366. Original accepted-main push CI38007117743 is separately observed;
-its initial run metadata is not a terminal success claim.
+source366. Original accepted-main push CI38007117743/attempt1/suite102983414868
+completed SUCCESS on head389. Its six canonical checks and CI proof bundle all
+completed successfully in that same suite. Terminal run, jobs and suite API
+responses are retained separately from the initial pending metadata.
 
 Read-only proof verification has silent success; its0-byte log is retained.
 No force update, source rewrite, original run rerun/cancellation, reviewer or

@@ -46,7 +46,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 - [0.6.24 PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434):
   dev366에 병합하고 공개 파일9개를 배포·설치했습니다.
   main 승격 [PR1435](https://github.com/kimjooyoon/meta-ontology-go/pull/1435)의 원본 CI와 v5 증거를 확인해
-  main389b5cf7에 정상 병합했습니다. 병합 뒤 원본 CI38007117743은 진행 중입니다.
+  main389b5cf7에 정상 병합했습니다. 병합 뒤 원본 CI38007117743도 같은 소스의 필수 여섯 검사와 증거 수집을 마쳐 성공했습니다.
 
 - [모델 입력 확인 PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433):
   수정 후보 bff의 원본 CI37995667254·준비 검사37995667634를 통과했습니다.
@@ -55,7 +55,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   별도 `gooo-typed-dev`의 깨끗한 설치 소스로 사전 확인·자체 모델 조립·저장 재생을 새로 실행했습니다.
   처음 함수별 사례2/2·전체 호출0/1에서 프로그램11시도 뒤 마지막 별도 입력3/3·재생3/3을 얻었습니다.
   레코드1예측·분기0예측·새 재생 예측0이며 학습 노출은 UNKNOWN입니다.
-  공개0.6.23/source2b 파일은 유지합니다. [0.6.24 개발판](Typed-Construction-Release-0.6.24)은 PR1434의 원본 CI·네 플랫폼 실행·배포 계약 검사를 통과해 dev366ee6ef에 병합·로컬 설치했습니다. 병합 뒤 준비38003560817도 통과했고 push CI38003560790은 진행 중입니다.
+  공개0.6.23/source2b 파일은 유지합니다. [0.6.24 개발판](Typed-Construction-Release-0.6.24)은 PR1434의 원본 CI·네 플랫폼 실행·배포 계약 검사를 통과해 dev366ee6ef에 병합·로컬 설치했습니다. 병합 뒤 준비38003560817과 push CI38003560790도 통과했습니다.
   [검사·병합·설치·실제 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/typed-preflight-accepted-20261010/README.md).
 
 - [실험 PR1431](https://github.com/kimjooyoon/meta-ontology-go/pull/1431):
