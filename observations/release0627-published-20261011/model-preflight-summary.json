@@ -1,0 +1,21 @@
+{
+  "model_predictions": 0,
+  "candidate_tests": 0,
+  "model_compatibility": {
+    "schema": "gooo/path-model-compatibility/v1",
+    "status": "READY_FOR_RANKING",
+    "reason": "SOURCE_INPUT_ENCODED",
+    "model": {
+      "schema": "gooo/retained-path-model/v1",
+      "loaded": true,
+      "resident_tensor_bytes": 51272,
+      "setup_ms": 3.4575,
+      "scope": "one preflight model load; setup included in model_load_ms and total_ms; no inference",
+      "model_schema": "gooo/choice-conditioned-contract/v1",
+      "feature_version": "source_intent_condition_output_relational_flow_v6",
+      "artifact_sha256": "sha256:aa81790884cd21ac9dd435fe5cf14b604cdd658f514f6460a526fc858ae07ab1",
+      "model_fingerprint": "sha256:599ab770ef281c26fc796ac2fb30f6185e7841580cb1755d4172ae1087e65cd4"
+    },
+    "scope": "verified artifact and source input representation; ranking and correctness remain unmeasured"
+  }
+}

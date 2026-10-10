@@ -7,7 +7,7 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.26-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.26-dev), Go 1.27.2, 실제 공개 파일 설치 | [모델과 조립 시작하기](Typed-Construction-Release-0.6.26) |
+| 공개 컴파일러 | [0.6.27-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.27-dev), Go 1.27.2, 실제 공개 파일 설치 | [저장 결과 비교와 배포 기록](Workflow-Comparison-Release-0.6.27) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -19,10 +19,16 @@
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 요구 변경 전후의 결과 비교 | dev 59cc5c64의 핵심·플랫폼 검사 통과, 0.6.27 준비 PR1448 검사 중 | [같은 입력의 결과 비교](Workflow-Outcome-Delta) |
+| 요구 변경 전후의 결과 비교 | 공개 0.6.27 텍스트·JSON 비교, Markdown 후속 PR1449 검사 중 | [같은 입력의 결과 비교](Workflow-Outcome-Delta) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.26의 소스는 `8a759cba557b6c6e22aeea57040e8e1c69e6ec68`입니다.
+현재 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
+핵심 CI38073304679·네 플랫폼 준비38073304694·공개38074993548이 통과했습니다.
+파일9/9·준비 조건7/7과 실제 macOS arm64 설치를 확인했고, 설치 파일의 결과 비교는 원래 보고서와 같았습니다.
+Markdown 보고서·동일한 Go 규칙 비교·설치 문서 갱신은 [PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)에서 검사 중입니다.
+[0.6.27 사용 안내와 남은 자동 승격·롤백 복구 문제](Workflow-Comparison-Release-0.6.27).
+
+이전 공개0.6.26의 소스는 `8a759cba557b6c6e22aeea57040e8e1c69e6ec68`입니다.
 병합 후 CI38058289375·네 플랫폼 준비38058289407·배포38060037700이 통과했습니다.
 공개 파일9/9·준비 조건7/7을 확인하고 실제 macOS arm64 파일을 설치했습니다.
 `gooo help models`에서 모델 받기·입력 확인·조립·저장 재실행 순서를 볼 수 있습니다.
@@ -80,8 +86,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   핵심 CI와 네 플랫폼 검사를 통과했습니다. 병합 후 소스의 핵심·플랫폼 검사도 통과했고
   [0.6.27 준비 PR1448](https://github.com/kimjooyoon/meta-ontology-go/pull/1448)을 공개했습니다.
   준비 PR의 원래 핵심·네 플랫폼·배포 계약 검사를 통과해 `34eb72d6`에 병합했습니다.
-  병합 후 원래 CI38073304679와 플랫폼 준비38073304694가 진행 중입니다.
-  현재 공개 설치판 0.6.26에는 포함되지 않습니다.
+  병합 후 원래 CI38073304679와 플랫폼 준비38073304694를 통과해 0.6.27로 공개·설치했습니다.
+  공개 파일의 비교 결과도 원래 저장한 보고서와 같았습니다.
   [사용법·원본 기록·검사 상태](Workflow-Outcome-Delta).
 
 - [업무 규칙 예제와 도입 기준](Small-Workflow-Pilot)을 추가했습니다. 배치 상한을 16→32로

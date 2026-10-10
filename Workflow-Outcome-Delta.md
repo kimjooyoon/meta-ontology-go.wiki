@@ -5,7 +5,7 @@
 [PR1447](https://github.com/kimjooyoon/meta-ontology-go/pull/1447)의
 `gooo body-outcomes-delta`를 개발 브랜치의 `59cc5c64`에 병합했습니다.
 원래 PR과 병합된 소스의 핵심 CI·네 플랫폼 검사가 통과했습니다.
-공개 0.6.26에는 아직 이 명령이 포함되지 않습니다.
+[공개 0.6.27](Workflow-Comparison-Release-0.6.27)에 포함됐고 실제 배포 파일을 설치해 확인했습니다.
 
 예를 들어 배치 상한을16에서32로 바꾸면 입력17의 결과도16에서17로 바뀝니다.
 이때 결과가 달라졌다는 이유만으로 회귀라고 세면 요구 변경과 구현 실패가 섞입니다.
@@ -87,5 +87,9 @@ gooo body-outcomes-delta --before before.json --after after.json --json
 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38071707057),
 [배포 계약 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38071707094)가 통과했습니다.
 병합된 소스의 [핵심 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38073304679)와
-[플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38073304694)가 진행 중입니다.
-새 공개 설치판은 아직 나오지 않았습니다. 별도 AI 스캔의 사용량 한도 실패는 원래 기록에 남깁니다.
+[플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38073304694)가 통과했습니다.
+[원래 배포 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38074993548)에서 0.6.27을 공개했고,
+실제 설치 파일의 비교 JSON도 원래 보관한 값과 같았습니다. 별도 AI 스캔의 사용량 한도 실패는 원래 기록에 남깁니다.
+
+팀 공유용 Markdown 보고서와 Go 비교 구현은 [후속 PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)에서
+검사 중입니다. 공개 0.6.27은 기본 텍스트와 JSON 비교를 지원합니다.

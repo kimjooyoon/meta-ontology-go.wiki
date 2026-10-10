@@ -1,0 +1,55 @@
+{
+  "schema": "gooo/release-manifest/v1",
+  "tag": "v0.6.27-dev",
+  "head_sha": "34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a",
+  "version": "0.6.27-dev",
+  "status": "development",
+  "prerelease": true,
+  "latest": false,
+  "readiness_run_id": 38073304694,
+  "release_report_digest": "sha256:4bd399aa4132d880b9ef61727bbef77decf4d94558ca0d28e3ad452c9eee8c97",
+  "source_report_digest": "sha256:4bd399aa4132d880b9ef61727bbef77decf4d94558ca0d28e3ad452c9eee8c97",
+  "concept_digest": "sha256:d3d9ed80173ca9162aaa2a48af5fe2f9c37a0cd548fd439b75fa2cc2c8eef8be",
+  "publication_meta_operation": "publish-exact-experimental-release",
+  "publication_meta_source_digest": "sha256:17cc288ea5846687b0ce27ffcecaa9fa6f1d4534a21e46f1d8efbc7782a80aae",
+  "publication_contract_digest": "sha256:4d3ea3d7bd649b42a75a5b1cead7ee7ca2ed02a86112af4c5d090ffa96275245",
+  "payload_total": 7,
+  "assets": [
+    {
+      "name": "gooo-darwin-amd64.tar.gz",
+      "digest": "sha256:40e8086052ccc6e3340bc20cbc198784631c69878d1b16f9388e2dffb2d8e664",
+      "bytes": 14075050
+    },
+    {
+      "name": "gooo-darwin-arm64.tar.gz",
+      "digest": "sha256:8eea89fa15975d1fab636b24926f7dd3b99b6029a563b20c2a948bc0d3668606",
+      "bytes": 13198326
+    },
+    {
+      "name": "gooo-linux-amd64.tar.gz",
+      "digest": "sha256:82f117137f6f800b76aedacffce009ecc660ca6e2dfb7f87ecedc4638afd9239",
+      "bytes": 13763155
+    },
+    {
+      "name": "gooo-windows-amd64.zip",
+      "digest": "sha256:8a01b3a0c576b604f5b6e234abb83ee9e2526c47827546b6e823679a9474c85d",
+      "bytes": 13919375
+    },
+    {
+      "name": "release-eligibility.json",
+      "digest": "sha256:0a5bdfe1fdc1825f9d1f936a37bc43aff62c05b3a38a62281c173fb3c219a449",
+      "bytes": 3180
+    },
+    {
+      "name": "release-report.json",
+      "digest": "sha256:9ee1e165d11b3210e7f00e3cfe924ed740459574c296ba3f3dde6af9a810ce21",
+      "bytes": 28199
+    },
+    {
+      "name": "version.json",
+      "digest": "sha256:ad98d9b6855523714549ac291e706af4c984634f7397ad5772cfe6d83355817d",
+      "bytes": 228
+    }
+  ],
+  "repository_writes": 0
+}
