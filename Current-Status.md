@@ -36,11 +36,18 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [새 입력으로 학습한 자체 결정 모델 SDK PR18](https://github.com/kimjooyoon/gooo-decision-runtime/pull/18):
+  Gooo 소스24개에서 유효한 후보 조합을 구하고,8개 소스의40개 입력으로 Go CPU 학습을 했습니다.
+  모델 선택 직후 본문을 생성하고 사례를 재확인한120개 기록과 가중치를 공개했습니다.
+  새 한영 표현은 첫 판단2/4·관측 뒤12/16이며, 지역 변수 구조는8/8·32/32입니다.
+  학습0.172초·후보 조합 판단 중앙값7.667µs·최대 프로세스 RAM15.6MB를 관측했습니다.
+  원래 PR CI가 진행 중입니다. [방법·실패·수치의 범위](Condition-Candidate-Decision-Model).
+
 - [Gooo 실행과 새 모델 입력 연결 SDK PR17](https://github.com/kimjooyoon/gooo-decision-runtime/pull/17):
   같은 Gooo 계획에서 선언 의도·소스 특징·후보 조건 실패를 읽어 입력을 만듭니다.
   한 번 확인한 조건 실패를 여러 선택에 재사용하며, 다음 특징 추출에서 다시 실행하지 않습니다.
   전체 SDK race·정적 검사, 큰 정수·미실행 분기·조건 없는 잘못된 조합·동시 호출 검사를 통과했습니다.
-  원래 push·PR CI를 통과해 main `e134b863`에 병합했습니다. 병합 후 CI는 진행 중입니다.
+  원래 push·PR CI를 통과해 main `e134b863`에 병합했습니다. 병합 후 CI38018607792도 통과했습니다.
   새 가중치 학습과 모델 호출은 이 변경에 포함되지 않습니다.
 
 - [0.6.25 준비 PR1440](https://github.com/kimjooyoon/meta-ontology-go/pull/1440):

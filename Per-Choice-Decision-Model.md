@@ -4,6 +4,14 @@
 
 새 [경로별 decision 모델 PR57](https://github.com/kimjooyoon/gooo-ecosystem-workbench/pull/57)에 Go 학습 코드, 작은 가중치와 원본 기록을 올렸습니다. 원본 push·PR CI가 통과해 main0aa566b9에 정상 병합했습니다. 병합 뒤 원본 CI38005371523도 통과했습니다. 기본 동봉 모델은 유지합니다.
 
+## 조건 입력을 사용하는 새 학습
+
+[SDK PR18](https://github.com/kimjooyoon/gooo-decision-runtime/pull/18)에 새 입력을 사용하는
+6,218개 매개변수의 Go 결정 모델을 올렸습니다. 한 번 학습한 가중치와120개 선택·생성 본문·
+사례 결과를 함께 공개했습니다. 새 표현에서는 첫 판단2/4가 남아 있고, 지역 변수를 추가한
+같은 문제는8/8이었습니다. [새 모델의 실험과 제한](Condition-Candidate-Decision-Model)을
+분리해서 기록합니다. 아래 기존 모델의 가중치와 측정값은 당시 결과로 유지합니다.
+
 ## 다음 학습을 위해 바꾼 입력
 
 조건 피드백 실험에서 글자 위치의 영향과 기대·관측값 구분의 약점이 드러났습니다.
