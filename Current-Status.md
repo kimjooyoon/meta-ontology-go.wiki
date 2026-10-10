@@ -12,7 +12,7 @@
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
-| 한 명령 조립과 후속 제안 | workbench main0aa566b9에 자체 경로 모델 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
+| 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
 | PC용 자체 판단 모델 |12,728개 매개변수, QAT 가중치2,759B, 기존 후보 선택·보류 | [모델과 실제 반례](Per-Choice-Decision-Model) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
 | 연결 활동의 실패 반영 | 루트 레코드 조립·고정 후속 활동·순수 보조 함수, 단일·다중 인자 입력 보존 | [연결 활동 예제](Bound-Assembly-Feedback) |
@@ -45,7 +45,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 - [0.6.24 PR1434](https://github.com/kimjooyoon/meta-ontology-go/pull/1434):
   dev366에 병합하고 공개 파일9개를 배포·설치했습니다.
-  main 승격 [PR1435](https://github.com/kimjooyoon/meta-ontology-go/pull/1435)의 원본 CI는 진행 중입니다.
+  main 승격 [PR1435](https://github.com/kimjooyoon/meta-ontology-go/pull/1435)의 원본 CI와 v5 증거를 확인해
+  main389b5cf7에 정상 병합했습니다. 병합 뒤 원본 CI38007117743은 진행 중입니다.
 
 - [모델 입력 확인 PR1433](https://github.com/kimjooyoon/meta-ontology-go/pull/1433):
   수정 후보 bff의 원본 CI37995667254·준비 검사37995667634를 통과했습니다.
