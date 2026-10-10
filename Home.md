@@ -58,6 +58,8 @@ Go 1.27.2로 빌드했습니다. 모델 입력 확인, 조건·분기·변수 �
 [연구 연결](Research-Connections)에는 SKETCH·DeepCoder·DreamCoder·BitNet·PROV-O 등
 참고한 연구를 적었습니다. 초기 Laya 실험을 거쳐 현재는 자체 초기화한 모델을 개발합니다.
 최신 그래프 가중치는 GitHub에 있으며 Hugging Face 업로드는 아직 완료하지 않았습니다.
+2026-10-11의 [일반 분기용 자체 결정 모델](Canonical-Decision-Hub)은 Hugging Face에 공개했습니다.
+두 연구 가중치와 전체 합성 실험 기록, Go 사용법을 제공하며 각 모델의 지원 범위를 구분합니다.
 
 ## 작은 공구를 만들며 언어 키우기
 

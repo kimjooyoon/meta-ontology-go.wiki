@@ -134,9 +134,13 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [왕복 변환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38092345044)와
   [의미 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38092345021/job/114331181493)는
   길어진 도움말 선언을 분리하지 못해 `NO_SAFE_DECLARATION_CAPACITY`로 실패했습니다.
-  도움말 선언을 나눈 로컬 수정안은 해당 추출 검사를 통과했고, 기존 실행 파일과 도움말 8개의
-  출력 바이트가 같습니다. 첫 소스의 남은 검사가 끝난 뒤 수정분을 올릴 예정입니다.
-  병합·공개는 보류 중이며 공개 바이너리·설치는 아직 0.6.27입니다.
+  첫 소스의 원래 실행 32개가 모두 끝난 뒤 도움말 선언을 나눈 `17153175`를 같은 PR에 올렸습니다.
+  전체 239개 패키지 검사·정적 검사·동시 실행 검사·실제 파일의 여섯 조회 경로를 통과했고,
+  기존 실행 파일과 도움말 8개의 출력 바이트가 같습니다.
+  수정본의 [네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143436)는 통과했습니다.
+  [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143443)와
+  [왕복 변환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143421)는 진행 중입니다.
+  공개 바이너리·설치는 아직 0.6.27입니다.
 
 - [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
   [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)로 원본을 공개·병합했습니다.
@@ -144,6 +148,13 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   같은 크기의 평균·극값 모델은 학습에서14/64·29/64, 관련 평가에서32/128·36/128을 처음 맞혔습니다.
   제외한 계산 유형에서는 둘 다16/64였습니다. 전체 한 번의 관측은31.29초·최대77.031MiB였고,
   고정 순서도 네 후보 안에서 같은 최종 검사를 모두 통과했습니다. 기본 모델은 유지합니다.
+
+- [Gooo Canonical Decision Tiny v1](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1)을
+  Hugging Face에 공개했습니다. 평균·극값 연구 가중치, 256개 합성 문서와 768개 조립 기록,
+  학습 손실·실패·비용·Go 연동법을 제공합니다. 원래 실험 파일을 그대로 복사했으며 새 학습은 하지 않았습니다.
+  공개 커밋 `c3d87b2e`에서 파일 16개를 받아 원본 체크섬과 대조했고 공개·비제한 상태를 확인했습니다.
+  이 형식은 개발 소스에서 사용할 수 있으며 현재 공개 컴파일러 0.6.27은 지원하지 않습니다.
+  [게시 파일과 사용 범위](Canonical-Decision-Hub).
 
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
