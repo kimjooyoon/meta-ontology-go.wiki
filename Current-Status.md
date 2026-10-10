@@ -80,7 +80,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   낮아졌습니다. 개선0개·퇴보23개를 모두 남겼으며 기본 모델은 유지합니다. 이후 Gooo 후보
   검증으로 충족 가능한194개는 모두 완성했고 모순된2개는 미완료로 남았습니다.
   CPU 학습338.5ms·판단 중앙값17.167µs·최대 RSS29.95MiB였습니다. 로컬 전체 race·정적 검사와
-  독립 정수 검산은 통과했고 원래 PR·push CI가 진행 중입니다.
+  독립 정수 검산과 원래 PR·push CI를 통과해 main `b82141a8`에 병합했습니다. 병합 후 CI는 진행 중입니다.
   [방법·전체 결과·사용법](https://github.com/kimjooyoon/gooo-decision-runtime/tree/a4bd96029e3287173e2444d61640c30f0322fd4f/studies/source-literal-contract-20261010).
 
 - [두 목표를 짝지어 학습한 PR40](https://github.com/kimjooyoon/gooo-decision-runtime/pull/40)을
