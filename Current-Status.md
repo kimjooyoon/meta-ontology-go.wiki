@@ -66,14 +66,26 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [계산 순서 모델의 48개 문서 실험 PR53](https://github.com/kimjooyoon/gooo-decision-runtime/pull/53)에
+  새 가중치 두 개와 전체 결과를 공개했습니다. 문서와 설정을 먼저 고정하고 8개를 학습했습니다.
+  별도 평가 40개에서 첫 후보 성공은 고정 순서·기존 모델 10개, 새 모델 11개였습니다.
+  나머지 후보를 검사한 뒤에는 세 방식 모두 40개를 완성했습니다. 전체 48개에서 기존
+  모델보다 13개가 개선되고 12개가 퇴보했습니다. 새 입력에서 충돌은 사라졌지만 학습
+  첫 성공은 2/8, 손실은 균등 선택 수준이어서 목표들을 함께 읽는 능력은 여전히 약합니다.
+  지원 밖 소스 8개는 모델 호출 없이 고정 순서로 완성했습니다. 새 모델 학습 875ms,
+  판단 중앙값 38.083µs, 두 모델 실험 전체 2.41초·최대 RSS 30.59MiB였습니다.
+  독립 정수 검산·변조 검사와 SDK 전체 67개 패키지 race·정적 검사, 원래 PR·push CI를 통과했습니다.
+  main `141ad328`에 병합했고 병합 후 CI도 통과했습니다.
+  [두 모델·실패·전체 완성률·사용 예제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/0fe0215588edc759d64fa389b9df5a2b5e76e8d8/studies/ordered-requirement-learning-20261010).
+
 - [계산 순서와 요구사항을 함께 학습하는 PR52](https://github.com/kimjooyoon/gooo-decision-runtime/pull/52)를
   main `166abf15`에 병합했고 원래 PR·push CI와 병합 후 CI가 통과했습니다. 소스 528칸과
   최대 128개 출력·128개 조건을 읽는 Go CPU 모델입니다. 가중치 17,890개·71,560바이트이며
   `fit -ordered-requirements`와 `search -model`로 학습·저장·조립을 연결합니다.
   좌우 계산만 반대인 두 학습 예제는 각각 첫 후보에서 완성했습니다. 지원 범위를 넘는
   소스는 이유를 기록하고 모델 호출 없이 고정 순서로 진행합니다. SDK 전체 64개 패키지의
-  race·정적 검사, 독립 계산식·기울기 검사가 통과했습니다. 현재 결과는 연결 검사이며
-  새 가중치의 별도 문서 평가와 일반 컴파일러 로더 연결은 후속 작업입니다.
+  race·정적 검사, 독립 계산식·기울기 검사가 통과했습니다. 별도 문서의 평가와 새 가중치는
+  위 PR53에 공개했고 일반 컴파일러의 새 형식 로더 연결은 후속 작업입니다.
   [사용법과 지원 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/dfa18e61eb1cb66989284029cda62ca86b84b7cd/docs/requirement-conditioned-contract.md).
 
 - [계산 순서 조회 PR51](https://github.com/kimjooyoon/gooo-decision-runtime/pull/51)에
@@ -82,7 +94,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   보존하며 선택 지점당 576바이트 배열을 사용합니다. 추가 분기나 여러 겹의 연산에는
   지원 범위를 표시합니다. 실제 문서 조회, 전체 SDK race·정적 검사는 통과했습니다.
   원래 PR·push CI를 통과해 main `4e7e24e7`에 병합했고 병합 후 CI도 통과했습니다.
-  이 입력을 학습하는 새 모델은 PR52에 구현했습니다. 별도 문서의 정답률 평가는 다음 작업입니다.
+  이 입력을 학습하는 새 모델은 PR52에 구현했고 별도 문서의 평가는 PR53에 공개했습니다.
 
 - [출력·조건 모델의 새 문서 172개 실험 PR50](https://github.com/kimjooyoon/gooo-decision-runtime/pull/50)에
   두 가중치와 전체 결과를 공개했습니다. 32개를 학습하고, 별도의 충족 가능한 136개에서

@@ -1,0 +1,323 @@
+{
+  "Schema": "gooo/condition-mean-input-diagnosis/v1",
+  "SourceRecordsSHA": "3b5ead654bd6c96caa6c3b912bac1ed3dac41645a2b070a1d00990d8990b1bb4",
+  "Pairs": 24,
+  "RawMeanCollisions": 20,
+  "Fits": 0,
+  "Predictions": 0,
+  "CandidateExecutions": 0,
+  "Rows": [
+    {
+      "IDs": [
+        "ordered-distance-k37-r0-direct-g0-c0",
+        "ordered-distance-k37-r0-direct-g0-c1"
+      ],
+      "Split": "train",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k37-r0-direct-g1-c0",
+        "ordered-distance-k37-r0-direct-g1-c1"
+      ],
+      "Split": "train",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k37-r1-direct-g0-c0",
+        "ordered-distance-k37-r1-direct-g0-c1"
+      ],
+      "Split": "train",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k37-r1-direct-g1-c0",
+        "ordered-distance-k37-r1-direct-g1-c1"
+      ],
+      "Split": "train",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-direct-g0-c0",
+        "ordered-distance-k53-r0-direct-g0-c1"
+      ],
+      "Split": "heldout_direct",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-direct-g1-c0",
+        "ordered-distance-k53-r0-direct-g1-c1"
+      ],
+      "Split": "heldout_direct",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-direct-g0-c0",
+        "ordered-distance-k53-r1-direct-g0-c1"
+      ],
+      "Split": "heldout_direct",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-direct-g1-c0",
+        "ordered-distance-k53-r1-direct-g1-c1"
+      ],
+      "Split": "heldout_direct",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-alias-g0-c0",
+        "ordered-distance-k53-r0-alias-g0-c1"
+      ],
+      "Split": "heldout_alias",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-alias-g1-c0",
+        "ordered-distance-k53-r0-alias-g1-c1"
+      ],
+      "Split": "heldout_alias",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-alias-g0-c0",
+        "ordered-distance-k53-r1-alias-g0-c1"
+      ],
+      "Split": "heldout_alias",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-alias-g1-c0",
+        "ordered-distance-k53-r1-alias-g1-c1"
+      ],
+      "Split": "heldout_alias",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-assignment-g0-c0",
+        "ordered-distance-k53-r0-assignment-g0-c1"
+      ],
+      "Split": "heldout_assignment",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-assignment-g1-c0",
+        "ordered-distance-k53-r0-assignment-g1-c1"
+      ],
+      "Split": "heldout_assignment",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-assignment-g0-c0",
+        "ordered-distance-k53-r1-assignment-g0-c1"
+      ],
+      "Split": "heldout_assignment",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-assignment-g1-c0",
+        "ordered-distance-k53-r1-assignment-g1-c1"
+      ],
+      "Split": "heldout_assignment",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-rebinding-g0-c0",
+        "ordered-distance-k53-r0-rebinding-g0-c1"
+      ],
+      "Split": "heldout_rebinding",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-rebinding-g1-c0",
+        "ordered-distance-k53-r0-rebinding-g1-c1"
+      ],
+      "Split": "heldout_rebinding",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-rebinding-g0-c0",
+        "ordered-distance-k53-r1-rebinding-g0-c1"
+      ],
+      "Split": "heldout_rebinding",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-rebinding-g1-c0",
+        "ordered-distance-k53-r1-rebinding-g1-c1"
+      ],
+      "Split": "heldout_rebinding",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": true,
+      "DisjointAcceptable": true,
+      "ConditionRows": 3
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-rare-g0-c0",
+        "ordered-distance-k53-r0-rare-g0-c1"
+      ],
+      "Split": "unsupported",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": false,
+      "DisjointAcceptable": true,
+      "ConditionRows": 128
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r0-rare-g1-c0",
+        "ordered-distance-k53-r0-rare-g1-c1"
+      ],
+      "Split": "unsupported",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": false,
+      "DisjointAcceptable": true,
+      "ConditionRows": 128
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-rare-g0-c0",
+        "ordered-distance-k53-r1-rare-g0-c1"
+      ],
+      "Split": "unsupported",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": false,
+      "DisjointAcceptable": true,
+      "ConditionRows": 128
+    },
+    {
+      "IDs": [
+        "ordered-distance-k53-r1-rare-g1-c0",
+        "ordered-distance-k53-r1-rare-g1-c1"
+      ],
+      "Split": "unsupported",
+      "SameSource": true,
+      "SameOutputRows": true,
+      "SameConditionRows": false,
+      "SameConditionMean": false,
+      "DisjointAcceptable": true,
+      "ConditionRows": 128
+    }
+  ]
+}
