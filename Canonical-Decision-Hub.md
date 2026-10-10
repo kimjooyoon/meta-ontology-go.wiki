@@ -52,4 +52,10 @@ Hub의 공개·비제한 설정을 확인하고, 이 커밋의 게시 파일 16�
 
 원본은 [SDK 연구 소스와 기록](https://github.com/kimjooyoon/gooo-decision-runtime/tree/3e579d197aa46f20186fd621c2b60d75f0d67b61/studies/canonical-pooling-20261011)에
 있습니다. 공개 합성 자료를 선별했고 로컬 경로가 포함된 환경 로그·인증 자료·캐시는 업로드하지 않았습니다.
-다음 실험에서는 비교 순서와 분기 배치를 나누어 어떤 선택에서 학습이 막히는지 확인합니다.
+[비교 순서와 분기 배치를 나눈 후속 실험](Separate-Role-Learning)도 완료했습니다.
+공동·분리 모델의 관련 평가 첫 성공은 모두 30/128이었으며 분리 모델은 호출과 용량이 두 배였습니다.
+후속 결과는 별도 `research/role-learning-20261011/` 폴더에 공개했고 기존 평균·극값 가중치는 그대로입니다.
+추가 게시 커밋은 [`d578338c`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/d578338c629b07ec21b6c341288fc49a1360b1eb)입니다.
+전체 게시 체크섬 목록과 41개 내용 파일을 새 커밋에서 한 번 내려받아 대조했습니다.
+로그인 없이 읽은 모델 설명도 준비한 파일과 같았습니다. 추가 게시 뒤 총 42개 자료 파일이며
+자동 생성된 `.gitattributes`는 이 수에서 제외합니다.

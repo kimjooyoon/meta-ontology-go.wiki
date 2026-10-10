@@ -139,7 +139,10 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   기존 실행 파일과 도움말 8개의 출력 바이트가 같습니다.
   수정본의 [네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143436)는 통과했습니다.
   [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143443)와
-  [왕복 변환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143421)는 진행 중입니다.
+  [왕복 변환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143421)도 통과했습니다.
+  같은 소스의 원래 검사 종료와 증거 묶음 확인 뒤 `dev`의 `ee24a413`에 병합했습니다.
+  병합된 소스의 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398116)는
+  통과했고 배포 준비 항목 7/7을 확인했습니다. 병합 후 핵심 CI는 진행 중입니다.
   공개 바이너리·설치는 아직 0.6.27입니다.
 
 - [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
@@ -157,7 +160,15 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [게시 파일과 사용 범위](Canonical-Decision-Hub).
   [SDK PR62](https://github.com/kimjooyoon/gooo-decision-runtime/pull/62)에서도 고정 버전 다운로드와
   실제 컴파일러 지원 상태를 연결했습니다. 원래 push·PR CI 통과 후 `main`의 `6835253d`에
-  병합했고, 병합된 소스의 검사는 진행 중입니다.
+  병합했고, [병합된 소스의 검사](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38094848771)도 통과했습니다.
+
+- [비교와 분기를 따로 배우는 후속 실험](Separate-Role-Learning)을 한 번 완료했습니다.
+  관련 평가의 첫 성공은 공동·역할 분리 모두 30/128, 고정 순서 32/128입니다.
+  역할 분리는 호출 수와 가중치 용량이 두 배였고, 중간 조건만 바꾼 64쌍에서 두 방식 모두
+  첫 선택을 바꾸지 못했습니다. 전체 원래 실행은 50.62초·최대54.05MiB입니다.
+  [SDK PR63](https://github.com/kimjooyoon/gooo-decision-runtime/pull/63)에 결과와 읽기 전용 검산기를 공개했고,
+  [Hugging Face 후속 폴더](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/tree/d578338c629b07ec21b6c341288fc49a1360b1eb/research/role-learning-20261011)에도
+  원본 가중치·실패·비용을 추가했습니다. PR 검사는 진행 중이며 기본 모델은 유지합니다.
 
 - [SDK 0.2.39와 준비된 자체 모델](Interaction-Model-Release-0.2.39)을 공개했습니다.
   기존 상호작용 모델·비교 모델·예제·사용 안내·라이선스·체크섬을 배포에 고정했습니다.
