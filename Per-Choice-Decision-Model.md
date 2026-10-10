@@ -107,7 +107,32 @@ Gooo는 로컬 사례1/1, 호출자 사례1/1, 별도 입력3/3을 통과한 프
 
 [가중치·사용법](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c3a460f690bfdacbbf23554daefcdb20cf76b15c/models/joint-path-20261010) ·
 [학습·원본 실행·힌트 진단](https://github.com/kimjooyoon/gooo-ecosystem-workbench/tree/c3a460f690bfdacbbf23554daefcdb20cf76b15c/publication/joint-path-learning-20261010).
-PR60은 원본 CI 진행 중입니다. Hugging Face CLI 로그인은 현재 없어 이번 가중치는 GitHub에 공개했습니다.
+PR60의 원본 push·PR CI가 통과해 main `b63ea6d7`에 정상 병합했습니다.
+병합 뒤 원본 CI `38011150089`는 진행 중입니다.
+Hugging Face CLI 로그인은 현재 없어 이번 가중치는 GitHub에 공개했습니다.
+
+## 중간 조건을 실제 실행 위치에서 관측
+
+[SDK PR13](https://github.com/kimjooyoon/gooo-decision-runtime/pull/13)에
+`ObserveCondition`과 `CheckConditions`를 공개했습니다. 선택한 프로그램을 실행하면서
+지정한 `if` 조건의 실제 참·거짓을 읽습니다. 지역 변수의 현재 값과 기존 평가 규칙을
+따르며, 건너뛴 분기는 `NOT_REACHED`로 남깁니다. 실행되지 않은 조건을 거짓으로
+간주해서 맞았다고 세지 않습니다.
+
+소스에서 온 판단 ID와 유한한 정수 입력·Boolean 기대값을 연결합니다. 한 조건을
+가리키는 분기 선택이나 피연산자 선택을 지원하고, 여러 조건에 걸친 참조는 명확한
+분기 ID를 요구합니다. 관측 결과는 최종 반환값과 함께 기록합니다.
+
+기존 세 모델이 고른 Gooo 바디를 그대로 다시 관측한 결과, 앞서 작성한 중간 조건
+예제는 세 모델 모두 **1/3**이었습니다. 원래 소스·계획·선택 바디·생성 Go의 지문을
+묶어 확인했고, 기존 Go AST 진단과 모든 참·거짓 값이 일치했습니다. 새 모델 호출은
+0회입니다. [원본·재현 코드](https://github.com/kimjooyoon/gooo-decision-runtime/tree/3ae9b5c8396cad5b19a2fff7f76dc78a2079d5a7/observations/condition-observation-20261010)를 함께 공개했습니다.
+
+지금 구현된 범위는 SDK의 관측 API입니다. Gooo 소스 문법, 후보 선택 중 제약 검사,
+호출자 대체 경로와 저장 재실행의 검사는 다음 연결 작업입니다. 기존 검색은 계속
+최종 출력 사례로 선택합니다. SDK의 전체 로컬 테스트·race·vet는 통과했고 PR의
+원본 CI가 진행 중입니다. 단순 조건 관측은 Apple M4에서 82.52ns/op, 0 B/op,
+0 heap allocs/op였으며 컴파일·추론·프로세스 실행·JSON은 이 측정에 포함되지 않습니다.
 
 ## 다음 모델을 만드는 기준
 
