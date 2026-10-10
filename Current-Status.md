@@ -118,10 +118,19 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [PR1452](https://github.com/kimjooyoon/meta-ontology-go/pull/1452)의 원래 필수·독립 호환성 검사를 통과해
   개발 브랜치 `88a2386d`에 병합했습니다. 병합된 소스의 준비38090054303과
   [핵심 CI38090054281](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38090054281)도 통과했습니다.
-  독립 호환성 검사와 CI 후속 작업은 진행 중입니다.
+  [독립 호환성38090054264](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38090054264)도 통과했습니다.
+  같은 소스의 38개 원래 작업은 종료됐습니다. 자동 main 반영38091504634의 App 설정 누락과
+  변환 기록38091504609의 `ROLLBACK_FIXED_POINT_REJECTED` 실패는 별도로 남아 있습니다.
   공개 바이너리에는 아직 포함되지 않았습니다. 실제 기존 예제에서 모델은 후보 4개, 고정 순서는
   1개를 검사해 같은 출력 8/8과 중간 조건 3/3을 만족했습니다. 새 평가 입력은 없었습니다.
   [지원 범위와 낮게 나온 성적](Canonical-Branch-Inputs)을 함께 읽을 수 있습니다.
+
+- [0.6.28 준비 PR1453](https://github.com/kimjooyoon/meta-ontology-go/pull/1453)을 공개했습니다.
+  [조립 결과 읽기](Reading-Construction-Results)에 첫 후보의 실패 조건과 저장 결과 조회를 추가합니다.
+  `--report`는 소스·모델·Go 도구 없이 저장된 결과를 읽고, JSON은 원래 바이트를 반환합니다.
+  SDK 0.2.40을 포함한 모델 연결과 도움말·배포 설명을 함께 준비했습니다.
+  로컬의 전체 239개 패키지 검사, 실제 후보 파일의 여섯 조회 경로 및 관련 동시 실행 검사가 통과했습니다.
+  원래 PR CI는 진행 중이며 공개 바이너리·설치는 아직 0.6.27입니다.
 
 - [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
   [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)로 원본을 공개·병합했습니다.

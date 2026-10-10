@@ -80,7 +80,11 @@ SDK `main`의 `0ac7eae9`에 병합했고 병합된 소스의 CI38080588257도 �
 통과하고 해당 실행의 증거를 확인해 개발 브랜치 `88a2386d`에 병합했습니다.
 병합된 소스의 배포 준비 검사38090054303과
 [핵심 CI38090054281](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38090054281)도
-원래 첫 실행에서 통과했습니다. 독립 호환성 검사와 CI 후속 작업은 진행 중입니다.
+원래 첫 실행에서 통과했습니다.
+[독립 호환성38090054264](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38090054264)도 통과했고,
+같은 소스의 원래 작업 38개가 모두 종료됐습니다. 자동 main 반영38091504634는 기존 App 설정 누락으로,
+변환 기록38091504609는 `ROLLBACK_FIXED_POINT_REJECTED`로 실패했습니다. 두 실패는 그대로 남습니다.
+이 연결을 포함하는 [0.6.28 준비 PR1453](https://github.com/kimjooyoon/meta-ontology-go/pull/1453)을 공개해 검사 중입니다.
 [소스 기준 실행 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/c96aaee02d35f50b591fd930309550f3d85d2691/docs/canonical-contract-model.md)에서
 모델 준비, 입력 확인, 조립·저장 재실행 명령을 볼 수 있습니다.
 전체 로컬 검사에서 테스트가 있는 239개 패키지와 정적 검사, 기본 Gooo 예제가 통과했습니다.
