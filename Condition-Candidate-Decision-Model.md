@@ -40,7 +40,7 @@ CPU 학습 514.836ms, 진단 복사를 포함한 판단 중앙값 14.875µs·p95
 
 관련된 작은 과제 집합에 대한 결과입니다. 새 과제·더 복잡한 본문·다양한 한영 문장은
 후속 검증 범위입니다. 원래 PR·push CI 통과 후 main `da15815d`에 병합했습니다.
-원자료와 모델이 공개됐고 병합 후 CI가 진행 중입니다.
+원자료와 모델이 공개됐고 병합 후 CI도 통과했습니다.
 [방법·가중치·실행 기록·검산](https://github.com/kimjooyoon/gooo-decision-runtime/tree/55f31b2bcb2ddddfd00a6b86a7b7ba3ff1e9cb22/studies/feedback-flow-learning-20261010).
 
 ### 관계 입력 뒤에 의도 차이가 사라진 지점
