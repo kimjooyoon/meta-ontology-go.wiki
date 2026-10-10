@@ -41,7 +41,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   소스24개를 세 방식으로 실행했으며, 모두 선언 사례를 만족했습니다. 경로 시도는 기본60개,
   첫 판단만 사용35개, 조건 피드백28개였습니다. 재학습은 없고 같은 절댓값 변형 자료입니다.
   로컬 전체 SDK race·정적 검사와 원래 push·PR CI를 통과해 main `80f0b5e9`에 병합했습니다.
-  병합 후 검사가 진행 중입니다.
+  병합 후·태그 CI도 통과해 [SDK0.2.30](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.30-experimental)을 공개했습니다.
+  공개 모듈의 소스 커밋도 확인했으며 가중치는0.2.29와 같습니다.
   [동작과 실제 비용](Condition-Candidate-Decision-Model#모델을-실제-탐색-순서에-쓰면).
 
 - [새 입력으로 학습한 자체 결정 모델 SDK PR18](https://github.com/kimjooyoon/gooo-decision-runtime/pull/18):
