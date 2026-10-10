@@ -1,6 +1,6 @@
 # 현재 상태와 지원 범위
 
-확인: **2026-10-10 KST**. Gooo는 소스에 선택 가능한 부분과 검사할 예시를 적고,
+확인: **2026-10-11 KST**. Gooo는 소스에 선택 가능한 부분과 검사할 예시를 적고,
 그 안에서 작은 프로그램을 조립하는 메타프로그래밍 언어입니다.
 
 ## 지금 사용할 수 있는 것
@@ -65,6 +65,20 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [입력과 목표의 관계를 배우는 모델 PR54](https://github.com/kimjooyoon/gooo-decision-runtime/pull/54)을
+  추가했습니다. 입력과 그 입력에서 원하는 결과를 함께 읽고, 소스·출력·조건의 작은
+  상호작용을 학습합니다. 가중치는 19,034개, FP32 배열 76,136바이트입니다.
+  SDK의 `fit -interactions`로 로컬 학습하고 `search -model`로 사용할 수 있습니다.
+  Gooo가 정답 경로를 확인한 학습 목표 8개를 각각 첫 후보에서 만족했고, 같은 사례를
+  여섯 가지 순서로 배치한 검사도 48/48을 통과했습니다. 새 문제의 성적과 속도는
+  아직 측정하지 않았습니다. 초기 추천은 한 번이며 바로 후보 검사로 이어집니다.
+  모델을 생략하거나 지원 밖 소스를 만나면 고정 순서 탐색을 사용합니다.
+  공개0.6.26의 모델 연결은 기존 선택별 사례 모델까지이며, 이번 모델의 일반 컴파일러
+  연결은 후속 작업입니다.
+  수정본의 원래 PR·push CI를 통과해 main `c75fb2a2`에 병합했고,
+  [병합 후 검사](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38063394098)도 통과했습니다.
+  [사용법·계산 방식·검사 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/4f5f55e39c44062b932d8cdced680bec24a2ae6a/docs/interaction-requirement-contract.md).
 
 - [계산 순서 모델의 48개 문서 실험 PR53](https://github.com/kimjooyoon/gooo-decision-runtime/pull/53)에
   새 가중치 두 개와 전체 결과를 공개했습니다. 문서와 설정을 먼저 고정하고 8개를 학습했습니다.
