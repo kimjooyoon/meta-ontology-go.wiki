@@ -45,11 +45,19 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [값의 흐름을 받는 소형 결정 모델 SDK PR26](https://github.com/kimjooyoon/gooo-decision-runtime/pull/26):
+  384칸 입력을 받는 9,290개 매개변수의 Go 모델과 Gooo 경로 선택 연결을 추가했습니다.
+  가중치 값은 37,160바이트이며, 모델이 없으면 결정론적으로 탐색합니다.
+  대입 방향이 반대인 소스의 첫 선택, 선택 직후 본문 검사, 출력 반례를 다음 선택에 전달하는
+  동작을 로컬 race·정적 검사로 확인했습니다. 공개 PR의 원래 CI를 확인 중입니다.
+  새 가중치의 학습 성적은 후속 과제입니다. 비교 학습 조건은 실행 전에 고정했습니다.
+
 - [대입·반환 값의 흐름을 담는 SDK PR25](https://github.com/kimjooyoon/gooo-decision-runtime/pull/25):
   변수에 넣은 값이 분기를 지나 최종 반환까지 어떻게 전달되는지 읽는 기능을 추가했습니다.
   기존 128개 소스에서 정답 경로는 다른데 모델 입력이 같았던 72쌍을 새 입력으로 구분했습니다.
   제외한 소스는 없습니다. 이번 작업은 입력 표현을 측정했으며, 새 모델의 학습 성적은 후속 과제입니다.
-  로컬 전체 race·정적 검사와 저장 결과 검산을 마치고 공개 PR의 원래 CI를 확인 중입니다.
+  로컬 전체 race·정적 검사와 저장 결과 검산, 원래 PR·push CI를 통과해 main `60d258ca`에 병합했습니다.
+  병합 후 CI38028225141도 통과했습니다.
   [측정 원본과 해석](https://github.com/kimjooyoon/gooo-decision-runtime/blob/6df5978f8825c1ad1343ac4b4f766c6f8a489ef4/studies/flow-feature-projection-20261010/README.md).
 
 - [출력 피드백 모델의 Gooo 학습 실험 PR24](https://github.com/kimjooyoon/gooo-decision-runtime/pull/24):

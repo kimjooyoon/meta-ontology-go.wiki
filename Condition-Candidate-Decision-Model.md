@@ -21,7 +21,10 @@ main `11356f6b6fbed99ca098d7813ef47ff280e5783e`에 병합됐습니다. 병합 �
 
 분석 전체는 0.56초, 프로세스 최대 RSS 약19.1MB였습니다. 입력 파일 읽기와 계획 준비도 포함합니다.
 이번 기록에서 학습·모델 호출·후보 사례 실행은 모두 0회이며, 기존 평가의 정답 집합으로 구분 여부만 셌습니다.
-새 384칸 입력을 받는 학습 가중치와 실제 선택 연결은 아직 구현할 부분입니다.
+입력 PR25는 main `60d258ca`에 병합됐고 병합 후 CI도 통과했습니다.
+새 384칸 입력을 받는 모델과 실제 선택 연결은 [후속 PR26](https://github.com/kimjooyoon/gooo-decision-runtime/pull/26)에 있습니다.
+모델은 384→24→2 구조로, 9,290개의 FP32 값이 37,160바이트를 차지합니다.
+대입 방향 구분과 반례 반영을 연결 테스트로 확인했으며, 새 가중치 학습과 성적 측정은 진행할 일입니다.
 [128개 배열·프로토콜·검산](https://github.com/kimjooyoon/gooo-decision-runtime/blob/6df5978f8825c1ad1343ac4b4f766c6f8a489ef4/studies/flow-feature-projection-20261010/README.md).
 
 ### 최초 조건 모델 구성
