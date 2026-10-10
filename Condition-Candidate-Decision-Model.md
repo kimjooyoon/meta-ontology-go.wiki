@@ -37,7 +37,7 @@ CPU 학습679ms, 판단 중앙값16.416µs, 전체1.26초·최대 RSS30.02MiB였
 정답률로 일반화하지 않습니다. `fit -goal-pairs`로 로컬에서 같은 학습 방식을 사용할
 수 있고, 원래 PR·push CI는 진행 중입니다. 전체 SDK race·정적 검사·읽기 전용 검산은
 통과했습니다. 원래 모델과 실험은 다시 실행하지 않았습니다.
-[고정 방법·가중치·모든 실패·검산 명령](https://github.com/kimjooyoon/gooo-decision-runtime/tree/cc05fd97324f15c0af6e2d060554173a33a05421/studies/contract-goal-pairs-20261010).
+[고정 방법·가중치·모든 실패·검산 명령](https://github.com/kimjooyoon/gooo-decision-runtime/tree/80d52422e7ac28f08b692e6c3c1a3741b35d9a20/studies/contract-goal-pairs-20261010).
 
 ### 목표를 읽은 뒤 선택까지 따라가기
 

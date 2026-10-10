@@ -84,7 +84,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   CPU 학습679ms·판단 중앙값16.416µs·전체 최대 RSS30.02MiB였습니다. 기본 모델은 유지하며,
   새 학습 방식은 `fit -goal-pairs`로 선택할 수 있습니다. 전체 SDK race·정적 검사와
   원자료 검산을 통과했고 원래 PR·push CI는 진행 중입니다.
-  [방법·전체 결과·모델·사용법](https://github.com/kimjooyoon/gooo-decision-runtime/tree/cc05fd97324f15c0af6e2d060554173a33a05421/studies/contract-goal-pairs-20261010).
+  [방법·전체 결과·모델·사용법](https://github.com/kimjooyoon/gooo-decision-runtime/tree/80d52422e7ac28f08b692e6c3c1a3741b35d9a20/studies/contract-goal-pairs-20261010).
 
 - [목표가 선택에 전달되는 과정 PR39](https://github.com/kimjooyoon/gooo-decision-runtime/pull/39)을
   공개했습니다. 두 모델에 기존 문서196개씩 총392회 진단을 실행했고, 모든 점수와
