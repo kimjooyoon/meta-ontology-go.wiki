@@ -1,0 +1,765 @@
+{
+  "schema": "gooo/retained-interaction-score-analysis/v1",
+  "scope": "post-hoc reading of original supported evaluation rows; zero predictions, fits or program executions; logits are not calibrated probabilities",
+  "count": 64,
+  "failed": [
+    {
+      "id": "interaction-distance-k67-r0-w1-assignment-g1-c0",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 0,
+      "first_complete": false,
+      "branch_logits": [
+        1.3971763,
+        -2.4188604
+      ],
+      "branch_margin": 3.8160366999999997
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-assignment-g1-c1",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 3,
+      "first_complete": false,
+      "branch_logits": [
+        -0.4112358,
+        0.32265356
+      ],
+      "branch_margin": 0.73388936
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-assignment-g0-c0",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 0,
+      "first_complete": false,
+      "branch_logits": [
+        3.5079834,
+        -4.0136185
+      ],
+      "branch_margin": 7.5216019
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-assignment-g0-c1",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 3,
+      "first_complete": false,
+      "branch_logits": [
+        -1.279922,
+        1.6727854
+      ],
+      "branch_margin": 2.9527074
+    }
+  ],
+  "correct_margin_range": [
+    0.60226814,
+    17.794381
+  ],
+  "failed_margin_range": [
+    0.73388936,
+    7.5216019
+  ],
+  "rows": [
+    {
+      "id": "interaction-distance-k67-r0-w0-direct-g0-c0",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.094319,
+        -4.7151146
+      ],
+      "branch_margin": 8.809433599999998
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-direct-g0-c1",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.82926,
+        3.8565805
+      ],
+      "branch_margin": 7.6858405
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-direct-g1-c0",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -4.221198,
+        3.663011
+      ],
+      "branch_margin": 7.884209
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-direct-g1-c1",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        2.198168,
+        -2.1979172
+      ],
+      "branch_margin": 4.3960852
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-direct-g0-c0",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -4.074709,
+        3.763457
+      ],
+      "branch_margin": 7.838166
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-direct-g0-c1",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        3.8367054,
+        -3.6225877
+      ],
+      "branch_margin": 7.4592931
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-direct-g1-c0",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.1335583,
+        -3.964094
+      ],
+      "branch_margin": 8.0976523
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-direct-g1-c1",
+      "group": "heldout_w0_direct",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.868081,
+        3.8134727
+      ],
+      "branch_margin": 7.6815537
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-alias-g0-c0",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.0559225,
+        -4.7078056
+      ],
+      "branch_margin": 8.763728100000002
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-alias-g0-c1",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.9722056,
+        4.019314
+      ],
+      "branch_margin": 7.9915196
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-alias-g1-c0",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -4.160384,
+        3.5381744
+      ],
+      "branch_margin": 7.6985584
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-alias-g1-c1",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        2.0378318,
+        -2.0537546
+      ],
+      "branch_margin": 4.091586400000001
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-alias-g0-c0",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.4572365,
+        3.1160123
+      ],
+      "branch_margin": 6.5732488
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-alias-g0-c1",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        3.1500504,
+        -2.9547005
+      ],
+      "branch_margin": 6.1047509
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-alias-g1-c0",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        3.5678835,
+        -3.4608524
+      ],
+      "branch_margin": 7.0287359
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-alias-g1-c1",
+      "group": "heldout_w0_alias",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.536578,
+        3.4887626
+      ],
+      "branch_margin": 7.0253406
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-assignment-g0-c0",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        5.3473563,
+        -6.0510964
+      ],
+      "branch_margin": 11.3984527
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-assignment-g0-c1",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.2299392,
+        3.2434325
+      ],
+      "branch_margin": 6.4733716999999995
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-assignment-g1-c0",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.1176414,
+        2.3440027
+      ],
+      "branch_margin": 5.4616441
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-assignment-g1-c1",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        2.0845838,
+        -2.11644
+      ],
+      "branch_margin": 4.2010238
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-assignment-g0-c0",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -0.5260043,
+        0.07626384
+      ],
+      "branch_margin": 0.60226814
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-assignment-g0-c1",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        1.4820464,
+        -1.2977914
+      ],
+      "branch_margin": 2.7798378
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-assignment-g1-c0",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        1.226283,
+        -1.2860204
+      ],
+      "branch_margin": 2.5123034
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-assignment-g1-c1",
+      "group": "heldout_w0_assignment",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -1.0498692,
+        1.1735395
+      ],
+      "branch_margin": 2.2234087000000002
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-rebinding-g0-c0",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.015267,
+        -4.674576
+      ],
+      "branch_margin": 8.689843
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-rebinding-g0-c1",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -4.0049415,
+        4.0513015
+      ],
+      "branch_margin": 8.056243
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-rebinding-g1-c0",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -4.1642947,
+        3.5357146
+      ],
+      "branch_margin": 7.7000093
+    },
+    {
+      "id": "interaction-distance-k67-r0-w0-rebinding-g1-c1",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        1.9919811,
+        -2.0098848
+      ],
+      "branch_margin": 4.0018659
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-rebinding-g0-c0",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.4776113,
+        3.131876
+      ],
+      "branch_margin": 6.6094873
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-rebinding-g0-c1",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        3.1490815,
+        -2.9526608
+      ],
+      "branch_margin": 6.1017423
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-rebinding-g1-c0",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        3.5787747,
+        -3.4716341
+      ],
+      "branch_margin": 7.0504088
+    },
+    {
+      "id": "interaction-distance-k67-r1-w0-rebinding-g1-c1",
+      "group": "heldout_w0_rebinding",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.5921354,
+        3.5433207
+      ],
+      "branch_margin": 7.135456100000001
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-direct-g0-c0",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.446645,
+        -5.1041822
+      ],
+      "branch_margin": 9.5508272
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-direct-g0-c1",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.707806,
+        3.7616332
+      ],
+      "branch_margin": 7.4694392
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-direct-g1-c0",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.909307,
+        3.2852097
+      ],
+      "branch_margin": 7.194516699999999
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-direct-g1-c1",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        2.134869,
+        -2.1570385
+      ],
+      "branch_margin": 4.291907500000001
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-direct-g0-c0",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.5876498,
+        3.2496035
+      ],
+      "branch_margin": 6.8372533
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-direct-g0-c1",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        3.7994957,
+        -3.587615
+      ],
+      "branch_margin": 7.3871107
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-direct-g1-c0",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.2132564,
+        -4.07047
+      ],
+      "branch_margin": 8.283726399999999
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-direct-g1-c1",
+      "group": "heldout_w1_direct",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.671587,
+        3.6124685
+      ],
+      "branch_margin": 7.2840555
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-alias-g0-c0",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.3956633,
+        -5.0848093
+      ],
+      "branch_margin": 9.480472599999999
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-alias-g0-c1",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.8392146,
+        3.8809757
+      ],
+      "branch_margin": 7.7201903000000005
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-alias-g1-c0",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.797288,
+        3.1105747
+      ],
+      "branch_margin": 6.9078627
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-alias-g1-c1",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        1.9602342,
+        -2.005619
+      ],
+      "branch_margin": 3.9658531999999997
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-alias-g0-c0",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -2.3125455,
+        1.9185828
+      ],
+      "branch_margin": 4.2311283
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-alias-g0-c1",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        2.4319277,
+        -2.247256
+      ],
+      "branch_margin": 4.6791837
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-alias-g1-c0",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        2.8563275,
+        -2.8520806
+      ],
+      "branch_margin": 5.7084081
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-alias-g1-c1",
+      "group": "heldout_w1_alias",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -2.8535542,
+        2.8080904
+      ],
+      "branch_margin": 5.661644600000001
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-assignment-g0-c0",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        8.435698,
+        -9.358683
+      ],
+      "branch_margin": 17.794381
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-assignment-g0-c1",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -7.8169513,
+        7.430026
+      ],
+      "branch_margin": 15.246977300000001
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-assignment-g1-c0",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 0,
+      "first_complete": false,
+      "branch_logits": [
+        1.3971763,
+        -2.4188604
+      ],
+      "branch_margin": 3.8160366999999997
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-assignment-g1-c1",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 3,
+      "first_complete": false,
+      "branch_logits": [
+        -0.4112358,
+        0.32265356
+      ],
+      "branch_margin": 0.73388936
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-assignment-g0-c0",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 0,
+      "first_complete": false,
+      "branch_logits": [
+        3.5079834,
+        -4.0136185
+      ],
+      "branch_margin": 7.5216019
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-assignment-g0-c1",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 3,
+      "first_complete": false,
+      "branch_logits": [
+        -1.279922,
+        1.6727854
+      ],
+      "branch_margin": 2.9527074
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-assignment-g1-c0",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        2.5070744,
+        -2.8051803
+      ],
+      "branch_margin": 5.3122547
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-assignment-g1-c1",
+      "group": "heldout_w1_assignment",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -0.29853547,
+        0.6784293
+      ],
+      "branch_margin": 0.97696477
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-rebinding-g0-c0",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        4.3563128,
+        -5.052976
+      ],
+      "branch_margin": 9.4092888
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-rebinding-g0-c1",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -3.8742692,
+        3.9091747
+      ],
+      "branch_margin": 7.7834439
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-rebinding-g1-c0",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -3.7998617,
+        3.1066577
+      ],
+      "branch_margin": 6.9065194000000005
+    },
+    {
+      "id": "interaction-distance-k67-r0-w1-rebinding-g1-c1",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        1.9146163,
+        -1.9619974
+      ],
+      "branch_margin": 3.8766137
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-rebinding-g0-c0",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 2,
+      "first_complete": true,
+      "branch_logits": [
+        -2.3616526,
+        1.9638482
+      ],
+      "branch_margin": 4.3255008
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-rebinding-g0-c1",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 1,
+      "first_complete": true,
+      "branch_logits": [
+        2.4620318,
+        -2.2755191
+      ],
+      "branch_margin": 4.7375509000000005
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-rebinding-g1-c0",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 0,
+      "first_complete": true,
+      "branch_logits": [
+        2.9014919,
+        -2.8960774
+      ],
+      "branch_margin": 5.797569299999999
+    },
+    {
+      "id": "interaction-distance-k67-r1-w1-rebinding-g1-c1",
+      "group": "heldout_w1_rebinding",
+      "proposed_mask": 3,
+      "first_complete": true,
+      "branch_logits": [
+        -2.9374232,
+        2.8907704
+      ],
+      "branch_margin": 5.8281936000000005
+    }
+  ]
+}

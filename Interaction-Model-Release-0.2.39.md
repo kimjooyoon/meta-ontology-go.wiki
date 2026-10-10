@@ -54,6 +54,9 @@ Linux에서는 체크섬 명령으로 `sha256sum -c MODEL-SHA256SUMS`도 사용�
 늘었습니다. 일반적인 한영 이해, 새 알고리즘, 양자화 품질과 고객의 비용 절감은 이
 실험에서 측정하지 않았습니다. [전체 성적과 실패](Condition-Candidate-Decision-Model)를 함께 읽어 주세요.
 
+[원래 선택 점수를 읽은 후속 분석](Interaction-Score-Inspection)에서는 성공·실패 문서의
+점수 차이 범위가 겹쳤습니다. 후보 순위 점수를 정답 확률로 쓰려면 별도의 검증이 필요합니다.
+
 ## 배포 확인
 
 - 소스: SDK main `142c3293e54df42b907fb47e6b166439ad4f03f6`.
