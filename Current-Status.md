@@ -59,6 +59,18 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 
 ## 최근 반영과 릴리스 준비
 
+- [출력·조건 모델의 새 문서 172개 실험 PR50](https://github.com/kimjooyoon/gooo-decision-runtime/pull/50)에
+  두 가중치와 전체 결과를 공개했습니다. 32개를 학습하고, 별도의 충족 가능한 136개에서
+  첫 후보 성공은 고정 순서 35개·기존 선택 모델 33개·새 조건 모델 44개였습니다.
+  Gooo가 나머지 후보를 검사한 뒤에는 세 방식 모두 136개를 완성했고, 모순된 4개는
+  미완성으로 남겼습니다. 전체에서 38개가 개선되고 26개가 퇴보했습니다.
+  새 모델도 학습 사례의 첫 성공이 8/32이고 손실이 균등 선택 수준에 가까워 학습은 약했습니다.
+  전체 시도는 432→431회였습니다. 소스·출력·조건 입력이 모두 같은데 다른 답이 필요한
+  40쌍을 찾아, 뺄셈의 좌우와 반환 분기 관계가 모델 입력에 보존되도록 보완할 근거를 남겼습니다.
+  새 모델 학습 2.449초·판단 중앙값 25.625µs, 두 모델 실험 전체 9.28초·최대 RSS 49.05MiB였습니다.
+  독립 정수 검산·SDK 전체 64개 패키지 race·정적 검사는 통과했고 원래 PR·push CI가 진행 중입니다.
+  [학습 전 실패부터 가중치·검산·사용 예제까지](https://github.com/kimjooyoon/gooo-decision-runtime/tree/6ec12168a0b18589aabd2e9fba731c0d0a882f71/studies/requirement-learning-20261010).
+
 - [출력·조건을 함께 학습하는 PR49](https://github.com/kimjooyoon/gooo-decision-runtime/pull/49)를
   SDK main `99597dd3`에 병합했습니다. Gooo의 소스 선택지, 출력 예시, 중간 조건을 함께
   읽어 후보 순서를 정하는 Go CPU 모델입니다. 가중치는 13,282개·53,128바이트입니다.
@@ -66,8 +78,8 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   출력은 같고 조건만 반대인 두 학습 예제는 각각 첫 후보에서 완성했습니다. 일부러 잘못된
   경로를 제안해도 Gooo가 조건 실패를 기록하고 추가 추론 없이 다음 후보를 검사합니다.
   전체 SDK race·정적 검사와 원래 PR·push CI, 병합 후 CI가 통과했습니다.
-  이 두 예제의 결과는 학습 연결 검사입니다. 학습 밖 새 문서의 성적, 배포용 가중치와
-  일반 컴파일러의 새 형식 로더는 후속 작업입니다.
+  이 두 예제의 결과는 학습 연결 검사입니다. 별도 문서의 성적과 가중치는 위 PR50에
+  공개했고, 일반 컴파일러의 새 형식 로더는 후속 작업입니다.
   [바로 써보는 명령·계산 구조·현재 범위](https://github.com/kimjooyoon/gooo-decision-runtime/blob/5727ecb3d38f71bd9f5f26d53d844c3ebcd28f98/docs/requirement-conditioned-contract.md).
 
 - [조건 입력·조회 명령 PR48](https://github.com/kimjooyoon/gooo-decision-runtime/pull/48)에
@@ -110,8 +122,10 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
   `dev`의 `deff13a2`에 병합했고 병합 후 필수 CI·네 플랫폼 준비·독립 호환성 검사도
   통과했습니다. 자동 승격 설정과 변환 효과 기록의 보조 작업 두 실패는 남아 있습니다.
   설치된 공개0.6.25는 유지하며, [0.6.26 준비 PR1446](https://github.com/kimjooyoon/meta-ontology-go/pull/1446)에
-  버전과 모델 다운로드·입력 확인·조립·저장 재실행 안내를 올렸습니다. 새 도움말 선언의
-  길이가 의미 검사의 분리 한도를 넘어 수정 중이며, 아직 새 릴리스를 게시하지 않았습니다.
+  버전과 모델 다운로드·입력 확인·조립·저장 재실행 안내를 올렸습니다. 최초 도움말 선언의
+  길이가 의미 검사의 분리 한도를 넘어, 같은 문구를 별도 상수로 분리한 수정본 `0d613249`를
+  올렸습니다. 수정본의 네 플랫폼 준비·배포 규약 검사는 통과했고 필수 CI가 진행 중입니다.
+  아직 새 릴리스를 게시하지 않았습니다.
   [원본 관측·검산·사용 범위](https://github.com/kimjooyoon/meta-ontology-go/tree/27908d64a6da04d574fd2bfb8f7050014e85df77/docs/research/choice-contract-cli-20261010).
 
 - [196개 Gooo 문서 실험 PR37](https://github.com/kimjooyoon/gooo-decision-runtime/pull/37)에
