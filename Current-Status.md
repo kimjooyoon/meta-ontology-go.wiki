@@ -130,7 +130,13 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   `--report`는 소스·모델·Go 도구 없이 저장된 결과를 읽고, JSON은 원래 바이트를 반환합니다.
   SDK 0.2.40을 포함한 모델 연결과 도움말·배포 설명을 함께 준비했습니다.
   로컬의 전체 239개 패키지 검사, 실제 후보 파일의 여섯 조회 경로 및 관련 동시 실행 검사가 통과했습니다.
-  원래 PR CI는 진행 중이며 공개 바이너리·설치는 아직 0.6.27입니다.
+  첫 소스 `1f819547`의 [네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38092345120)는 통과했습니다.
+  [왕복 변환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38092345044)와
+  [의미 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38092345021/job/114331181493)는
+  길어진 도움말 선언을 분리하지 못해 `NO_SAFE_DECLARATION_CAPACITY`로 실패했습니다.
+  도움말 선언을 나눈 로컬 수정안은 해당 추출 검사를 통과했고, 기존 실행 파일과 도움말 8개의
+  출력 바이트가 같습니다. 첫 소스의 남은 검사가 끝난 뒤 수정분을 올릴 예정입니다.
+  병합·공개는 보류 중이며 공개 바이너리·설치는 아직 0.6.27입니다.
 
 - [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
   [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)로 원본을 공개·병합했습니다.
