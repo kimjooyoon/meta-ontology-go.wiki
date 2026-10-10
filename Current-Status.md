@@ -38,7 +38,8 @@ SDK0.2.30의 조건 모델을 일반 CLI에 연결한 [PR1441](https://github.co
 재실행하는 것까지 별도 네이티브8/8개 사례를 확인했습니다. 원래 CI의 의미 검사와 별도
 왕복 변환 검사에서 새 보관용 검산·동시 실행 테스트 두 파일의 추출이 실패했습니다.
 두 파일의 보조 함수 구조를 정리해 로컬 의미 추출·race·정적 검사를 통과했습니다.
-원래 호환성 검사가 진행 중이며, 그 실행이 끝난 뒤 수정분을 올릴 예정입니다.
+앞선 호환성 검사 종료 후 수정분 `a4eec64c`를 올렸고, 새 원래 실행의 의미 검사와
+네 플랫폼 배포 준비가 통과했습니다. 전체 CI와 독립 호환성 결과를 확인 중입니다.
 [실제 코드·한계·원본 기록](https://github.com/kimjooyoon/meta-ontology-go/tree/c6784f34e4ce9e208e53c361c757e04961233196/docs/research/flow-model-cli-20261010).
 
 이전 공개0.6.24의 소스는 `366ee6ef8f9d2b9b57331dfd26b6f908c0289851`입니다.
@@ -55,6 +56,21 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 기존 a15 개발 실행 파일과 과거 관측은 당시 생산자로 보관합니다.
 
 ## 최근 반영과 릴리스 준비
+
+- [관계 입력 실험 PR30](https://github.com/kimjooyoon/gooo-decision-runtime/pull/30)은
+  원래 PR·push 검사와 병합 후 검사를 통과해 main `084555d4`에 반영됐습니다.
+  반환값·비교값의 같은지와 크기 관계를 전달했지만, 새 v6의 첫 선택은 기존 v5의
+  101/162에서82/162로 떨어졌습니다. 이후 탐색은 두 방식 모두162/162개 선언 사례를
+  마쳤습니다. v6 학습102ms, 판단 중앙값13.9µs, 전체 실험 최대 RSS20.6MiB입니다.
+  [실패를 포함한 원본](https://github.com/kimjooyoon/gooo-decision-runtime/tree/58ea42a9c19ca6f34124160c7ac45e059dd148dd/studies/relational-flow-learning-20261010).
+
+- [의도 선택 진단 PR31](https://github.com/kimjooyoon/gooo-decision-runtime/pull/31)은
+  기존 두 가중치로64번 진단했습니다. v6의16개 반대 의도 쌍 중8쌍에서 분기 내부 값
+  24개가 모두0이 되어, “큰 값”과 “작은 값”이 같은 선택 점수를 받았습니다. v5는0쌍입니다.
+  진단 API·원본·검산을 공개했고 CI가 진행 중입니다. 재학습과 새 본문 실행은0회입니다.
+  이 관찰을 바탕으로 내부의 음수 신호도 조금 전달하는 계산 방식을 후속 실험 후보로
+  잡았습니다. 아직 그 방식의 학습 성적은 없습니다.
+  [관찰 범위와 남은 문제](https://github.com/kimjooyoon/gooo-decision-runtime/tree/fbcd4dd34f9c5400593c52173669f6b602589059/studies/intent-selection-diagnostics-20261010).
 
 - [표현을 정리한 입력 PR28](https://github.com/kimjooyoon/gooo-decision-runtime/pull/28)은
   main `69fe9dd0`에 병합했고 원래 PR·push·병합 후 CI가 통과했습니다. 실제 Gooo 소스
