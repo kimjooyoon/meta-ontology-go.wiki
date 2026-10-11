@@ -89,11 +89,11 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 호출 횟수·입력 일치·부분 결과·동시 실행을 확인했습니다. 공개 가중치는 원래 파일과 같습니다.
 
 일반 SDK 세션은 필요할 때 다음 후보를 펼칩니다. 위 연구는 네 조합을 처음부터 정렬했으므로,
-연구의 시간과 후보 수를 이 새 연결의 성능으로 옮길 수는 없습니다. 공개 컴파일러 0.6.28의
-모델 로더는 이전 평균·극값 모델을 지원합니다. 이번 관계 모델은 아래 0.6.29 개발 소스로 사용할 수 있습니다.
+연구의 시간과 후보 수를 이 새 연결의 성능으로 옮길 수는 없습니다. 공개 컴파일러 0.6.29는
+이전 평균·극값 모델과 이번 관계 모델을 지원합니다. [설치와 확인 범위](Source-Relative-Release-0.6.29).
 
-[컴파일러 연결 PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)에 해당 개발 소스와
-[배치 처리량 사용 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/b85d06d3c587f564ea60a7a111af7b36ea1fefda/docs/source-relative-contract-model.md)를 공개했습니다.
+[컴파일러 연결 PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)를 dev에 병합하고
+[배치 처리량 사용 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb/docs/source-relative-contract-model.md)를 공개했습니다.
 연결 검사는 별도의 합성 가중치로 실제 Go 실행과 모델 없는 저장 재실행을 확인합니다.
 공개 HF 가중치를 사용한 네이티브 관찰을 고정 소스에서 한 번 수행했습니다.
 [원본 결과와 비용](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/0c1687667c7fc8dc51bd05759d9a5398132d0cba/research/source-relative-native-20261011/README.md)을 공개했습니다.
@@ -108,12 +108,12 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 판단 자체는0.106833ms, 가중치 준비는7.822ms였습니다. 전체 명령은 고정 순서0.81초·82.375MiB,
 모델0.64초·81.578MiB 최대 RSS를 기록했습니다. 고정 실행 순서와 빌드 캐시가 있는 한 번의
 관찰이므로 속도 향상으로 해석하지 않습니다. 공개 자료에는 첫 실패, 전체 입력 배열과 선택 기록,
-실제 생성 Go 및 저장된 결과를 포함했습니다. 컴파일러 연결은 PR1455에서 통합 중이며,
-공개 설치판0.6.28은 유지합니다.
+실제 생성 Go 및 저장된 결과를 포함했습니다. 이 관찰은 당시 고정한 개발 소스에서 수행했습니다.
+후속 공개판 0.6.29의 설치 확인은 [별도로 기록했습니다](Source-Relative-Release-0.6.29).
 
 ## 실제로 사용한 입력까지 추적하기
 
-[0.6.29 개발 소스](https://github.com/kimjooyoon/meta-ontology-go/tree/b85d06d3c587f564ea60a7a111af7b36ea1fefda)는
+[0.6.29 공개 소스](https://github.com/kimjooyoon/meta-ontology-go/tree/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb)는
 조립하면서 내부 함수가 실제로 받은 입력을 기록합니다. 호출자가 값을 제곱해 보조 함수에
 넘긴다고 하면, 조립 때의 `3`과 평가 때의 `-3`은 모두 보조 함수의 `9`로 이어집니다.
 이 경우 보조 함수는 이미 사용한 입력을 다시 받은 것입니다.
@@ -127,10 +127,11 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 별도의 프로그램 실행을 추가하지 않습니다. 저장 재실행에서는 원래 소스로 후보와 입력 이력을
 대조한 뒤 평가합니다. [표의 항목과 남은 관측 범위](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발).
 
-새 설명은 [Hugging Face 모델 카드](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/64d858ffae2a5869e9baff6eb910b44ebdcbd901/README.md)에도 반영했습니다.
+입력 이력 설명은 [Hugging Face 모델 카드](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/64d858ffae2a5869e9baff6eb910b44ebdcbd901/README.md)에도 반영했습니다.
 위의 원본 네이티브 관찰은 당시 내부 입력 이력을 갖고 있지 않아 `UNKNOWN`을 유지합니다.
 원본 실행과 학습을 반복하지 않았으며 가중치도 같습니다. 지역 후보를 점수화하는 동안의
-내부 호출과 모델 학습 데이터 중복 여부는 아직 미측정입니다. 0.6.29 공개 실행 파일의 배포는 진행 중입니다.
+내부 호출과 모델 학습 데이터 중복 여부는 아직 미측정입니다. 공개 실행 파일의 점검에서 확인한
+입력과 분모는 [0.6.29 배포 기록](Source-Relative-Release-0.6.29)에 별도로 적었습니다.
 
 ## 다음 질문
 

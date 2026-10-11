@@ -8,7 +8,7 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 
 [공개 0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev)에 첫 후보의 실패 조건과
 저장 결과 조회가 포함됐습니다. 실제 공개 실행 파일의 여섯 조회 결과가 보관된 원본과 같았습니다.
-[현재 구현과 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/ee24a413d311b0be117bb8a7e260bd1ca35994bd/docs/construction-results.md)와
+[당시 구현과 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/ee24a413d311b0be117bb8a7e260bd1ca35994bd/docs/construction-results.md)와
 [배포 확인 범위](Construction-Report-Release-0.6.28)를 함께 볼 수 있습니다.
 
 ## 표에 나오는 세 가지 비율
@@ -32,9 +32,10 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 
 ## 실제 함수 입력까지 비교하기 (개발)
 
-이 절의 기능은 [0.6.29 소스 `90ff2bb5`](https://github.com/kimjooyoon/meta-ontology-go/blob/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb/docs/construction-results.md)에 들어 있습니다.
+이 절의 기능은 [공개 0.6.29-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.29-dev)에 들어 있습니다.
 [PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)는 필수 검사와 호환성 검사를 통과해 dev에 병합됐습니다.
-현재 공개 실행 파일은 0.6.28이며, 0.6.29의 [배포 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38110037245)를 진행하고 있습니다.
+[소스와 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb/docs/construction-results.md),
+[공개 파일의 설치 점검](Source-Relative-Release-0.6.29)에 실제 확인한 범위를 기록했습니다.
 
 호출자 입력이 달라도 내부 함수는 이미 사용한 값을 받을 수 있습니다. 예를 들어 호출자가
 값을 제곱해서 보조 함수에 전달한다면 다음 두 실행은 같은 보조 함수 입력을 사용합니다.
@@ -67,7 +68,7 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 
 ## 공개 실행 파일로 조립하기
 
-아래 명령은 0.6.28 공개 실행 파일, 같은 버전의 예제 소스와 Go 1.27.2를 사용합니다.
+아래 명령은 0.6.29 공개 실행 파일, 같은 버전의 예제 소스와 Go 1.27.2를 사용합니다.
 출력 폴더에는 아직 존재하지 않는 이름을 지정합니다.
 
 ```sh
@@ -97,7 +98,7 @@ GOWORK=off GOTOOLCHAIN=go1.27.2 gooo body-construct \
 ## 이미 저장한 결과만 읽기
 
 원래 조립 명령의 출력 옵션을 `--format json > result.json`으로 지정하면 전체 결과가 파일에 남습니다.
-설치한 **0.6.28 공개 실행 파일**로 다음 명령을 사용할 수 있습니다.
+설치한 **0.6.29 공개 실행 파일**로 다음 명령을 사용할 수 있습니다.
 
 ```sh
 gooo body-construct --report result.json

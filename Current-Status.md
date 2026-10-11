@@ -7,8 +7,8 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev), Go 1.27.2·SDK 0.2.40, 실제 공개 파일 설치 | [결과 조회와 배포 기록](Construction-Report-Release-0.6.28) |
-| 관계 모델과 실제 함수 입력 이력 | [0.6.29 소스 `90ff2bb5`](https://github.com/kimjooyoon/meta-ontology-go/tree/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb) dev 병합 완료, SDK 0.2.41 연결·실패한 후보의 입력 포함, 공개 파일 배포 검사 중 | [관계 모델 연결](Source-Relative-Learning#실제로-사용한-입력까지-추적하기) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
+| 공개 컴파일러 | [0.6.29-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.29-dev), Go 1.27.2·SDK 0.2.41, 실제 공개 파일 설치 | [설치와 확인 범위](Source-Relative-Release-0.6.29) |
+| 관계 모델과 실제 함수 입력 이력 | 공개 0.6.29에서 조건의 기준값 관계를 모델에 전달하고, 실패한 후보의 실제 함수 입력까지 기록 | [관계 모델 연결](Source-Relative-Learning#실제로-사용한-입력까지-추적하기) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -26,7 +26,21 @@
 | 조립 결과와 첫 실패 읽기 | 공개 0.6.28, 저장 결과의 소스·모델·Go 없는 조회 | [조립 결과 읽기](Reading-Construction-Results) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.28의 소스는 `ee24a413d311b0be117bb8a7e260bd1ca35994bd`입니다.
+현재 공개 0.6.29의 소스는 `90ff2bb5aeffc2ac553496b646d14db1e8d33fdb`입니다.
+[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38110037134)·
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38110037245)·
+[공개 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38112408370)이 통과했습니다.
+실제 공개 macOS arm64 파일로 관계 모델 입력을 읽었으며 예측과 후보 검사는 각각 0회였습니다.
+별도의 결정론적 조립 점검에서는 평가 4행을 고유 입력 3개로 나누고,
+겹치는 입력 2개와 새 입력 1개를 확인했습니다. 저장된 보고서 여섯 조회도 기존 기록과 같았습니다.
+[설치 점검과 원래 연구의 범위](Source-Relative-Release-0.6.29).
+
+같은 소스의 [main 자동 반영](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38111347945)은
+App 설정 누락으로 종료됐습니다. [변환 기록의 복구 확인](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38111347888)은
+작업공간의 변환 2개를 기록했지만, 변경 0개를 요구한 복구 조건 두 항목을 만족하지 못했습니다.
+원본 저장소 변경은 0개였으며, 이 결과의 후속 처리와 자동 반영 설정은 남은 작업입니다.
+
+앞선 공개 0.6.28의 소스는 `ee24a413d311b0be117bb8a7e260bd1ca35994bd`입니다.
 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398052)·
 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398116)·
 [공개 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38097013464)이 통과했습니다.

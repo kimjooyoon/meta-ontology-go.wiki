@@ -20,7 +20,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | 조건식·변수·함수 표현 둘러보기 | [언어 둘러보기](Language-Tour) |
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 조립 사례와 이후 평가 결과를 나눠 읽기 | [조립 결과 보고서](Reading-Construction-Results) |
-| 나중 평가가 실제로 새 함수 입력을 쓰는지 읽기 | [입력 이력 비교 · 0.6.29 개발](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
+| 나중 평가가 실제로 새 함수 입력을 쓰는지 읽기 | [입력 이력 비교 · 0.6.29](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 실제 입력을 넣고, 기대값은 나중에 검사하기 | [입력부터 실행하기](Input-Only-Composition) |
 | 일부 결과가 틀릴 때 같은 폴더로 조립 이어가기 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 | 작은 모델로 조립하고 저장 재실행하기 | [공개 0.6.26 사용법](Typed-Construction-Release-0.6.26) |
@@ -31,17 +31,17 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 
 ## 지금 쓸 수 있는 버전
 
-[공개 0.6.28 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev)은
-Go 1.27.2와 판단 모델 SDK 0.2.40을 사용합니다. 모델 입력 확인, 조건·분기·변수 조립,
+[공개 0.6.29 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.29-dev)은
+Go 1.27.2와 판단 모델 SDK 0.2.41을 사용합니다. 모델 입력 확인, 조건·분기·변수 조립,
 실제 Go 실행, 저장된 구성의 모델 없는 재실행과 변경 전후 결과 비교를 제공합니다.
 저장한 조립 결과는 프로그램을 실행하지 않고 짧은 표로 읽을 수 있습니다.
 `gooo help models`에서 모델 사용 순서를 볼 수 있습니다.
-실제 공개 macOS arm64 파일의 식별값과 실행을 확인했습니다.
-[0.6.28 공개 기록](Construction-Report-Release-0.6.28) ·
+실제 공개 macOS arm64 파일에서 관계 모델 입력을 읽고, 실패한 후보를 포함한 함수 입력 이력을 확인했습니다.
+[0.6.29 설치와 확인 범위](Source-Relative-Release-0.6.29) ·
 [모델 받기와 지원 범위](Canonical-Decision-Hub).
 
 공개판의 선택별 사례 모델과 [상호작용 모델](Interaction-Model-Release-0.2.39)은 적용 범위가 다릅니다.
-0.6.28에는 두 연결과 정규화한 분기 입력을 쓰는 연구 모델 연결이 포함됐습니다. [현재 상태](Current-Status)와
+0.6.29에는 기존 연결과 조건의 기준값 관계를 읽는 연구 모델 연결이 포함됐습니다. [현재 상태](Current-Status)와
 [모델별 실측](Condition-Candidate-Decision-Model)에 지원 범위와 실패를 함께 정리합니다.
 
 ## 모델과 결과를 읽는 방법
