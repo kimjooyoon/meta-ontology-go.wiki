@@ -75,8 +75,14 @@ HF 설명은 `1b26d624`에서 갱신했습니다. 변경한3개 파일을 공개
 새 배치 처리량 예제에 변수 대입·비교식·두 계산식·출력 및 중간 조건 사례를 함께 적었습니다.
 로컬 전체 순차 검사와 관련 동시 실행 검사는 통과했고, 고정 소스의 CI는 진행 중입니다.
 동시에 수행한 로컬 검사에서 네이티브 시간 초과가 있었으며 순차 검사에서는 통과했습니다.
-[고정한 별도 관찰 계획](https://github.com/kimjooyoon/meta-ontology-go/blob/24281f3751c8bdc6b1ee70573ac85a486ca7b271/docs/research/source-relative-native-20261011/protocol.md)의
-공개 HF 가중치 실행은 아직 시작하지 않았습니다. 공개 설치판은0.6.28을 유지합니다.
+[고정한 별도 관찰 계획](https://github.com/kimjooyoon/meta-ontology-go/blob/24281f3751c8bdc6b1ee70573ac85a486ca7b271/docs/research/source-relative-native-20261011/protocol.md)에 따라
+공개 HF 가중치로 한 번 실행했고, [원본과 비용](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/0c1687667c7fc8dc51bd05759d9a5398132d0cba/research/source-relative-native-20261011/README.md)을 공개했습니다.
+모델과 고정 순서 모두 후보2개를 확인했습니다. 첫 출력 검사는1/4, 최종4/4였고 중간 조건은3/3입니다.
+나중의 네이티브 검사와 저장 재실행도 각각4/4이며, 저장 재실행의 새 모델 호출은0회입니다.
+모델 판단0.106833ms·가중치 준비7.822ms를 별도로 기록했습니다. 이 예제에서 후보 수를 줄이는
+효과는 없었고, 실행기의 입력 분리 상태는 `UNKNOWN`입니다. 공개 HF `0c168766`의 게시32개
+파일을 한 번 받아 원본과 대조했고, 기존64개 다른 파일의 내용도 유지했습니다.
+원본 관찰을 반복하지 않았으며 공개 설치판은0.6.28을 유지합니다.
 
 이전 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
 핵심 CI38073304679·네 플랫폼 준비38073304694·공개38074993548이 통과했습니다.

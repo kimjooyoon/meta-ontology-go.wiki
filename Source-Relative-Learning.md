@@ -95,7 +95,21 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 [컴파일러 연결 PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)에 해당 개발 소스와
 [배치 처리량 사용 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/24281f3751c8bdc6b1ee70573ac85a486ca7b271/docs/source-relative-contract-model.md)를 공개했습니다.
 연결 검사는 별도의 합성 가중치로 실제 Go 실행과 모델 없는 저장 재실행을 확인합니다.
-공개 HF 가중치의 새 네이티브 관찰은 계획을 먼저 고정했고, CI 완료 뒤에 한 번 수행할 예정입니다.
+공개 HF 가중치를 사용한 네이티브 관찰을 고정 소스에서 한 번 수행했습니다.
+[원본 결과와 비용](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/0c1687667c7fc8dc51bd05759d9a5398132d0cba/research/source-relative-native-20261011/README.md)을 공개했습니다.
+모델과 고정 순서 모두 첫 후보가 출력4개 중1개를 맞혔고, 두 번째 후보에서4개를 모두 맞혔습니다.
+중간 조건은 두 후보 모두3/3이었습니다. 올바른 조건을 고르는 것과 그 안의 계산을 고르는 것이
+별개라는 점이 드러났습니다. 이 예제에서 모델은 후보 수를 줄이지 못했습니다.
+
+모델은 후보 검사 전에 한 번 판단했고, 이후 후보 진행과 저장 재실행에서는 새로 판단하지 않았습니다.
+나중에 준 네이티브 출력4개는 두 방식과 저장 재실행에서 모두 통과했습니다. 같은 사례를 반복한
+결과이며, 실행기의 내부 입력 분리 지표는 `UNKNOWN`을 유지합니다.
+
+판단 자체는0.106833ms, 가중치 준비는7.822ms였습니다. 전체 명령은 고정 순서0.81초·82.375MiB,
+모델0.64초·81.578MiB 최대 RSS를 기록했습니다. 고정 실행 순서와 빌드 캐시가 있는 한 번의
+관찰이므로 속도 향상으로 해석하지 않습니다. 공개 자료에는 첫 실패, 전체 입력 배열과 선택 기록,
+실제 생성 Go 및 저장된 결과를 포함했습니다. 컴파일러 연결은 PR1455에서 통합 중이며,
+공개 설치판0.6.28은 유지합니다.
 
 ## 다음 질문
 
