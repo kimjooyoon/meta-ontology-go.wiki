@@ -7,8 +7,8 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.29-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.29-dev), Go 1.27.2·SDK 0.2.41, 실제 공개 파일 설치 | [설치와 확인 범위](Source-Relative-Release-0.6.29) |
-| 관계 모델과 실제 함수 입력 이력 | 공개 0.6.29에서 조건의 기준값 관계를 모델에 전달하고, 실패한 후보의 실제 함수 입력까지 기록 | [관계 모델 연결](Source-Relative-Learning#실제로-사용한-입력까지-추적하기) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
+| 공개 컴파일러 | [0.6.30-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.30-dev), Go 1.27.2·SDK 0.2.41, 실제 공개 macOS arm64 파일 설치 | [설치와 확인 범위](Helper-Construction-Release-0.6.30) |
+| 본문 채우기와 실제 함수 입력 이력 | 보조 함수와 함께 빈칸을 채우고, 사전 검사·실패한 시도의 호출 입력을 보존 | [0.6.30의 두 예제](Helper-Construction-Release-0.6.30) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -26,7 +26,17 @@
 | 조립 결과와 첫 실패 읽기 | 공개 0.6.28, 저장 결과의 소스·모델·Go 없는 조회 | [조립 결과 읽기](Reading-Construction-Results) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개 0.6.29의 소스는 `90ff2bb5aeffc2ac553496b646d14db1e8d33fdb`입니다.
+현재 공개 0.6.30의 소스는 `d75cbb23db560c334301035a7243eaea167aad53`입니다.
+[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38138576156)와
+[네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38138575981)가
+같은 소스를 검사했습니다. 두 새 예제는 각각 네이티브 출력 3/3과 저장 재실행을 확인하며,
+입력의 겹침과 미측정은 별도로 유지합니다. 공개 파일의 체크섬·소스·버전을 확인해 설치했습니다.
+[새 기능과 원래 연구 기록의 구분](Helper-Construction-Release-0.6.30).
+
+아래는 각 이전 소스에서 관측한 기록입니다. 자동 main 반영과 변환 결과의 후속 분류는
+별도 과제로 남아 있으며, 새 배포가 이전 실패 기록을 바꾸지는 않습니다.
+
+이전 공개 0.6.29의 소스는 `90ff2bb5aeffc2ac553496b646d14db1e8d33fdb`입니다.
 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38110037134)·
 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38110037245)·
 [공개 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38112408370)이 통과했습니다.

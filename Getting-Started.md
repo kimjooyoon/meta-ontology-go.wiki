@@ -1,26 +1,40 @@
 # 시작하기
 
-업데이트: 2026-10-10. 공개 Gooo로 작은 프로그램을 조립하고, 결과에서 다음 작업까지 읽습니다.
+업데이트: 2026-10-11. 공개 Gooo로 작은 프로그램을 조립하고, 결과에서 다음 작업까지 읽습니다.
 
 ## 공개 실행 파일 준비
 
-[0.6.23 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.23-dev)은
+[0.6.30 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.30-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
-실제 생성 코드의 실행에는 Go 1.27.2가 필요합니다. 공개판을 설치한 뒤 확인합니다.
+실제 생성 코드의 실행에는 Go 1.27.2가 필요합니다. 운영체제에 맞는 파일을 받거나,
+macOS·Linux의 새 폴더에서 아래처럼 설치할 수 있습니다.
 
 ```sh
+GOBIN="$PWD/.gooo-bin" GOWORK=off GOTOOLCHAIN=go1.27.2 \
+  go install github.com/kimjooyoon/meta-ontology-go/cmd/gooo@v0.6.30-dev
+export PATH="$PWD/.gooo-bin:$PATH"
 gooo version --build --json
 gooo help models
 ```
 
-버전은 `0.6.23-dev`, Go는 `go1.27.2`, 소스 리비전은
-`2b17c4879d0bb2cd1e48ccc23b8743c0fb564267`입니다.
-[게시·설치 원본](https://raw.githubusercontent.com/wiki/kimjooyoon/meta-ontology-go/observations/release-0623-published-20261010/README.md)에는
-공개 파일의 지문, 설치한 바이트와 실제 조립·호출·저장 재생이 있습니다.
+배포 실행 파일은 `0.6.30-dev`, Go `go1.27.2`, 소스
+`d75cbb23db560c334301035a7243eaea167aad53`입니다. `go install`로 빌드한 파일의
+VCS 필드는 배포 파일과 다를 수 있습니다. 설치 경로와 모듈 버전도 함께 확인합니다.
+[배포 파일과 확인 범위](Helper-Construction-Release-0.6.30).
 
-분기·변수의 모델 입력 사전 확인은 이후 dev `426caecb`에 반영했습니다.
-공개판과 별도 이름으로 빌드하는 방법은 [개발 기능 안내](Typed-Model-Preflight)에 있습니다.
-같은 버전 문구가 보여도 `version --build --json`의 소스 리비전으로 구분합니다.
+## 모델 없이 작은 프로그램부터
+
+```sh
+gooo init --template diagnostic my-diagnostic
+cd my-diagnostic
+gooo package execute --json --cases cases.json gooo.workspace.json > execution.json
+gooo package replay --receipt execution.json --inputs inputs.json gooo.workspace.json
+```
+
+첫 명령은 Gooo 소스와 입력 예시를 만듭니다. 다음 명령은 사례를 확인해 프로그램을
+고르고, 마지막 명령은 저장한 프로그램에 입력을 넣습니다. `inputs.json`의 수치와
+문장을 바꿔 볼 수 있습니다. 모델이나 API 키는 필요하지 않습니다.
+[예제와 출력 설명](https://github.com/kimjooyoon/meta-ontology-go#try-a-working-gooo-program).
 
 ## 소스와 모델을 확인하고 조립하기
 
@@ -65,7 +79,7 @@ Gooo 규칙이 사전 확인을 읽어 모델 또는 고정 순서로 이어갑�
 | `assembly.json`, `replay.json` | 실제 조립·호출과 같은 프로그램의 저장 재생 |
 | `composition/generated.go` | 고른 Go 프로그램 |
 
-공개 설치본과 기본 컴파일러 경로에서 호출 4/4·필드 12/12를 확인했습니다.
+아래 작업장 링크가 가리키는 원래 공개 설치 점검에서는 호출 4/4·필드 12/12를 확인했습니다.
 조립 추론은 1회, 저장 재생의 새 추론은 0회였습니다. Gooo 후속 규칙은
 정답을 붙이지 않은 실제 입력 0/0으로 실행하고, 다른 입력을 관측하도록 제안했습니다.
 후속 소스 변경과 다음 모델 호출은 별도 실행 단계입니다.
@@ -77,8 +91,8 @@ CI와 사용 안내를 같은 공개 소스로 맞췄습니다. 원본 전체 CI
 ## 이어서 쓰기
 
 여러 본문과 보조 함수, 추가 루트 입력을 함께 다루려면
-`assemble --graph --compiler ./.gooo`로 시작합니다. 컴파일러 개발 소스 a15b4134가
-필요합니다. 출력 폴더를 그대로 `construct --assembly`에 넘겨 원래 실패 행을
+`assemble --graph --compiler /path/to/gooo`로 시작합니다. 아래 링크의 원래 관측은
+개발 소스 `a15b4134`에 속합니다. 출력 폴더를 그대로 `construct --assembly`에 넘겨 원래 실패 행을
 다음 조립에 넣습니다. [두 명령과 결과 읽기](Full-Graph-Assembly-Feedback).
 
 루트 조립 활동 뒤에 값을 받아 실행하는 활동이 있으면 마지막 이름을 --entry,
