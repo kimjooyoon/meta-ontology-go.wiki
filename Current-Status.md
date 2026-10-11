@@ -34,9 +34,9 @@ HF 극값 모델의 연결 사전 확인도 통과했습니다. 이때 예측과
 자동 main 반영의 App 설정 누락과 변환 기록 복구 실패는 남아 있습니다.
 [설치·확인 범위와 원본](Construction-Report-Release-0.6.28).
 
-기본 브랜치에는 개발 소스와 같은 파일 트리를 반영하는
-[PR1454](https://github.com/kimjooyoon/meta-ontology-go/pull/1454)를 열었습니다.
-현재 원래 PR 검사가 진행 중이며, 자동 반영 App 문제의 해결을 뜻하지 않습니다.
+기본 브랜치에는 [PR1454](https://github.com/kimjooyoon/meta-ontology-go/pull/1454)의 원래 PR 검사와
+v5 병합 증거를 확인해 같은 개발 소스 트리를 `50fa474a`로 반영했습니다. 병합 후 CI는 진행 중입니다.
+자동 반영 App 설정 문제는 별도로 남아 있습니다.
 SDK의 첫 화면을 사용 순서 중심으로 줄인 [PR64](https://github.com/kimjooyoon/gooo-decision-runtime/pull/64)는
 원래 push·PR 검사 통과 후 `main`의 `9e05eae5`에 병합했습니다. 상세 연구 기록은 `RESEARCH.md`에 보존했습니다.
 병합된 소스의 [CI38097476692](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38097476692)도 통과했습니다.
@@ -45,8 +45,16 @@ SDK의 첫 화면을 사용 순서 중심으로 줄인 [PR64](https://github.com
 기대한 참·거짓을 함께 담는 64바이트 입력 배열을 추가합니다. 직접 반환·변수 대입, 정수 범위,
 조건 128개, 조건을 바꾼 사례와 동시 읽기를 검사했습니다. 실제 공개 예제를 읽을 때 모델 호출과
 후보 실행은 0회였습니다. 원래 push·PR CI 통과 후 `main`의 `eb013ff6`에 병합했습니다.
-병합 후 CI는 진행 중이며, 이 입력으로 학습한 모델은 아직 없습니다.
+병합 후 CI38098231748도 통과했습니다. 이 입력의 후속288개 실험에서는 관련 첫 선택이
+32/128에서64/128로 늘었고, 간단한 규칙도64/128이었습니다. 규칙의 관측 비용이 더 낮아
+기본값은 유지합니다. [원본·부분 결과·비용](Source-Relative-Learning).
 [문제 관측과 새 입력의 역할](Separate-Role-Learning).
+
+[SDK PR66](https://github.com/kimjooyoon/gooo-decision-runtime/pull/66)은 고정 소스와 결과 소스의
+원래 검사 네 개를 모두 통과해 `main`의 `3427169c`에 병합했습니다. 원본은2회 학습·
+1,152회 조립·576회 모델 호출로 한 번 끝냈습니다. 병합 후 CI는 진행 중입니다.
+HF `be6d9574`에 공개한65개 자료의 식별값과 새로 받은25개 파일이 일치합니다.
+원본 학습·예측·후보 실행을 반복하지 않았습니다.
 
 이전 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
 핵심 CI38073304679·네 플랫폼 준비38073304694·공개38074993548이 통과했습니다.

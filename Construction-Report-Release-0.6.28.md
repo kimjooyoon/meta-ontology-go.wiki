@@ -55,4 +55,5 @@ SDK 0.2.40의 정규화한 입력으로 직접 반환과 변수 대입 표현을
 App 설정 누락으로 실패했고, [변환 기록 복구](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38096729683)는
 `ROLLBACK_FIXED_POINT_REJECTED`로 실패했습니다. 배포 검사는 통과했지만 이 두 작업은 해결되지 않았습니다.
 검증된 개발 소스를 기본 브랜치에 반영하는 [PR1454](https://github.com/kimjooyoon/meta-ontology-go/pull/1454)는
-별도의 원래 PR 검사를 진행 중입니다. 최신 상태는 [현재 상태와 지원 범위](Current-Status)에 남깁니다.
+원래 PR 검사와 v5 증거를 통과해 `50fa474a`로 병합했습니다. 병합 후 검사와 운영 문제는
+[현재 상태와 지원 범위](Current-Status)에 남깁니다.
