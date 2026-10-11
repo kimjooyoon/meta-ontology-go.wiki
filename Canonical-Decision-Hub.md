@@ -57,6 +57,17 @@ Hub의 공개·비제한 설정을 확인하고, 이 커밋의 게시 파일 16�
 [비교 순서와 분기 배치를 나눈 후속 실험](Separate-Role-Learning)도 완료했습니다.
 공동·분리 모델의 관련 평가 첫 성공은 모두 30/128이었으며 분리 모델은 호출과 용량이 두 배였습니다.
 
+후속 결과는 별도 `research/role-learning-20261011/` 폴더에 공개했고 기존 평균·극값 가중치는 그대로입니다.
+추가 게시 커밋은 [`d578338c`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/d578338c629b07ec21b6c341288fc49a1360b1eb)입니다.
+전체 게시 체크섬 목록과 41개 내용 파일을 새 커밋에서 한 번 내려받아 대조했습니다.
+로그인 없이 읽은 모델 설명도 준비한 파일과 같았습니다. 추가 게시 뒤 총 42개 자료 파일이며
+자동 생성된 `.gitattributes`는 이 수에서 제외합니다.
+
+0.6.28 지원 안내는
+[`60ea500b`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/60ea500bb7a24cf031cfc54af49b92dc94bb83b9)에서 갱신했습니다.
+변경한 설명과 체크섬 목록을 받아 대조하고, 42개 자료의 원격 내용 식별값을 원본과 확인했습니다.
+가중치와 실험 결과 바이트는 그대로입니다. [공개 컴파일러 설치와 확인 범위](Construction-Report-Release-0.6.28).
+
 ## 조건 관계 입력의 후속 실험
 
 [288개 문서 실험](Source-Relative-Learning)에서는 관계 입력을 추가한 모델과 간단한 규칙을
@@ -68,13 +79,16 @@ Hub의 공개·비제한 설정을 확인하고, 이 커밋의 게시 파일 16�
 식별값을 확인했고, 새로 추가하거나 바꾼25개 파일을 한 번 받아 원본과 대조했습니다.
 기존40개 실험 자료는 같은 바이트입니다. 자동 생성된 `.gitattributes`는 수에서 제외합니다.
 이번 관계 모델은 별도 연구 형식을 쓰며, 위의 공개0.6.28 컴파일러 로더로 읽는 모델과 구분합니다.
-후속 결과는 별도 `research/role-learning-20261011/` 폴더에 공개했고 기존 평균·극값 가중치는 그대로입니다.
-추가 게시 커밋은 [`d578338c`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/d578338c629b07ec21b6c341288fc49a1360b1eb)입니다.
-전체 게시 체크섬 목록과 41개 내용 파일을 새 커밋에서 한 번 내려받아 대조했습니다.
-로그인 없이 읽은 모델 설명도 준비한 파일과 같았습니다. 추가 게시 뒤 총 42개 자료 파일이며
-자동 생성된 `.gitattributes`는 이 수에서 제외합니다.
 
-0.6.28 지원 안내를 갱신한 현재 설명 커밋은
-[`60ea500b`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/60ea500bb7a24cf031cfc54af49b92dc94bb83b9)입니다.
-변경한 설명과 체크섬 목록을 다시 받아 대조하고, 42개 자료의 원격 내용 식별값을 원본과 확인했습니다.
-가중치와 실험 결과 바이트는 그대로입니다. [공개 컴파일러 설치와 확인 범위](Construction-Report-Release-0.6.28).
+### Go SDK에서 관계 모델 쓰기
+
+[SDK0.2.41 실험판](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.41-experimental)은
+`DecodeSourceRelativeRequirementConditioned`로 이 관계 모델을 읽습니다. 준비한 Gooo 계획에 연결하면
+후보 검사 전 한 번 판단하고, 이후에는 같은 후보 큐를 이어갑니다. 모델을 생략하면 고정 순서로
+조립합니다. 부분 결과에는 확인한 본문과 실패가 남습니다.
+[Go 사용 예제와 입력 조회](Source-Relative-Learning#go-프로그램에서-쓰기).
+
+현재 안내는 [HF 설명 커밋1b26d624](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/1b26d624bf24e0378f835f7222e9226ffd1e7817)에 있습니다.
+설명 두 개와 체크섬 목록을 한 번 받아 원본과 대조했고, 기존62개 자료의 원격 식별값도 같습니다.
+가중치·실험 기록은 그대로이며 전체65개 자료를 유지합니다. 새 SDK 세션은 일반 후보 탐색을 쓰므로,
+원래 네 조합 정렬 실험의 시간과 검사 수를 이 연결의 성능으로 해석하지 않습니다.

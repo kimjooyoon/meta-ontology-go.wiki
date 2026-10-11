@@ -26,6 +26,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | Gooo로 작은 개발 도구 만들기 | [진단 도구 만들고 재사용하기](Reusable-Diagnostic-Tools) |
 | 우리 PC의 작은 모델로 경로 판단하기 | [자체 경로 decision 모델](Per-Choice-Decision-Model) |
 | 새 모델과 간단한 규칙, 부분 결과 비교하기 | [조건 관계 입력의 288개 실험](Source-Relative-Learning) |
+| 관계 모델을 Go 프로그램의 조립에 연결하기 | [SDK의 파일 읽기와 조립 세션](Source-Relative-Learning#go-프로그램에서-쓰기) |
 
 ## 지금 쓸 수 있는 버전
 

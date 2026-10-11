@@ -62,7 +62,7 @@
 한 번의 실행과 고정된 실행 순서에서 얻은 값입니다. 이번 작은 계산에서는 규칙이 같은 첫 선택
 성과를 더 낮은 비용으로 냈습니다. 모델을 기본값으로 바꾸는 근거로 삼지는 않습니다.
 
-## 공개 자료와 다음 질문
+## 공개 자료
 
 [SDK PR66](https://github.com/kimjooyoon/gooo-decision-runtime/pull/66)에 계획·구현·가중치·원본을,
 [Hugging Face 연구 폴더](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/tree/main/research/source-relative-learning-20261011)에
@@ -70,8 +70,29 @@
 계획과 소스는 원본 실행 전에 공개했습니다. 결과 검사는 저장된 기록만
 읽으며, 학습·예측·후보 실행을 다시 하지 않습니다.
 
-새 가중치는 별도 연구 모델 형식입니다. 공개 컴파일러0.6.28의 기존 모델 로더와 연결되는
-가중치는 이전 평균·극값 모델이며, 이번 관계 모델을 읽는 코드는 SDK의 실험 폴더에 있습니다.
+## Go 프로그램에서 쓰기
+
+[SDK0.2.41 실험판](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.41-experimental)은
+이번 가중치를 읽는 공개 Go API와 일반 조립 세션을 제공합니다. Gooo 소스에 연결된 준비된
+계획을 주면, 후보를 실행하기 전에 한 번 판단합니다. 다음 후보로 넘어갈 때는 다시 호출하지
+않습니다. 모델을 생략하면 고정 순서를 사용하고, 지원 밖 소스도 이유를 남기고 고정 순서로
+진행합니다. `PARTIAL`에는 확인한 본문과 실패한 요구가 남습니다.
+
+```sh
+go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
+```
+
+[사용 안내](https://github.com/kimjooyoon/gooo-decision-runtime/blob/v0.2.41-experimental/docs/source-relative-runtime.md)에
+파일 읽기·입력 조회·조립 예제가 있습니다. `inspect -source-relative-source`는 실제 판단에 쓰는
+528개 입력 값을 보여주며 예측이나 후보 실행을 하지 않습니다.
+[PR67](https://github.com/kimjooyoon/gooo-decision-runtime/pull/67)의 연결 검사는 별도의 작은 예제로
+호출 횟수·입력 일치·부분 결과·동시 실행을 확인했습니다. 공개 가중치는 원래 파일과 같습니다.
+
+일반 SDK 세션은 필요할 때 다음 후보를 펼칩니다. 위 연구는 네 조합을 처음부터 정렬했으므로,
+연구의 시간과 후보 수를 이 새 연결의 성능으로 옮길 수는 없습니다. 공개 컴파일러0.6.28의
+기존 모델 로더는 이전 평균·극값 모델을 지원하며, 이번 관계 모델의 CLI 연결은 후속 작업입니다.
+
+## 다음 질문
 
 이제 비교 조건의 관계는 선택에 전달됩니다. 다음 질문은 반환할 계산과 요구 출력의 관계를
 어떻게 전달할지입니다. 여기에도 같은 정보를 쓰는 규칙을 함께 두고, 어떤 선택에 학습이
