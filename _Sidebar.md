@@ -2,6 +2,7 @@
 
 - [문서 홈](Home)
 - [현재 상태와 지원 범위](Current-Status)
+- [문자열과 한 조건 조립의 0.6.32](String-Assembly-Release-0.6.32)
 - [문자열을 읽고 찾는 0.6.31](Byte-Search-Release-0.6.31)
 - [실패를 기록하며 조립을 이어가는 0.6.30](Helper-Construction-Release-0.6.30)
 - [업무 규칙 예제와 실제 도입 기준](Small-Workflow-Pilot)
