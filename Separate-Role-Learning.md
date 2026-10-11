@@ -114,5 +114,6 @@ Apple M4, 논리 코어 10개, RAM 16GiB 환경에서 전체 원래 실행은 50
 `inspect -condition-relations`로 볼 수 있으며,
 [입력 배치와 사용법](https://github.com/kimjooyoon/gooo-decision-runtime/blob/bfedb8c4653db33f48dbdef76c5f2e47cb0eafb0/docs/source-relative-conditions.md)에
 지원 범위를 적었습니다. 실제 공개 SDK 예제의 세 조건을 읽어 두 선택에서 관계가 일치함을 확인했습니다.
-이 읽기는 모델 호출·후보 실행·학습 갱신이 모두 0회입니다. 로컬 회귀·동시 실행·정적 검사는 통과했고,
-원래 공개 CI는 진행 중입니다. 새 입력을 쓰는 모델의 학습·품질 비교는 아직 남아 있습니다.
+이 읽기는 모델 호출·후보 실행·학습 갱신이 모두 0회입니다. 로컬 회귀·동시 실행·정적 검사와
+원래 push·PR CI를 통과해 SDK `main`의 `eb013ff6`에 병합했습니다. 병합 후 CI는 진행 중입니다.
+새 입력을 쓰는 모델의 학습·품질 비교는 아직 남아 있습니다.
