@@ -33,9 +33,11 @@
 
 - Go SDK: [0.2.40-experimental](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.40-experimental)의
   `DecodeCanonicalInteractionRequirementConditioned`로 읽습니다.
-- 컴파일러: [개발 소스의 연결 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/88a2386d7e2001a30671bb315f7242fa548c7baa/docs/canonical-contract-model.md)를
+- 컴파일러: [공개 0.6.28의 연결 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/ee24a413d311b0be117bb8a7e260bd1ca35994bd/docs/canonical-contract-model.md)를
   따라 모델 파일명을 `result/model-extreme.json` 또는 `result/model-mean.json`으로 바꿉니다.
-- 현재 공개 컴파일러 0.6.27은 이 파일 형식을 지원하지 않습니다. 후속 0.6.28은 준비 중입니다.
+- [0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev)에 SDK 0.2.40 연결이 포함됐습니다.
+  실제 공개 macOS arm64 파일로 극값 모델을 읽고 `READY_FOR_RANKING`을 확인했습니다.
+  이 사전 확인의 모델 예측과 후보 검사는 모두 0회입니다.
 
 `body-context`로 입력을 살펴보고 `body-construct --model`로 조립합니다.
 모델을 생략하면 고정 순서로 진행합니다. 모델 입력이 지원하지 않는 소스 형태는 이유를
@@ -59,3 +61,8 @@ Hub의 공개·비제한 설정을 확인하고, 이 커밋의 게시 파일 16�
 전체 게시 체크섬 목록과 41개 내용 파일을 새 커밋에서 한 번 내려받아 대조했습니다.
 로그인 없이 읽은 모델 설명도 준비한 파일과 같았습니다. 추가 게시 뒤 총 42개 자료 파일이며
 자동 생성된 `.gitattributes`는 이 수에서 제외합니다.
+
+0.6.28 지원 안내를 갱신한 현재 설명 커밋은
+[`60ea500b`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/commit/60ea500bb7a24cf031cfc54af49b92dc94bb83b9)입니다.
+변경한 설명과 체크섬 목록을 다시 받아 대조하고, 42개 자료의 원격 내용 식별값을 원본과 확인했습니다.
+가중치와 실험 결과 바이트는 그대로입니다. [공개 컴파일러 설치와 확인 범위](Construction-Report-Release-0.6.28).

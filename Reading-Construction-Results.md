@@ -6,10 +6,10 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 `body-construct`의 짧은 표는 조립에 사용한 요구와 이후 실행 결과를 나란히 보여줍니다.
 팀원에게 결과를 공유하거나 다음에 보완할 사례를 찾는 데 쓰려는 기능입니다.
 
-[0.6.28 준비 PR1453](https://github.com/kimjooyoon/meta-ontology-go/pull/1453)에 첫 후보의 실패 조건과
-저장 결과 조회를 추가해 공개했습니다. 원래 CI가 진행 중이며, 공개 0.6.27 실행 파일에는 아직 포함되지 않습니다.
-[현재 구현과 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/1f8195473420a655c760412ec40e0ed6ddfd1414/docs/construction-results.md)는
-이 개발 소스 기준입니다.
+[공개 0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev)에 첫 후보의 실패 조건과
+저장 결과 조회가 포함됐습니다. 실제 공개 실행 파일의 여섯 조회 결과가 보관된 원본과 같았습니다.
+[현재 구현과 영문 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/ee24a413d311b0be117bb8a7e260bd1ca35994bd/docs/construction-results.md)와
+[배포 확인 범위](Construction-Report-Release-0.6.28)를 함께 볼 수 있습니다.
 
 ## 표에 나오는 세 가지 비율
 
@@ -30,13 +30,13 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 겹치는지도 보여줍니다. 이 비교가 다루는 것은 호출 입력이며, 지역 사례나 모델 학습에
 나왔던 입력인지는 별도 확인이 필요합니다.
 
-## 소스 체크아웃에서 실행하기
+## 공개 실행 파일로 조립하기
 
-아래 명령은 PR1453의 소스 체크아웃과 Go 1.27.2를 사용합니다.
+아래 명령은 0.6.28 공개 실행 파일, 같은 버전의 예제 소스와 Go 1.27.2를 사용합니다.
 출력 폴더에는 아직 존재하지 않는 이름을 지정합니다.
 
 ```sh
-GOWORK=off GOTOOLCHAIN=go1.27.2 go run ./cmd/gooo body-construct \
+GOWORK=off GOTOOLCHAIN=go1.27.2 gooo body-construct \
   --source examples/caller-guided-construction/main.gooo.fixture \
   --entry Main \
   --construction-cases examples/caller-guided-construction/construction-cases.json \
@@ -62,7 +62,7 @@ GOWORK=off GOTOOLCHAIN=go1.27.2 go run ./cmd/gooo body-construct \
 ## 이미 저장한 결과만 읽기
 
 원래 조립 명령의 출력 옵션을 `--format json > result.json`으로 지정하면 전체 결과가 파일에 남습니다.
-이미 빌드한 **0.6.28 후보 실행 파일**로 다음 명령을 사용할 수 있습니다.
+설치한 **0.6.28 공개 실행 파일**로 다음 명령을 사용할 수 있습니다.
 
 ```sh
 gooo body-construct --report result.json
@@ -78,9 +78,10 @@ gooo body-construct --report result.json --format markdown
 조회 모드에는 전체 표준 출력으로 저장한 `result.json`이 필요합니다.
 기존 `--construction` 모드는 저장 이력을 재검사하고 평가 프로그램을 실행하는 용도입니다.
 
-로컬의 실제 후보 실행 파일은 Go를 찾을 수 없는 환경에서 기존 기록을 읽었고, JSON은 원본과
-바이트 단위로 같았습니다. 릴리스 검사에는 보관된 두 결과를 세 형식으로 읽는 여섯 경로를 추가했습니다.
-네 플랫폼에서의 확인 결과는 이번 PR의 CI가 끝난 뒤 기록합니다.
+로컬 후보 실행 파일은 Go를 찾을 수 없는 환경에서 기존 기록을 읽었고, JSON은 원본과
+바이트 단위로 같았습니다. 보관된 두 결과를 세 형식으로 읽는 여섯 경로는
+[네 플랫폼 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398116)를 통과했습니다.
+실제 공개 macOS arm64 파일에서도 여섯 결과가 기존 기록과 같았습니다.
 
 ## 실패와 미확인 값
 

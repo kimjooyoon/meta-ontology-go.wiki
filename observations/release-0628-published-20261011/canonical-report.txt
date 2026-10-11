@@ -1,0 +1,34 @@
+Saved observation: every row below describes the recorded invocation.
+Recorded file SHA-256: 0e0495190e8633d287fabc52da7f87e3594bddc298899e15dcc28d02d3c501a9
+Reading this report made 0 model calls and 0 program executions.
+Recorded claims have not been reverified. Exit 0 means this report was read, including recorded failures.
+
+Gooo construction result
+Mode: "new construction"
+Entry activity: "Choose"
+Construction stage: "COMPLETE"
+Construction decision: "COMPLETE_FINITE"
+Stop reason: "LOCAL_AND_CALLER_CASES_MATCHED"
+Attempted programs / budget: "1 / 4"
+Source-bounded candidate combinations: "4"
+Rejected before caller execution: "0"
+Selected attempt: "1"
+Selected local checks: "8/8 (100.00%)"
+Caller expected outputs used for selection: "8/8 (100.00%) matched; 0 mismatched, 0 faulted, 0 blocked, 0 unobserved; 0 additional unscored faults/blocks"
+Initial typed path body: "Choose"
+Initial local path search: "4 recorded candidates; 1 recorded local model calls"
+First local candidate: "mask 3; CONDITION_REJECTED"
+First local candidate output checks: "8/8 (100.00%)"
+First local candidate recorded condition checks: "1/3 (33.33%); 0 not reached"
+First unmet local condition: "choice \"comparison\"; input 66; expected true; observed false"
+Selected caller-program body checks: "mask 0; outputs 8/8 (100.00%); conditions 3/3 (100.00%); 0 not reached"
+Evaluation stage: "COMPLETE"
+Evaluation expected outputs: "8/8 (100.00%) matched; 0 mismatched, 0 faulted, 0 blocked, 0 unobserved; 0 additional unscored faults/blocks"
+Evaluation input overlap: "8 unique tuples: 8 consumed during caller construction, 0 other; 0 duplicate rows"
+
+Shares count the named supplied checks or expected activity outputs, not all possible inputs.
+Input overlap counts caller root tuples only; local-example and model-training exposure are unknown.
+Candidate uniqueness and behavior on other inputs are not assessed by this report.
+Typed-path rows retain initial local search history; these candidates differ from caller program attempts.
+Recorded local model calls belong to that history, including when a saved construction is replayed.
+Use --format json for all attempts, values and evidence. Saved --out files remain full JSON and source.

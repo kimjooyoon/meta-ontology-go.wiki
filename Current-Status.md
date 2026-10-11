@@ -7,7 +7,7 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.27-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.27-dev), Go 1.27.2, 실제 공개 파일 설치 | [저장 결과 비교와 배포 기록](Workflow-Comparison-Release-0.6.27) |
+| 공개 컴파일러 | [0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev), Go 1.27.2·SDK 0.2.40, 실제 공개 파일 설치 | [결과 조회와 배포 기록](Construction-Report-Release-0.6.28) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -21,10 +21,27 @@
 | 입력만 넣는 native 조립 | 공개 0.6.23·gooo 설치, 0/0 미측정과 나중의 기대값 검사를 구분 | [입력부터 실행하기](Input-Only-Composition) |
 | 조립 전에 입력·연결 읽기 | body-plan, 추가 루트와 여러 조립 본문 조회·입력 양식 생성, 조회 모델 호출 0회 | [입력과 계획 읽기](Composition-Plan-Inspection) |
 | 여러 본문에서 반례 반복 | assemble --graph → 저장 폴더 → construct, Gooo가 원래 실패 행을 선택 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
-| 요구 변경 전후의 결과 비교 | 공개 0.6.27 텍스트·JSON 비교, Markdown 후속 PR1449 개발 브랜치 병합 | [같은 입력의 결과 비교](Workflow-Outcome-Delta) |
+| 요구 변경 전후의 결과 비교 | 공개 0.6.28 텍스트·JSON·Markdown 비교 | [같은 입력의 결과 비교](Workflow-Outcome-Delta) |
+| 조립 결과와 첫 실패 읽기 | 공개 0.6.28, 저장 결과의 소스·모델·Go 없는 조회 | [조립 결과 읽기](Reading-Construction-Results) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
+현재 공개0.6.28의 소스는 `ee24a413d311b0be117bb8a7e260bd1ca35994bd`입니다.
+[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398052)·
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398116)·
+[공개 실행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38097013464)이 통과했습니다.
+실제 공개 macOS arm64 파일을 설치했고, 여섯 저장 결과 조회 출력이 기존 기록과 같습니다.
+HF 극값 모델의 연결 사전 확인도 통과했습니다. 이때 예측과 후보 검사는 각각 0회입니다.
+자동 main 반영의 App 설정 누락과 변환 기록 복구 실패는 남아 있습니다.
+[설치·확인 범위와 원본](Construction-Report-Release-0.6.28).
+
+기본 브랜치에는 개발 소스와 같은 파일 트리를 반영하는
+[PR1454](https://github.com/kimjooyoon/meta-ontology-go/pull/1454)를 열었습니다.
+현재 원래 PR 검사가 진행 중이며, 자동 반영 App 문제의 해결을 뜻하지 않습니다.
+SDK의 첫 화면을 사용 순서 중심으로 줄인 [PR64](https://github.com/kimjooyoon/gooo-decision-runtime/pull/64)는
+원래 push·PR 검사 통과 후 `main`의 `9e05eae5`에 병합했습니다. 상세 연구 기록은 `RESEARCH.md`에 보존했습니다.
+병합 후 CI 결과는 후속 확인합니다.
+
+이전 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
 핵심 CI38073304679·네 플랫폼 준비38073304694·공개38074993548이 통과했습니다.
 파일9/9·준비 조건7/7과 실제 macOS arm64 설치를 확인했고, 설치 파일의 결과 비교는 원래 보고서와 같았습니다.
 Markdown 보고서·동일한 Go 규칙 비교·설치 문서 갱신은 [PR1449](https://github.com/kimjooyoon/meta-ontology-go/pull/1449)의
@@ -94,7 +111,7 @@ macOS arm64 공개 파일의 체크섬·소스·Go1.27.2를 확인해 설치했�
 원본 기록의 조건 10개 중 8개가 충족됐고, 임시 작업공간의 변환 2개는 성공했습니다.
 복구 경로가 요구하는 변화 없는 상태와 효과 0개 조건은 충족하지
 못했습니다. 소스 작업공간은 보존됐고 승격 권한은 부여되지 않았습니다.
-현재 설치된 공개0.6.27의 지원 범위와 구분합니다.
+이 연결은 공개0.6.28에 포함됐습니다.
 
 [결과 보고서 PR1451](https://github.com/kimjooyoon/meta-ontology-go/pull/1451)은 조립에 사용한 사례와
 이후 평가의 통과 수·실패·미관측 범위를 텍스트와 Markdown으로 보여줍니다.
@@ -121,7 +138,7 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [독립 호환성38090054264](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38090054264)도 통과했습니다.
   같은 소스의 38개 원래 작업은 종료됐습니다. 자동 main 반영38091504634의 App 설정 누락과
   변환 기록38091504609의 `ROLLBACK_FIXED_POINT_REJECTED` 실패는 별도로 남아 있습니다.
-  공개 바이너리에는 아직 포함되지 않았습니다. 실제 기존 예제에서 모델은 후보 4개, 고정 순서는
+  공개0.6.28에 포함됐습니다. 실제 기존 예제에서 모델은 후보 4개, 고정 순서는
   1개를 검사해 같은 출력 8/8과 중간 조건 3/3을 만족했습니다. 새 평가 입력은 없었습니다.
   [지원 범위와 낮게 나온 성적](Canonical-Branch-Inputs)을 함께 읽을 수 있습니다.
 
@@ -142,8 +159,8 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   [왕복 변환 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38094143421)도 통과했습니다.
   같은 소스의 원래 검사 종료와 증거 묶음 확인 뒤 `dev`의 `ee24a413`에 병합했습니다.
   병합된 소스의 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38095398116)는
-  통과했고 배포 준비 항목 7/7을 확인했습니다. 병합 후 핵심 CI는 진행 중입니다.
-  공개 바이너리·설치는 아직 0.6.27입니다.
+  통과했고 배포 준비 항목 7/7을 확인했습니다. 병합 후 핵심 CI도 통과했습니다.
+  원래 공개 실행을 거쳐 0.6.28로 배포·설치했고, 실제 공개 파일의 여섯 조회 결과를 대조했습니다.
 
 - [사례를 요약하는 방식의 새 비교](Case-Pooling-Comparison)를 완료하고
   [SDK PR61](https://github.com/kimjooyoon/gooo-decision-runtime/pull/61)로 원본을 공개·병합했습니다.
@@ -156,7 +173,8 @@ SDK의 오래된 입력 안내도 [PR59](https://github.com/kimjooyoon/gooo-deci
   Hugging Face에 공개했습니다. 평균·극값 연구 가중치, 256개 합성 문서와 768개 조립 기록,
   학습 손실·실패·비용·Go 연동법을 제공합니다. 원래 실험 파일을 그대로 복사했으며 새 학습은 하지 않았습니다.
   공개 커밋 `c3d87b2e`에서 파일 16개를 받아 원본 체크섬과 대조했고 공개·비제한 상태를 확인했습니다.
-  이 형식은 개발 소스에서 사용할 수 있으며 현재 공개 컴파일러 0.6.27은 지원하지 않습니다.
+  공개 컴파일러 0.6.28이 이 형식을 지원합니다. 실제 공개 파일의 극값 모델 연결 사전 확인을 통과했고,
+  네이티브 전체 조립 품질은 별도 미측정입니다. 현재 설명 커밋 `60ea500b`는 가중치·결과 바이트를 유지합니다.
   [게시 파일과 사용 범위](Canonical-Decision-Hub).
   [SDK PR62](https://github.com/kimjooyoon/gooo-decision-runtime/pull/62)에서도 고정 버전 다운로드와
   실제 컴파일러 지원 상태를 연결했습니다. 원래 push·PR CI 통과 후 `main`의 `6835253d`에
