@@ -92,6 +92,11 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 연구의 시간과 후보 수를 이 새 연결의 성능으로 옮길 수는 없습니다. 공개 컴파일러0.6.28의
 기존 모델 로더는 이전 평균·극값 모델을 지원하며, 이번 관계 모델의 CLI 연결은 후속 작업입니다.
 
+[컴파일러 연결 PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)에 해당 개발 소스와
+[배치 처리량 사용 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/24281f3751c8bdc6b1ee70573ac85a486ca7b271/docs/source-relative-contract-model.md)를 공개했습니다.
+연결 검사는 별도의 합성 가중치로 실제 Go 실행과 모델 없는 저장 재실행을 확인합니다.
+공개 HF 가중치의 새 네이티브 관찰은 계획을 먼저 고정했고, CI 완료 뒤에 한 번 수행할 예정입니다.
+
 ## 다음 질문
 
 이제 비교 조건의 관계는 선택에 전달됩니다. 다음 질문은 반환할 계산과 요구 출력의 관계를
