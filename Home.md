@@ -20,6 +20,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | 조건식·변수·함수 표현 둘러보기 | [언어 둘러보기](Language-Tour) |
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 조립 사례와 이후 평가 결과를 나눠 읽기 | [조립 결과 보고서](Reading-Construction-Results) |
+| 나중 평가가 실제로 새 함수 입력을 쓰는지 읽기 | [입력 이력 비교 · 0.6.29 개발](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 실제 입력을 넣고, 기대값은 나중에 검사하기 | [입력부터 실행하기](Input-Only-Composition) |
 | 일부 결과가 틀릴 때 같은 폴더로 조립 이어가기 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
 | 작은 모델로 조립하고 저장 재실행하기 | [공개 0.6.26 사용법](Typed-Construction-Release-0.6.26) |

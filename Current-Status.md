@@ -8,6 +8,7 @@
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
 | 공개 컴파일러 | [0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev), Go 1.27.2·SDK 0.2.40, 실제 공개 파일 설치 | [결과 조회와 배포 기록](Construction-Report-Release-0.6.28) |
+| 관계 모델과 실제 함수 입력 이력 | 0.6.29 개발 소스 공개, SDK 0.2.41 연결·실패한 후보의 입력 포함, 병합 전 검사 중 | [관계 모델 연결](Source-Relative-Learning#실제로-사용한-입력까지-추적하기) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
@@ -34,11 +35,13 @@ HF 극값 모델의 연결 사전 확인도 통과했습니다. 이때 예측과
 자동 main 반영의 App 설정 누락과 변환 기록 복구 실패는 남아 있습니다.
 [설치·확인 범위와 원본](Construction-Report-Release-0.6.28).
 
-기본 브랜치에는 [PR1454](https://github.com/kimjooyoon/meta-ontology-go/pull/1454)의 원래 PR 검사와
+`main` 브랜치에는 [PR1454](https://github.com/kimjooyoon/meta-ontology-go/pull/1454)의 원래 PR 검사와
 v5 병합 증거를 확인해 같은 개발 소스 트리를 `50fa474a`로 반영했습니다.
 병합 후 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38098665933)도 통과했고,
 이 소스에 연결된 13개 워크플로 실행이 모두 성공으로 종료됐습니다.
 자동 반영 App 설정 문제는 별도로 남아 있습니다.
+현재 저장소의 기본 브랜치는 `dev`입니다. 작업 PR은 `dev`에 병합하고,
+그 병합 소스에 대한 배포 준비 결과로 공개 실행 파일을 만듭니다.
 SDK의 첫 화면을 사용 순서 중심으로 줄인 [PR64](https://github.com/kimjooyoon/gooo-decision-runtime/pull/64)는
 원래 push·PR 검사 통과 후 `main`의 `9e05eae5`에 병합했습니다. 상세 연구 기록은 `RESEARCH.md`에 보존했습니다.
 병합된 소스의 [CI38097476692](https://github.com/kimjooyoon/gooo-decision-runtime/actions/runs/38097476692)도 통과했습니다.
@@ -66,7 +69,7 @@ HF `be6d9574`에 공개한65개 자료의 식별값과 새로 받은25개 파일
 후보 검사 전 한 번 판단하고 이후 진행에서는 다시 호출하지 않습니다. 모델을 생략하거나 입력이
 지원 범위 밖이면 고정 순서로 진행하며, 부분 결과의 본문과 실패를 보존합니다.
 HF 설명은 `1b26d624`에서 갱신했습니다. 변경한3개 파일을 공개 주소에서 한 번 받아 대조했고,
-기존62개 자료의 내용 식별값도 같습니다. 이번 관계 모델의 공개 컴파일러 CLI 연결은 후속 작업입니다.
+기존62개 자료의 내용 식별값도 같습니다. 이번 관계 모델의 CLI 연결은 아래 0.6.29 개발 소스에 구현했습니다.
 [Go 사용법과 지원 범위](Source-Relative-Learning#go-프로그램에서-쓰기).
 
 [컴파일러 PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)에는 관계 모델을
@@ -83,6 +86,20 @@ HF 설명은 `1b26d624`에서 갱신했습니다. 변경한3개 파일을 공개
 효과는 없었고, 실행기의 입력 분리 상태는 `UNKNOWN`입니다. 공개 HF `0c168766`의 게시32개
 파일을 한 번 받아 원본과 대조했고, 기존64개 다른 파일의 내용도 유지했습니다.
 원본 관찰을 반복하지 않았으며 공개 설치판은0.6.28을 유지합니다.
+
+후속 [개발 소스 `b85d06d3`](https://github.com/kimjooyoon/meta-ontology-go/tree/b85d06d3c587f564ea60a7a111af7b36ea1fefda)는
+조립 후보마다 실제 함수에 들어간 값을 기록합니다. 실패한 후보에서 사용한 값도 다음 평가의
+입력 중복 판정에 포함합니다. 호출자의 값이 달라도 같은 보조 함수 입력으로 이어지면 겹치는 사례로 셉니다.
+지역 출력·중간 조건·보류 사례·기록한 확인 입력과 모든 호출 시도의 이력을 함께 비교합니다.
+관측하지 못한 지역 후보 내부 호출과 모델 학습 데이터의 중복 여부는 미측정으로 남습니다.
+[보고서의 새 항목과 분모](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발).
+
+이전 소스 `92a98b94`의 원래 핵심·호환성 검사가 끝난 뒤 위 변경을 공개했습니다.
+새 소스의 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38105643449)와
+[호환성 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38105643339)가 진행 중입니다.
+Hugging Face의 [설명 갱신 `64d858ff`](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/64d858ffae2a5869e9baff6eb910b44ebdcbd901/README.md)도 공개했습니다.
+설명·체크섬 두 파일을 공개 주소에서 받아 대조했고, 나머지 94개 파일의 식별값과 크기는 같습니다.
+이 변경은 0.6.29 배포 후보입니다. 과거 원본의 `UNKNOWN`과 당시 측정치는 그대로 보존합니다.
 
 이전 공개0.6.27의 소스는 `34eb72d69a4d4e19c5dbcdd1bcd3e366293e655a`입니다.
 핵심 CI38073304679·네 플랫폼 준비38073304694·공개38074993548이 통과했습니다.

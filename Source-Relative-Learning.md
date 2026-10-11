@@ -89,11 +89,11 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 호출 횟수·입력 일치·부분 결과·동시 실행을 확인했습니다. 공개 가중치는 원래 파일과 같습니다.
 
 일반 SDK 세션은 필요할 때 다음 후보를 펼칩니다. 위 연구는 네 조합을 처음부터 정렬했으므로,
-연구의 시간과 후보 수를 이 새 연결의 성능으로 옮길 수는 없습니다. 공개 컴파일러0.6.28의
-기존 모델 로더는 이전 평균·극값 모델을 지원하며, 이번 관계 모델의 CLI 연결은 후속 작업입니다.
+연구의 시간과 후보 수를 이 새 연결의 성능으로 옮길 수는 없습니다. 공개 컴파일러 0.6.28의
+모델 로더는 이전 평균·극값 모델을 지원합니다. 이번 관계 모델은 아래 0.6.29 개발 소스로 사용할 수 있습니다.
 
 [컴파일러 연결 PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)에 해당 개발 소스와
-[배치 처리량 사용 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/24281f3751c8bdc6b1ee70573ac85a486ca7b271/docs/source-relative-contract-model.md)를 공개했습니다.
+[배치 처리량 사용 예제](https://github.com/kimjooyoon/meta-ontology-go/blob/b85d06d3c587f564ea60a7a111af7b36ea1fefda/docs/source-relative-contract-model.md)를 공개했습니다.
 연결 검사는 별도의 합성 가중치로 실제 Go 실행과 모델 없는 저장 재실행을 확인합니다.
 공개 HF 가중치를 사용한 네이티브 관찰을 고정 소스에서 한 번 수행했습니다.
 [원본 결과와 비용](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/0c1687667c7fc8dc51bd05759d9a5398132d0cba/research/source-relative-native-20261011/README.md)을 공개했습니다.
@@ -110,6 +110,27 @@ go get github.com/kimjooyoon/gooo-decision-runtime@v0.2.41-experimental
 관찰이므로 속도 향상으로 해석하지 않습니다. 공개 자료에는 첫 실패, 전체 입력 배열과 선택 기록,
 실제 생성 Go 및 저장된 결과를 포함했습니다. 컴파일러 연결은 PR1455에서 통합 중이며,
 공개 설치판0.6.28은 유지합니다.
+
+## 실제로 사용한 입력까지 추적하기
+
+[0.6.29 개발 소스](https://github.com/kimjooyoon/meta-ontology-go/tree/b85d06d3c587f564ea60a7a111af7b36ea1fefda)는
+조립하면서 내부 함수가 실제로 받은 입력을 기록합니다. 호출자가 값을 제곱해 보조 함수에
+넘긴다고 하면, 조립 때의 `3`과 평가 때의 `-3`은 모두 보조 함수의 `9`로 이어집니다.
+이 경우 보조 함수는 이미 사용한 입력을 다시 받은 것입니다.
+
+실패한 후보가 사용한 입력도 이력에 남습니다. 반복·중첩 호출을 기록하고, 이후 평가에서는
+소스 사례와 중간 조건, 보류 사례, 기록한 확인 입력, 모든 호출 시도의 입력을 함께 비교합니다.
+같은 시작 입력을 여러 번 적어도 새로운 입력 개수는 늘어나지 않습니다. 그 입력에 붙인
+기대값은 모두 맞아야 통과한 사례 하나로 셉니다.
+
+모델 판단과 실제 후보 실행은 기존 순서로 진행합니다. 입력 기록 때문에 모델을 더 부르거나
+별도의 프로그램 실행을 추가하지 않습니다. 저장 재실행에서는 원래 소스로 후보와 입력 이력을
+대조한 뒤 평가합니다. [표의 항목과 남은 관측 범위](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발).
+
+새 설명은 [Hugging Face 모델 카드](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/blob/64d858ffae2a5869e9baff6eb910b44ebdcbd901/README.md)에도 반영했습니다.
+위의 원본 네이티브 관찰은 당시 내부 입력 이력을 갖고 있지 않아 `UNKNOWN`을 유지합니다.
+원본 실행과 학습을 반복하지 않았으며 가중치도 같습니다. 지역 후보를 점수화하는 동안의
+내부 호출과 모델 학습 데이터 중복 여부는 아직 미측정입니다. 0.6.29 공개 실행 파일의 배포는 진행 중입니다.
 
 ## 다음 질문
 
