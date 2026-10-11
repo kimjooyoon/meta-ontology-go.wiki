@@ -32,8 +32,9 @@ Gooo가 본문을 구성한 뒤에는 어떤 사례를 맞혔고 어디서 막�
 
 ## 실제 함수 입력까지 비교하기 (개발)
 
-이 절은 [0.6.29 개발 소스 `b85d06d3`](https://github.com/kimjooyoon/meta-ontology-go/blob/b85d06d3c587f564ea60a7a111af7b36ea1fefda/docs/construction-results.md)에 추가된 항목입니다.
-현재 공개 실행 파일은 0.6.28이며, 새 버전은 병합·배포 검사를 진행하고 있습니다.
+이 절의 기능은 [0.6.29 소스 `90ff2bb5`](https://github.com/kimjooyoon/meta-ontology-go/blob/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb/docs/construction-results.md)에 들어 있습니다.
+[PR1455](https://github.com/kimjooyoon/meta-ontology-go/pull/1455)는 필수 검사와 호환성 검사를 통과해 dev에 병합됐습니다.
+현재 공개 실행 파일은 0.6.28이며, 0.6.29의 [배포 준비 검사](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38110037245)를 진행하고 있습니다.
 
 호출자 입력이 달라도 내부 함수는 이미 사용한 값을 받을 수 있습니다. 예를 들어 호출자가
 값을 제곱해서 보조 함수에 전달한다면 다음 두 실행은 같은 보조 함수 입력을 사용합니다.

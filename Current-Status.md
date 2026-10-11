@@ -8,7 +8,7 @@
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
 | 공개 컴파일러 | [0.6.28-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.28-dev), Go 1.27.2·SDK 0.2.40, 실제 공개 파일 설치 | [결과 조회와 배포 기록](Construction-Report-Release-0.6.28) |
-| 관계 모델과 실제 함수 입력 이력 | 0.6.29 개발 소스 공개, SDK 0.2.41 연결·실패한 후보의 입력 포함, 병합 전 검사 중 | [관계 모델 연결](Source-Relative-Learning#실제로-사용한-입력까지-추적하기) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
+| 관계 모델과 실제 함수 입력 이력 | [0.6.29 소스 `90ff2bb5`](https://github.com/kimjooyoon/meta-ontology-go/tree/90ff2bb5aeffc2ac553496b646d14db1e8d33fdb) dev 병합 완료, SDK 0.2.41 연결·실패한 후보의 입력 포함, 공개 파일 배포 검사 중 | [관계 모델 연결](Source-Relative-Learning#실제로-사용한-입력까지-추적하기) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
 | 모델 생략·자체 모델 조립 | 고정 순서 또는 소스 후보 순서 추천, 선택 프로그램 저장·재생 | [기존 모델과 언어의 연결](Models-and-Metaprogramming) |
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
