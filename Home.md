@@ -20,6 +20,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | 조건식·변수·함수 표현 둘러보기 | [언어 둘러보기](Language-Tour) |
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 조립 사례와 이후 평가 결과를 나눠 읽기 | [조립 결과 보고서](Reading-Construction-Results) |
+| Gooo로 문자열을 읽고 바이트 위치 찾기 | [문자열 검색의 0.6.31](Byte-Search-Release-0.6.31) |
 | 실패한 후보와 보조 함수의 입력을 살펴보기 | [조립을 이어가는 0.6.30](Helper-Construction-Release-0.6.30) |
 | 실제 입력을 넣고, 기대값은 나중에 검사하기 | [입력부터 실행하기](Input-Only-Composition) |
 | 일부 결과가 틀릴 때 같은 폴더로 조립 이어가기 | [전체 그래프 피드백](Full-Graph-Assembly-Feedback) |
@@ -31,12 +32,13 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 
 ## 지금 쓸 수 있는 버전
 
-[공개 0.6.30 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.30-dev)은
-Go 1.27.2와 판단 모델 SDK 0.2.41을 사용합니다. 조건·분기·변수를 조립하고,
-보조 함수를 사용하는 빈칸도 채웁니다. 시도가 실패하면 도달한 입력까지 남기고
-예산 안에서 다음 후보로 이어갑니다. 고른 프로그램은 모델 호출 없이 다시 실행합니다.
+[공개 0.6.31 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.31-dev)은
+Go 1.27.2와 판단 모델 SDK 0.2.41을 사용합니다. 횟수가 정해진 반복문과 Text의
+바이트 접근으로 작은 검색 함수를 Gooo에 적고 다른 패키지에서 가져올 수 있습니다.
+앞선 조건·분기·변수 조립과 실패 기록도 유지하며, 고른 프로그램을 모델 호출 없이 다시 실행합니다.
 
-[0.6.30 설치와 확인 범위](Helper-Construction-Release-0.6.30)에서
+[0.6.31 설치와 바이트 검색](Byte-Search-Release-0.6.31)에서 반복문과 열 개 사례를 설명합니다.
+[앞선 0.6.30 안내](Helper-Construction-Release-0.6.30)에서는
 실패한 부품을 다시 쓰지 않는 방법과 이미 사용한 입력을 구분하는 기록을 설명합니다.
 [모델 받기와 지원 범위](Canonical-Decision-Hub)에는 기존 공개 모델의 사용법이 있습니다.
 이번 릴리스에서 모델 가중치는 바뀌지 않았습니다.

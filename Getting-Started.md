@@ -1,26 +1,26 @@
 # 시작하기
 
-업데이트: 2026-10-11. 공개 Gooo로 작은 프로그램을 조립하고, 결과에서 다음 작업까지 읽습니다.
+업데이트: 2026-10-12. 공개 Gooo로 작은 프로그램을 조립하고, 결과에서 다음 작업까지 읽습니다.
 
 ## 공개 실행 파일 준비
 
-[0.6.30 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.30-dev)은
+[0.6.31 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.31-dev)은
 Linux amd64, macOS amd64·arm64, Windows amd64 실행 파일을 제공합니다.
 실제 생성 코드의 실행에는 Go 1.27.2가 필요합니다. 운영체제에 맞는 파일을 받거나,
 macOS·Linux의 새 폴더에서 아래처럼 설치할 수 있습니다.
 
 ```sh
 GOBIN="$PWD/.gooo-bin" GOWORK=off GOTOOLCHAIN=go1.27.2 \
-  go install github.com/kimjooyoon/meta-ontology-go/cmd/gooo@v0.6.30-dev
+  go install github.com/kimjooyoon/meta-ontology-go/cmd/gooo@v0.6.31-dev
 export PATH="$PWD/.gooo-bin:$PATH"
 gooo version --build --json
 gooo help models
 ```
 
-배포 실행 파일은 `0.6.30-dev`, Go `go1.27.2`, 소스
-`d75cbb23db560c334301035a7243eaea167aad53`입니다. `go install`로 빌드한 파일의
+배포 실행 파일은 `0.6.31-dev`, Go `go1.27.2`, 소스
+`c56007f5881296cb3181ff056c50a4ae917a9850`입니다. `go install`로 빌드한 파일의
 VCS 필드는 배포 파일과 다를 수 있습니다. 설치 경로와 모듈 버전도 함께 확인합니다.
-[배포 파일과 확인 범위](Helper-Construction-Release-0.6.30).
+[배포 파일과 확인 범위](Byte-Search-Release-0.6.31).
 
 ## 모델 없이 작은 프로그램부터
 
