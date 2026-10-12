@@ -7,7 +7,8 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.33-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.33-dev), Go1.27.2·SDK0.2.42, 실제 공개 macOS arm64 파일 설치 | [V2 설치와 확인 범위](V2-Return-Layout-Release-0.6.33) |
+| 공개 컴파일러 | [0.6.34-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.34-dev), Go1.27.2·SDK0.2.44, 실제 공개 macOS arm64 파일 설치 | [V3 설치와 확인 범위](V3-Output-Relations-Release-0.6.34) |
+| V3 소스·출력 관계 입력 | 기존528셀 중48관계, 최초 판단1회·모델 없는 재실행; 새 평가 첫 성공18/64, 같은 묶음 V2는21/64 | [새 비교와 실패 기록](V3-Output-Relations-Release-0.6.34) |
 | V2 비교·반환 경로와 Go 예제 | 입력528셀·한 번의 최초 판단·모델 없는 재실행, SDK0.2.43 예제 | [사용 순서와 원래 모델 결과](V2-Return-Layout-Release-0.6.33) |
 | 문자열 함수와 한 조건 조립 | Gooo의 검색·횟수·문자 수 계산 20사례와 한 빈칸의 바이트 검색 10사례, 네 플랫폼 실행·재실행 | [두 패키지와 분모](String-Assembly-Release-0.6.32) |
 | 본문 채우기와 실제 함수 입력 이력 | 보조 함수와 함께 빈칸을 채우고, 사전 검사·실패한 시도의 호출 입력을 보존 | [0.6.30의 두 예제](Helper-Construction-Release-0.6.30) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
@@ -28,7 +29,18 @@
 | 조립 결과와 첫 실패 읽기 | 공개 0.6.28, 저장 결과의 소스·모델·Go 없는 조회 | [조립 결과 읽기](Reading-Construction-Results) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.33의 소스는 `44118d5fa5130912493862d389c28dec67f8e034`입니다.
+현재 공개0.6.34의 소스는 `b266c0e2cf6878385b59788945861a03e33f766b`입니다.
+[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38227814300),
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38227814162),
+[공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38231010673)이 같은 소스를 확인했습니다.
+9개 공개 파일 식별값·8체크섬·7출처 목록과 최종 발행 기록을 대조했습니다.
+실제 macOS arm64 압축 파일을 포함한6필요 파일의 바이트를 확인하고 설치했습니다.
+새 영 가중치 V3 회귀는 최초 판단1회·호출자1/1·별도 실행8/8·모델 삭제 후 저장 재실행8/8입니다.
+네 플랫폼 반복은 독립 행동 입력8개의 분모를 늘리지 않습니다.
+학습 모델의 새 첫 선택21/64(V2)·18/64(V3), 검사 후64/64는 별도 연구 분모입니다.
+기본 모델은 유지합니다. [실행 순서와 분모](V3-Output-Relations-Release-0.6.34).
+
+앞선 공개0.6.33의 소스는 `44118d5fa5130912493862d389c28dec67f8e034`입니다.
 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38189273717),
 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38189273669),
 [공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38190968963)이 같은 소스를 확인했습니다.

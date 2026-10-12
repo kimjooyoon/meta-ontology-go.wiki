@@ -21,6 +21,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 조립 사례와 이후 평가 결과를 나눠 읽기 | [조립 결과 보고서](Reading-Construction-Results) |
 | 작은 모델로 비교식과 반환 가지를 조립하기 | [V2 연결의0.6.33](V2-Return-Layout-Release-0.6.33) |
+| 소스 계산과 예시의 관계를 모델에 전달하기 | [V3 연결의0.6.34와 비교 결과](V3-Output-Relations-Release-0.6.34) |
 | 문자열 함수를 가져오고 조건 하나만 조립하기 | [문자열과 한 조건 조립의 0.6.32](String-Assembly-Release-0.6.32) |
 | Gooo로 문자열을 읽고 바이트 위치 찾기 | [문자열 검색의 0.6.31](Byte-Search-Release-0.6.31) |
 | 실패한 후보와 보조 함수의 입력을 살펴보기 | [조립을 이어가는 0.6.30](Helper-Construction-Release-0.6.30) |
@@ -34,15 +35,17 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 
 ## 지금 쓸 수 있는 버전
 
-[공개0.6.33 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.33-dev)은
-Go1.27.2와 SDK0.2.42를 사용합니다. 소스의 비교 순서·변수 대입·반환 가지와
-출력·중간 조건을 V2 판단 입력으로 읽습니다. 모델이 먼저 확인할 조합을 고르고,
+[공개0.6.34 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.34-dev)은
+Go1.27.2와 SDK0.2.44를 사용합니다. 소스의 비교 순서·변수 대입·반환 가지와
+출력·중간 조건을 읽고 V3의 소스·예시 관계 입력도 제공합니다. 모델이 먼저 확인할 조합을 고르고,
 Gooo가 실제 사례를 확인합니다. 모델을 생략하면 정해진 순서로 조립합니다.
 
-[설치·예제·분모](V2-Return-Layout-Release-0.6.33)에 첫 선택12/20과 검사 후20/20,
-새 영 가중치 릴리스 회귀의 네이티브8/8과 모델 파일 없는 재실행을 구분했습니다.
-[SDK0.2.43](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.43-experimental)은
-Go 입력 조회와 작은 조립 예제를 제공합니다. 원래 가중치와 실험 기록은 그대로입니다.
+[설치·예제·분모](V3-Output-Relations-Release-0.6.34)에 새 V2·V3의 첫 선택21/64·18/64와
+검사 후64/64, 별도 영 가중치 릴리스 회귀의 네이티브8/8을 나눠 적었습니다.
+이번 묶음에서 V3가 더 낮았으므로 선택 기능으로 유지합니다.
+[SDK0.2.44](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.44-experimental)은
+Go 입력 조회와 V3 조립 예제를 제공합니다. [앞선 V2 연구](V2-Return-Layout-Release-0.6.33)의
+첫 선택12/20은 그 연구의 별도 분모이며 원래 기록을 보존합니다.
 
 앞선 [0.6.32 문자열·한 조건 예제](String-Assembly-Release-0.6.32)와
 [0.6.30 보조 함수 조립](Helper-Construction-Release-0.6.30)도 계속 사용할 수 있습니다.
