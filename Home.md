@@ -20,6 +20,7 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 | 조건식·변수·함수 표현 둘러보기 | [언어 둘러보기](Language-Tour) |
 | 소스의 입력 키와 연결 확인하기 | [조립 계획 읽기](Composition-Plan-Inspection) |
 | 조립 사례와 이후 평가 결과를 나눠 읽기 | [조립 결과 보고서](Reading-Construction-Results) |
+| 작은 모델로 비교식과 반환 가지를 조립하기 | [V2 연결의0.6.33](V2-Return-Layout-Release-0.6.33) |
 | 문자열 함수를 가져오고 조건 하나만 조립하기 | [문자열과 한 조건 조립의 0.6.32](String-Assembly-Release-0.6.32) |
 | Gooo로 문자열을 읽고 바이트 위치 찾기 | [문자열 검색의 0.6.31](Byte-Search-Release-0.6.31) |
 | 실패한 후보와 보조 함수의 입력을 살펴보기 | [조립을 이어가는 0.6.30](Helper-Construction-Release-0.6.30) |
@@ -33,18 +34,18 @@ Gooo는 **바꿀 수 있는 코드와 확인할 예시를 소스에 함께 적�
 
 ## 지금 쓸 수 있는 버전
 
-[공개 0.6.32 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.32-dev)은
-Go 1.27.2와 판단 모델 SDK 0.2.41을 사용합니다. 문자열 검색·횟수·문자 수를 계산하는
-Gooo 함수를 다른 패키지에서 가져오고, 이미 적어 둔 반복문 안의 조건 하나를 조립할 수 있습니다.
-앞선 조건·분기·변수 조립과 실패 기록도 유지하며, 고른 프로그램을 모델 호출 없이 다시 실행합니다.
+[공개0.6.33 개발판](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.33-dev)은
+Go1.27.2와 SDK0.2.42를 사용합니다. 소스의 비교 순서·변수 대입·반환 가지와
+출력·중간 조건을 V2 판단 입력으로 읽습니다. 모델이 먼저 확인할 조합을 고르고,
+Gooo가 실제 사례를 확인합니다. 모델을 생략하면 정해진 순서로 조립합니다.
 
-[0.6.32 설치와 두 예제](String-Assembly-Release-0.6.32)에서 문자열 스무 사례와
-한 조건 조립 열 사례를 설명합니다. [0.6.31 안내](Byte-Search-Release-0.6.31)는
-반복문과 바이트 접근을 처음 추가한 기록입니다.
-[앞선 0.6.30 안내](Helper-Construction-Release-0.6.30)에서는
-실패한 부품을 다시 쓰지 않는 방법과 이미 사용한 입력을 구분하는 기록을 설명합니다.
-[모델 받기와 지원 범위](Canonical-Decision-Hub)에는 기존 공개 모델의 사용법이 있습니다.
-이번 릴리스에서 모델 가중치는 바뀌지 않았습니다.
+[설치·예제·분모](V2-Return-Layout-Release-0.6.33)에 첫 선택12/20과 검사 후20/20,
+새 영 가중치 릴리스 회귀의 네이티브8/8과 모델 파일 없는 재실행을 구분했습니다.
+[SDK0.2.43](https://github.com/kimjooyoon/gooo-decision-runtime/releases/tag/v0.2.43-experimental)은
+Go 입력 조회와 작은 조립 예제를 제공합니다. 원래 가중치와 실험 기록은 그대로입니다.
+
+앞선 [0.6.32 문자열·한 조건 예제](String-Assembly-Release-0.6.32)와
+[0.6.30 보조 함수 조립](Helper-Construction-Release-0.6.30)도 계속 사용할 수 있습니다.
 
 기존 자체 모델을 새 재시도 규칙에 실제로 연결한 [한 번의 관측](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/tree/40c3a564b8d99c91a7a8fba830f02718111652bd/research/retry-budget-native-20261012)도 공개했습니다.
 첫 출력은 0/6, 분기 조건은 3/3이었습니다. Gooo가 다음 배치를 확인한 뒤 출력 6/6과

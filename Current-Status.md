@@ -7,7 +7,8 @@
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.32-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.32-dev), Go 1.27.2·SDK 0.2.41, 실제 공개 macOS arm64 파일 설치 | [설치와 확인 범위](String-Assembly-Release-0.6.32) |
+| 공개 컴파일러 | [0.6.33-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.33-dev), Go1.27.2·SDK0.2.42, 실제 공개 macOS arm64 파일 설치 | [V2 설치와 확인 범위](V2-Return-Layout-Release-0.6.33) |
+| V2 비교·반환 경로와 Go 예제 | 입력528셀·한 번의 최초 판단·모델 없는 재실행, SDK0.2.43 예제 | [사용 순서와 원래 모델 결과](V2-Return-Layout-Release-0.6.33) |
 | 문자열 함수와 한 조건 조립 | Gooo의 검색·횟수·문자 수 계산 20사례와 한 빈칸의 바이트 검색 10사례, 네 플랫폼 실행·재실행 | [두 패키지와 분모](String-Assembly-Release-0.6.32) |
 | 본문 채우기와 실제 함수 입력 이력 | 보조 함수와 함께 빈칸을 채우고, 사전 검사·실패한 시도의 호출 입력을 보존 | [0.6.30의 두 예제](Helper-Construction-Release-0.6.30) · [평가 입력 읽기](Reading-Construction-Results#실제-함수-입력까지-비교하기-개발) |
 | 한글·영문 타입과 활동 이름 | 안정 ID를 유지하며 실제 Go 값으로 실행 | [타입 이름과 조립](Scalar-Identity) |
@@ -15,7 +16,7 @@
 | 패키지 선언·필드 구조 읽기 | package interface, API 변화의 Gooo 분류 | [패키지 인터페이스](Package-Interfaces) |
 | 소스·모델 사전 확인 | 공개 0.6.24의 레코드와 일반 분기·변수 확인, 예측·후보 검사 0회 | [분기 사전 확인](Typed-Model-Preflight) |
 | 한 명령 조립과 후속 제안 | workbench main5c7f3ab4에 자체 모델·설계 문서 병합, 기존 CLI 설치본830 유지 | [작업장](Ecosystem-Workbench) |
-| PC용 자체 판단 모델 | 선택별 사례 모델 가중치51,272B·조건 관계 모델76,136B, SDK0.2.41의 로컬 Go 판단 | [현재 모델과 실측](Canonical-Branch-Inputs) |
+| PC용 자체 판단 모델 | 선택별 사례 모델 가중치51,272B·조건 관계 모델76,136B, SDK0.2.42·0.2.43의 로컬 Go 판단 | [현재 모델과 실측](Canonical-Branch-Inputs) |
 | 변수 표현을 정리하는 모델 입력 | SDK main0ac7eae9, 후속 새 입력 모델36/128·기존33/128 첫 선택 통과, 실패·비용 공개 | [같은 계산을 같은 입력으로 읽기](Canonical-Branch-Inputs) |
 | 부족한 사례의 자동 보완 실험 | 64개 소스의 별도 검사16/64→반례 추가 뒤 같은 검사64/64, 고정 순서도 동일 | [사례와 반례](Examples-and-Counterexamples) |
 | 저장된 조립에서 반례 반복 | 이전 폴더 하나로 원래 실패 입력을 다음 조립에 연결 | [조립 피드백](Assembly-Feedback) |
@@ -27,13 +28,14 @@
 | 조립 결과와 첫 실패 읽기 | 공개 0.6.28, 저장 결과의 소스·모델·Go 없는 조회 | [조립 결과 읽기](Reading-Construction-Results) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개 0.6.32의 소스는 `83928fa4538245abe33b08549da47f8cbdc50ed2`입니다.
-[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38171136123),
-[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38171136075),
-[공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38173071143)이 같은 소스를 확인했습니다.
-공개 9개 파일의 목록·체크섬·출처와 발행 기록을 대조했고, 실제 macOS arm64 파일을 설치했습니다.
-문자열 20사례와 한 조건 조립 10사례는 각각 저장 재실행도 통과했으며 모델 호출은 0회입니다.
-[새 예제와 분모](String-Assembly-Release-0.6.32).
+현재 공개0.6.33의 소스는 `44118d5fa5130912493862d389c28dec67f8e034`입니다.
+[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38189273717),
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38189273669),
+[공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38190968963)이 같은 소스를 확인했습니다.
+공개9파일·체크섬8항목·출처 목록7항목과 최종 발행 기록을 대조하고 실제 macOS arm64 파일을 설치했습니다.
+새 영 가중치 V2 회귀는 최초 판단1회·호출자1/1·네이티브8/8과 모델 파일을 지운 뒤 재실행8/8을 확인했습니다.
+모델의 원래 첫 선택12/20과 검사 후20/20은 별도 연구 분모입니다.
+[사용 순서와 원래 기록](V2-Return-Layout-Release-0.6.33).
 
 기존 모델을 새 재시도 규칙에 쓴 관측은 첫 출력 0/6·조건 3/3, 선택 후 출력 6/6,
 이후 입력의 실행·재실행 각각 8/8입니다. 한 번의 예측은 0.163ms, 텐서 배열은 76,136B였습니다.
@@ -41,6 +43,15 @@
 [공개 소스·입력·기록](https://huggingface.co/asketeddy/gooo-canonical-decision-tiny-v1/tree/40c3a564b8d99c91a7a8fba830f02718111652bd/research/retry-budget-native-20261012).
 
 ## 앞선 소스에서 남긴 기록
+
+이전 공개 0.6.32의 소스는 `83928fa4538245abe33b08549da47f8cbdc50ed2`입니다.
+[핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38171136123),
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38171136075),
+[공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38173071143)이 같은 소스를 확인했습니다.
+공개 9개 파일의 목록·체크섬·출처와 발행 기록을 대조했고, 실제 macOS arm64 파일을 설치했습니다.
+문자열 20사례와 한 조건 조립 10사례는 각각 저장 재실행도 통과했으며 모델 호출은 0회입니다.
+[새 예제와 분모](String-Assembly-Release-0.6.32).
+
 
 이전 공개 0.6.30의 소스는 `d75cbb23db560c334301035a7243eaea167aad53`입니다.
 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38138576156)와
