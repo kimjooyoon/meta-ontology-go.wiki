@@ -1,13 +1,13 @@
 # 현재 상태와 지원 범위
 
-확인: **2026-10-12 KST**. Gooo는 소스에 선택 가능한 부분과 검사할 예시를 적고,
+확인: **2026-10-21 KST**. Gooo는 소스에 선택 가능한 부분과 검사할 예시를 적고,
 그 안에서 작은 프로그램을 조립하는 메타프로그래밍 언어입니다.
 
 ## 지금 사용할 수 있는 것
 
 | 구분 | 상태 | 시작할 곳 |
 | --- | --- | --- |
-| 공개 컴파일러 | [0.6.34-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.34-dev), Go1.27.2·SDK0.2.44, 실제 공개 macOS arm64 파일 설치 | [V3 설치와 확인 범위](V3-Output-Relations-Release-0.6.34) |
+| 공개 컴파일러 | [0.6.38-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.38-dev), Go 1.27.3·SDK 0.2.51, 공개 macOS arm64 파일의 체크섬·소스·빌드 정보를 확인 | [모델 없이 시작하기](Getting-Started) |
 | V3 소스·출력 관계 입력 | 기존528셀 중48관계, 최초 판단1회·모델 없는 재실행; 새 평가 첫 성공18/64, 같은 묶음 V2는21/64 | [새 비교와 실패 기록](V3-Output-Relations-Release-0.6.34) |
 | V2 비교·반환 경로와 Go 예제 | 입력528셀·한 번의 최초 판단·모델 없는 재실행, SDK0.2.43 예제 | [사용 순서와 원래 모델 결과](V2-Return-Layout-Release-0.6.33) |
 | 문자열 함수와 한 조건 조립 | Gooo의 검색·횟수·문자 수 계산 20사례와 한 빈칸의 바이트 검색 10사례, 네 플랫폼 실행·재실행 | [두 패키지와 분모](String-Assembly-Release-0.6.32) |
@@ -29,7 +29,15 @@
 | 조립 결과와 첫 실패 읽기 | 공개 0.6.28, 저장 결과의 소스·모델·Go 없는 조회 | [조립 결과 읽기](Reading-Construction-Results) |
 | 일반 분기·변수의 조립 | 공개0.6.24·소스366, 소스 후보와 호출자 사례를 확인하며 저장·재생 | [분기와 모델 확인](Typed-Model-Preflight) |
 
-현재 공개0.6.34의 소스는 `b266c0e2cf6878385b59788945861a03e33f766b`입니다.
+현재 공개 0.6.38의 소스는 `32ac61006761f8759468436e7cdd91883cf24431`입니다.
+[네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/39476510503)는
+같은 소스에서 네 아카이브의 재빌드 바이트와 작은 프로그램의 실행·재실행을 확인했습니다.
+[공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/39513610410)이 완료됐고,
+macOS arm64 공개 파일의 체크섬·Go 1.27.3·소스 식별값을 별도로 확인했습니다.
+모델을 생략하면 결정론적 후보 순서를 사용합니다. 아래 V2·V3 첫 선택 수치는
+이전 연구의 원래 분모를 보존한 것입니다.
+
+앞선 공개 0.6.34의 소스는 `b266c0e2cf6878385b59788945861a03e33f766b`입니다.
 [핵심 CI](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38227814300),
 [네 플랫폼 준비](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38227814162),
 [공개 발행](https://github.com/kimjooyoon/meta-ontology-go/actions/runs/38231010673)이 같은 소스를 확인했습니다.
