@@ -1,36 +1,54 @@
 # 최근 연구에서 가져온 것과 다음 작업
 
-## 현재 개발 상태 · 2026-10-30
+## 현재 개발 상태 · 2026-10-31
 
 Gooo에서는 원하는 동작과 바꿔 볼 선택지를 소스에 남기고, 실행한 결과에서 그 기원을 찾아 다음 작업을 이어가려 합니다. 도면과 작업 지시서는 Gooo가 갖고, 작은 모델은 먼저 맞춰 볼 부품의 순서를 제안하는 그림입니다. 모델을 생략하면 정해진 순서로 진행합니다.
 
 | 구분 | 현재 확인할 곳 |
 | --- | --- |
-| 공개 설치판 | [v0.6.39-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.39-dev), 소스 `4bfb81640fcf485a022abc3b0484b2fd7bcb9f65`, Go 1.27.3 |
-| 개발 소스에서 수용한 기능 | [dev 994decac](https://github.com/kimjooyoon/meta-ontology-go/commit/994decac0d1bac510c69d028fd375e262898d7e3)의 실행 필드 설명과 공통 라이브러리 생성기 |
-| 검증 중인 후속 변경 | [PR #1866](https://github.com/kimjooyoon/meta-ontology-go/pull/1866)의 import 실패 출처와 Go 진단 보존 |
+| 공개 설치판 | [v0.6.39-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.39-dev), 소스 4bfb8164, Go 1.27.3 |
+| main에 반영 | [PR #1867](https://github.com/kimjooyoon/meta-ontology-go/pull/1867): 실행 필드의 설명, 소속 Go 모듈을 따라가는 검사, import 실패의 원래 진단 보존 |
+| dev에 반영 | [PR #1868](https://github.com/kimjooyoon/meta-ontology-go/pull/1868): 해시가 가리키는 바이트와 소스를 Gooo 프로그램으로 조회 |
+| 검증 중 | [PR #1869](https://github.com/kimjooyoon/meta-ontology-go/pull/1869): 원래 작업과 이번 실행의 역할 설명 확장 |
+| 공개 개발 초안 | [nativeobservation 소스](https://github.com/kimjooyoon/meta-ontology-go/tree/e9de84534604dd3ade0e94cbb9025e72ff8839d5/nativeobservation): 도구가 공유할 Go 실행 기록 타입과 바인딩 계산. 로컬 검사를 마쳤으며 병합·배포는 후속 단계 |
 
-처음 사용한다면 [현재 시작 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/docs/getting-started.md)에서 공개판의 설치와 예제를 따라갈 수 있습니다. 개발 소스의 새 조회 기능은 다음과 같습니다. 이 옵션은 공개 0.6.39 바이너리 이후에 추가됐습니다.
+처음 사용한다면 [시작 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/ddf9e492c3f857b5b118ff4416994b7721d6e4d9/docs/getting-started.md)에서 설치와 예제를 따라갈 수 있습니다. 아래 개발 기능은 공개 설치판 이후의 변경입니다.
 
-```sh
+### 에이전트가 해시의 뜻을 물어볼 수 있게
+
+같은 파일도 원본 바이트, JSON 문자열, 생성된 코드 중 무엇을 읽었는지에 따라 해시가 달라집니다. 실제 연동에서 이 표현을 혼동한 일을 작은 [Gooo 안내 프로그램](https://github.com/kimjooyoon/meta-ontology-go/tree/ddf9e492c3f857b5b118ff4416994b7721d6e4d9/examples/source-digest-guide)으로 옮겼습니다.
+
+명령 이름과 필드의 전체 경로를 주면 원문의 어느 표현을 읽어야 하는지 답합니다. 알려진 조합 여덟 개와 알 수 없는 조합 네 개를 같은 열두 입력으로 확인했습니다. 모르는 이름은 미확인으로 남깁니다. 이 프로그램은 뜻을 안내하고, 실제 원본과 기록의 검사는 기존 판독기가 맡습니다.
+
+### 원래 작업과 이번 실행을 함께 읽기
+
+개발 소스에서는 다음 조회를 제공합니다.
+
+~~~sh
 go run ./cmd/gooo version --build --json --describe-runtime
-```
+~~~
 
-이 설명은 [Gooo 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/internal/meta/runtimeidentity/fields.gooo)에서 Go로 생성합니다. 요청한 조회에서만 설명 값을 만들며, 프로그램 실행의 판정에는 사용하지 않습니다. 예를 들어 같은 입력 사례를 다시 실행하면 `runtime_suite_sha256`이 같을 수 있습니다. 이번에 프로세스가 시작되고 끝났는지는 해당 실행의 기록을 읽습니다. [필드별 의미](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/docs/language/runtime-identity-fields.md)를 함께 제공합니다.
+설명은 [Gooo 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/023cc75ec5869bf3aa6118ae2b5c73f298e797cb/internal/meta/runtimeidentity/fields.gooo)에서 Go 함수로 생성하며, 이 조회를 요청할 때 값을 만듭니다. [확장 중인 필드 설명](https://github.com/kimjooyoon/meta-ontology-go/blob/023cc75ec5869bf3aa6118ae2b5c73f298e797cb/docs/language/runtime-identity-fields.md)에는 원래 버전 확인과 빌드, 이번 요청에서 한 작업, 두 가지 재사용 여부를 구분했습니다.
 
-### 언어가 자기 확장에 쓰이는 부분
+처음 요청에서는 원래 빌드와 이번 빌드가 같은 작업일 수 있습니다. 다음 요청은 그 실행 파일을 이어 쓰면서 새로운 입력을 실행합니다. 같은 입력 사례의 해시가 유지돼도 새 실행은 따로 기록합니다. 작업물의 이름표와 이번 작업 일지를 함께 읽는 방식입니다.
 
-[등록 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/internal/meta/syntaxregistration/contract.gooo)의 `ComposeCase`와 `ComposeRegistrationAppend`가 사례 값과 다음 분모 값을 계산하고, Go가 원본·입력을 확인해 파일에 투영합니다. 의미 역할은 아홉 가지이며 실제 수정 파일 수는 선언이 놓인 위치에 따라 달라집니다. 확장할 때 필요한 수작업과 연결 비용을 줄이는 작업은 [#1695](https://github.com/kimjooyoon/meta-ontology-go/issues/1695)에서 이어갑니다.
+### 도구마다 반복되던 연결 줄이기
 
-사용성의 첫 대상은 이 결과를 읽고 작업하는 에이전트입니다. 사람이 읽는 요약도 같은 소스와 기원을 따라갈 수 있게 구성합니다. 모델의 선택 점수, 선언한 사례 중 맞은 개수, 남아 있는 미확인 범위는 각각 표시합니다. 자체 소형 결정 모델은 한·영 설명과 Gooo 구조를 정해진 후보에 연결하는 방향으로 연구합니다.
+실행 결과를 읽는 도구마다 같은 Go 타입과 해시 계산을 복사하고 있었습니다. 순서나 바이트 표현 하나가 달라지면 정상적인 기록도 다르게 해석할 수 있습니다. 공개 개발 초안은 네 타입을 한곳에 두고 컴파일러도 같은 타입을 참조하게 합니다. 역할 설명은 Gooo 선언에 두고, 기존 Go 직렬화 경계는 작은 Go 패키지에서 공유합니다.
 
-### 다음에 확인할 것
+기존 생산자 소스의 선언과 이동한 네 선언이 정확히 같음을 확인했고, 원래 기록의 해시와 이동 전에 고정한 바이트를 검사에 남겼습니다. 공개 패키지의 race 검사와 기존 실행 패키지의 통합 검사를 마쳤습니다. 이 패키지는 Go 표준 라이브러리를 사용합니다. 실제 소비자에 적용할 때는 버전을 고정하고, 입력 키·출처·부모 기록·이번 실행의 검사를 그대로 이어갑니다.
 
-- [호출자 소유 세션](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/docs/language/workspace-sessions.md)을 실제 도구에서 이어 쓰는 전체 경로: 공개 예제의 병합과 실제 native verifier 전환은 구분하며, [#1855의 항목 6](https://github.com/kimjooyoon/meta-ontology-go/issues/1855)은 열려 있습니다.
-- [변경 영향과 CI 작업 범위](https://github.com/kimjooyoon/meta-ontology-go/issues/1696): 큐 대기, 실제 작업, 검증 재사용을 구분하고, 생략할 검사의 영향 범위를 먼저 확인합니다.
-- 요청된 문제와 실제 사용에서 드러난 불편을 우선합니다. [pflag에서 받은 검토 부담에 대한 피드백](https://github.com/spf13/pflag/pull/529#issuecomment-6495441754)을 반영했습니다. 다른 프로젝트의 기여 병합과 Gooo의 외부 채택은 따로 기록합니다.
+[등록 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/ddf9e492c3f857b5b118ff4416994b7721d6e4d9/internal/meta/syntaxregistration/contract.gooo)의 ComposeCase와 ComposeRegistrationAppend도 사례 값과 다음 분모 값을 계산합니다. 의미 역할은 아홉 가지이며 실제 수정 파일 수는 선언 위치에 따라 달라집니다. 수작업과 연결 비용을 줄이는 작업은 [#1695](https://github.com/kimjooyoon/meta-ontology-go/issues/1695)에서 이어갑니다.
 
-아래는 10월 12일까지의 연구·실험 메모입니다. 당시의 버전, 결과와 참고 자료를 그대로 남깁니다. 이번 현황 갱신으로 새 학습이나 성능 측정 결과를 추가하지 않았습니다.
+### 피드백과 다음 작업
+
+사용성의 첫 대상은 결과를 읽고 다음 작업을 수행하는 에이전트입니다. 사람은 같은 소스와 기원을 따라 요약을 읽을 수 있게 구성합니다. 자체 소형 결정 모델은 한·영 설명과 Gooo 구조를 정해진 후보에 연결하는 방향으로 연구합니다.
+
+- [실제 검증 도구의 세션 연결 PR #265](https://github.com/kimjooyoon/gooo-go-ports/pull/265)는 원본 CI를 확인 중입니다. [#1855의 항목 6](https://github.com/kimjooyoon/meta-ontology-go/issues/1855)은 이 공개 연결이 수용될 때까지 열어 둡니다.
+- [변경 영향과 CI 작업 범위](https://github.com/kimjooyoon/meta-ontology-go/issues/1696)에서는 큐 대기, 실제 작업, 재사용할 수 있는 검증을 구분하고 생략할 검사의 영향 범위를 확인합니다.
+- [SnowOps의 요청 수정과 독립 확인](https://github.com/sagar2395/snowopslabs/pull/153#pullrequestreview-5712522617), [pflag의 검토 부담에 대한 비판](https://github.com/spf13/pflag/pull/529#issuecomment-6495441754)을 함께 반영합니다. 실제 요청과 사용 문제를 우선하며 검토에 드는 시간도 비용으로 다룹니다. 다른 프로젝트의 기여 수용과 Gooo 채택은 각각 기록합니다.
+
+아래는 10월 12일까지의 연구·실험 메모입니다. 당시 버전과 관측, 참고 자료를 보존합니다. 이번 작업은 실행 출처와 도구 연동에 집중했습니다.
 
 ---
 
