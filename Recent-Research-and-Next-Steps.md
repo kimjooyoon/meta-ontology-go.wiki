@@ -1,5 +1,42 @@
 # 최근 연구에서 가져온 것과 다음 작업
 
+## 현재 개발 상태 · 2026-10-30
+
+Gooo에서는 원하는 동작과 바꿔 볼 선택지를 소스에 남기고, 실행한 결과에서 그 기원을 찾아 다음 작업을 이어가려 합니다. 도면과 작업 지시서는 Gooo가 갖고, 작은 모델은 먼저 맞춰 볼 부품의 순서를 제안하는 그림입니다. 모델을 생략하면 정해진 순서로 진행합니다.
+
+| 구분 | 현재 확인할 곳 |
+| --- | --- |
+| 공개 설치판 | [v0.6.39-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.39-dev), 소스 `4bfb81640fcf485a022abc3b0484b2fd7bcb9f65`, Go 1.27.3 |
+| 개발 소스에서 수용한 기능 | [dev 994decac](https://github.com/kimjooyoon/meta-ontology-go/commit/994decac0d1bac510c69d028fd375e262898d7e3)의 실행 필드 설명과 공통 라이브러리 생성기 |
+| 검증 중인 후속 변경 | [PR #1866](https://github.com/kimjooyoon/meta-ontology-go/pull/1866)의 import 실패 출처와 Go 진단 보존 |
+
+처음 사용한다면 [현재 시작 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/docs/getting-started.md)에서 공개판의 설치와 예제를 따라갈 수 있습니다. 개발 소스의 새 조회 기능은 다음과 같습니다. 이 옵션은 공개 0.6.39 바이너리 이후에 추가됐습니다.
+
+```sh
+go run ./cmd/gooo version --build --json --describe-runtime
+```
+
+이 설명은 [Gooo 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/internal/meta/runtimeidentity/fields.gooo)에서 Go로 생성합니다. 요청한 조회에서만 설명 값을 만들며, 프로그램 실행의 판정에는 사용하지 않습니다. 예를 들어 같은 입력 사례를 다시 실행하면 `runtime_suite_sha256`이 같을 수 있습니다. 이번에 프로세스가 시작되고 끝났는지는 해당 실행의 기록을 읽습니다. [필드별 의미](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/docs/language/runtime-identity-fields.md)를 함께 제공합니다.
+
+### 언어가 자기 확장에 쓰이는 부분
+
+[등록 원문](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/internal/meta/syntaxregistration/contract.gooo)의 `ComposeCase`와 `ComposeRegistrationAppend`가 사례 값과 다음 분모 값을 계산하고, Go가 원본·입력을 확인해 파일에 투영합니다. 의미 역할은 아홉 가지이며 실제 수정 파일 수는 선언이 놓인 위치에 따라 달라집니다. 확장할 때 필요한 수작업과 연결 비용을 줄이는 작업은 [#1695](https://github.com/kimjooyoon/meta-ontology-go/issues/1695)에서 이어갑니다.
+
+사용성의 첫 대상은 이 결과를 읽고 작업하는 에이전트입니다. 사람이 읽는 요약도 같은 소스와 기원을 따라갈 수 있게 구성합니다. 모델의 선택 점수, 선언한 사례 중 맞은 개수, 남아 있는 미확인 범위는 각각 표시합니다. 자체 소형 결정 모델은 한·영 설명과 Gooo 구조를 정해진 후보에 연결하는 방향으로 연구합니다.
+
+### 다음에 확인할 것
+
+- [호출자 소유 세션](https://github.com/kimjooyoon/meta-ontology-go/blob/994decac0d1bac510c69d028fd375e262898d7e3/docs/language/workspace-sessions.md)을 실제 도구에서 이어 쓰는 전체 경로: 공개 예제의 병합과 실제 native verifier 전환은 구분하며, [#1855의 항목 6](https://github.com/kimjooyoon/meta-ontology-go/issues/1855)은 열려 있습니다.
+- [변경 영향과 CI 작업 범위](https://github.com/kimjooyoon/meta-ontology-go/issues/1696): 큐 대기, 실제 작업, 검증 재사용을 구분하고, 생략할 검사의 영향 범위를 먼저 확인합니다.
+- 요청된 문제와 실제 사용에서 드러난 불편을 우선합니다. [pflag에서 받은 검토 부담에 대한 피드백](https://github.com/spf13/pflag/pull/529#issuecomment-6495441754)을 반영했습니다. 다른 프로젝트의 기여 병합과 Gooo의 외부 채택은 따로 기록합니다.
+
+아래는 10월 12일까지의 연구·실험 메모입니다. 당시의 버전, 결과와 참고 자료를 그대로 남깁니다. 이번 현황 갱신으로 새 학습이나 성능 측정 결과를 추가하지 않았습니다.
+
+---
+
+## 이전 연구 메모 · 2026-10-12
+
+
 최신 개발 반영: **2026-10-12 KST**. 아래 외부 자료 조사는10월10일에 수행했습니다.
 Hacker News·GeekNews·GitHub에서 사례를 찾아
 원문 문서와 구현을 읽었습니다. Gooo가 지금 쓸 수 있는 작은 연결을 골라 적용합니다.
