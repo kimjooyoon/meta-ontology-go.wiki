@@ -8,8 +8,8 @@ Gooo에서는 원하는 동작과 바꿔 볼 선택지를 소스에 남기고, �
 | --- | --- |
 | 공개 설치판 | [v0.6.39-dev](https://github.com/kimjooyoon/meta-ontology-go/releases/tag/v0.6.39-dev), 소스 4bfb8164, Go 1.27.3 |
 | main에 반영 | [PR #1867](https://github.com/kimjooyoon/meta-ontology-go/pull/1867): 실행 필드의 설명, 소속 Go 모듈을 따라가는 검사, import 실패의 원래 진단 보존 |
-| dev에 반영 | [PR #1868](https://github.com/kimjooyoon/meta-ontology-go/pull/1868): 해시가 가리키는 바이트와 소스를 Gooo 프로그램으로 조회 |
-| 검증 중 | [PR #1869](https://github.com/kimjooyoon/meta-ontology-go/pull/1869): 원래 작업과 이번 실행의 역할 설명 확장 |
+| dev에 반영 | [PR #1868](https://github.com/kimjooyoon/meta-ontology-go/pull/1868)의 해시 안내와 [PR #1869](https://github.com/kimjooyoon/meta-ontology-go/pull/1869)의 원래 작업·이번 실행 역할 설명 |
+| 검증 중 | [PR #1870](https://github.com/kimjooyoon/meta-ontology-go/pull/1870): Go 도구가 공유할 실행 기록 타입과 원본 작업의 바인딩 계산 |
 | 공개 개발 초안 | [nativeobservation 소스](https://github.com/kimjooyoon/meta-ontology-go/tree/e9de84534604dd3ade0e94cbb9025e72ff8839d5/nativeobservation): 도구가 공유할 Go 실행 기록 타입과 바인딩 계산. 로컬 검사를 마쳤으며 병합·배포는 후속 단계 |
 
 처음 사용한다면 [시작 안내](https://github.com/kimjooyoon/meta-ontology-go/blob/ddf9e492c3f857b5b118ff4416994b7721d6e4d9/docs/getting-started.md)에서 설치와 예제를 따라갈 수 있습니다. 아래 개발 기능은 공개 설치판 이후의 변경입니다.
@@ -44,7 +44,7 @@ go run ./cmd/gooo version --build --json --describe-runtime
 
 사용성의 첫 대상은 결과를 읽고 다음 작업을 수행하는 에이전트입니다. 사람은 같은 소스와 기원을 따라 요약을 읽을 수 있게 구성합니다. 자체 소형 결정 모델은 한·영 설명과 Gooo 구조를 정해진 후보에 연결하는 방향으로 연구합니다.
 
-- [실제 검증 도구의 세션 연결 PR #265](https://github.com/kimjooyoon/gooo-go-ports/pull/265)는 원본 CI를 확인 중입니다. [#1855의 항목 6](https://github.com/kimjooyoon/meta-ontology-go/issues/1855)은 이 공개 연결이 수용될 때까지 열어 둡니다.
+- [실제 검증 도구의 세션 연결 PR #265](https://github.com/kimjooyoon/gooo-go-ports/pull/265)가 원본 CI를 통과해 main에 병합됐습니다. 명시적으로 고르는 experimental276 경로이며, 컴파일러의 [세션 연결 여섯 요구사항](https://github.com/kimjooyoon/meta-ontology-go/issues/1855#issuecomment-6527711272)을 확인해 마쳤습니다. 공개 기본 경로의 CI와 원래 소스 fe4의 별도 전체 세션 실행을 각각 기록합니다. 기본205/native17은 유지하고, Linux 전체 실험 경로와 새 공통 API 도입은 후속으로 진행합니다.
 - [변경 영향과 CI 작업 범위](https://github.com/kimjooyoon/meta-ontology-go/issues/1696)에서는 큐 대기, 실제 작업, 재사용할 수 있는 검증을 구분하고 생략할 검사의 영향 범위를 확인합니다.
 - [SnowOps의 요청 수정과 독립 확인](https://github.com/sagar2395/snowopslabs/pull/153#pullrequestreview-5712522617), [pflag의 검토 부담에 대한 비판](https://github.com/spf13/pflag/pull/529#issuecomment-6495441754)을 함께 반영합니다. 실제 요청과 사용 문제를 우선하며 검토에 드는 시간도 비용으로 다룹니다. 다른 프로젝트의 기여 수용과 Gooo 채택은 각각 기록합니다.
 
